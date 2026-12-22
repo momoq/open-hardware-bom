@@ -73,6 +73,7 @@ document.documentElement.dataset.themePref=p;}catch(e){}})();
 </script>
 <style>
 :root{
+  --topbar-h:61px;
   --bg:#f4f6f5;--surface:#fff;--surface2:#eef2f0;--ink:#16211c;--muted:#52625a;
   --line:#d9e1dc;--accent:#0b7a6e;--accent-ink:#fff;--accent-soft:#e0f2ee;
   --amber:#9a5b00;--amber-soft:#fdf0d7;--red:#b3261e;--red-soft:#fdecea;
@@ -135,7 +136,7 @@ h3.cat{font-size:16px;margin:26px 0 12px;color:var(--muted)}
 
 /* ---------- 布局：筛选栏 + 主区 ---------- */
 .layout{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;margin-top:14px}
-aside.filters{position:sticky;top:72px;z-index:30;max-height:calc(100vh - 84px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--surface);border:1px solid var(--line);
+aside.filters{position:sticky;top:calc(var(--topbar-h) + 11px);z-index:30;max-height:calc(100dvh - var(--topbar-h) - 23px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .filters h3{font-size:13px;margin:18px 0 8px;color:var(--muted);letter-spacing:.04em}
 .filters h3:first-child{margin-top:0}
@@ -156,7 +157,7 @@ aside.filters{position:sticky;top:72px;z-index:30;max-height:calc(100vh - 84px);
 .filter-toggle{display:none}
 
 /* ---------- 工具栏 ---------- */
-.toolbar{position:sticky;top:61px;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);
+.toolbar{position:sticky;top:var(--topbar-h);z-index:45;background:var(--bg);border-bottom:1px solid var(--line);
   backdrop-filter:blur(10px);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .search{flex:1;min-width:200px;position:relative}
 .search input{width:100%;min-height:46px;padding:11px 14px 11px 40px;border:1px solid var(--line);
@@ -234,7 +235,7 @@ footer a{color:var(--accent)}
   aside.filters{position:static;display:none}
   aside.filters.open{display:block;max-height:70vh;overflow-y:auto;overscroll-behavior:contain}
   .filter-toggle{display:inline-flex}
-  .toolbar{top:57px}
+  .toolbar{top:var(--topbar-h)}
   .topnav{display:none}
 }
 @media (max-width:560px){
@@ -530,6 +531,12 @@ $("external").innerHTML = cats.map(c => `
       <div class="meta">所用零件：${x.parts.map(s => esc(partBySlug[s]?.name ?? s)).join("、")}</div>
     </article>`).join("")}
   </div>`).join("");
+
+// 搜索栏紧贴顶栏下沿：顶栏高度随换行变化，动态同步偏移，内容永不从缝隙穿出
+(function(){var bar=document.querySelector('.topbar');if(!bar)return;
+function sync(){document.documentElement.style.setProperty('--topbar-h',bar.offsetHeight+'px');}
+sync();window.addEventListener('resize',sync);
+if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
 </script>
 </body>
 </html>
