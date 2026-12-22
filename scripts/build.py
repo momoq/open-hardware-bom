@@ -58,152 +58,476 @@ def write_csv(parts):
 
 
 TEMPLATE = r"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>开源硬件价格检索 · Open Hardware BOM</title>
-<meta name="description" content="ESP32 / 树莓派 / XIAO / 传感器零件价格库，带来源与核价日期；整机 BOM 示例与 AI 硬件 DIY 项目索引。">
+<meta name="description" content="开源硬件零件价格库：开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，带实拍图、规格与价格来源；整机 BOM 示例与 AI 硬件 DIY 项目索引。">
+<script>
+// 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
+(function(){try{var p=localStorage.getItem("ohb-theme")||"system";
+var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme=dark?"dark":"light";
+document.documentElement.dataset.themePref=p;}catch(e){}})();
+</script>
 <style>
-:root{--bg:#f7f8f7;--card:#fff;--ink:#17201c;--muted:#5c6a63;--line:#dde4df;--accent:#0e9f8f;--amber:#d98a1f}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:30px;margin:0 0 8px}h2{font-size:22px;margin:38px 0 6px}h3{font-size:16px;margin:22px 0 10px}
-.sub{color:var(--muted);line-height:1.7;max-width:760px}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0;color:var(--muted)}.stats b{color:var(--ink);font-size:20px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:5}
-.bar input,.bar select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
-.bar input{flex:1;min-width:180px}.bar label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;height:150px;object-fit:cover;background:#eef1ef}
-.noimg{height:150px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:#eef1ef;font-size:13px}
-.body{padding:12px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
-.name{font-weight:700}.spec{color:var(--muted);font-size:13px}
-.price{font-size:19px;font-weight:800;color:var(--accent)}.price.none{color:var(--muted);font-size:15px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#eef4f2;color:var(--muted)}
-.tag.ver{background:#e2f4ef;color:#087a6c;font-weight:700}.tag.warn{background:#fdf0dd;color:var(--amber)}
-.note{font-size:12px;color:var(--muted);line-height:1.6}
-.src{font-size:12px;margin-top:auto}.src a{color:var(--accent);text-decoration:none}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.proj .total{font-weight:800;color:var(--accent)}
-.bom{font-size:13px;color:var(--muted);line-height:1.8;margin:6px 0 0;padding-left:18px}
-.ext{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.ext a{color:var(--ink);font-weight:700;text-decoration:none}.ext a:hover{color:var(--accent)}
+:root{
+  --bg:#f4f6f5;--surface:#fff;--surface2:#eef2f0;--ink:#16211c;--muted:#52625a;
+  --line:#d9e1dc;--accent:#0b7a6e;--accent-ink:#fff;--accent-soft:#e0f2ee;
+  --amber:#9a5b00;--amber-soft:#fdf0d7;--red:#b3261e;--red-soft:#fdecea;
+  --blue:#1d4ed8;--blue-soft:#e3ebfd;--imgbg:#fbfcfb;--shadow:0 1px 2px rgba(20,40,32,.05);
+  --shadow-hover:0 8px 24px rgba(20,40,32,.12);--radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1316;--surface:#171e23;--surface2:#1f282f;--ink:#edf3f0;--muted:#a9bab1;
+  --line:#2a363e;--accent:#2dd4bf;--accent-ink:#06231f;--accent-soft:#123b35;
+  --amber:#fbbf24;--amber-soft:#3a2c07;--red:#f87171;--red-soft:#3d1714;
+  --blue:#93c5fd;--blue-soft:#1b2c4d;--imgbg:#f4f6f5;--shadow:none;
+  --shadow-hover:0 8px 24px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 18px 64px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{color:var(--accent);font-style:normal}
+.topnav{display:flex;gap:4px;margin-right:auto}
+.topnav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.topnav a:hover{background:var(--surface2);color:var(--ink)}
+.topbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.topbtn:hover{border-color:var(--accent);color:var(--accent)}
+.deploy{position:relative}
+.deploy summary{list-style:none;cursor:pointer}
+.deploy summary::-webkit-details-marker{display:none}
+.deploy-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--surface);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-hover);padding:8px;z-index:60}
+.deploy-menu a{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;
+  color:var(--ink);text-decoration:none;font-size:14px;min-height:40px;align-items:center}
+.deploy-menu a:hover{background:var(--surface2)}
+.deploy-menu small{color:var(--muted)}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:8px;
+  cursor:pointer;font-size:13px;min-height:34px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+/* ---------- 头部 ---------- */
+.hero{padding:30px 0 8px}
+h1{font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:820px;margin:0;line-height:1.75}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;box-shadow:var(--shadow)}
+.stat b{font-size:20px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+h2{font-size:22px;margin:42px 0 6px;scroll-margin-top:76px}
+h3.cat{font-size:16px;margin:26px 0 12px;color:var(--muted)}
+
+/* ---------- 布局：筛选栏 + 主区 ---------- */
+.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;margin-top:14px}
+aside.filters{position:sticky;top:72px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.filters h3{font-size:13px;margin:18px 0 8px;color:var(--muted);letter-spacing:.04em}
+.filters h3:first-child{margin-top:0}
+.fbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;
+  border:0;background:transparent;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px;min-height:40px;color:var(--ink)}
+.fbtn:hover{background:var(--surface2)}
+.fbtn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.fbtn .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fbtn[aria-pressed="true"] .n{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:8px 13px;font-size:13px;cursor:pointer;min-height:40px;font-weight:600}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.clearbtn{width:100%;margin-top:18px;min-height:42px;border-radius:10px;border:1px dashed var(--line);
+  background:transparent;color:var(--muted);cursor:pointer;font-size:14px}
+.clearbtn:hover{color:var(--red);border-color:var(--red)}
+.filter-toggle{display:none}
+
+/* ---------- 工具栏 ---------- */
+.toolbar{position:sticky;top:61px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;min-height:46px;padding:11px 14px 11px 40px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface);font-size:15px;box-shadow:var(--shadow)}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.toolbar select{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);font-size:14px;box-shadow:var(--shadow)}
+.count{color:var(--muted);font-size:14px;margin:2px 0 14px;font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+
+/* ---------- 零件卡片（网格） ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.thumb{background:var(--imgbg);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:10px}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.noimg{color:#7a8a81;font-size:13px;text-align:center}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.name{font-weight:700;font-size:15px;line-height:1.4}
+.spec{color:var(--muted);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.price{font-size:21px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25}
+.price.none{color:var(--amber);font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.tag.ver{background:var(--accent-soft);color:var(--accent)}
+.tag.ref{background:var(--blue-soft);color:var(--blue)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.tag.cat{font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.src{margin-top:auto;padding-top:6px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.src a{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.src a:hover{text-decoration:underline}
+
+/* ---------- 紧凑列表视图 ---------- */
+.grid.list{grid-template-columns:1fr;gap:8px}
+.grid.list .card{flex-direction:row;align-items:stretch}
+.grid.list .thumb{width:96px;flex:0 0 96px;aspect-ratio:auto;padding:8px}
+.grid.list .cbody{display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:4px 18px;align-items:center;padding:10px 16px}
+.grid.list .name{grid-column:1}
+.grid.list .spec{grid-column:2;grid-row:1;min-height:0;-webkit-line-clamp:2}
+.grid.list .price{grid-column:3;grid-row:1;text-align:right;font-size:19px}
+.grid.list .tags{grid-column:1}
+.grid.list .note{display:none}
+.grid.list .src{grid-column:2/4;margin:0;padding:0;justify-content:flex-end;gap:16px}
+
+/* ---------- 项目区 ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.proj,.ext{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.proj:hover,.ext:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.proj-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.proj .total{font-weight:800;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bom{list-style:none;margin:10px 0 4px;padding:0;font-size:13px}
+.bom li{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-top:1px dashed var(--line);color:var(--muted)}
+.bom li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .meta{font-size:12px;color:var(--muted);line-height:1.7}
-footer{margin-top:48px;color:var(--muted);font-size:13px;line-height:1.8;border-top:1px solid var(--line);padding-top:16px}
+.ext a.title{color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
+.ext a.title:hover{color:var(--accent)}
+.lic{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.lic.copyleft{background:var(--amber-soft);color:var(--amber)}
+.lic.noncom{background:var(--red-soft);color:var(--red)}
+.lic.unknown{background:var(--surface2);color:var(--muted)}
+.stars{color:var(--amber);letter-spacing:2px;font-size:13px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.85}
 footer a{color:var(--accent)}
-.empty{color:var(--muted);padding:24px 0}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.filters{position:static;display:none}
+  aside.filters.open{display:block}
+  .filter-toggle{display:inline-flex}
+  .toolbar{top:57px}
+  .topnav{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 12px 48px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid.list{grid-template-columns:1fr}
+  .grid.list .thumb{width:72px;flex-basis:72px}
+  .grid.list .cbody{grid-template-columns:1fr auto}
+  .grid.list .spec{display:none}
+  .grid.list .price{grid-column:2}
+  .grid.list .src{grid-column:1/3}
+  .pgrid{grid-template-columns:1fr}
+  .price{font-size:18px}
+  .spec{min-height:0}
+  .brand{font-size:15px}
+  .topbtn{padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="#">开源硬件价格检索 <i>Open Hardware BOM</i></a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a>
+  </nav>
+  <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
+  <details class="deploy">
+    <summary class="topbtn" aria-label="一键部署选项">一键部署 ▾</summary>
+    <div class="deploy-menu">
+      <a href="https://vercel.com/new/clone?repository-url=https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">Vercel <small>一键克隆部署</small></a>
+      <a href="https://app.netlify.com/start/deploy?repository=https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">Netlify <small>一键克隆部署</small></a>
+      <a href="https://deploy.workers.cloudflare.com/?url=https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">Cloudflare <small>Workers 部署</small></a>
+      <a href="https://momoq.github.io/open-hardware-bom/" target="_blank" rel="noopener">GitHub Pages <small>已上线</small></a>
+    </div>
+  </details>
+  <div class="seg" role="group" aria-label="主题切换">
+    <button type="button" data-theme-btn="light" aria-pressed="false">浅色</button>
+    <button type="button" data-theme-btn="dark" aria-pressed="false">深色</button>
+    <button type="button" data-theme-btn="system" aria-pressed="false">跟随系统</button>
+  </div>
+</div></div>
+
 <div class="wrap">
-<header>
-<h1>开源硬件价格检索 · Open Hardware BOM</h1>
-<p class="sub" id="sub"></p>
-<div class="stats" id="stats"></div>
+<header class="hero">
+  <h1>做 AI 硬件，先算账</h1>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
 </header>
 
-<div class="bar">
-<input id="q" type="search" placeholder="搜索零件，如 ESP32 / 麦克风 / 舵机">
-<select id="group"></select>
-<select id="sort">
-<option value="group">按分组</option>
-<option value="low">价格从低到高</option>
-<option value="high">价格从高到低</option>
-</select>
-<label><input type="checkbox" id="verOnly"> 只看淘宝实核</label>
+<div class="layout" id="parts-sec">
+  <aside class="filters" id="filters" aria-label="零件筛选">
+    <h3>分组</h3>
+    <div id="groupList"></div>
+    <h3>价格区间</h3>
+    <div class="chips" id="priceChips"></div>
+    <h3>价格状态</h3>
+    <div class="chips">
+      <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
+      <button type="button" class="chip" id="pricedOnly" aria-pressed="false">只看有价</button>
+    </div>
+    <button type="button" class="clearbtn" id="clearFilters">清除全部筛选</button>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button type="button" class="topbtn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选</button>
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
+      </div>
+      <select id="sort" aria-label="排序方式">
+        <option value="default">默认排序</option>
+        <option value="low">价格低 → 高</option>
+        <option value="high">价格高 → 低</option>
+        <option value="name">按名称</option>
+      </select>
+      <div class="seg" role="group" aria-label="视图切换">
+        <button type="button" data-view-btn="grid" aria-pressed="true">网格</button>
+        <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
+      </div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="parts"></div>
+    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
+  </main>
 </div>
-<div class="grid" id="parts"></div>
-<p class="empty" id="empty" hidden>没有符合的零件，换个关键词试试。</p>
 
-<h2>整机项目示例（BOM 合计）</h2>
+<h2 id="examples-sec">整机项目示例（BOM 合计）</h2>
 <p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。</p>
-<div class="grid" id="examples"></div>
+<div class="pgrid" id="examples" style="margin-top:16px"></div>
 
-<h2>外部 AI 硬件 DIY 项目索引</h2>
-<p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习。</p>
+<h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
+<p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
 
 <footer>
-<p>数据口径：淘宝实核价为 2026-12-22 登录核价；其余为公开参考价并标注来源；待核实不编价。价格会变动，以购买时为准。</p>
-<p>图片为第三方产品图，仅作零件识别示意，不在 MIT 许可范围内，来源见仓库 CREDITS.md，权利人可要求移除。</p>
-<p>在线版：<a href="https://tangoai.club/tools/hardware.html">tangoai.club/tools/hardware.html</a></p>
+  <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
+  <p>图片为第三方产品图，仅作零件识别示意，不在 MIT 许可范围内，来源见仓库 CREDITS.md，权利人可要求移除。</p>
+  <p>开源仓库 <a href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">github.com/momoq/open-hardware-bom</a>（MIT）· 网站版 <a href="https://tangoai.club/tools/hardware.html">tangoai.club/tools/hardware.html</a></p>
 </footer>
 </div>
+
 <script>
 const DATA = __DATA__;
 const parts = DATA.parts, examples = DATA.examples, external = DATA.external;
 const partBySlug = Object.fromEntries(parts.map(p => [p.slug, p]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = v => "¥" + (Number.isInteger(v) ? v.toLocaleString() : v.toFixed(2));
 const priceText = p => p.priceLow == null ? "价格待核实" :
-  (p.priceLow === p.priceHigh ? money(p.priceLow) : money(p.priceLow) + "–" + money(p.priceHigh));
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  (money(p.priceLow) === money(p.priceHigh) ? money(p.priceLow)
+   : money(p.priceLow) + "–" + money(p.priceHigh));
+const GROUP_LABEL = {"暂缓（贵，先不碰）": "贵档精选"};
+const groupLabel = g => GROUP_LABEL[g] || g;
 
-document.getElementById("sub").textContent =
-  `做 AI 硬件先算账：开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，${parts.length} 项零件带实拍图、规格与价格来源，¥${Math.min(...parts.filter(p=>p.priceLow).map(p=>p.priceLow))}–¥${Math.max(...parts.filter(p=>p.priceHigh).map(p=>p.priceHigh)).toLocaleString()} 全覆盖；${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
-document.getElementById("stats").innerHTML =
-  `<span><b>${parts.length}</b> 项零件</span><span><b>${parts.filter(p=>p.verified).length}</b> 项淘宝实核价</span>` +
-  `<span><b>${parts.filter(p=>p.priceLow==null).length}</b> 项待核实</span><span><b>${external.length}</b> 个外部 DIY 项目</span>`;
+/* ---------- 头部统计（动态数字） ---------- */
+const priced = parts.filter(p => p.priceLow != null);
+$("sub").textContent =
+  `开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，${parts.length} 项零件带实拍图、规格与价格来源，` +
+  `${money(Math.min(...priced.map(p=>p.priceLow)))}–${money(Math.max(...priced.map(p=>p.priceHigh)))} 全覆盖；` +
+  `${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
+$("stats").innerHTML = [
+  [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
+  [examples.length, "个整机 BOM"], [external.length, "个外部 DIY 项目"]
+].map(([n,t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 
-const groups = ["全部分组", ...new Set(parts.map(p => p.group))];
-document.getElementById("group").innerHTML = groups.map(g => `<option>${esc(g)}</option>`).join("");
-
-function renderParts() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const g = document.getElementById("group").value;
-  const sort = document.getElementById("sort").value;
-  const verOnly = document.getElementById("verOnly").checked;
-  let list = parts.filter(p =>
-    (g === "全部分组" || p.group === g) &&
-    (!verOnly || p.verified) &&
-    (!q || (p.name + p.spec + p.category + p.slug).toLowerCase().includes(q)));
-  if (sort === "low") list.sort((a,b) => (a.priceLow ?? 1e12) - (b.priceLow ?? 1e12));
-  if (sort === "high") list.sort((a,b) => (b.priceHigh ?? -1) - (a.priceHigh ?? -1));
-  document.getElementById("empty").hidden = list.length > 0;
-  document.getElementById("parts").innerHTML = list.map(p => `
-    <article class="card">
-      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)} 产品图" loading="lazy">` : `<div class="noimg">暂无图片 · 待补充</div>`}
-      <div class="body">
-        <div class="name">${esc(p.name)}</div>
-        <div class="spec">${esc(p.spec)}</div>
-        <div class="price ${p.priceLow==null?"none":""}">${priceText(p)}</div>
-        <div class="tags">
-          <span class="tag ${p.verified?"ver":(p.priceLow==null?"warn":"")}">${esc(p.kindLabel)}</span>
-          <span class="tag">${esc(p.category)}</span>
-          ${p.checkedAt ? `<span class="tag">检索 ${esc(p.checkedAt)}</span>` : ""}
-        </div>
-        ${p.sourceLabel ? `<div class="note">${esc(p.sourceLabel)}</div>` : ""}
-        ${p.note ? `<div class="note">${esc(p.note)}</div>` : ""}
-        ${p.sourceUrl ? `<div class="src"><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">价格来源 ↗</a></div>` : ""}
-      </div>
-    </article>`).join("");
+/* ---------- 主题切换 ---------- */
+const themeBtns = document.querySelectorAll("[data-theme-btn]");
+function applyTheme(pref) {
+  const dark = pref === "dark" ||
+    (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themePref = pref;
+  themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeBtn === pref)));
+  try { localStorage.setItem("ohb-theme", pref); } catch (e) {}
 }
-["q","group","sort","verOnly"].forEach(id =>
-  document.getElementById(id).addEventListener("input", renderParts));
+themeBtns.forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeBtn)));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (document.documentElement.dataset.themePref === "system") applyTheme("system");
+});
+applyTheme(document.documentElement.dataset.themePref || "system");
+
+/* ---------- 视图切换 ---------- */
+const viewBtns = document.querySelectorAll("[data-view-btn]");
+function applyView(view) {
+  $("parts").classList.toggle("list", view === "list");
+  viewBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.viewBtn === view)));
+  try { localStorage.setItem("ohb-view", view); } catch (e) {}
+}
+viewBtns.forEach(b => b.addEventListener("click", () => applyView(b.dataset.viewBtn)));
+try { applyView(localStorage.getItem("ohb-view") || "grid"); } catch (e) { applyView("grid"); }
+
+/* ---------- 筛选状态 ---------- */
+const state = { q: "", group: "", range: "", verOnly: false, pricedOnly: false, sort: "default" };
+const RANGES = [
+  ["", "全部价格"], ["0-10", "¥10 内"], ["10-50", "¥10–50"], ["50-100", "¥50–100"],
+  ["100-500", "¥100–500"], ["500-", "¥500+"]
+];
+const groups = [...new Set(parts.map(p => p.group))]
+  .sort((a,b) => parts.filter(p=>p.group===b).length - parts.filter(p=>p.group===a).length);
+$("groupList").innerHTML =
+  `<button type="button" class="fbtn" data-group="" aria-pressed="true">全部分组<span class="n">${parts.length}</span></button>` +
+  groups.map(g => `<button type="button" class="fbtn" data-group="${esc(g)}" aria-pressed="false">` +
+    `${esc(groupLabel(g))}<span class="n">${parts.filter(p=>p.group===g).length}</span></button>`).join("");
+$("priceChips").innerHTML = RANGES.map(([v,t]) =>
+  `<button type="button" class="chip" data-range="${v}" aria-pressed="${v===""}">${t}</button>`).join("");
+
+function inRange(p) {
+  if (!state.range) return true;
+  if (p.priceLow == null) return false;
+  const [lo, hi] = state.range.split("-");
+  return p.priceLow >= Number(lo) && (hi === "" || p.priceLow < Number(hi));
+}
+function badge(p) {
+  if (p.verified) return `<span class="tag ver">${esc(p.kindLabel)}</span>`;
+  if (p.priceLow == null) return `<span class="tag warn">${esc(p.kindLabel)}</span>`;
+  return `<span class="tag ref">${esc(p.kindLabel)}</span>`;
+}
+function card(p) {
+  return `<article class="card">
+    <div class="thumb">${p.image
+      ? `<img src="${esc(p.image)}" alt="${esc(p.name)} 产品图" loading="lazy">`
+      : `<div class="noimg">暂无图片</div>`}</div>
+    <div class="cbody">
+      <div class="name">${esc(p.name)}</div>
+      <div class="spec" title="${esc(p.spec)}">${esc(p.spec)}</div>
+      <div class="price ${p.priceLow==null?"none":""}">${priceText(p)}</div>
+      <div class="tags">${badge(p)}<span class="tag cat">${esc(p.category)}</span></div>
+      ${p.note ? `<div class="note" title="${esc(p.note)}">${esc(p.note)}</div>` : ""}
+      <div class="src"><span>${p.checkedAt ? "检索 " + esc(p.checkedAt) : ""}</span>
+      ${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">价格来源 ↗</a>` : ""}</div>
+    </div>
+  </article>`;
+}
+function renderParts() {
+  const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  let list = parts.filter(p =>
+    (!state.group || p.group === state.group) &&
+    (!state.verOnly || p.verified) &&
+    (!state.pricedOnly || p.priceLow != null) &&
+    inRange(p) &&
+    tokens.every(t => (p.name + " " + p.spec + " " + p.category + " " + p.group + " " + p.slug)
+      .toLowerCase().includes(t)));
+  const byPrice = (a,b) => (a.priceLow ?? 1e12) - (b.priceLow ?? 1e12);
+  if (state.sort === "low") list.sort(byPrice);
+  else if (state.sort === "high") list.sort((a,b) =>
+    (b.priceHigh ?? -1) - (a.priceHigh ?? -1) || byPrice(a,b));
+  else if (state.sort === "name") list.sort((a,b) => a.name.localeCompare(b.name, "zh"));
+  else list.sort((a,b) => groupLabel(a.group).localeCompare(groupLabel(b.group), "zh") || byPrice(a,b));
+  $("parts").innerHTML = list.map(card).join("");
+  $("empty").hidden = list.length > 0;
+  const active = [state.q, state.group, state.range, state.verOnly, state.pricedOnly].filter(Boolean).length;
+  $("count").innerHTML = `显示 <b>${list.length}</b> / ${parts.length} 项` +
+    (active ? ` · 已启用 ${active} 个筛选条件` : "");
+}
+$("q").addEventListener("input", e => { state.q = e.target.value.trim(); renderParts(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; renderParts(); });
+$("groupList").addEventListener("click", e => {
+  const btn = e.target.closest("[data-group]"); if (!btn) return;
+  state.group = btn.dataset.group;
+  document.querySelectorAll("#groupList .fbtn").forEach(b =>
+    b.setAttribute("aria-pressed", String(b === btn)));
+  renderParts();
+});
+$("priceChips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-range]"); if (!btn) return;
+  state.range = btn.dataset.range;
+  document.querySelectorAll("#priceChips .chip").forEach(b =>
+    b.setAttribute("aria-pressed", String(b === btn)));
+  renderParts();
+});
+[["verOnly","verOnly"],["pricedOnly","pricedOnly"]].forEach(([id,key]) => {
+  $(id).addEventListener("click", () => {
+    state[key] = !state[key];
+    $(id).setAttribute("aria-pressed", String(state[key]));
+    renderParts();
+  });
+});
+$("clearFilters").addEventListener("click", () => {
+  Object.assign(state, { q:"", group:"", range:"", verOnly:false, pricedOnly:false, sort:"default" });
+  $("q").value = ""; $("sort").value = "default";
+  document.querySelectorAll("#groupList .fbtn").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.group === "")));
+  document.querySelectorAll("#priceChips .chip").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.range === "")));
+  $("verOnly").setAttribute("aria-pressed", "false");
+  $("pricedOnly").setAttribute("aria-pressed", "false");
+  renderParts();
+});
+$("filterToggle").addEventListener("click", () => {
+  const open = $("filters").classList.toggle("open");
+  $("filterToggle").setAttribute("aria-expanded", String(open));
+});
 renderParts();
 
-document.getElementById("examples").innerHTML = examples.map(e => `
+/* ---------- 整机 BOM ---------- */
+$("examples").innerHTML = examples.map(e => `
   <article class="proj">
-    <div class="name">${esc(e.title)}</div>
-    <div class="total">${e.totalLow == null ? "价格待核实" :
-      money(e.totalLow) + (e.totalHigh !== e.totalLow ? "–" + money(e.totalHigh) : "")}</div>
-    <div class="note">${esc(e.pitch)}</div>
+    <div class="proj-head"><div class="name">${esc(e.title)}</div>
+      <div class="total">${e.totalLow == null ? "价格待核实" :
+        money(e.totalLow) + (e.totalHigh !== e.totalLow ? "–" + money(e.totalHigh) : "")}</div></div>
+    <div class="note" style="-webkit-line-clamp:3">${esc(e.pitch)}</div>
     <ul class="bom">${e.bom.map(r =>
-      `<li>${esc(r.name)} ×${r.qty} ${r.priceLow == null ? "价格待核实" : money(r.priceLow) + "–" + money(r.priceHigh)}</li>`).join("")}
+      `<li><span>${esc(r.name)} ×${r.qty}</span><b>${r.priceLow == null ? "待核实" :
+        money(r.priceLow) + (r.priceHigh !== r.priceLow ? "–" + money(r.priceHigh) : "")}</b></li>`).join("")}
     </ul>
-    <div class="meta">${esc(e.platform)} · ${esc(e.aiCapability)}${e.unpricedCount ? ` · 另 ${e.unpricedCount} 项待核实未计入` : " · BOM 已全部计价"}</div>
+    <div class="meta">${esc(e.platform)} · ${esc(e.aiCapability)} · ${esc(e.scene || "")}` +
+    `${e.unpricedCount ? ` · 另 ${e.unpricedCount} 项待核实未计入` : " · BOM 已全部计价"}</div>
   </article>`).join("");
 
+/* ---------- 外部项目 ---------- */
+function licClass(lic) {
+  const s = String(lic || "");
+  if (/noncommercial|非商用|CC BY-NC/i.test(s)) return "noncom";
+  if (/GPL|AGPL|EUPL/i.test(s)) return "copyleft";
+  if (/MIT|Apache|BSD/i.test(s)) return "";
+  return "unknown";
+}
 const cats = [...new Set(external.map(x => x.category))];
-document.getElementById("external").innerHTML = cats.map(c => `
-  <h3>${esc(c)}</h3>
-  <div class="grid">${external.filter(x => x.category === c).map(x => `
+$("external").innerHTML = cats.map(c => `
+  <h3 class="cat">${esc(c)} · ${external.filter(x=>x.category===c).length} 个</h3>
+  <div class="pgrid">${external.filter(x => x.category === c).map(x => `
     <article class="ext">
-      <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>
-      <div class="meta">许可证：${esc(x.license)} · 难度 ${"●".repeat(x.difficulty)}${"○".repeat(5-x.difficulty)}</div>
-      <div class="note">${esc(x.note)}</div>
-      <div class="meta">预算：${esc(x.budget)}</div>
+      <a class="title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>
+      <div class="tags" style="margin:8px 0">
+        <span class="lic ${licClass(x.license)}">${esc(x.license)}</span>
+        <span class="stars" role="img" aria-label="难度 ${x.difficulty} / 5">${"★".repeat(x.difficulty)}${"☆".repeat(5-x.difficulty)}</span>
+      </div>
+      <div class="note" style="-webkit-line-clamp:3" title="${esc(x.note)}">${esc(x.note)}</div>
+      <div class="meta" style="margin-top:8px">预算：${esc(x.budget)}</div>
       <div class="meta">所用零件：${x.parts.map(s => esc(partBySlug[s]?.name ?? s)).join("、")}</div>
     </article>`).join("")}
   </div>`).join("");

@@ -2,7 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Parts](https://img.shields.io/badge/parts-486-blue.svg)](data/parts.json)
-[![Verified prices](https://img.shields.io/badge/Taobao%20verified-8-orange.svg)](#淘宝实核价-8-项)
 [![Live page](https://img.shields.io/badge/live%20page-GitHub%20Pages-brightgreen.svg)](https://momoq.github.io/open-hardware-bom/)
 
 **中文** · [English](#english)
@@ -35,7 +34,7 @@
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 
-## 淘宝实核价 8 项
+## 淘宝实核价（口径说明）
 
 2026-12-22 登录淘宝逐项核价，取典型商品低价–中位价，排除引流/配件 SKU 起价。
 
