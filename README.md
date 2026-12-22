@@ -34,6 +34,7 @@
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 | 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |
+| 6. 需求拆解 Skill + 本地规则 | 一句话想法→功能拆解→平台选型→BOM→五段步骤→风险；本地规则引擎关键词匹配生成草稿（非 AI 生成） | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
 | 5. 五段流程与买前验证 | 创意→仿真→采购→组装→成品；iterx 仿真状态全量（未仿真通过不进采购）、已验证接线图/屏幕输出、组装模板 | [`data/sim-validation.json`](data/sim-validation.json) · [`data/ideas.json`](data/ideas.json) `simRecords` |
 
 
@@ -68,6 +69,13 @@
 | lynx 云台跟踪相机 | Seeed XIAO | 视觉跟踪 | 内容拍摄 | 3/5/3/5 | ¥48.99–62（另1项待核实） | 灵感 | 未验证 |
 | OpenGlass 开源 AI 眼镜 | 智能眼镜 | 多模态理解 | 可穿戴 | 3/5/3/5 | ¥48.99–62（另1项待核实） | 灵感 | 未验证 |
 | ESP-WHO 手势识别控拍摄 | Seeed XIAO | 手势识别 | 内容拍摄 | 3/4/4/5 | ¥48.99–62 | 灵感 | 未验证 |
+
+## 需求拆解 Skill + 本地规则拆解
+
+把一句话硬件想法拆成可落地的点子，有两层：
+
+- **Skill（方法沉淀）**：[`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md)——功能需求拆解六问、平台选型规则（ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / 树莓派 Zero 2 W / 树莓派 5 / Jetson / RK3588 / micro:bit / M5Stack 的适用场景与算力/摄像头/音频/功耗/价格取舍）、对接 486 项价格册组 BOM（查不到标待核实、不编价）、五段实现步骤模板（创意→iterx `check/build/sim` 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案。输出字段与 `data/ideas.json` 点子对齐（title/pitch/platform/scene/aiCapability/hardware/aiApproach/mvpSteps/risks/bom/评分），可一键存点子。
+- **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站/开源库用它做**本地规则拆解**：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
 
 ## 淘宝实核价（口径说明）
 
@@ -168,7 +176,15 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 |---|---|---|
 | 1. Parts price database | 486 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (all 486 with product photos; sources in CREDITS.md) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
+| 4. Decomposition Skill + local rules | One-line idea → functional decomposition → platform choice → BOM → five stages → risks; local keyword-rule draft (not AI-generated) | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
 | 3. External DIY project index | 51 verified open-source projects (including 16 Raspberry Pi projects) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
+
+## Idea-decomposition Skill + local rule-based decomposition
+
+Turn a one-line hardware idea into a buildable project, in two layers:
+
+- **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM building against the 486-part price database (unverifiable prices labeled TBD, never invented), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)
+- **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The site/repo uses it for **local rule-based decomposition**: keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
 
 ## Taobao-verified prices (8 parts)
 

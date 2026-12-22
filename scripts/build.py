@@ -307,6 +307,174 @@ footer a{color:var(--accent)}
 .stagebar .current{color:var(--amber,#d98a1f);font-weight:700}.stagebar .current i{background:var(--amber,#d98a1f)}
 .idea details{margin-top:8px}.idea summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px}
 .idea .detail{font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-wrap}
+
+/* ---------- 五段工作流：流程条 / 段位筛选 / 详情抽屉 ---------- */
+:root{--flowbar-h:47px}
+.stage-eyebrow{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--accent);margin-bottom:2px}
+.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--flowbar-h) + 14px)}
+h2{scroll-margin-top:calc(var(--topbar-h) + var(--flowbar-h) + 14px)}
+.flowbar{position:sticky;top:var(--topbar-h);z-index:48;background:var(--bg);
+  border-bottom:1px solid var(--line);padding:6px 0;margin-top:10px}
+.flowbar-in{display:flex;gap:6px;align-items:stretch}
+.flow-step{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);text-decoration:none;box-shadow:var(--shadow)}
+.flow-step:hover{border-color:var(--accent);color:var(--ink)}
+.flow-step .fno{flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface2);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.flow-step .ftxt{min-width:0;line-height:1.3}
+.flow-step .fname{display:block;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
+.flow-step .fout{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-step .fcount{margin-left:auto;flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--surface2);color:var(--muted);font-variant-numeric:tabular-nums}
+.flow-step.active{border-color:var(--accent);background:var(--accent-soft)}
+.flow-step.active .fno{background:var(--accent);color:var(--accent-ink)}
+.flow-step.active .fname{color:var(--accent)}
+.flow-arrow{flex:none;align-self:center;color:var(--muted);font-size:13px}
+.toolbar{top:calc(var(--topbar-h) + var(--flowbar-h))}
+aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
+  max-height:calc(100dvh - var(--topbar-h) - var(--flowbar-h) - 23px)}
+.idea-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 2px}
+.idea-filters .chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+.proj[data-open-idea],.proj[data-open-example]{cursor:pointer}
+.proj[data-open-idea]:active,.proj[data-open-example]:active{transform:translateY(0) scale(.995);border-color:var(--accent)}
+.next-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:8px 0 0;
+  font-size:12px;color:var(--muted);line-height:1.5}
+.next-line .nxt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next-line .nxt b{color:var(--amber)}
+.next-line .stars{flex:none}
+.card-hint{margin-top:6px;color:var(--accent);font-weight:700;font-size:13px;line-height:1.4}
+.finished-empty{border:1px dashed var(--line);border-radius:var(--radius);padding:16px;color:var(--muted);
+  background:var(--surface);font-size:14px;line-height:1.7;margin-top:12px}
+
+/* 抽屉 */
+.drawer-overlay{position:fixed;inset:0;background:rgba(10,20,16,.45);z-index:200;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(640px,100vw);z-index:201;background:var(--bg);
+  box-shadow:-12px 0 40px rgba(10,25,20,.25);transform:translateX(102%);transition:transform .26s ease;
+  display:flex;flex-direction:column;visibility:hidden}
+.drawer.open{transform:translateX(0);visibility:visible}
+.drawer-head{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:16px 20px 12px}
+.drawer-head-row{display:flex;gap:12px;align-items:flex-start}
+.drawer-title{font-size:20px;font-weight:800;line-height:1.35;margin:0;flex:1}
+.drawer-close{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer;line-height:1}
+.drawer-close:hover{border-color:var(--accent);color:var(--accent)}
+.drawer-pitch{color:var(--muted);margin:8px 0 0;line-height:1.65;font-size:14px}
+.drawer-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.drawer-total{margin-left:auto;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.drawer-nav{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--surface);
+  border-bottom:1px solid var(--line);padding:8px 20px}
+.drawer-nav button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.drawer-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.drawer-nav button.cur{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.drawer-nav button.done{color:var(--accent)}
+.drawer-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 40px;scroll-behavior:smooth}
+.dsec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.dsec.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.dsec.locked{border-style:dashed}
+.dsec.locked .dsec-head h3{color:var(--muted)}
+.dsec-head{display:flex;align-items:center;gap:10px}
+.dsec-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--surface2);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.dsec.done .dsec-num{background:var(--accent);color:var(--accent-ink)}
+.dsec.current .dsec-num{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.dsec-head h3{margin:0;font-size:16px;flex:1}
+.state-chip{flex:none;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.state-chip.done{background:var(--accent-soft);color:var(--accent)}
+.state-chip.current{background:var(--amber-soft);color:var(--amber)}
+.dsec-out{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.dsec-next{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--amber-soft);
+  color:var(--ink);font-size:13px;line-height:1.6}
+.dsec-next b{color:var(--amber)}
+.dsec.locked .dsec-next{background:var(--surface2);color:var(--muted)}
+.dsec.locked .dsec-next b{color:var(--muted)}
+.dsec h4{margin:16px 0 6px;font-size:14px}
+.dsec p{line-height:1.7}
+.dsec .scores{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:12px 0;font-size:13px;color:var(--muted)}
+.dsec .pre{white-space:pre-wrap;line-height:1.75;font-size:14px;color:var(--ink)}
+.dsec .muted{color:var(--muted);font-size:13px;line-height:1.7}
+.bom-wrap{overflow-x:auto;margin-top:10px}
+.bom-table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+.bom-table th,.bom-table td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bom-table th{color:var(--muted);font-size:12px;white-space:nowrap}
+.bom-table td.num,.bom-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bom-table tfoot td{font-weight:800;border-bottom:0;color:var(--accent)}
+.bom-table .src-note{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.part-link{border:0;background:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-align:left;font-size:13px}
+.part-link:hover{text-decoration:underline}
+.sim-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fig{margin:14px 0 0}
+.fig img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}
+.fig.dark img{background:#050a0c}
+.fig figcaption{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
+.fig button{border:0;background:none;padding:0;width:100%;cursor:zoom-in;display:block}
+.serial{background:var(--surface2);padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.65;margin:8px 0 0}
+.timeline{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:14px}
+.asm-steps{margin:10px 0 0;padding-left:22px}
+.asm-steps li{margin-bottom:14px;line-height:1.7}
+.asm-steps .img-note{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.asm-steps .solder{display:block;font-size:13px;color:var(--amber);margin-top:2px}
+.lock-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface2);
+  color:var(--muted);font-size:13px;line-height:1.65}
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,10,8,.92);display:none;
+  align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:8px}
+.lightbox-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+@media (max-width:720px){
+  .drawer{width:100vw}
+  .drawer-head,.drawer-body{padding-left:16px;padding-right:16px}
+  .drawer-nav{padding-left:16px;padding-right:16px}
+  .flow-step .fout{display:none}
+  .flow-step{padding:6px 8px;gap:6px}
+  .flow-step .fname{font-size:13px}
+  .flow-arrow{display:none}
+  .dsec .scores{grid-template-columns:1fr 1fr}
+}
+
+/* 需求拆解生成器 */
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:16px}
+.gen label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.gen-row{display:flex;gap:10px;flex-wrap:wrap}
+.gen-row input{flex:1;min-width:240px;min-height:44px;padding:10px 14px;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px}
+.gen-examples{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.gen-examples button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:6px 11px;font-size:13px;cursor:pointer;min-height:34px;font-weight:600}
+.gen-examples button:hover{border-color:var(--accent);color:var(--accent)}
+.gen-out{margin-top:6px}
+.gen-out:empty{display:none}
+.gen-match{margin:14px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+.gen-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.gen-sec{flex:1 1 420px;min-width:0}
+.gen-sec{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.gen-sec.wide{flex-basis:100%}
+.gen-sec h3{margin:0 0 8px;font-size:15px}
+.gen-sec ul,.gen-sec ol{margin:0;padding-left:20px;line-height:1.85;font-size:14px}
+.gen-sec p{margin:6px 0;line-height:1.7;font-size:14px}
+.gen-sec .muted{color:var(--muted);font-size:13px}
+.gen-platform{font-size:17px;font-weight:800;color:var(--accent)}
+.gen-steps{list-style:none;padding:0!important}
+.gen-steps li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);line-height:1.65}
+.gen-steps li:first-child{border-top:0}
+.gen-steps .st{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;height:fit-content;
+  background:var(--surface2);color:var(--muted);margin-top:2px}
+.gen-steps li.cur .st{background:var(--amber-soft);color:var(--amber)}
+.gen-preview{margin-top:14px;cursor:pointer}
+.gen-preview:active{transform:scale(.995)}
+.gen-modes{margin-top:12px;flex-wrap:wrap}
+.gen-panel{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
+.gen-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+.gen-error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:14px;line-height:1.65}
+
+@media (max-width:720px){.gen-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .drawer,.drawer-overlay{transition:none}
+  .drawer-body{scroll-behavior:auto}
+}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
@@ -342,8 +510,53 @@ footer a{color:var(--accent)}
   <div class="stats" id="stats"></div>
 </header>
 
+<nav class="flowbar" aria-label="五段工作流"><div class="flowbar-in">
+  <a class="flow-step" href="#ideas-sec"><span class="fno">1</span><span class="ftxt"><span class="fname">创意</span><span class="fout">点子 + 方案与 BOM 草案</span></span><span class="fcount">25</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#sim-sec"><span class="fno">2</span><span class="ftxt"><span class="fname">仿真验证</span><span class="fout">iterx 产物与接线图 · 采购闸门</span></span><span class="fcount">1/25</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#parts-sec-title"><span class="fno">3</span><span class="ftxt"><span class="fname">采购</span><span class="fout">价格册核价 + BOM 合计</span></span><span class="fcount">1</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#asm-sec"><span class="fno">4</span><span class="ftxt"><span class="fname">组装</span><span class="fout">步骤 + 配图 + 焊接注意</span></span><span class="fcount">0</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#finished-sec"><span class="fno">5</span><span class="ftxt"><span class="fname">成品</span><span class="fout">点亮验收记录</span></span><span class="fcount">0</span></a>
+</div></nav>
 
-<h2 id="spark-sec">火花碰撞器</h2>
+<h2 id="gen-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>描述想法，拆出实现方案</h2>
+<p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 Grok Key 直连 AI，或等网站 AI 档启用。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
+<div class="gen" id="ideaGen">
+  <label for="genInput">你的想法</label>
+  <div class="gen-row">
+    <input id="genInput" type="text" maxlength="120" placeholder="如：想做个阳台自动认鸟的 / 桌面语音助手 / 温湿度监测提醒">
+    <button type="button" class="sparkbtn" id="genGo">拆解需求</button>
+  </div>
+  <div class="gen-modes seg" role="group" aria-label="拆解方式">
+    <button type="button" data-gen-mode="local" aria-pressed="true">本地规则（默认）</button>
+    <button type="button" data-gen-mode="byok" aria-pressed="false">我的 Grok Key</button>
+    <button type="button" data-gen-mode="server" aria-pressed="false">网站 AI（预留）</button>
+  </div>
+  <div class="gen-panel" id="genPanelByok" hidden>
+    <label for="genKey">Grok API Key（xAI）</label>
+    <div class="gen-row">
+      <input id="genKey" type="password" autocomplete="off" placeholder="xai-…（只存本机浏览器）">
+      <input id="genModel" type="text" value="grok-4" aria-label="模型名" style="flex:0 1 150px;min-width:120px">
+      <button type="button" class="sparkbtn ghost" id="genKeySave">保存到本机</button>
+      <button type="button" class="sparkbtn ghost" id="genKeyClear">清除</button>
+    </div>
+    <p class="gen-note" id="genKeyStatus"></p>
+    <p class="gen-note">安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连 xAI API（api.x.ai），不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。</p>
+  </div>
+  <div class="gen-panel" id="genPanelServer" hidden>
+    <p class="gen-note" id="genServerStatus">网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则或自己的 Grok Key。</p>
+  </div>
+  <p class="gen-error" id="genError" role="alert" hidden></p>
+  <div class="gen-examples">示例：
+    <button type="button" data-gen-example="想做个阳台自动认鸟的">阳台自动认鸟</button>
+    <button type="button" data-gen-example="做个桌面语音助手，能聊天带屏幕">桌面语音助手</button>
+    <button type="button" data-gen-example="温湿度监测，太干了提醒我">温湿度监测提醒</button>
+    <button type="button" data-gen-example="阳台植物自动浇水，土壤干了浇">植物自动浇水</button>
+    <button type="button" data-gen-example="门口手势识别门禁">手势门禁</button>
+  </div>
+  <div class="gen-out" id="genOut" aria-live="polite"></div>
+</div>
+
+<h2 id="spark-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>火花碰撞器</h2>
 <p class="sub">平台 × AI 能力 × 场景，三槽组合撞灵感——与工作台同词表。命中创意库已有组合直接展示对应点子；未命中生成草稿骨架（公开版本地模板生成，不调用模型、不保存；工作台版可由 AI 展开成完整点子并入库存档）。</p>
 <div class="spark" id="spark">
   <div class="spark-slots">
@@ -358,11 +571,13 @@ footer a{color:var(--accent)}
   <div class="spark-out" id="sparkOut" aria-live="polite"></div>
 </div>
 
-<h2 id="ideas-sec">创意库（25 个点子全量）</h2>
-<p class="sub">工作台创意库全量同步：平台 / AI 能力 / 场景、可行性 · 趣味 · 实用 · 成本四维评分（成本分由 BOM 中位价推导）、状态与五段进度。点开每张卡看硬件方案、AI 路线、MVP 步骤、BOM 明细与风险。</p>
-<div class="pgrid" id="ideas" style="margin-top:16px"></div>
+<h2 id="ideas-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>创意库（25 个点子全量）</h2>
+<p class="sub">按五段工作流推进：点子先过仿真闸门，再采购、组装、成品。按段位筛选看卡在哪一步；点击卡片打开项目详情，按五段查看方案、仿真产物、BOM、组装与风险。</p>
+<div class="idea-filters" id="ideaFilters" role="group" aria-label="按段位筛选点子"></div>
+<div class="pgrid" id="ideas" style="margin-top:12px"></div>
+<p class="empty" id="ideaFilterEmpty" hidden></p>
 
-<h2 id="parts-sec-title">BOM 价格册</h2>
+<h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
 <div class="layout" id="parts-sec">
   <aside class="filters" id="filters" aria-label="零件筛选">
     <h3>价格区间</h3>
@@ -401,23 +616,25 @@ footer a{color:var(--accent)}
   </main>
 </div>
 
-<h2 id="examples-sec">整机项目示例（BOM 合计）</h2>
-<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。第一梯队点子带「仿真验证」状态位——未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
+<h2 id="examples-sec"><span class="stage-eyebrow">阶段 3 · 采购</span>整机项目示例（BOM 合计）</h2>
+<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
 <div class="pgrid" id="examples" style="margin-top:16px"></div>
 
 <h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
 
-<h2 id="sim-sec">五段流程：创意 → 仿真 → 采购 → 组装 → 成品</h2>
+<h2 id="sim-sec"><span class="stage-eyebrow">阶段 2 · 仿真验证</span>五段流程：创意 → 仿真 → 采购 → 组装 → 成品</h2>
 <p class="sub" id="sim-principle"></p>
 <div class="flow" id="sim-flow"></div>
 <div class="gate">🚧 采购闸门：<b>未仿真通过的点子不进采购清单</b>。仿真验逻辑与接线，验不了音质、功耗、WiFi 稳定性——实物到手再测，别拿仿真通过当整机通过。</div>
 <h3 style="margin-top:26px">25 个点子五段进度全量</h3>
 <table class="simtable"><thead><tr><th>点子</th><th>五段进度</th><th>仿真状态</th><th>结果</th></tr></thead><tbody id="sim-status"></tbody></table>
-<h3 style="margin-top:26px">组装指导模板（步骤+图片，含焊接）</h3>
+<h3 id="asm-sec" class="anchor-sec" style="margin-top:26px"><span class="stage-eyebrow">阶段 4 · 组装</span>组装指导模板（步骤+图片，含焊接）</h3>
 <p class="sub" id="asm-note"></p>
 <div class="flow" id="asm-steps"></div>
+<h3 id="finished-sec" class="anchor-sec" style="margin-top:26px"><span class="stage-eyebrow">阶段 5 · 成品</span>成品记录</h3>
+<div id="finishedList"></div>
 <p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。INMP441 / MAX98357 目录有件可录入，查不到的裸模块用虚拟件自定义针脚。仿真由 iterx 驱动（Apache-2.0，github.com/iterxlab/iterx-cli）。</p>
 
 <footer>
@@ -604,23 +821,15 @@ $("ideas").innerHTML = ideas.map(idea=>{
   const dims=[idea.feasibility,idea.fun,idea.usefulness,...(cost!=null?[cost]:[])];
   const composite=(dims.reduce((a,b)=>a+b,0)/dims.length).toFixed(1);
   const rec=simRecords.find(r=>r.ideaId===idea.id);
-  return `<article class="proj idea" id="idea-${idea.id}">
+  return `<article class="proj idea" id="idea-${idea.id}" data-open-idea="${idea.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(idea.title)}">
     <div class="proj-head"><div class="name">${esc(idea.title)}</div>
       <div class="total">${t.priced?money(t.low)+(t.high!==t.low?"–"+money(t.high):""):"待核实"}</div></div>
     <div class="tags" style="margin:8px 0"><span class="tag cat">${esc(idea.platform)}</span><span class="tag cat">${esc(idea.aiCapability)}</span><span class="tag cat">${esc(idea.scene)}</span><span class="tag ${idea.simStatus==="sim_passed"?"ver":"warn"}">${esc(SIM_LABEL[idea.simStatus])}</span><span class="tag date">${esc(STATUS_LABEL[idea.status]||idea.status)} · 综合 ${composite}</span></div>
     <div class="note" style="-webkit-line-clamp:3">${esc(idea.pitch)}</div>
     <div class="scores">${scoreBar("可行",idea.feasibility)}${scoreBar("趣味",idea.fun)}${scoreBar("实用",idea.usefulness)}${scoreBar("成本",cost)}</div>
     ${stageBar(idea)}
-    <div class="meta">难度 ${"★".repeat(idea.difficulty)}${"☆".repeat(5-idea.difficulty)}${t.unpriced?` · BOM 另 ${t.unpriced} 项待核实未计入`:" · BOM 已全部计价"}</div>
-    <details><summary>方案 / BOM / 风险详情</summary><div class="detail">硬件：${esc(idea.hardware)}
-AI 路线：${esc(idea.aiApproach)}
-MVP 步骤：
-${esc(idea.mvpSteps)}
-BOM 明细：
-${(idea.bom||[]).map(r=>`· ${r.name} ×${r.qty} ${r.priceLow==null?"价格待核实":money(r.priceLow)+"–"+money(r.priceHigh)}（${r.sourceLabel||""} ${r.checkedAt||""}）`).join("\n")}
-风险：${esc(idea.risks)}${idea.simNote?`\n仿真记录：${esc(idea.simNote)}`:""}${idea.procureNote?`\n采购：${esc(idea.procureNote)}`:""}${(idea.assemblySteps||[]).length?`\n组装指导（${idea.assemblySteps.length} 步）：\n`+idea.assemblySteps.map((st,i)=>`${i+1}. ${st.title}——${st.detail}（${st.image}${st.solder?"；焊接："+st.solder:""}）`).join("\n"):""}${idea.solderNotes?`\n焊接注意：${esc(idea.solderNotes)}`:""}${idea.finishedNote?`\n成品记录：${esc(idea.finishedNote)}`:""}</div>
-    ${rec?`<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="${esc(rec.ideaTitle)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div></div>`:""}
-    </details>
+    <p class="next-line"><span class="nxt" data-next-text></span><span class="stars" role="img" aria-label="难度 ${idea.difficulty} / 5">${"★".repeat(idea.difficulty)}${"☆".repeat(5-idea.difficulty)}</span></p>
+    <div class="card-hint">查看五段详情 →</div>
   </article>`;}).join("");
 
 /* 火花碰撞器 */
@@ -646,8 +855,8 @@ $("sparkRoll").addEventListener("click",()=>{
 sparkRender();
 
 /* ---------- 整机 BOM ---------- */
-$("examples").innerHTML = examples.map(e => `
-  <article class="proj">
+$("examples").innerHTML = examples.map((e, idx) => `
+  <article class="proj" data-open-example="${idx}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(e.title)}" title="点击查看五段详情">
     <div class="proj-head"><div class="name">${esc(e.title)}</div>
       <div class="total">${e.totalLow == null ? "价格待核实" :
         money(e.totalLow) + (e.totalHigh !== e.totalLow ? "–" + money(e.totalHigh) : "")}</div></div>
@@ -675,24 +884,7 @@ $("sim-status").innerHTML = ideas.map(idea=>{
   return `<tr><td><a href="#idea-${idea.id}">${esc(idea.title)}</a></td>
   <td>${stageBar(idea)}</td>
   <td><span class="sim-badge ${idea.simStatus==="sim_passed"?"pass":idea.simStatus==="unverified"?"":"mid"}">${esc(SIM_LABEL[idea.simStatus])}${idea.simCheckedAt?" · "+esc(idea.simCheckedAt):""}</span></td>
-  <td>${esc(result)}${rec?simArtHtml(rec):""}</td></tr>`;}).join("");
-function simArtHtml(rec){
-  const a=rec.artifacts; if(!a) return `<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div>`;
-  const kb=n=>(n/1024).toFixed(0)+" KB";
-  return `<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">仿真产物与过程（${esc(a.date)} · ${esc(a.tool)}）</summary>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${a.stages.map(s=>`<span class="sim-badge pass">✓ ${esc(s.name)} · ${s.seconds}s</span>`).join("")}</div>
-  <div class="meta">编译产物：固件 ${kb(a.build.firmwareBytes)} · Flash ${kb(a.build.flashUsed)}/${kb(a.build.flashMax)}（${a.build.flashPercent}%）· RAM ${kb(a.build.ramUsed)}/${kb(a.build.ramMax)}（${a.build.ramPercent}%）· ${esc(a.build.fqbn)}</div>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
-    <figure style="margin:0"><img src="${esc(a.oled.gif)}" alt="OLED 仿真帧动图（重建）" loading="lazy" style="width:256px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#050a0c"><figcaption class="meta">OLED 屏幕（帧动图）</figcaption></figure>
-    <figure style="margin:0"><img src="${esc(a.wiring)}" alt="接线图" loading="lazy" style="width:256px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"><figcaption class="meta">接线图（iterx render）</figcaption></figure>
-  </div>
-  <div class="meta" style="margin-top:6px">${esc(a.oled.note)}</div>
-  <h4 style="margin:14px 0 6px">仿真过程时间线</h4>
-  <ol style="margin:0;padding-left:20px;line-height:1.9">${a.timeline.map(t=>`<li><b>${esc(t.t)}</b> ${esc(t.event)}</li>`).join("")}</ol>
-  <h4 style="margin:14px 0 6px">串口日志</h4>
-  <pre style="background:var(--surface2);padding:10px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.6">${esc(a.serial.join("\n"))}</pre>
-  <div class="meta">边界：${esc(a.boundary)}</div></details>`;
-}
+  <td>${esc(result)} <a href="#idea-${idea.id}">查看五段详情 →</a></td></tr>`;}).join("");
 $("asm-note").textContent = (sim.assemblyTemplate||{}).note || "";
 $("asm-steps").innerHTML = ((sim.assemblyTemplate||{}).steps||[]).map((f,i)=>`
   <article class="step"><b>${i+1}. ${esc(f.title)}</b>
@@ -723,6 +915,879 @@ $("external").innerHTML = cats.map(c => `
     </article>`).join("")}
   </div>`).join("");
 
+window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, examples: examples,
+  simStatuses: sim.statuses || [], decomposeRules: DATA.decomposeRules || {}, asset: "repo"};
+/* ---------- 五段工作流：流程条 / 段位筛选 / 项目详情抽屉（两处模板共用） ---------- */
+(function () {
+  var CFG = window.OHB_DRAWER || {};
+  var ideas = CFG.ideas || [], simRecords = CFG.simRecords || [], parts = CFG.parts || [],
+      examples = CFG.examples || [], simStatuses = CFG.simStatuses || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var money = function (v) { return "¥" + (Number.isInteger(v) ? v.toLocaleString() : (+v).toFixed(2)); };
+  var range = function (lo, hi) { return lo == null ? "价格待核实" :
+    money(lo) + (hi != null && hi !== lo ? "–" + money(hi) : ""); };
+  var STATUS_LABEL = {idea:"灵感",evaluating:"评估中",want:"想做",building:"在做",done:"已完成",dropped:"已放弃"};
+  var SIM_LABEL = {unverified:"仿真未验证",project_created:"已建 iterx 项目",build_passed:"编译通过",sim_passed:"仿真通过"};
+  var PROCURE_LABEL = {not_started:"未开始",pricing:"待淘宝核价",ordered:"已下单",arrived:"已到货"};
+  var STAGE_NAMES = ["创意","仿真验证","采购","组装","成品"];
+  var STAGE_KEYS = ["idea","sim","procure","assembly","finished"];
+  var STAGE_OUTPUT = ["点子卡 + 方案与 BOM 草案","iterx check/build/sim 产物与接线图",
+    "BOM 清单与合计（价格册核价）","组装步骤 + 配图 + 焊接注意","点亮验收记录"];
+
+  function bomTotals(bom) {
+    var low = 0, high = 0, priced = 0, unpriced = 0, optional = 0;
+    (bom || []).forEach(function (r) {
+      if (r.optional) { optional++; return; }
+      if (r.priceLow == null || r.priceHigh == null) unpriced++;
+      else { priced++; low += r.priceLow * r.qty; high += r.priceHigh * r.qty; }
+    });
+    return {low: low, high: high, priced: priced, unpriced: unpriced, optional: optional};
+  }
+  function costScore(bom) {
+    var t = bomTotals(bom); if (!t.priced) return null;
+    var mid = (t.low + t.high) / 2;
+    return mid <= 100 ? 5 : mid <= 300 ? 4 : mid <= 800 ? 3 : mid <= 2000 ? 2 : 1;
+  }
+  function composite(idea) {
+    var cost = costScore(idea.bom);
+    var dims = [idea.feasibility, idea.fun, idea.usefulness].concat(cost != null ? [cost] : []);
+    return (dims.reduce(function (a, b) { return a + b; }, 0) / dims.length).toFixed(1);
+  }
+  /* 段位桶：卡在哪一步（创意段=还没进仿真，仿真中=已建项目/编译未过，待采购=仿真已过待下单） */
+  function bucketOf(idea) {
+    if (idea.finishedAt) return "finished";
+    if (idea.procureStatus === "arrived") return "assembly";
+    if (idea.simStatus === "sim_passed") return "procure";
+    if (idea.simStatus === "project_created" || idea.simStatus === "build_passed") return "sim";
+    return "idea";
+  }
+  var BUCKETS = [["all","全部"],["idea","创意段"],["sim","仿真中"],["procure","待采购"],
+                 ["assembly","组装中"],["finished","已成品"]];
+  function nextAction(idea) {
+    switch (bucketOf(idea)) {
+      case "finished": return "已验收" + (idea.finishedAt ? " · " + idea.finishedAt : "");
+      case "assembly": return "按组装步骤装配并点亮验收";
+      case "procure": return idea.procureStatus === "ordered" ? "等到货后进入组装"
+        : idea.procureStatus === "pricing" ? "核完价按 BOM 下单" : "按 BOM 清单下单采购";
+      case "sim": return "跑通 iterx check/build/sim";
+      default: return "建 iterx 项目跑仿真验证";
+    }
+  }
+  /* 五段状态：done / current（当前关卡）/ locked（未到，带解锁条件） */
+  function stageStates(idea) {
+    var simDone = idea.simStatus === "sim_passed";
+    var arrived = idea.procureStatus === "arrived";
+    var finished = !!idea.finishedAt;
+    var steps = (idea.assemblySteps || []).length;
+    return [
+      {state: "done", chip: "✓ 已立项", detail: STATUS_LABEL[idea.status] || idea.status},
+      {state: simDone ? "done" : "current",
+       chip: simDone ? "✓ 已完成" + (idea.simCheckedAt ? " · " + idea.simCheckedAt : "")
+                     : "当前关卡 · " + SIM_LABEL[idea.simStatus],
+       detail: SIM_LABEL[idea.simStatus] + (idea.simCheckedAt ? " · " + idea.simCheckedAt : ""),
+       next: simDone ? "" : "在工作台建 iterx 项目，跑通 check（接线校验）/ build（编译）/ sim（仿真）；公开页不跑仿真。"},
+      {state: arrived ? "done" : simDone ? "current" : "locked",
+       chip: arrived ? "✓ 已到货" : simDone ? "当前关卡 · " + PROCURE_LABEL[idea.procureStatus]
+                                            : "🔒 待解锁 · 未仿真通过不进采购",
+       detail: simDone ? PROCURE_LABEL[idea.procureStatus] : "未仿真通过，不进采购",
+       next: arrived ? "" : simDone ? "对照下方 BOM 核价下单；待核实项先核价再下单，不编价。"
+                                    : "解锁条件：仿真段通过。下方 BOM 先作预算草案算账，不下单。"},
+      {state: finished ? "done" : arrived ? "current" : "locked",
+       chip: finished ? "✓ 组装完成" : arrived ? "当前关卡 · 组装中"
+                     : "🔒 待解锁" + (steps ? " · " + steps + " 步指导已备草案" : " · 指导待备"),
+       detail: finished ? "组装完成" : steps ? steps + " 步指导已备" : "步骤+图片指导待备",
+       next: finished ? "" : arrived ? "按下方步骤装配，配图逐步对照，焊接注意逐项核对。"
+                                     : "解锁条件：采购到货。" + (steps ? "步骤草案可先预读，实物到手再修订。" : "到货后按实物补步骤与配图。")},
+      {state: finished ? "done" : "locked",
+       chip: finished ? "✓ 已验收" + (idea.finishedAt ? " · " + idea.finishedAt : "") : "🔒 待解锁 · 未成品",
+       detail: finished ? "验收 " + idea.finishedAt : "点亮验收+记录",
+       next: finished ? "" : "解锁条件：组装完成并点亮验收，记录音质/功耗/稳定性等实物指标。"}
+    ];
+  }
+
+  /* ---------- BOM 零件匹配价格册（同名 → 近似） ---------- */
+  var partByName = {};
+  parts.forEach(function (p) { partByName[p.name] = p; });
+  var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, ""); };
+  var tokens = function (s) { return String(s || "").toLowerCase().match(/[a-z]+\d+[a-z0-9]*/g) || []; };
+  var matchCache = {};
+  function matchPart(name) {
+    if (name in matchCache) return matchCache[name];
+    var found = partByName[name] || null;
+    if (!found) {
+      var rn = norm(name), rt = tokens(name), best = null, bestScore = 0;
+      parts.forEach(function (p) {
+        var pn = norm(p.name), score = 0;
+        if (pn.length >= 4 && rn.indexOf(pn) !== -1) score = pn.length * 2;
+        else if (rn.length >= 4 && pn.indexOf(rn) !== -1) score = rn.length * 2;
+        tokens(p.name).forEach(function (pt) {
+          if (pt.length < 4) return;
+          rt.forEach(function (t) {
+            if (t.indexOf(pt) === 0 || pt.indexOf(t) === 0) score = Math.max(score, pt.length * 3);
+          });
+        });
+        String(name).split(/[/+＋]/).forEach(function (chunk) {
+          var cn = norm(chunk);
+          if (cn.length >= 3 && pn.indexOf(cn) !== -1) score = Math.max(score, cn.length * 2);
+        });
+        if (score > bestScore) { bestScore = score; best = p; }
+      });
+      if (bestScore >= 8) found = best;
+    }
+    matchCache[name] = found;
+    return found;
+  }
+  function partImg(p) {
+    if (!p || !p.image) return "";
+    return CFG.asset === "site" ? "assets/hardware/" + String(p.image).split("/").pop() : p.image;
+  }
+  function simImg(path) {
+    if (!path) return "";
+    return CFG.asset === "site" ? "assets/hardware/" + String(path).split("/").pop() : path;
+  }
+
+  function bomTable(bom) {
+    var t = bomTotals(bom);
+    var rows = (bom || []).map(function (r) {
+      var p = matchPart(r.name);
+      var nameHtml = p
+        ? '<button type="button" class="part-link" data-part-search="' + esc(p.name) +
+          '" title="在价格册中查看：' + esc(p.name) + '">' + esc(r.name) + "</button>"
+        : esc(r.name);
+      var srcUrl = r.sourceUrl || (p && p.sourceUrl) || "";
+      var srcNote = [r.sourceLabel, r.checkedAt].filter(Boolean).join(" · ");
+      return "<tr><td>" + nameHtml + (p && p.name !== r.name
+          ? '<span class="src-note">价格册近似：' + esc(p.name) + "</span>" : "") +
+        (srcNote ? '<span class="src-note">' + esc(srcNote) + "</span>" : "") +
+        (r.note ? '<span class="src-note">' + esc(r.note) + "</span>" : "") + "</td>" +
+        '<td class="num">×' + r.qty + "</td>" +
+        '<td class="num">' + range(r.priceLow, r.priceHigh) + "</td>" +
+        '<td class="num">' + (r.priceLow == null ? "待核实" : range(r.priceLow * r.qty, r.priceHigh * r.qty)) + "</td>" +
+        "<td>" + (srcUrl ? '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener">来源 ↗</a>' : "—") + "</td></tr>";
+    }).join("");
+    return '<div class="bom-wrap"><table class="bom-table"><thead><tr><th>零件</th><th class="num">数量</th>' +
+      '<th class="num">单价区间</th><th class="num">小计</th><th>来源</th></tr></thead><tbody>' + rows +
+      "</tbody><tfoot><tr><td>合计（已计价 " + t.priced + " 项" +
+      (t.unpriced ? "，另 " + t.unpriced + " 项待核实未计入" : "，已全部计价") +
+      (t.optional ? "，可选 " + t.optional + " 项另计" : "") + '）</td><td></td><td></td>' +
+      '<td class="num">' + (t.priced ? range(t.low, t.high) : "待核实") + "</td><td></td></tr></tfoot></table></div>" +
+      '<p class="muted">零件名可点：跳到价格册并预填搜索。合计只算已计价项，待核实项不编价。</p>';
+  }
+
+  /* ---------- 抽屉骨架 ---------- */
+  var overlay = document.createElement("div");
+  overlay.className = "drawer-overlay";
+  var drawer = document.createElement("div");
+  drawer.className = "drawer";
+  drawer.setAttribute("role", "dialog");
+  drawer.setAttribute("aria-modal", "true");
+  drawer.setAttribute("aria-labelledby", "drawerTitle");
+  drawer.hidden = true;
+  drawer.innerHTML =
+    '<div class="drawer-head"><div class="drawer-head-row">' +
+    '<h2 class="drawer-title" id="drawerTitle"></h2>' +
+    '<button type="button" class="drawer-close" aria-label="关闭详情">✕</button></div>' +
+    '<p class="drawer-pitch"></p><div class="drawer-chips"></div></div>' +
+    '<nav class="drawer-nav" aria-label="五段工作流"></nav>' +
+    '<div class="drawer-body"></div>';
+  var lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "图片放大查看");
+  lightbox.innerHTML = '<button type="button" class="lightbox-close" aria-label="关闭放大图">✕</button><img alt="">';
+  document.body.appendChild(overlay);
+  document.body.appendChild(drawer);
+  document.body.appendChild(lightbox);
+  var dTitle = drawer.querySelector(".drawer-title"), dPitch = drawer.querySelector(".drawer-pitch"),
+      dChips = drawer.querySelector(".drawer-chips"), dNav = drawer.querySelector(".drawer-nav"),
+      dBody = drawer.querySelector(".drawer-body"), dClose = drawer.querySelector(".drawer-close");
+  var isOpen = false, opener = null, prevHash = "", savedScrollY = 0, currentIdeaId = null;
+  function setHash(h) { /* file:// 下 replaceState 可能抛 SecurityError，降级为 hash 赋值 */
+    try { history.replaceState(null, "", location.pathname + location.search + h); }
+    catch (e) { if (location.hash !== h) location.hash = h; }
+  }
+
+  var scoreBar = function (label, v) {
+    var segs = "";
+    for (var i = 1; i <= 5; i++) segs += '<i class="' + (v != null && i <= v ? "on" : "") + '"></i>';
+    return '<div class="scorebar"><span>' + label + '</span><span class="segs">' + segs +
+      "</span><b>" + (v == null ? "?" : v) + "</b></div>";
+  };
+  function sectionHtml(idx, st, content) {
+    return '<section class="dsec ' + st.state + '" id="dsec-' + STAGE_KEYS[idx] + '">' +
+      '<div class="dsec-head"><span class="dsec-num">' + (st.state === "done" ? "✓" : idx + 1) + "</span>" +
+      "<h3>" + STAGE_NAMES[idx] + '</h3><span class="state-chip ' + st.state + '">' + esc(st.chip) + "</span></div>" +
+      '<p class="dsec-out">产物：' + STAGE_OUTPUT[idx] + "</p>" + content +
+      (st.next ? '<p class="dsec-next"><b>下一步：</b>' + esc(st.next) + "</p>" : "") + "</section>";
+  }
+  function simContent(idea, rec) {
+    var badgeCls = idea.simStatus === "sim_passed" ? "pass" : idea.simStatus === "unverified" ? "" : "mid";
+    var html = '<p style="margin:12px 0 0"><span class="sim-badge ' + badgeCls + '">' +
+      esc(SIM_LABEL[idea.simStatus]) + (idea.simCheckedAt ? " · " + esc(idea.simCheckedAt) : "") + "</span></p>";
+    if (!rec) {
+      html += idea.simStatus === "unverified"
+        ? '<p class="muted" style="margin-top:10px">未验证，待建 iterx 项目。仿真验逻辑与接线，' +
+          "未通过前不进采购清单（采购闸门）。</p>"
+        : '<p class="muted" style="margin-top:10px">' + esc(idea.simNote || SIM_LABEL[idea.simStatus]) + "</p>";
+      html += '<h4>原理图 / 接线图</h4><p class="muted">接线图待补充（仿真后生成）。</p>';
+      return html;
+    }
+    if (idea.simNote || rec.resultNote)
+      html += '<p class="pre" style="margin-top:10px">' + esc(idea.simNote || rec.resultNote) + "</p>";
+    var a = rec.artifacts;
+    if (a) {
+      var kb = function (n) { return (n / 1024).toFixed(0) + " KB"; };
+      html += '<div class="sim-chips">' + a.stages.map(function (s) {
+        return '<span class="sim-badge pass">✓ ' + esc(s.name) + " · " + s.seconds + "s</span>";
+      }).join("") + "</div>";
+      html += '<p class="muted">编译产物：固件 ' + kb(a.build.firmwareBytes) + " · Flash " +
+        kb(a.build.flashUsed) + "/" + kb(a.build.flashMax) + "（" + a.build.flashPercent + "%）· RAM " +
+        kb(a.build.ramUsed) + "/" + kb(a.build.ramMax) + "（" + a.build.ramPercent + "%）· " +
+        esc(a.build.fqbn) + "<br>仿真工具：" + esc(a.tool) + " · " + esc(a.date) + "</p>";
+      if (a.oled && a.oled.gif)
+        html += '<figure class="fig dark"><button type="button" data-lightbox="' + esc(simImg(a.oled.gif)) +
+          '" aria-label="放大查看 OLED 仿真帧动图"><img src="' + esc(simImg(a.oled.gif)) +
+          '" alt="OLED 仿真帧动图（按绘制事件重建）" loading="lazy"></button>' +
+          "<figcaption>OLED 屏幕（帧动图，点击放大）。" + esc(a.oled.note || "") + "</figcaption></figure>";
+    }
+    var wiring = (a && a.wiring) || rec.wiringImage;
+    html += "<h4>原理图 / 接线图</h4>";
+    if (wiring)
+      html += '<figure class="fig"><button type="button" data-lightbox="' + esc(simImg(wiring)) +
+        '" aria-label="放大查看接线图"><img src="' + esc(simImg(wiring)) + '" alt="' +
+        esc(rec.ideaTitle || idea.title) + ' 接线图" loading="lazy"></button>' +
+        "<figcaption>接线图（iterx render，点击放大）。</figcaption></figure>";
+    else html += '<p class="muted">接线图待补充（仿真后生成）。</p>';
+    if (rec.screenOutput)
+      html += '<h4>屏幕 / 串口输出</h4><pre class="serial">' + esc(rec.screenOutput) + "</pre>";
+    if (a) {
+      html += '<h4>仿真过程时间线</h4><ol class="timeline">' + a.timeline.map(function (t) {
+        return "<li><b>" + esc(t.t) + "</b> " + esc(t.event) + "</li>";
+      }).join("") + "</ol>";
+      html += '<h4>串口日志</h4><pre class="serial">' + esc(a.serial.join("\n")) + "</pre>";
+      html += '<p class="muted" style="margin-top:10px">边界：' + esc(a.boundary) + "</p>";
+    }
+    return html;
+  }
+  function renderIdea(idea) {
+    var rec = simRecords.filter(function (r) { return r.ideaId === idea.id; })[0] || null;
+    var sts = stageStates(idea), t = bomTotals(idea.bom), cost = costScore(idea.bom);
+    dTitle.textContent = idea.title;
+    dPitch.textContent = idea.pitch || "";
+    dChips.innerHTML =
+      '<span class="tag cat">' + esc(idea.platform) + '</span><span class="tag cat">' + esc(idea.aiCapability) +
+      '</span><span class="tag cat">' + esc(idea.scene) + '</span><span class="tag">' +
+      esc(STATUS_LABEL[idea.status] || idea.status) + " · 综合 " + composite(idea) + '</span><span class="tag">难度 ' +
+      "★".repeat(idea.difficulty) + "☆".repeat(5 - idea.difficulty) + "</span>" +
+      '<span class="drawer-total">' + (t.priced ? range(t.low, t.high) : "价格待核实") +
+      (t.unpriced ? " +" + t.unpriced + "项待核实" : "") + "</span>";
+    dNav.innerHTML = STAGE_NAMES.map(function (n, i) {
+      return '<button type="button" data-dsec="' + STAGE_KEYS[i] + '" class="' +
+        (sts[i].state === "current" ? "cur" : sts[i].state === "done" ? "done" : "") + '">' +
+        (sts[i].state === "done" ? "✓ " : (i + 1) + " ") + n + "</button>";
+    }).join("");
+    var creative =
+      '<div class="scores">' + scoreBar("可行", idea.feasibility) + scoreBar("趣味", idea.fun) +
+      scoreBar("实用", idea.usefulness) + scoreBar("成本", cost) + "</div>" +
+      "<h4>硬件方案</h4><p class=\"pre\">" + esc(idea.hardware) + "</p>" +
+      "<h4>AI 路线</h4><p class=\"pre\">" + esc(idea.aiApproach) + "</p>" +
+      "<h4>MVP 步骤</h4><p class=\"pre\">" + esc(idea.mvpSteps) + "</p>" +
+      (idea.tags ? '<p class="muted">标签：' + esc(idea.tags) + "</p>" : "");
+    var procure =
+      (idea.simStatus !== "sim_passed"
+        ? '<p class="lock-note">🔒 采购闸门：仿真未通过，不进采购清单。以下 BOM 为预算草案，先算账、后下单。</p>' : "") +
+      bomTable(idea.bom) +
+      '<p class="muted">采购状态：' + esc(PROCURE_LABEL[idea.procureStatus] || idea.procureStatus) +
+      (idea.procureNote ? "。" + esc(idea.procureNote) : "") + "</p>";
+    var steps = idea.assemblySteps || [];
+    var assembly = steps.length
+      ? '<ol class="asm-steps">' + steps.map(function (st) {
+          return "<li><b>" + esc(st.title) + "</b><br>" + esc(st.detail) +
+            (st.image ? '<span class="img-note">🖼 配图：' + esc(st.image) + "</span>" : "") +
+            (st.solder ? '<span class="solder">🔥 焊接：' + esc(st.solder) + "</span>" : "") + "</li>";
+        }).join("") + "</ol>"
+      : '<p class="muted">组装指导待备：采购到货后按实物补步骤与配图（含焊接注意）。</p>';
+    if (rec && (rec.wiringImage || (rec.artifacts && rec.artifacts.wiring)))
+      assembly += '<p class="muted">接线图见上方「仿真验证」段，装配时对照针脚逐项核对。</p>';
+    if (idea.solderNotes)
+      assembly += "<h4>焊接注意</h4><p class=\"pre\">" + esc(idea.solderNotes) + "</p>";
+    var finished = idea.finishedAt || idea.finishedNote
+      ? '<p class="pre">' + esc([idea.finishedAt ? "验收：" + idea.finishedAt : "", idea.finishedNote]
+          .filter(Boolean).join("\n")) + "</p>"
+      : '<p class="muted">暂无成品记录。组装完成后点亮验收，记录实物指标（音质、功耗、稳定性等仿真验不了的项）。</p>';
+    var risks = "<h4>风险 / 备注</h4><p class=\"pre\">" + esc(idea.risks || "—") + "</p>" +
+      (idea.simNote && rec ? "" : idea.simNote ? '<p class="muted">仿真备注：' + esc(idea.simNote) + "</p>" : "");
+    dBody.innerHTML =
+      sectionHtml(0, sts[0], creative) +
+      sectionHtml(1, sts[1], simContent(idea, rec)) +
+      sectionHtml(2, sts[2], procure) +
+      sectionHtml(3, sts[3], assembly) +
+      sectionHtml(4, sts[4], finished + risks);
+    dBody.scrollTop = 0;
+  }
+  function renderExample(ex) {
+    var t = bomTotals(ex.bom);
+    var st = simStatuses.filter(function (x) { return ex.title.indexOf(x.match) !== -1; })[0];
+    dTitle.textContent = ex.title;
+    dPitch.textContent = ex.pitch || "";
+    dChips.innerHTML = '<span class="tag cat">' + esc(ex.platform) + '</span><span class="tag cat">' +
+      esc(ex.aiCapability) + '</span><span class="tag cat">' + esc(ex.scene || "") + "</span>" +
+      '<span class="drawer-total">' + (t.priced ? range(t.low, t.high) : "价格待核实") + "</span>";
+    dNav.innerHTML = '<button type="button" data-dsec="procure" class="cur">3 采购</button>';
+    dBody.innerHTML =
+      '<section class="dsec current" id="dsec-procure"><div class="dsec-head">' +
+      '<span class="dsec-num">3</span><h3>采购 · 整机 BOM</h3>' +
+      '<span class="state-chip current">' + (st ? "仿真：" + esc(st.status) : "整机示例") + "</span></div>" +
+      '<p class="dsec-out">产物：' + STAGE_OUTPUT[2] + "</p>" + bomTable(ex.bom) +
+      '<p class="muted">该整机示例未映射到创意库点子；仿真未通过前不进采购清单。</p></section>';
+    dBody.scrollTop = 0;
+  }
+
+  function openDrawer(render, hash, fromEl) {
+    if (!isOpen) {
+      opener = fromEl || document.activeElement;
+      prevHash = location.hash && location.hash !== hash ? location.hash : "";
+      savedScrollY = window.scrollY;
+      document.body.style.overflow = "hidden";
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0) document.body.style.paddingRight = sbw + "px";
+    }
+    render();
+    drawer.hidden = false;
+    requestAnimationFrame(function () {
+      overlay.classList.add("open"); drawer.classList.add("open");
+    });
+    isOpen = true;
+    if (hash && location.hash !== hash)
+      setHash(hash);
+    dClose.focus();
+  }
+  function closeDrawer(opts) {
+    opts = opts || {};
+    if (!isOpen) return;
+    isOpen = false; currentIdeaId = null;
+    overlay.classList.remove("open"); drawer.classList.remove("open");
+    setTimeout(function () { if (!isOpen) drawer.hidden = true; }, 280);
+    document.body.style.overflow = ""; document.body.style.paddingRight = "";
+    if (!opts.keepHash)
+      setHash(prevHash);
+    if (!opts.skipFocus && opener && document.contains(opener)) opener.focus();
+    if (Math.abs(window.scrollY - savedScrollY) > 1 && !opts.skipScroll)
+      window.scrollTo(0, savedScrollY);
+    opener = null;
+  }
+  function openIdea(id, fromEl) {
+    var idea = ideas.filter(function (i) { return i.id === id; })[0];
+    if (!idea) return false;
+    currentIdeaId = id;
+    openDrawer(function () { renderIdea(idea); }, "#idea-" + id, fromEl);
+    return true;
+  }
+  function openExample(idx, fromEl) {
+    var ex = examples[idx]; if (!ex) return;
+    var idea = ideas.filter(function (i) { return i.title === ex.title; })[0];
+    if (idea) { openIdea(idea.id, fromEl); return; }
+    currentIdeaId = null;
+    openDrawer(function () { renderExample(ex); }, "", fromEl);
+  }
+  dClose.addEventListener("click", function () { closeDrawer(); });
+  overlay.addEventListener("click", function () { closeDrawer(); });
+  dNav.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-dsec]"); if (!btn) return;
+    var sec = $("dsec-" + btn.dataset.dsec);
+    if (sec) dBody.scrollTo({top: sec.offsetTop - 12, behavior: "smooth"});
+  });
+  dBody.addEventListener("click", function (e) {
+    var lb = e.target.closest("[data-lightbox]");
+    if (lb) { openLightbox(lb.dataset.lightbox); return; }
+    var pl = e.target.closest("[data-part-search]");
+    if (pl) jumpToPart(pl.dataset.partSearch);
+  });
+  function jumpToPart(name) {
+    closeDrawer({skipFocus: true, skipScroll: true, keepHash: true});
+    var q = $("q");
+    if (q) { q.value = name; q.dispatchEvent(new Event("input", {bubbles: true})); }
+    setHash("#parts-sec");
+    var target = $("parts-sec-title") || $("parts-sec");
+    if (target) target.scrollIntoView({behavior: "smooth"});
+  }
+  /* lightbox */
+  var lbImg = lightbox.querySelector("img"), lbReturnFocus = null;
+  function openLightbox(src) {
+    lbImg.src = src; lbReturnFocus = document.activeElement;
+    lightbox.classList.add("open");
+    lightbox.querySelector(".lightbox-close").focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open"); lbImg.removeAttribute("src");
+    if (lbReturnFocus && document.contains(lbReturnFocus)) lbReturnFocus.focus();
+  }
+  lightbox.addEventListener("click", closeLightbox);
+  /* 键盘：Esc / 焦点陷阱 */
+  document.addEventListener("keydown", function (e) {
+    if (lightbox.classList.contains("open")) {
+      if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+      return;
+    }
+    if (!isOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === "Tab") {
+      var focusables = drawer.querySelectorAll(
+        'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var list = Array.prototype.filter.call(focusables, function (el) {
+        return !el.disabled && el.offsetParent !== null; });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- 卡片 / 链接激活 ---------- */
+  document.addEventListener("click", function (e) {
+    var plink = e.target.closest("[data-part-search]");
+    if (plink && !drawer.contains(plink)) { jumpToPart(plink.dataset.partSearch); return; }
+    var link = e.target.closest('a[href^="#idea-"]');
+    if (link) {
+      var id = parseInt(link.getAttribute("href").slice(6), 10);
+      if (openIdea(id, link)) { e.preventDefault(); return; }
+    }
+    var card = e.target.closest("[data-open-idea],[data-open-example]");
+    if (!card || drawer.contains(e.target)) return;
+    if (e.target.closest("a,button,input,select,textarea,label,summary")) return;
+    if (card.dataset.openIdea) openIdea(parseInt(card.dataset.openIdea, 10), card);
+    else openExample(parseInt(card.dataset.openExample, 10), card);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest ? e.target.closest("[data-open-idea],[data-open-example]") : null;
+    if (!card || e.target !== card) return;
+    e.preventDefault();
+    if (card.dataset.openIdea) openIdea(parseInt(card.dataset.openIdea, 10), card);
+    else openExample(parseInt(card.dataset.openExample, 10), card);
+  });
+  window.addEventListener("hashchange", function () {
+    var m = location.hash.match(/^#idea-(\d+)$/);
+    if (m) { if (parseInt(m[1], 10) !== currentIdeaId) openIdea(parseInt(m[1], 10), null); }
+    else if (isOpen) closeDrawer({keepHash: true});
+  });
+
+  /* ---------- 卡片下一步行 + 段位筛选 ---------- */
+  ideas.forEach(function (idea) {
+    var card = $("idea-" + idea.id); if (!card) return;
+    card.dataset.bucket = bucketOf(idea);
+    var nxt = card.querySelector("[data-next-text]");
+    if (nxt) nxt.innerHTML = "<b>下一步：</b>" + esc(nextAction(idea));
+  });
+  var filterBox = $("ideaFilters");
+  if (filterBox) {
+    var counts = {all: ideas.length};
+    ideas.forEach(function (i) { counts[bucketOf(i)] = (counts[bucketOf(i)] || 0) + 1; });
+    filterBox.innerHTML = BUCKETS.map(function (b) {
+      return '<button type="button" class="chip" data-bucket="' + b[0] + '" aria-pressed="' +
+        (b[0] === "all") + '">' + b[1] + '<span class="n">' + (counts[b[0]] || 0) + "</span></button>";
+    }).join("");
+    filterBox.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-bucket]"); if (!btn) return;
+      filterBox.querySelectorAll(".chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === btn)); });
+      var want = btn.dataset.bucket, shown = 0;
+      ideas.forEach(function (idea) {
+        var card = $("idea-" + idea.id); if (!card) return;
+        var ok = want === "all" || card.dataset.bucket === want;
+        card.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      });
+      var empty = $("ideaFilterEmpty");
+      if (empty) {
+        empty.hidden = shown > 0;
+        if (!shown) empty.textContent = "这一段暂时没有点子——流程卡在前一段，先推进当前关卡。";
+      }
+    });
+  }
+
+  /* ---------- 流程条：计数 + 滚动高亮 + 高度同步 ---------- */
+  var flowbar = document.querySelector(".flowbar");
+  if (flowbar) {
+    var stageCounts = [
+      ideas.length,
+      ideas.filter(function (i) { return i.simStatus === "sim_passed"; }).length + "/" + ideas.length,
+      ideas.filter(function (i) { return bucketOf(i) === "procure"; }).length,
+      ideas.filter(function (i) { return bucketOf(i) === "assembly"; }).length,
+      ideas.filter(function (i) { return bucketOf(i) === "finished"; }).length
+    ];
+    flowbar.querySelectorAll(".flow-step").forEach(function (el, i) {
+      var c = el.querySelector(".fcount");
+      if (c) c.textContent = stageCounts[i];
+      el.addEventListener("click", function () { setActiveStage(i); });
+    });
+    var setActiveStage = function (idx) {
+      flowbar.querySelectorAll(".flow-step").forEach(function (el, i) {
+        el.classList.toggle("active", i === idx);
+        if (i === idx) el.setAttribute("aria-current", "true");
+        else el.removeAttribute("aria-current");
+      });
+    };
+    setActiveStage(0);
+    var sectionStage = {"spark-sec":0,"ideas-sec":0,"sim-sec":1,"parts-sec-title":2,
+                        "examples-sec":2,"external-sec":2,"asm-sec":3,"finished-sec":4};
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && en.target.id in sectionStage)
+            setActiveStage(sectionStage[en.target.id]);
+        });
+      }, {rootMargin: "-25% 0px -65% 0px"});
+      Object.keys(sectionStage).forEach(function (id) {
+        var el = $(id); if (el) io.observe(el);
+      });
+    }
+    var syncFlowH = function () {
+      document.documentElement.style.setProperty("--flowbar-h", flowbar.offsetHeight + "px");
+    };
+    syncFlowH();
+    window.addEventListener("resize", syncFlowH);
+    if (window.ResizeObserver) new ResizeObserver(syncFlowH).observe(flowbar);
+  }
+
+  /* ---------- 成品记录区 ---------- */
+  var finishedBox = $("finishedList");
+  if (finishedBox) {
+    var done = ideas.filter(function (i) { return i.finishedAt || i.finishedNote; });
+    finishedBox.innerHTML = done.length
+      ? done.map(function (i) {
+          return '<div class="finished-empty"><b>' + esc(i.title) + "</b> · 验收 " +
+            esc(i.finishedAt || "") + "<br>" + esc(i.finishedNote || "") + "</div>";
+        }).join("")
+      : '<div class="finished-empty">暂无成品（0/' + ideas.length + "）。五段走完的点子在这里记录验收结果——" +
+        "当前瓶颈在仿真段：" + ideas.filter(function (i) { return i.simStatus === "sim_passed"; }).length +
+        "/" + ideas.length + " 已通过，先把仿真关卡推进。</div>";
+  }
+
+  /* ---------- 需求拆解：描述想法 → 平台/零件/步骤 ----------
+     规则数据来自 data/decompose-rules.json（生成时内嵌），引擎不写死场景映射；
+     本地规则拆解，不调用模型、不保存输入；工作台版为 AI 拆解（Skill: hardware-idea-decompose）。 */
+  var GEN_DATA = CFG.decomposeRules || {};
+  var GEN_RULES = GEN_DATA.rules || [];
+  var GEN_CONSTRAINTS = GEN_DATA.constraints || [
+    {keywords:["户外","阳台","室外","防水"], label:"户外使用", note:"加防水外壳与防潮处理，供电优先电池/太阳能"},
+    {keywords:["离线","不用网","没网","断网"], label:"离线优先", note:"核心功能本地完成，云端只做增强"},
+    {keywords:["便宜","低成本","省钱","预算"], label:"成本优先", note:"先按 BOM 合计算账，待核实项核价后再下单"},
+    {keywords:["小巧","便携","迷你"], label:"小体积", note:"优先小板方案，电池容量与续航先定目标"},
+    {keywords:["续航","太阳能","低功耗"], label:"长续航", note:"深度睡眠+间歇采样，电池/太阳能供电"},
+    {keywords:["提醒","推送","通知","报警"], label:"主动提醒", note:"阈值/事件触发推送，本地声光提醒兜底"}
+  ];
+  function genNormalize(r) {
+    if (!r) return null;
+    var plat = r.platform || {};
+    var score = r.scoreSuggestion || r.scores || {};
+    var steps = Array.isArray(r.steps) ? r.steps.map(function (s) {
+        return {stage: s.stage, title: s.title || "", detail: s.detail || "", gate: s.gate || ""};
+      }) : [
+        {stage:"创意", title:"立项与拆解", detail:"确认功能清单、预算与 MVP 边界。", gate:""},
+        {stage:"仿真", title:"iterx check/build/sim", detail:(r.steps || {}).sim || "验接线与核心链路。", gate:"仿真通过才进采购"},
+        {stage:"采购", title:"采购闸门", detail:"按 BOM 核价下单，待核实项先核价。", gate:"未仿真通过不下单"},
+        {stage:"组装", title:"组装焊接", detail:"面包板先行复现接线，再焊接/装壳。", gate:"先测通断/极性再上电"},
+        {stage:"成品", title:"成品验收", detail:(r.steps || {}).finished || "核心功能达预期。", gate:"记录实测数据"}
+      ];
+    return {
+      title: r.titleTemplate || r.title || "未命名点子",
+      pitch: r.pitchTemplate || r.pitch || "",
+      scene: r.scene || "", aiCapability: r.aiCapability || "",
+      platformName: plat.recommended || plat.name || "",
+      board: plat.recommendedBoard || "",
+      platformReason: plat.reason || "",
+      alternatives: (plat.alternatives || []).map(function (a) {
+        return {name: a.board || a.name || a.platform || "", tradeoff: a.tradeoff || ""};
+      }),
+      tradeoffs: plat.tradeoffs || "",
+      functions: r.functions || null,
+      hardware: r.hardware || "", aiApproach: r.aiApproach || "",
+      mvpSteps: r.mvpSteps || "",
+      parts: r.parts || [], steps: steps, risks: r.risks || [],
+      difficulty: score.difficulty || r.difficulty || 3,
+      scores: {feasibility: score.feasibility || 3, fun: score.fun || 3, usefulness: score.usefulness || 3},
+      tags: r.tags || ""
+    };
+  }
+  var GEN_FALLBACK = genNormalize(GEN_DATA.fallback) || genNormalize({
+    titleTemplate:"通用 AI 硬件原型", pitchTemplate:"先用通用主控把感知—联网—反馈链路跑通，再按场景换传感器。",
+    scene:"桌面", aiCapability:"大模型对话",
+    platform:{recommended:"ESP32", recommendedBoard:"ESP32-S3 开发板",
+      reason:"生态最全、零件最便宜、仿真与开源固件支持最好，适合先验证想法。",
+      alternatives:[{platform:"Seeed XIAO", board:"Seeed XIAO ESP32S3 Sense", tradeoff:"小体积自带麦克风摄像头，价格高一截"},
+                    {platform:"树莓派", board:"树莓派 Raspberry Pi 5", tradeoff:"本地算力强，成本功耗高"}]},
+    hardware:"ESP32-S3 + OLED + 杜邦线", aiApproach:"感知输入→WiFi 联网→云端 AI→屏幕/声音反馈",
+    parts:[{name:"ESP32-S3 开发板",qty:1,role:"主控"},{name:"0.96寸 OLED 显示屏",qty:1,role:"反馈显示"},
+           {name:"杜邦线",qty:1,role:"接线辅料"}],
+    risks:["需求还不够具体：补充场景词（认鸟/语音/温湿度/摄像头…）可得到更准的拆解"],
+    scoreSuggestion:{difficulty:2,feasibility:4,fun:3,usefulness:3}, tags:"通用原型"
+  });
+  function genAnalyze(text) {
+    var input = String(text || "").trim(), lower = input.toLowerCase();
+    var scored = GEN_RULES.map(function (r) {
+      var hits = (r.keywords || []).filter(function (k) { return lower.indexOf(String(k).toLowerCase()) !== -1; });
+      return {rule: genNormalize(r), hits: hits,
+              score: hits.reduce(function (a, k) { return a + String(k).length; }, 0) + hits.length};
+    }).filter(function (x) { return x.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; });
+    var primary = scored.length ? scored[0].rule : GEN_FALLBACK;
+    var secondary = scored.slice(1).filter(function (x) { return x.score >= 3; }).slice(0, 2);
+    var constraints = GEN_CONSTRAINTS.filter(function (c) {
+      return (c.keywords || []).some(function (k) { return input.indexOf(k) !== -1; }); });
+    var partMap = {}, partList = [];
+    function addPart(x, extraRole) {
+      if (partMap[x.name]) return;
+      partMap[x.name] = true;
+      var p = partByName[x.name];
+      partList.push({name: x.name, qty: x.qty || 1, optional: !!x.optional,
+        priceLow: x.priceLow != null ? x.priceLow : (p ? p.priceLow : null),
+        priceHigh: x.priceHigh != null ? x.priceHigh : (p ? p.priceHigh : null),
+        sourceUrl: x.sourceUrl || (p ? p.sourceUrl : ""),
+        sourceLabel: x.sourceLabel || (p ? (p.sourceLabel || "") : ""),
+        checkedAt: x.checkedAt || (p ? (p.checkedAt || "") : ""),
+        note: (x.role || "") + (extraRole || "") + (x.optional ? "（可选）" : "")});
+    }
+    primary.parts.forEach(function (x) { addPart(x, ""); });
+    secondary.forEach(function (x) {
+      x.rule.parts.filter(function (p) { return !p.optional; }).slice(0, 2)
+        .forEach(function (p) { addPart(p, "（组合需求）"); });
+    });
+    constraints.forEach(function (c) { if (c.addPart) addPart(c.addPart, ""); });
+    var funcs = primary.functions ? primary.functions.slice() : [
+      primary.pitch,
+      primary.hardware ? "硬件构成：" + primary.hardware : "",
+      primary.aiApproach ? "AI 路线：" + primary.aiApproach : ""
+    ].filter(Boolean);
+    secondary.forEach(function (x) { funcs.push("组合需求：" + x.rule.title + "——" + x.rule.pitch); });
+    return {input: input, primary: primary, secondary: secondary, constraints: constraints,
+            hits: scored.length ? scored[0].hits : [], funcs: funcs.slice(0, 7),
+            bom: partList.slice(0, 10)};
+  }
+  function genRender(result) {
+    var r = result.primary, t = bomTotals(result.bom);
+    var matchLine = result.hits.length
+      ? "识别关键词：" + result.hits.map(esc).join("、") +
+        (result.secondary.length ? "；组合需求：" + result.secondary.map(function (x) { return esc(x.rule.title); }).join("、") : "") +
+        (result.constraints.length ? "；约束：" + result.constraints.map(function (c) { return esc(c.label); }).join("、") : "")
+      : "未命中场景词，已按通用拆解骨架给出——补充场景词（认鸟/语音/温湿度/摄像头/植物/灯光…）可得到更准的方案。";
+    var tempIdea = {
+      id: 0, title: r.title + "（临时预览）", pitch: r.pitch,
+      platform: r.platformName, aiCapability: r.aiCapability, scene: r.scene,
+      hardware: r.hardware || result.bom.map(function (b) { return b.name; }).join(" + "),
+      aiApproach: r.aiApproach || r.platformReason,
+      mvpSteps: r.mvpSteps || r.steps.map(function (s, i) { return (i + 1) + ". " + s.title + "：" + s.detail; }).join("\n"),
+      risks: r.risks.join("；"), bom: result.bom, difficulty: r.difficulty,
+      feasibility: r.scores.feasibility, fun: r.scores.fun, usefulness: r.scores.usefulness,
+      status: "idea", simStatus: "unverified", simCheckedAt: "", simNote: "",
+      procureStatus: "not_started", procureNote: "临时预览未入库，存档到工作台后进入采购流程",
+      assemblySteps: [], solderNotes: "", finishedAt: "", finishedNote: "",
+      tags: "需求拆解临时卡 · 未入库" + (r.tags ? " · " + r.tags : "")
+    };
+    var cost = costScore(result.bom);
+    var html =
+      '<p class="gen-match">' + matchLine + "</p>" +
+      '<div class="gen-grid">' +
+      '<div class="gen-sec"><h3>功能需求拆解</h3><ul>' +
+        result.funcs.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+        (result.constraints.length ? '<p class="muted">约束处理：' +
+          result.constraints.map(function (c) { return esc(c.label) + "——" + esc(c.note); }).join("；") + "</p>" : "") +
+      "</div>" +
+      '<div class="gen-sec"><h3>推荐平台</h3><p class="gen-platform">' + esc(r.platformName) +
+        (r.board ? ' <span style="font-size:14px;color:var(--muted)">' + esc(r.board) + "</span>" : "") +
+        "</p><p>" + esc(r.platformReason) + "</p>" +
+        (r.tradeoffs ? '<p class="muted">取舍总览：' + esc(r.tradeoffs) + "</p>" : "") +
+        (r.alternatives.length ? '<p class="muted">备选：' + r.alternatives.map(function (a) {
+          return esc(a.name) + "——" + esc(a.tradeoff); }).join("；") + "</p>" : "") + "</div>" +
+      '<div class="gen-sec wide"><h3>关键零件清单（价格册实价匹配）</h3>' + bomTable(result.bom) + "</div>" +
+      '<div class="gen-sec"><h3>实现步骤（五段工作流）</h3><ol class="gen-steps">' +
+        r.steps.map(function (s, i) {
+          return '<li class="' + (i === 0 ? "done" : i === 1 ? "cur" : "") + '"><span class="st">' +
+            (i + 1) + " " + esc(s.stage) + "</span><span><b>" + esc(s.title) + "</b>：" + esc(s.detail) +
+            (s.gate ? '<br><span class="muted">闸门：' + esc(s.gate) + "</span>" : "") + "</span></li>";
+        }).join("") +
+      "</ol></div>" +
+      '<div class="gen-sec"><h3>风险与替代</h3><ul>' +
+        r.risks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        '<p class="muted">替代平台见「推荐平台」备选；零件可在价格册搜同类替代，合计随之变化。</p></div>' +
+      "</div>" +
+      '<article class="proj idea gen-preview" tabindex="0" role="button" aria-haspopup="dialog" aria-label="预览临时点子五段详情">' +
+        '<div class="proj-head"><div class="name">' + esc(r.title) + '</div><div class="total">' +
+          (t.priced ? range(t.low, t.high) : "待核实") + "</div></div>" +
+        '<div class="tags" style="margin:8px 0"><span class="tag cat">' + esc(r.platformName) + '</span>' +
+          '<span class="tag cat">' + esc(r.aiCapability) + '</span><span class="tag cat">' + esc(r.scene) + '</span>' +
+          '<span class="tag warn">临时预览 · 未入库</span><span class="tag">创意完成 · 仿真待跑</span></div>' +
+        '<div class="note" style="-webkit-line-clamp:3">' + esc(r.pitch) + "</div>" +
+        '<div class="scores">' + scoreBar("可行", r.scores.feasibility) + scoreBar("趣味", r.scores.fun) +
+          scoreBar("实用", r.scores.usefulness) + scoreBar("成本", cost) + "</div>" +
+        '<div class="stagebar">' + STAGE_NAMES.map(function (n, i) {
+          return '<div class="' + (i === 0 ? "done" : i === 1 ? "current" : "") + '"><i></i>' + n + (i === 0 ? " ✓" : "") + "</div>";
+        }).join("") + "</div>" +
+        '<p class="next-line"><span class="nxt"><b>下一步：</b>存档到工作台后建 iterx 项目跑仿真验证</span>' +
+          '<span class="stars">' + "★".repeat(r.difficulty) + "☆".repeat(5 - r.difficulty) + "</span></p>" +
+        '<div class="card-hint">点击预览五段详情 →（公开版不入库，去工作台存档）</div>' +
+      "</article>";
+    var out = $("genOut");
+    out.innerHTML = html;
+    var card = out.querySelector(".gen-preview");
+    var openTemp = function () {
+      currentIdeaId = null;
+      openDrawer(function () { renderIdea(tempIdea); }, "", card);
+    };
+    card.addEventListener("click", openTemp);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTemp(); }
+    });
+  }
+  /* 三档拆解：1 本地规则（默认） 2 BYOK Grok（key 只存本机 localStorage，浏览器直连 xAI）
+     3 网站服务器中转（预留：window.OHB_DECOMPOSE_API 或 meta[name=ohb-decompose-api]，默认空=不启用，前端无 key） */
+  var genInput = $("genInput"), genGo = $("genGo");
+  if (genInput && genGo) {
+    var genMode = "local";
+    var genError = $("genError");
+    var showGenError = function (msg) {
+      if (!genError) return;
+      genError.textContent = msg || ""; genError.hidden = !msg;
+    };
+    var serverApi = (window.OHB_DECOMPOSE_API || "") ||
+      ((document.querySelector('meta[name="ohb-decompose-api"]') || {}).content || "");
+    var keyInput = $("genKey"), modelInput = $("genModel"), keyStatus = $("genKeyStatus");
+    var storedKey = function () { try { return localStorage.getItem("ohb-grok-key") || ""; } catch (e) { return ""; } };
+    var refreshKeyStatus = function () {
+      if (!keyStatus) return;
+      keyStatus.textContent = storedKey()
+        ? "已保存 Key 到本机浏览器（不显示明文），可直接拆解；点「清除」立即删除。"
+        : "尚未保存 Key：填入后点「保存到本机」，或只填不保存直接拆解（刷新即忘）。";
+      if (modelInput) {
+        try { modelInput.value = localStorage.getItem("ohb-grok-model") || modelInput.value || "grok-4"; } catch (e) {}
+      }
+    };
+    document.querySelectorAll("[data-gen-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        genMode = btn.dataset.genMode;
+        document.querySelectorAll("[data-gen-mode]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn)); });
+        $("genPanelByok").hidden = genMode !== "byok";
+        $("genPanelServer").hidden = genMode !== "server";
+        if (genMode === "server" && serverApi)
+          $("genServerStatus").textContent = "网站 AI 中转已配置，可直接拆解（Key 在服务器端，前端不接触）。";
+        showGenError("");
+        refreshKeyStatus();
+      });
+    });
+    if ($("genKeySave")) $("genKeySave").addEventListener("click", function () {
+      var k = keyInput.value.trim();
+      if (!k) { showGenError("先填入你的 Grok API Key 再保存。"); keyInput.focus(); return; }
+      try {
+        localStorage.setItem("ohb-grok-key", k);
+        localStorage.setItem("ohb-grok-model", (modelInput.value || "grok-4").trim());
+      } catch (e) { showGenError("浏览器拒绝保存（隐私模式？），可只填不保存直接拆解。"); return; }
+      keyInput.value = ""; showGenError(""); refreshKeyStatus();
+    });
+    if ($("genKeyClear")) $("genKeyClear").addEventListener("click", function () {
+      try { localStorage.removeItem("ohb-grok-key"); } catch (e) {}
+      if (keyInput) keyInput.value = "";
+      showGenError(""); refreshKeyStatus();
+    });
+    var GEN_PROMPT = "你是硬件点子拆解助手（hardware-idea-decompose）。把用户的一句话想法拆成结构化点子草稿，" +
+      "只输出一个 JSON 对象，不要 Markdown 代码围栏，不要解释。字段：" +
+      "{titleTemplate,pitchTemplate,scene,aiCapability,platform:{recommended,recommendedBoard,reason," +
+      "alternatives:[{platform,board,tradeoff}],tradeoffs},hardware,aiApproach,functions:[string]," +
+      "parts:[{name,qty,role,optional}],steps:[{stage,title,detail,gate} 共5段：创意/仿真/采购/组装/成品]," +
+      "risks:[string],scoreSuggestion:{difficulty,feasibility,fun,usefulness},tags}。" +
+      "parts 用可购买的通用模块名（如 ESP32-S3 开发板、INMP441 麦克风模块），不要写价格（价格由本地价格册匹配，不编价）；" +
+      "仿真段写 iterx check/build/sim 验证点与采购闸门；平台推荐要给理由与备选取舍。";
+    var parseAiJson = function (text) {
+      var m = String(text || "").match(/\{[\s\S]*\}/);
+      if (!m) throw new Error("AI 返回内容不是 JSON，换个说法再试。");
+      return JSON.parse(m[0]);
+    };
+    var renderAiResult = function (obj, sourceLabel, input) {
+      var rule = genNormalize(obj);
+      var bom = [];
+      (rule.parts || []).forEach(function (x) {
+        var p = partByName[x.name] || matchPart(x.name);
+        bom.push({name: x.name, qty: x.qty || 1, optional: !!x.optional,
+          priceLow: x.priceLow != null ? x.priceLow : (p ? p.priceLow : null),
+          priceHigh: x.priceHigh != null ? x.priceHigh : (p ? p.priceHigh : null),
+          sourceUrl: p ? p.sourceUrl : "", sourceLabel: p ? (p.sourceLabel || "") : "",
+          checkedAt: p ? (p.checkedAt || "") : "",
+          note: (x.role || "") + (x.optional ? "（可选）" : "") +
+            (p && p.name !== x.name ? "；价格册近似：" + p.name : p ? "" : "；价格册未匹配，价格待核实")});
+      });
+      genRender({input: input, primary: rule, secondary: [], constraints: [],
+        hits: [sourceLabel], funcs: rule.functions || [rule.pitch,
+          rule.hardware ? "硬件构成：" + rule.hardware : "",
+          rule.aiApproach ? "AI 路线：" + rule.aiApproach : ""].filter(Boolean),
+        bom: bom.slice(0, 10)});
+    };
+    var runGen = function () {
+      var v = genInput.value.trim();
+      if (!v) { genInput.focus(); return; }
+      showGenError("");
+      if (genMode === "local") { genRender(genAnalyze(v)); return; }
+      if (genMode === "server" && !serverApi) {
+        showGenError("网站 AI 档尚未启用（预留接口未配置）。请先用本地规则，或切到「我的 Grok Key」用自己的 Key 拆解。");
+        return;
+      }
+      var key = genMode === "byok" ? ((keyInput && keyInput.value.trim()) || storedKey()) : "";
+      if (genMode === "byok" && !key) {
+        showGenError("还没有 Grok API Key：填入自己的 Key（只存本机浏览器）再拆解，或切回本地规则（无 Key 可用）。");
+        if (keyInput) keyInput.focus();
+        return;
+      }
+      if (typeof fetch !== "function") { showGenError("当前浏览器不支持 fetch，无法直连 AI 接口，请用本地规则。"); return; }
+      genGo.disabled = true; var oldText = genGo.textContent; genGo.textContent = "拆解中…";
+      var done = function () { genGo.disabled = false; genGo.textContent = oldText; };
+      var req = genMode === "byok"
+        ? fetch("https://api.x.ai/v1/chat/completions", {
+            method: "POST",
+            headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key},
+            body: JSON.stringify({model: (modelInput && modelInput.value.trim()) || "grok-4",
+              temperature: 0.4,
+              messages: [{role: "system", content: GEN_PROMPT}, {role: "user", content: v}]})
+          })
+        : fetch(serverApi, {method: "POST", headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({input: v})});
+      req.then(function (res) {
+        if (!res.ok) throw new Error("接口返回 HTTP " + res.status +
+          (res.status === 401 || res.status === 403 ? "：Key 无效或无权限，检查 Key 是否填对、账户是否开通。" :
+           res.status === 404 ? "：模型名可能不对，检查模型配置（默认 grok-4）。" :
+           res.status === 429 ? "：请求太频繁或额度不足，稍后再试。" : "，稍后再试或切回本地规则。"));
+        return res.json();
+      }).then(function (data) {
+        done();
+        if (genMode === "byok") {
+          var content = data && data.choices && data.choices[0] && data.choices[0].message
+            ? data.choices[0].message.content : "";
+          renderAiResult(parseAiJson(content), "Grok AI 拆解（BYOK）", v);
+        } else {
+          renderAiResult(data.result || data, "网站 AI 拆解", v);
+        }
+      }).catch(function (e) {
+        done();
+        showGenError("AI 拆解没成功：" + (e && e.message ? e.message : "网络错误") +
+          " 本地规则档不受影响，可切回继续用。");
+      });
+    };
+    genGo.addEventListener("click", runGen);
+    genInput.addEventListener("keydown", function (e) { if (e.key === "Enter") runGen(); });
+    document.querySelectorAll("[data-gen-example]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        genInput.value = btn.dataset.genExample; runGen();
+      });
+    });
+    refreshKeyStatus();
+  }
+
+  /* 深链：加载带 #idea-N 自动打开 */
+  var m0 = location.hash.match(/^#idea-(\d+)$/);
+  if (m0) openIdea(parseInt(m0[1], 10), $("idea-" + m0[1]));
+})();
+
 // 搜索栏紧贴顶栏下沿：顶栏高度随换行变化，动态同步偏移，内容永不从缝隙穿出
 (function(){var bar=document.querySelector('.topbar');if(!bar)return;
 function sync(){document.documentElement.style.setProperty('--topbar-h',bar.offsetHeight+'px');}
@@ -739,6 +1804,9 @@ def main():
     projects = load("projects.json")
     sim = load("sim-validation.json")
     ideas_doc = load("ideas.json")
+    rules_path = ROOT / "data" / "decompose-rules.json"
+    decompose_rules = (json.loads(rules_path.read_text(encoding="utf-8"))
+                       if rules_path.exists() else {"rules": [], "constraints": [], "fallback": None})
     parts = parts_doc["parts"]
     errors = validate(parts, projects)
     if errors:
@@ -748,7 +1816,8 @@ def main():
         return 1
     write_csv(parts)
     data = {"parts": parts, "examples": projects["examples"],
-            "external": projects["externalProjects"], "sim": sim, "ideasDoc": ideas_doc}
+            "external": projects["externalProjects"], "sim": sim, "ideasDoc": ideas_doc,
+            "decomposeRules": decompose_rules}
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(TEMPLATE.replace("__DATA__", embedded), encoding="utf-8")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "

@@ -1,0 +1,2154 @@
+{
+ "meta": {
+  "name": "hardware-idea-decompose-rules",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-22",
+  "currency": "CNY",
+  "purpose": "网站/开源库本地规则拆解：用户输入自然语言想法，本地引擎按 keywords 匹配规则，生成结构化点子草稿；不调用模型、不编价。",
+  "pricePolicy": "parts 价格直接引自 data/parts.json（486 项价格册，2026-12-22）；priceLow=null 标待核实，合计只算已计价非可选件。",
+  "matching": {
+   "method": "小写化输入后做子串匹配，按命中关键词数与关键词长度计分，取最高分规则；同分取 keywords 更具体的规则；无命中返回通用拆解骨架（见 Skill）。",
+   "outputFields": [
+    "title",
+    "pitch",
+    "platform",
+    "scene",
+    "aiCapability",
+    "hardware",
+    "aiApproach",
+    "mvpSteps",
+    "risks",
+    "bom",
+    "difficulty",
+    "feasibility",
+    "fun",
+    "usefulness"
+   ],
+   "label": "本地规则拆解（非 AI 生成）：结果为模板草稿，采购前须走仿真闸门并复核价格与规格。"
+  },
+  "coverage": [
+   "bird-camera",
+   "vision-recognition",
+   "voice-assistant",
+   "env-monitor",
+   "presence-light",
+   "robot-car",
+   "wearable-health",
+   "watering-agri",
+   "access-security",
+   "desktop-pet",
+   "audio-player",
+   "local-llm-hub"
+  ]
+ },
+ "rules": [
+  {
+   "id": "bird-camera",
+   "titleTemplate": "阳台 AI 认鸟相机",
+   "pitchTemplate": "守在喂鸟器/阳台旁，拍到鸟就识别种类并推送记录。",
+   "keywords": [
+    "认鸟",
+    "鸟",
+    "喂鸟器",
+    "巢箱",
+    "观鸟",
+    "拍鸟",
+    "bird"
+   ],
+   "scene": "阳台/户外",
+   "aiCapability": "视觉识别",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-CAM",
+    "reason": "含 OV2640、Wi-Fi、低功耗深睡，整机最便宜；识别放云端/服务端，端侧只做触发拍照。",
+    "alternatives": [
+     {
+      "platform": "Seeed XIAO",
+      "board": "Seeed XIAO ESP32S3 Sense",
+      "tradeoff": "体积小、带麦克风可兼听鸟，贵约一倍、摄像头 OV3660 画质仍有限"
+     },
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Zero 2 W + 树莓派摄像头 Camera Module 3",
+      "tradeoff": "画质与本地处理强，但整机贵数倍、功耗高、iterx 不支持"
+     }
+    ],
+    "tradeoffs": "先便宜验证有没有鸟来，再升级摄像头；不要一上来买树莓派/Jetson。"
+   },
+   "hardware": "ESP32-CAM + PIR 触发 + 18650 供电 + 防水外壳",
+   "aiApproach": "PIR/帧差触发拍照→上传云端视觉模型认种→推送与到访日志；本地不跑大模型。",
+   "parts": [
+    {
+     "name": "ESP32-CAM",
+     "qty": 1,
+     "role": "主控+摄像头",
+     "optional": false,
+     "priceLow": 22.3,
+     "priceHigh": 28,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "unverified": false,
+     "note": "含摄像头+烧录座典型¥25–32；代表商品¥25.98包邮"
+    },
+    {
+     "name": "AM312 PIR 人体感应模块",
+     "qty": 1,
+     "role": "移动触发唤醒",
+     "optional": false,
+     "priceLow": 3,
+     "priceHigh": 14,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "通用模块经销价换算 2026-12-22",
+     "unverified": false,
+     "note": "微型PIR 3–5m"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "户外供电",
+     "optional": false,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    },
+    {
+     "name": "防水外壳/项目盒",
+     "qty": 1,
+     "role": "防水",
+     "optional": false,
+     "priceLow": 14,
+     "priceHigh": 185,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "批发FOB至海外零售价 2026-12-22",
+     "unverified": false,
+     "note": "IP65 ABS盒；批发约¥14、海外零售¥113–185，国内零售待核实"
+    },
+    {
+     "name": "microSD 卡",
+     "qty": 1,
+     "role": "本地存图（可选）",
+     "optional": true,
+     "priceLow": 29.9,
+     "priceHigh": 89,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "京东转引/指南价 2026-12-22",
+     "unverified": false,
+     "note": "来源不一致：京东自营16GB¥29.9/32GB¥39.9与指南¥46.9–89冲突，区间并列待淘宝核价"
+    },
+    {
+     "name": "太阳能板",
+     "qty": 1,
+     "role": "长期部署补电（可选）",
+     "optional": true,
+     "priceLow": 5,
+     "priceHigh": 252,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "Adafruit品牌ETFE板价换算 2026-12-22",
+     "unverified": false,
+     "note": "小尺寸裸板批发¥5–26（1–5W），品牌ETFE 1.2W约¥106/5W约¥252；国内零售待核实，标瓦数勿混"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx 建 ESP32-CAM 项目，check 针脚（摄像头占用大量 GPIO，先核剩余针脚给 PIR），build/sim 验触发→拍照→上传的状态机；画质/防水/功耗仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "认准含 OV2640 的 ESP32-CAM 与烧录座版本；外壳先量板+电池尺寸再买。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "摄像头排线轻插轻锁；PIR 接剩余 GPIO 并加下拉；电池正负极与 TP4056 保护板先测再焊；外壳开孔后做防水胶圈。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "白天/黄昏各拍一组已知鸟或鸟图，验触发率、上传成功率、识别结果与续航；记录误触发。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "ESP32-CAM 画质对小鸟/远距离识别是短板",
+    "户外防水、凝露与高温",
+    "Wi-Fi 覆盖与深睡唤醒延迟",
+    "太阳能补电受朝向/阴天影响"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 4,
+    "fun": 5,
+    "usefulness": 3,
+    "rationale": "零件便宜、链路成熟；难点在户外可靠性与识别画质。"
+   },
+   "tags": "鸟类,摄像头,户外",
+   "bomTotal": {
+    "priceLow": 51.3,
+    "priceHigh": 250,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx 建 ESP32-CAM 项目，check 针脚（摄像头占用大量 GPIO，先核剩余针脚给 PIR），build/sim 验触发→拍照→上传的状态机；画质/防水/功耗仿真验不了。\n2. 摄像头排线轻插轻锁；PIR 接剩余 GPIO 并加下拉；电池正负极与 TP4056 保护板先测再焊；外壳开孔后做防水胶圈。\n3. 白天/黄昏各拍一组已知鸟或鸟图，验触发率、上传成功率、识别结果与续航；记录误触发。"
+  },
+  {
+   "id": "vision-recognition",
+   "titleTemplate": "摄像头 AI 识别终端",
+   "pitchTemplate": "摄像头盯住目标，识别人/手势/物体后触发动作或推送。",
+   "keywords": [
+    "摄像头识别",
+    "人脸",
+    "手势",
+    "物体识别",
+    "看家",
+    "监控",
+    "识别",
+    "视觉",
+    "拍照识别"
+   ],
+   "scene": "家居",
+   "aiCapability": "视觉识别",
+   "platform": {
+    "recommended": "Seeed XIAO",
+    "recommendedBoard": "Seeed XIAO ESP32S3 Sense",
+    "reason": "拇指大小自带摄像头+麦克风，ESP32-S3 可跑轻量端侧模型，也可上传云端多模态。",
+    "alternatives": [
+     {
+      "platform": "AI 摄像头模组",
+      "board": "MaixCAM AI 摄像头",
+      "tradeoff": "端侧视觉更强、离线可用，价格与学习成本更高"
+     },
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Raspberry Pi 5",
+      "tradeoff": "本地模型与多路视频强，贵、功耗高、需散热与电源"
+     }
+    ],
+    "tradeoffs": "单目标/低帧率选 XIAO；离线实时选 MaixCAM；多路/本地大模型才上树莓派5/Jetson。"
+   },
+   "hardware": "XIAO ESP32S3 Sense + 舵机云台（可选）+ 电池/5V 供电",
+   "aiApproach": "端侧轻量检测做触发，云端多模态做细识别；隐私场景优先端侧、只上传事件帧。",
+   "parts": [
+    {
+     "name": "Seeed XIAO ESP32S3 Sense",
+     "qty": 1,
+     "role": "主控+摄像头+麦克风",
+     "optional": false,
+     "priceLow": 48.99,
+     "priceHigh": 62,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "unverified": false,
+     "note": "认准Sense版（带OV3660 ¥49包邮）；¥22.77起为无摄像头标准版"
+    },
+    {
+     "name": "SG90 舵机",
+     "qty": 2,
+     "role": "双轴云台（可选）",
+     "optional": true,
+     "priceLow": 5,
+     "priceHigh": 10,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
+     "unverified": false,
+     "note": ""
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "移动供电（可选）",
+     "optional": true,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    },
+    {
+     "name": "microSD 卡",
+     "qty": 1,
+     "role": "事件存图",
+     "optional": false,
+     "priceLow": 29.9,
+     "priceHigh": 89,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "京东转引/指南价 2026-12-22",
+     "unverified": false,
+     "note": "来源不一致：京东自营16GB¥29.9/32GB¥39.9与指南¥46.9–89冲突，区间并列待淘宝核价"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check 摄像头/麦克风占用与舵机 PWM 针脚，sim 验检测事件→云台转动/推送逻辑；真实识别率仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "认准 Sense 版（带摄像头），别买成无摄像头标准版；舵机单独供电别从板子供电。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "先固定摄像头朝向再装云台；舵机电源与主控共地；排线留弯折余量。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "用目标/非目标各 20 次测检出率与误报，记录延迟与发热。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "端侧模型类别有限、光照敏感",
+    "隐私与录像合规（只拍自有空间、明确告知）",
+    "舵机堵转电流拉垮供电"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 4,
+    "fun": 4,
+    "usefulness": 4,
+    "rationale": "平台成熟；成败在模型与光照。"
+   },
+   "tags": "视觉,摄像头,AI",
+   "bomTotal": {
+    "priceLow": 78.89,
+    "priceHigh": 151,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check 摄像头/麦克风占用与舵机 PWM 针脚，sim 验检测事件→云台转动/推送逻辑；真实识别率仿真验不了。\n2. 先固定摄像头朝向再装云台；舵机电源与主控共地；排线留弯折余量。\n3. 用目标/非目标各 20 次测检出率与误报，记录延迟与发热。"
+  },
+  {
+   "id": "voice-assistant",
+   "titleTemplate": "桌面 AI 语音助手",
+   "pitchTemplate": "会听会说的桌面搭子：唤醒、对话、表情显示。",
+   "keywords": [
+    "语音助手",
+    "对话",
+    "聊天",
+    "小智",
+    "会说话",
+    "语音控制",
+    "唤醒",
+    "大模型助手",
+    "桌面助手"
+   ],
+   "scene": "桌面",
+   "aiCapability": "大模型对话",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-S3 开发板",
+    "reason": "I2S 音频+Wi-Fi+PSRAM 适合流式语音；大模型在云端，本地只做唤醒与转发，整机可压到百元内。",
+    "alternatives": [
+     {
+      "platform": "M5Stack",
+      "board": "M5Stack CoreS3",
+      "tradeoff": "屏/麦/喇叭/外壳一体省组装，贵数倍"
+     },
+     {
+      "platform": "语音模块",
+      "board": "SU-03T 离线语音模块",
+      "tradeoff": "离线固定指令极便宜，但不能开放对话"
+     }
+    ],
+    "tradeoffs": "开放对话选 ESP32-S3+云端；固定指令选 SU-03T 离线；省事好看选 M5Stack。"
+   },
+   "hardware": "ESP32-S3 N16R8 + INMP441 + MAX98357 + 腔体喇叭 + OLED",
+   "aiApproach": "本地唤醒→云端 ASR→大模型→TTS 流式回放；表情由情绪标签驱动。",
+   "parts": [
+    {
+     "name": "ESP32-S3 开发板",
+     "qty": 1,
+     "role": "主控，认准 N16R8",
+     "optional": false,
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "unverified": false,
+     "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮"
+    },
+    {
+     "name": "INMP441 麦克风模块",
+     "qty": 1,
+     "role": "I2S 拾音",
+     "optional": false,
+     "priceLow": 2.98,
+     "priceHigh": 6.6,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮",
+     "unverified": false,
+     "note": "混兼容版；代表商品¥8.64包邮1000+人付款"
+    },
+    {
+     "name": "MAX98357 功放模块",
+     "qty": 1,
+     "role": "I2S 功放",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref",
+     "kindLabel": "公开渠道参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开采购清单 ¥5–8",
+     "unverified": false,
+     "note": "品牌模块（如 DFRobot）约 ¥30；喇叭另购"
+    },
+    {
+     "name": "腔体喇叭（带音腔）",
+     "qty": 1,
+     "role": "发声",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内小批量/批发汇总 2026-12-22",
+     "unverified": false,
+     "note": "免自制音腔；海外Adafruit约¥28偏高"
+    },
+    {
+     "name": "0.96寸 OLED 显示屏",
+     "qty": 1,
+     "role": "表情/状态",
+     "optional": false,
+     "priceLow": 6.7,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
+     "unverified": false,
+     "note": "多源区间"
+    },
+    {
+     "name": "面包板",
+     "qty": 1,
+     "role": "原型接线",
+     "optional": false,
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "unverified": false,
+     "note": "830孔全尺寸品牌板价；国内通用款通常更低，待淘宝核价回填"
+    },
+    {
+     "name": "杜邦线",
+     "qty": 1,
+     "role": "接线",
+     "optional": false,
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "unverified": false,
+     "note": "40P 20cm可撕分；批发约¥2.1–2.4/排、零售约¥14.2/排，国内到手价待淘宝核价"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check I2S 共用 BCLK/WS、麦克风 SD 与功放 DIN 针脚不冲突，build/sim 验录音→上传→播放状态机与 OLED 显示；音质/回声/延迟仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "ESP32-S3 认准 N16R8，低价 SKU 多为低配；喇叭选带音腔。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "I2S 线尽量短；功放与喇叭先低音量试；OLED 用 I2C 与音频针脚分开。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "安静/嘈杂各问 10 句，测唤醒率、首字延迟、打断与断网提示。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "云端延迟、断网与 API 费用",
+    "喇叭音腔决定音质下限",
+    "回声消除与误唤醒"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 5,
+    "fun": 5,
+    "usefulness": 3,
+    "rationale": "已有小智等开源固件路径；难点在体验细节。"
+   },
+   "tags": "语音,大模型,桌面",
+   "bomTotal": {
+    "priceLow": 74.38,
+    "priceHigh": 125.5,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check I2S 共用 BCLK/WS、麦克风 SD 与功放 DIN 针脚不冲突，build/sim 验录音→上传→播放状态机与 OLED 显示；音质/回声/延迟仿真验不了。\n2. I2S 线尽量短；功放与喇叭先低音量试；OLED 用 I2C 与音频针脚分开。\n3. 安静/嘈杂各问 10 句，测唤醒率、首字延迟、打断与断网提示。"
+  },
+  {
+   "id": "env-monitor",
+   "titleTemplate": "温湿度环境监测节点",
+   "pitchTemplate": "低功耗采集温湿度并上报、显示或告警。",
+   "keywords": [
+    "温湿度",
+    "温度",
+    "湿度",
+    "环境监测",
+    "空气",
+    "二氧化碳",
+    "co2",
+    "pm2.5",
+    "气压"
+   ],
+   "scene": "家居",
+   "aiCapability": "传感分析",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-C3 SuperMini",
+    "reason": "只采集上报不需要 S3 算力，C3 小体积低功耗便宜；需要蓝牙/Zigbee 网关再考虑 C6。",
+    "alternatives": [
+     {
+      "platform": "Seeed XIAO",
+      "board": "Seeed XIAO ESP32C6",
+      "tradeoff": "带 Zigbee/Thread 适合智能家居组网，贵一些"
+     },
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Zero 2 W",
+      "tradeoff": "可做本地看板/数据库，功耗与价格对单节点过剩"
+     }
+    ],
+    "tradeoffs": "单点上报选 C3；组网选 C6；本地看板选树莓派做中枢、节点仍用 ESP32。"
+   },
+   "hardware": "ESP32-C3 + AHT20/DHT22 + OLED（可选）+ 电池",
+   "aiApproach": "定时采样→本地阈值/趋势分析→MQTT/HTTP 上报；AI 只做异常解释，不必上大模型。",
+   "parts": [
+    {
+     "name": "ESP32-C3 SuperMini",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 10,
+     "priceHigh": 20,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内零售参考 2026-12-22",
+     "unverified": false,
+     "note": "无统一品牌，裸板常见约¥13"
+    },
+    {
+     "name": "AHT20 温湿度传感器",
+     "qty": 1,
+     "role": "温湿度（I2C）",
+     "optional": false,
+     "priceLow": 2.62,
+     "priceHigh": 32,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "芯片/模块价 2026-12-22",
+     "unverified": false,
+     "note": "芯片¥2.6–4.9模块¥6–12，¥100内整机默认"
+    },
+    {
+     "name": "DHT22 温湿度传感器",
+     "qty": 1,
+     "role": "备选传感器",
+     "optional": true,
+     "priceLow": 2.9,
+     "priceHigh": 5.3,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥5.3，多数包邮",
+     "unverified": false,
+     "note": "DHT22/AM2302模块典型¥4.3–6.5；代表商品¥4.62包邮"
+    },
+    {
+     "name": "0.96寸 OLED 显示屏",
+     "qty": 1,
+     "role": "本地显示（可选）",
+     "optional": true,
+     "priceLow": 6.7,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
+     "unverified": false,
+     "note": "多源区间"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "电池供电（可选）",
+     "optional": true,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check I2C 针脚与传感器地址，sim 验采样周期、深睡唤醒与上报重试逻辑；传感器精度仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "AHT20 与 DHT22 二选一先买一种；电池版先算深睡电流再定容量。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "传感器远离主控发热与电源；I2C 线短；外壳留通风孔。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "与可信温湿度计同放 2 小时比对，记录偏差与上报成功率、续航。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "传感器自热与外壳闷热造成偏差",
+    "电池续航被 Wi-Fi 上报频率吃掉",
+    "校准缺失时只能看趋势不能当计量"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 2,
+    "feasibility": 5,
+    "fun": 3,
+    "usefulness": 4,
+    "rationale": "最易落地的入门线；价值在长期数据。"
+   },
+   "tags": "传感,温湿度,低功耗",
+   "bomTotal": {
+    "priceLow": 12.62,
+    "priceHigh": 52,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check I2C 针脚与传感器地址，sim 验采样周期、深睡唤醒与上报重试逻辑；传感器精度仿真验不了。\n2. 传感器远离主控发热与电源；I2C 线短；外壳留通风孔。\n3. 与可信温湿度计同放 2 小时比对，记录偏差与上报成功率、续航。"
+  },
+  {
+   "id": "presence-light",
+   "titleTemplate": "在场感知智能灯光",
+   "pitchTemplate": "有人自动亮、没人自动灭，亮度随环境光调节。",
+   "keywords": [
+    "智能灯",
+    "灯光",
+    "在场感知",
+    "有人亮灯",
+    "人体感应",
+    "毫米波",
+    "夜灯",
+    "氛围灯",
+    "灯带"
+   ],
+   "scene": "家居",
+   "aiCapability": "传感分析",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-S3 开发板",
+    "reason": "LD2410 串口读在场状态+PWM/灯带控制，S3 余量足且便宜；纯开关可降到 C3。",
+    "alternatives": [
+     {
+      "platform": "ESP32",
+      "board": "ESP32-C3 SuperMini",
+      "tradeoff": "更便宜小巧，针脚与余量少"
+     },
+     {
+      "platform": "语音模块",
+      "board": "SU-03T 离线语音模块",
+      "tradeoff": "加离线语音开关，但不做在场逻辑"
+     }
+    ],
+    "tradeoffs": "在场感知核心是 LD2410（静止也能测）而非 PIR；灯带电流单独算电源。"
+   },
+   "hardware": "ESP32 + LD2410 + BH1750 + COB/WS2812 灯带 + 5V 电源",
+   "aiApproach": "在场+光照双条件状态机，带延时与防抖；学习作息只做本地统计。",
+   "parts": [
+    {
+     "name": "ESP32-S3 开发板",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "unverified": false,
+     "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮"
+    },
+    {
+     "name": "LD2410 毫米波雷达",
+     "qty": 1,
+     "role": "在场感知",
+     "optional": false,
+     "priceLow": 7.5,
+     "priceHigh": 11.7,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥11.7，部分包邮",
+     "unverified": false,
+     "note": "混LD2410B/C/D变体，按后缀选；代表商品¥12.72包邮"
+    },
+    {
+     "name": "BH1750 光照传感器",
+     "qty": 1,
+     "role": "环境光（价格待核实）",
+     "optional": false,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified",
+     "kindLabel": "价格待核实",
+     "checkedAt": "",
+     "sourceLabel": "",
+     "unverified": true,
+     "note": "待核实：价格册暂无可信价格，不编价"
+    },
+    {
+     "name": "COB 灯带（5V/12V）",
+     "qty": 1,
+     "role": "灯光输出",
+     "optional": false,
+     "priceLow": 2.15,
+     "priceHigh": 15.0,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开参考价 2026-12-22",
+     "unverified": false,
+     "note": "线性无光斑照明，做橱柜/衣柜/吊顶线条灯与拍照补光条。；含批发口径价，单买零售待核实"
+    },
+    {
+     "name": "WS2812 灯带",
+     "qty": 1,
+     "role": "彩色氛围备选（价格待核实）",
+     "optional": true,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified",
+     "kindLabel": "价格待核实",
+     "checkedAt": "",
+     "sourceLabel": "",
+     "unverified": true,
+     "note": "待核实：价格册暂无可信价格，不编价"
+    },
+    {
+     "name": "5V2A 电源适配器",
+     "qty": 1,
+     "role": "供电",
+     "optional": false,
+     "priceLow": 21.7,
+     "priceHigh": 22.0,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "立创MRO含税价 2026-12-22",
+     "unverified": false,
+     "note": "品牌头预算；海外Adafruit约¥56为旁证"
+    },
+    {
+     "name": "MOSFET 驱动模块",
+     "qty": 1,
+     "role": "灯带开关/调光",
+     "optional": false,
+     "priceLow": 1.24,
+     "priceHigh": 1.45,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内1688价 2026-12-22",
+     "unverified": false,
+     "note": "PWM驱动电机/灯带/水泵"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check LD2410 UART 针脚与灯带 PWM，sim 验有人/无人/暗光状态机与延时防抖；雷达穿墙误检仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "LD2410 认准后缀变体；灯带先算每米电流再配电源，WS2812 价格待核实不预估。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "灯带大电流不走开发板 5V 脚；MOSFET 与电源线径留余量；雷达避开金属遮挡。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "静坐、走动、离开、隔墙各测 10 分钟，记录误开误关与延时。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "毫米波穿墙/风扇窗帘误触发",
+    "灯带电源不足导致压降变色",
+    "市电改装风险：优先低压灯带，不碰墙内市电"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 2,
+    "feasibility": 5,
+    "fun": 4,
+    "usefulness": 5,
+    "rationale": "便宜实用；调参决定体验。"
+   },
+   "tags": "灯光,在场感知,智能家居",
+   "bomTotal": {
+    "priceLow": 42.99,
+    "priceHigh": 68.15,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check LD2410 UART 针脚与灯带 PWM，sim 验有人/无人/暗光状态机与延时防抖；雷达穿墙误检仿真验不了。\n2. 灯带大电流不走开发板 5V 脚；MOSFET 与电源线径留余量；雷达避开金属遮挡。\n3. 静坐、走动、离开、隔墙各测 10 分钟，记录误开误关与延时。"
+  },
+  {
+   "id": "robot-car",
+   "titleTemplate": "AI 机器人小车",
+   "pitchTemplate": "能避障、跟随或巡逻的移动小车。",
+   "keywords": [
+    "机器人小车",
+    "小车",
+    "巡逻",
+    "跟随",
+    "避障",
+    "移动机器人",
+    "遥控车",
+    "底盘"
+   ],
+   "scene": "机器人",
+   "aiCapability": "视觉识别",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-CAM",
+    "reason": "摄像头+Wi-Fi 图传与控制一体，底盘电机驱动便宜，百元内验证移动+视觉。",
+    "alternatives": [
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Zero 2 W",
+      "tradeoff": "本地视觉与 ROS 生态强，贵、功耗高、需独立供电"
+     },
+     {
+      "platform": "Jetson",
+      "board": "Jetson Orin Nano 开发套件",
+      "tradeoff": "实时本地视觉/导航强，价格数千元、功耗与散热重"
+     }
+    ],
+    "tradeoffs": "先 ESP32-CAM 验证玩法；要本地实时识别/导航再升级树莓派或 Jetson，别一步到位。"
+   },
+   "hardware": "ESP32-CAM + 智能小车底盘 + TB6612 + 超声/ToF 避障 + 18650",
+   "aiApproach": "端侧避障保底，视觉识别/跟随先云端或手机端，断网能停车。",
+   "parts": [
+    {
+     "name": "ESP32-CAM",
+     "qty": 1,
+     "role": "主控+摄像头",
+     "optional": false,
+     "priceLow": 22.3,
+     "priceHigh": 28,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "unverified": false,
+     "note": "含摄像头+烧录座典型¥25–32；代表商品¥25.98包邮"
+    },
+    {
+     "name": "智能小车底盘套件",
+     "qty": 1,
+     "role": "底盘+电机",
+     "optional": false,
+     "priceLow": 15,
+     "priceHigh": 27,
+     "priceKind": "vendor",
+     "kindLabel": "厂商/经销商标价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "伍陆电子 2WD 套件 ¥15",
+     "unverified": false,
+     "note": "4WD 版 ¥24.68–52.73"
+    },
+    {
+     "name": "TB6612 电机驱动",
+     "qty": 1,
+     "role": "双路电机驱动",
+     "optional": false,
+     "priceLow": 32,
+     "priceHigh": 37,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "DFRobot/DigiKey标价 2026-12-22",
+     "unverified": false,
+     "note": "智能小车首选，效率高、压降小"
+    },
+    {
+     "name": "HC-SR04 超声波测距模块",
+     "qty": 1,
+     "role": "避障（价格待核实）",
+     "optional": false,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified",
+     "kindLabel": "价格待核实",
+     "checkedAt": "",
+     "sourceLabel": "",
+     "unverified": true,
+     "note": "待核实：价格册暂无可信价格，不编价"
+    },
+    {
+     "name": "VL53L0X ToF 测距模块",
+     "qty": 1,
+     "role": "避障备选",
+     "optional": true,
+     "priceLow": 53,
+     "priceHigh": 108,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "经销商公开价换算 2026-12-22",
+     "unverified": false,
+     "note": "通用板约¥53，品牌板约¥108"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "供电",
+     "optional": false,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    },
+    {
+     "name": "万向轮",
+     "qty": 1,
+     "role": "支撑轮",
+     "optional": true,
+     "priceLow": 21,
+     "priceHigh": 32,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "厂商/经销商价换算 2026-12-22",
+     "unverified": false,
+     "note": "2WD小车第三接触点"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check 电机 PWM/方向针脚与摄像头占用冲突，sim 验前进/转向/避障停车状态机；电机扭矩与打滑仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "底盘确认含电机与轮；电机电源与主控分开、共地；超声模块价格待核实。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "电机线与信号线分开走；先架空轮子测方向再落地；电池固定防甩出。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "平地直线、转弯、障碍前停车、断网停车各测 5 次，记录续航与发热。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "电机启动电流导致主控重启",
+    "Wi-Fi 图传延迟影响遥控",
+    "轮胎打滑与重心翻车"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 4,
+    "fun": 5,
+    "usefulness": 3,
+    "rationale": "好玩易演示；可靠性靠供电与结构。"
+   },
+   "tags": "机器人,小车,视觉",
+   "bomTotal": {
+    "priceLow": 81.3,
+    "priceHigh": 115,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check 电机 PWM/方向针脚与摄像头占用冲突，sim 验前进/转向/避障停车状态机；电机扭矩与打滑仿真验不了。\n2. 电机线与信号线分开走；先架空轮子测方向再落地；电池固定防甩出。\n3. 平地直线、转弯、障碍前停车、断网停车各测 5 次，记录续航与发热。"
+  },
+  {
+   "id": "wearable-health",
+   "titleTemplate": "穿戴健康监测",
+   "pitchTemplate": "手腕/胸针形态测心率血氧、动作与跌倒提醒。",
+   "keywords": [
+    "穿戴",
+    "手环",
+    "心率",
+    "血氧",
+    "健康",
+    "跌倒",
+    "手表",
+    "胸针",
+    "运动"
+   ],
+   "scene": "可穿戴",
+   "aiCapability": "健康分析",
+   "platform": {
+    "recommended": "Seeed XIAO",
+    "recommendedBoard": "Seeed XIAO nRF52840 Sense",
+    "reason": "小体积、低功耗蓝牙、自带 IMU/麦克风，适合电池穿戴；Wi-Fi 不是刚需。",
+    "alternatives": [
+     {
+      "platform": "M5Stack",
+      "board": "M5StickC Plus2",
+      "tradeoff": "屏/电池/外壳一体省组装，体积与价格更高"
+     },
+     {
+      "platform": "Seeed XIAO",
+      "board": "Seeed XIAO ESP32S3 Sense",
+      "tradeoff": "带摄像头做多模态记录，功耗高于 nRF 版"
+     }
+    ],
+    "tradeoffs": "健康传感选 nRF52840 Sense；要拍照/语音记录选 ESP32S3 Sense；省组装选 M5Stick。"
+   },
+   "hardware": "XIAO nRF52840 Sense + MAX30102 + 锂聚合物电池 + 振动马达",
+   "aiApproach": "端侧采集与阈值提醒，手机端做趋势与健康分析；不做医疗诊断。",
+   "parts": [
+    {
+     "name": "Seeed XIAO nRF52840 Sense",
+     "qty": 1,
+     "role": "主控+IMU+蓝牙",
+     "optional": false,
+     "priceLow": 71,
+     "priceHigh": 122,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "Seeed官方标价换算 2026-12-22",
+     "unverified": false,
+     "note": "基础版约¥71，Sense约¥114–122"
+    },
+    {
+     "name": "MAX30102 心率血氧模块",
+     "qty": 1,
+     "role": "心率血氧",
+     "optional": false,
+     "priceLow": 8,
+     "priceHigh": 20,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝区间 ¥8–28",
+     "unverified": false,
+     "note": "多源区间取 ¥8–20"
+    },
+    {
+     "name": "锂聚合物电池（通用）",
+     "qty": 1,
+     "role": "穿戴供电",
+     "optional": false,
+     "priceLow": 56,
+     "priceHigh": 216,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "Adafruit梯度价换算 2026-12-22",
+     "unverified": false,
+     "note": "500mAh约¥56至10050mAh约¥216；极性须逐型号核对，国内通常更低"
+    },
+    {
+     "name": "1027 扁平振动马达",
+     "qty": 1,
+     "role": "提醒",
+     "optional": false,
+     "priceLow": 0.48,
+     "priceHigh": 2.29,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开参考价 2026-12-22",
+     "unverified": false,
+     "note": "立创 ¥2.29：https://item.szlcsc.com/23975185.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh25.zy.n___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRVFaUlVfQldbUDtW ；1688 批发：https://www.1688.c"
+    },
+    {
+     "name": "1.28 寸圆形屏 GC9A01",
+     "qty": 1,
+     "role": "显示（可选）",
+     "optional": true,
+     "priceLow": 23,
+     "priceHigh": 70,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "通用模块海外价至微雪立创价 2026-12-22",
+     "unverified": false,
+     "note": "智能表盘/圆形仪表"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx/等价验证 check I2C 与振动马达驱动针脚，sim 验采样、蓝牙上报与跌倒阈值状态机；贴合度与算法精度仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "电池尺寸先量外壳；MAX30102 认准模块带稳压版本。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "传感器贴皮肤面开窗且避光；电池远离皮肤面并做保护；马达加驱动别直连 GPIO。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "静坐/走动与成品手环同测对比，记录偏差、佩戴舒适度与续航；明确非医疗用途。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "贴合与运动伪影导致心率血氧偏差",
+    "电池安全与发热（贴身设备从严）",
+    "健康数据隐私；不能宣称医疗诊断"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 4,
+    "feasibility": 3,
+    "fun": 4,
+    "usefulness": 4,
+    "rationale": "硬件易、算法与佩戴体验难。"
+   },
+   "tags": "穿戴,健康,蓝牙",
+   "bomTotal": {
+    "priceLow": 135.48,
+    "priceHigh": 360.29,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx/等价验证 check I2C 与振动马达驱动针脚，sim 验采样、蓝牙上报与跌倒阈值状态机；贴合度与算法精度仿真验不了。\n2. 传感器贴皮肤面开窗且避光；电池远离皮肤面并做保护；马达加驱动别直连 GPIO。\n3. 静坐/走动与成品手环同测对比，记录偏差、佩戴舒适度与续航；明确非医疗用途。"
+  },
+  {
+   "id": "watering-agri",
+   "titleTemplate": "自动浇花/农业节点",
+   "pitchTemplate": "测土壤湿度自动浇水，缺水告警。",
+   "keywords": [
+    "浇花",
+    "植物",
+    "农业",
+    "土壤",
+    "灌溉",
+    "水泵",
+    "花盆",
+    "温室",
+    "种植"
+   ],
+   "scene": "家居",
+   "aiCapability": "传感分析",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-C3 SuperMini",
+    "reason": "采集+水泵开关逻辑简单，C3 低功耗便宜；多盆组网再考虑 C6/Zigbee。",
+    "alternatives": [
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Zero 2 W",
+      "tradeoff": "可做本地看板与多路调度，单盆过剩"
+     },
+     {
+      "platform": "Seeed XIAO",
+      "board": "Seeed XIAO ESP32C6",
+      "tradeoff": "Zigbee 组网多节点，贵一些"
+     }
+    ],
+    "tradeoffs": "核心风险在水电与漏水，不在算力；水泵/电磁阀必须有超时与缺水保护。"
+   },
+   "hardware": "ESP32-C3 + 土壤湿度传感器 + 微型潜水泵 + 水位传感器 + 继电器/MOSFET",
+   "aiApproach": "土壤湿度阈值+浇水时长上限+水位保护；AI 做趋势与异常提醒。",
+   "parts": [
+    {
+     "name": "ESP32-C3 SuperMini",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 10,
+     "priceHigh": 20,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内零售参考 2026-12-22",
+     "unverified": false,
+     "note": "无统一品牌，裸板常见约¥13"
+    },
+    {
+     "name": "土壤湿度传感器",
+     "qty": 1,
+     "role": "土壤湿度",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥8（2026-12-03）",
+     "unverified": false,
+     "note": ""
+    },
+    {
+     "name": "微型潜水泵 3–5V",
+     "qty": 1,
+     "role": "浇水",
+     "optional": false,
+     "priceLow": 7,
+     "priceHigh": 39,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "京东参考价汇总 2026-12-22",
+     "unverified": false,
+     "note": "MOS驱动+续流二极管，扬程留余量"
+    },
+    {
+     "name": "电容式水位传感器",
+     "qty": 1,
+     "role": "水箱水位",
+     "optional": false,
+     "priceLow": 34,
+     "priceHigh": 55,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "海外经销/追踪价换算 2026-12-22",
+     "unverified": false,
+     "note": "XKC须选5V版，12/24V版烧GPIO"
+    },
+    {
+     "name": "MOSFET 驱动模块",
+     "qty": 1,
+     "role": "水泵开关",
+     "optional": false,
+     "priceLow": 1.24,
+     "priceHigh": 1.45,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内1688价 2026-12-22",
+     "unverified": false,
+     "note": "PWM驱动电机/灯带/水泵"
+    },
+    {
+     "name": "滴灌辅料套件（滴头/过滤器/PE 管/接头）",
+     "qty": 1,
+     "role": "滴灌辅料",
+     "optional": true,
+     "priceLow": 0.3,
+     "priceHigh": 50.0,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开参考价 2026-12-22",
+     "unverified": false,
+     "note": "配合已在库电磁阀+土壤湿度做阳台/小菜园自动滴灌。"
+    },
+    {
+     "name": "继电器模块",
+     "qty": 1,
+     "role": "大功率备选（价格待核实）",
+     "optional": true,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified",
+     "kindLabel": "价格待核实",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "",
+     "unverified": true,
+     "note": "待核实：价格册暂无可信价格，不编价"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check 模拟量采样与水泵控制针脚，sim 验干→浇→停、超时停、缺水停三条保护逻辑；真实土壤标定仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "水泵电压与电源匹配；传感器优先电容式抗腐蚀（下单核规格）；继电器价格待核实。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "水电分离、接头在水位之上；水泵电源独立并共地；管路先试漏再装盆。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "干土/湿土标定阈值，连续浇水测流量、超时保护与漏水情况。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "漏水泡地板（加接水盘与超时保护）",
+    "土壤传感器腐蚀与标定漂移",
+    "水泵干转烧毁"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 2,
+    "feasibility": 5,
+    "fun": 4,
+    "usefulness": 5,
+    "rationale": "便宜实用；保护逻辑比 AI 重要。"
+   },
+   "tags": "浇花,农业,传感",
+   "bomTotal": {
+    "priceLow": 57.24,
+    "priceHigh": 130.45,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check 模拟量采样与水泵控制针脚，sim 验干→浇→停、超时停、缺水停三条保护逻辑；真实土壤标定仿真验不了。\n2. 水电分离、接头在水位之上；水泵电源独立并共地；管路先试漏再装盆。\n3. 干土/湿土标定阈值，连续浇水测流量、超时保护与漏水情况。"
+  },
+  {
+   "id": "access-security",
+   "titleTemplate": "门禁/安防终端",
+   "pitchTemplate": "指纹/刷卡/人脸开门，异常推送告警。",
+   "keywords": [
+    "门禁",
+    "安防",
+    "指纹",
+    "刷卡",
+    "门锁",
+    "门磁",
+    "报警",
+    "开门",
+    "NFC",
+    "RFID"
+   ],
+   "scene": "家居",
+   "aiCapability": "视觉识别",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-S3 开发板",
+    "reason": "指纹/刷卡模块串口接入简单，Wi-Fi 推送方便；人脸细识别放云端或换 AI 摄像头。",
+    "alternatives": [
+     {
+      "platform": "AI 摄像头模组",
+      "board": "MaixCAM AI 摄像头",
+      "tradeoff": "离线人脸/手势强，价格更高"
+     },
+     {
+      "platform": "Seeed XIAO",
+      "board": "Seeed XIAO ESP32S3 Sense",
+      "tradeoff": "小体积带摄像头，门禁执行机构仍需外接"
+     }
+    ],
+    "tradeoffs": "可靠性与失效模式优先：断电/断网时门怎么办必须先定；不替代正规门锁安全等级。"
+   },
+   "hardware": "ESP32-S3 + AS608 指纹 + RC522/PN532 + 门磁 + 电磁阀/锁体执行（按门型选）",
+   "aiApproach": "本地比对指纹/卡号，云端只做通知与日志；人脸识别可选云端。",
+   "parts": [
+    {
+     "name": "ESP32-S3 开发板",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "unverified": false,
+     "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮"
+    },
+    {
+     "name": "AS608 指纹识别模块",
+     "qty": 1,
+     "role": "指纹",
+     "optional": false,
+     "priceLow": 35,
+     "priceHigh": 58,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内BOM/批发参考价 2026-12-22，非品牌官方零售价",
+     "unverified": false,
+     "note": "门禁/考勤/指纹锁；国内常见约¥42，下单前再核"
+    },
+    {
+     "name": "RC522 RFID 射频模块",
+     "qty": 1,
+     "role": "刷卡",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 20,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内采购清单/BOM参考价 2026-12-22",
+     "unverified": false,
+     "note": "常见¥8–12；勿接5V；海外品牌板约¥75为旁证"
+    },
+    {
+     "name": "PN532 NFC 模块",
+     "qty": 1,
+     "role": "手机 NFC 备选",
+     "optional": true,
+     "priceLow": 107,
+     "priceHigh": 288,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "厂商店价换算 2026-12-22",
+     "unverified": false,
+     "note": "通用套件更低，价差大分口径"
+    },
+    {
+     "name": "门磁开关 MC-38",
+     "qty": 1,
+     "role": "门状态",
+     "optional": false,
+     "priceLow": 2,
+     "priceHigh": 4,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "海外批发汇总价 2026-12-22",
+     "unverified": false,
+     "note": "国内零售待核实，零待机"
+    },
+    {
+     "name": "固态继电器 SSR 模块",
+     "qty": 1,
+     "role": "执行机构驱动",
+     "optional": false,
+     "priceLow": 12,
+     "priceHigh": 43,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "海外零售价换算 2026-12-22",
+     "unverified": false,
+     "note": "国内模块零售价待核实"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "断电备电",
+     "optional": true,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check 指纹 UART、RC522 SPI 与门磁针脚不冲突，sim 验验证成功/失败/门未关告警状态机；锁体机械可靠性仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "先确认门型与锁体执行方式再买执行件；备电容量按断电时长算。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "执行机构大电流独立供电共地；指纹模块固定防撬；线缆不外露。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "本人/他人指纹、错卡、断网、断电、门未关各测，记录误识与告警延迟。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "误识/拒识与活体攻击（不作高安全门禁）",
+    "断电失效模式设计不当",
+    "机械锁体安装精度"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 4,
+    "feasibility": 3,
+    "fun": 3,
+    "usefulness": 5,
+    "rationale": "功能易、安全责任重；先做告警版再做开锁版。"
+   },
+   "tags": "门禁,安防,指纹",
+   "bomTotal": {
+    "priceLow": 64.4,
+    "priceHigh": 143,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check 指纹 UART、RC522 SPI 与门磁针脚不冲突，sim 验验证成功/失败/门未关告警状态机；锁体机械可靠性仿真验不了。\n2. 执行机构大电流独立供电共地；指纹模块固定防撬；线缆不外露。\n3. 本人/他人指纹、错卡、断网、断电、门未关各测，记录误识与告警延迟。"
+  },
+  {
+   "id": "desktop-pet",
+   "titleTemplate": "桌面摆件/表情宠物",
+   "pitchTemplate": "会眨眼、动耳朵、随声音/触摸反应的桌面小家伙。",
+   "keywords": [
+    "桌面宠物",
+    "摆件",
+    "表情",
+    "眨眼",
+    "可爱",
+    "陪伴",
+    "玩偶",
+    "机器人宠物",
+    "治愈"
+   ],
+   "scene": "桌面",
+   "aiCapability": "大模型对话",
+   "platform": {
+    "recommended": "M5Stack",
+    "recommendedBoard": "M5AtomS3",
+    "reason": "小体积带屏一体，做表情最省组装；要语音对话再升 CoreS3 或 ESP32-S3 自组。",
+    "alternatives": [
+     {
+      "platform": "ESP32",
+      "board": "ESP32-S3 开发板",
+      "tradeoff": "自组屏/舵机/麦克风更便宜灵活，组装与外壳工作量大"
+     },
+     {
+      "platform": "micro:bit",
+      "board": "micro:bit V2",
+      "tradeoff": "教育向、点阵表情与传感器一体，表现力有限"
+     }
+    ],
+    "tradeoffs": "先表情与动作，后语音大模型；外壳与动作设计决定可爱度，不在算力。"
+   },
+   "hardware": "M5AtomS3/CoreS3 或 ESP32-S3 + 圆屏 + SG90 舵机 + 触摸/声音触发",
+   "aiApproach": "本地表情状态机保底，云端大模型做对话与情绪标签。",
+   "parts": [
+    {
+     "name": "M5AtomS3",
+     "qty": 1,
+     "role": "主控+屏一体",
+     "optional": false,
+     "priceLow": 112,
+     "priceHigh": 112,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "M5Stack官方标价换算 2026-12-22",
+     "unverified": false,
+     "note": "官方已EOL，继任AtomS3R约¥126"
+    },
+    {
+     "name": "1.28 寸圆形屏 GC9A01",
+     "qty": 1,
+     "role": "自组表情屏备选",
+     "optional": true,
+     "priceLow": 23,
+     "priceHigh": 70,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "通用模块海外价至微雪立创价 2026-12-22",
+     "unverified": false,
+     "note": "智能表盘/圆形仪表"
+    },
+    {
+     "name": "SG90 舵机",
+     "qty": 2,
+     "role": "耳朵/头部动作",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 10,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
+     "unverified": false,
+     "note": ""
+    },
+    {
+     "name": "INMP441 麦克风模块",
+     "qty": 1,
+     "role": "声音触发（自组版）",
+     "optional": true,
+     "priceLow": 2.98,
+     "priceHigh": 6.6,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮",
+     "unverified": false,
+     "note": "混兼容版；代表商品¥8.64包邮1000+人付款"
+    },
+    {
+     "name": "3D 打印结构件",
+     "qty": 1,
+     "role": "外壳结构",
+     "optional": false,
+     "priceLow": 12.5,
+     "priceHigh": 37.5,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "嘉立创3D打印服务口径估算 2026-12-22",
+     "unverified": false,
+     "note": "最低¥0.25/克，50–150g材料费估算，非正式报价"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx/等价验证 check 舵机 PWM 与屏接口，sim 验表情状态机（待机/开心/困）与触发逻辑；可爱度仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "先定外壳尺寸再买屏与舵机；舵机独立供电。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "舵机限位防堵转；重心低防倒；线缆藏进外壳留检修口。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "连续运行 1 小时测发热、噪音、动作卡滞与表情可读性，拍视频验收。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "舵机噪音与堵转",
+    "表情/动作设计不好看（先做纸模）",
+    "云端对话延迟破坏陪伴感"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 4,
+    "fun": 5,
+    "usefulness": 2,
+    "rationale": "趣味优先；设计投入大于电子投入。"
+   },
+   "tags": "桌面宠物,表情,摆件",
+   "bomTotal": {
+    "priceLow": 134.5,
+    "priceHigh": 169.5,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx/等价验证 check 舵机 PWM 与屏接口，sim 验表情状态机（待机/开心/困）与触发逻辑；可爱度仿真验不了。\n2. 舵机限位防堵转；重心低防倒；线缆藏进外壳留检修口。\n3. 连续运行 1 小时测发热、噪音、动作卡滞与表情可读性，拍视频验收。"
+  },
+  {
+   "id": "audio-player",
+   "titleTemplate": "音频播放终端",
+   "pitchTemplate": "播音乐/故事/鸟叫/提示音的联网或离线播放器。",
+   "keywords": [
+    "播放器",
+    "音乐",
+    "音频",
+    "故事机",
+    "鸟叫播放",
+    "音箱",
+    "播客",
+    "MP3",
+    "声音"
+   ],
+   "scene": "桌面",
+   "aiCapability": "内容生成",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-S3 开发板",
+    "reason": "I2S 输出+Wi-Fi 流媒体+SD 卡本地播放都行，配合 MAX98357 便宜；纯离线固定音频可用 DFPlayer。",
+    "alternatives": [
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Zero 2 W",
+      "tradeoff": "流媒体生态与解码强，贵、启动慢、功耗高"
+     },
+     {
+      "platform": "Arduino",
+      "board": "Arduino Nano Every",
+      "tradeoff": "配 DFPlayer 做离线播放简单，无联网能力"
+     }
+    ],
+    "tradeoffs": "联网流媒体选 ESP32-S3；离线固定内容选 DFPlayer 方案；音质靠喇叭音腔与功放。"
+   },
+   "hardware": "ESP32-S3 + MAX98357 + 5W 全频喇叭 + microSD + 旋转编码器",
+   "aiApproach": "本地播放保底，云端做 TTS/内容生成与推荐；缓存常用音频防断网。",
+   "parts": [
+    {
+     "name": "ESP32-S3 开发板",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "unverified": false,
+     "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮"
+    },
+    {
+     "name": "MAX98357 功放模块",
+     "qty": 1,
+     "role": "I2S 功放",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref",
+     "kindLabel": "公开渠道参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开采购清单 ¥5–8",
+     "unverified": false,
+     "note": "品牌模块（如 DFRobot）约 ¥30；喇叭另购"
+    },
+    {
+     "name": "5W 全频喇叭",
+     "qty": 1,
+     "role": "发声",
+     "optional": false,
+     "priceLow": 14,
+     "priceHigh": 36,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "Seeed出口价/Adafruit海外零售换算 2026-12-22",
+     "unverified": false,
+     "note": "国内裸喇叭散件价待核实，海外价偏高"
+    },
+    {
+     "name": "microSD 卡",
+     "qty": 1,
+     "role": "本地音频",
+     "optional": false,
+     "priceLow": 29.9,
+     "priceHigh": 89,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "京东转引/指南价 2026-12-22",
+     "unverified": false,
+     "note": "来源不一致：京东自营16GB¥29.9/32GB¥39.9与指南¥46.9–89冲突，区间并列待淘宝核价"
+    },
+    {
+     "name": "DFPlayer Mini MP3 模块",
+     "qty": 1,
+     "role": "离线播放备选",
+     "optional": true,
+     "priceLow": 8,
+     "priceHigh": 12,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国产兼容散件国内清单参考价 2026-12-22",
+     "unverified": false,
+     "note": "待淘宝复核；DFRobot原厂约¥42.5出口价偏高"
+    },
+    {
+     "name": "旋转编码器",
+     "qty": 1,
+     "role": "音量/选曲",
+     "optional": false,
+     "priceLow": 21,
+     "priceHigh": 23,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "DFRobot/DigiKey标价换算 2026-12-22",
+     "unverified": false,
+     "note": "旋钮输入音量/菜单/参数"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "role": "移动供电",
+     "optional": true,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "unverified": false,
+     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx check I2S 与 SD 卡 SPI 针脚不冲突，sim 验播放/暂停/切歌/音量状态机；音质与爆音仿真验不了。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "喇叭阻抗功率与功放匹配；SD 卡选正规品牌防读卡失败。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "功放电源加电容稳压；喇叭线短粗；编码器加防抖。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "本地/流媒体各播 10 首，测爆音、切歌延迟、断网续播与续航。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "爆音与底噪（电源与走线）",
+    "流媒体版权与接口可用性",
+    "SD 卡兼容性"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 2,
+    "feasibility": 5,
+    "fun": 4,
+    "usefulness": 4,
+    "rationale": "成熟链路；音腔决定上限。"
+   },
+   "tags": "音频,播放器,音箱",
+   "bomTotal": {
+    "priceLow": 80.3,
+    "priceHigh": 174,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx check I2S 与 SD 卡 SPI 针脚不冲突，sim 验播放/暂停/切歌/音量状态机；音质与爆音仿真验不了。\n2. 功放电源加电容稳压；喇叭线短粗；编码器加防抖。\n3. 本地/流媒体各播 10 首，测爆音、切歌延迟、断网续播与续航。"
+  },
+  {
+   "id": "local-llm-hub",
+   "titleTemplate": "本地大模型家庭中枢",
+   "pitchTemplate": "本地跑小模型做家庭问答/摘要/设备控制，不依赖云端。",
+   "keywords": [
+    "本地大模型",
+    "离线大模型",
+    "家庭中枢",
+    "本地AI",
+    "边缘计算",
+    "Jetson",
+    "RK3588",
+    "树莓派5"
+   ],
+   "scene": "家居",
+   "aiCapability": "本地大模型",
+   "platform": {
+    "recommended": "RK3588/国产AI板",
+    "recommendedBoard": "Orange Pi 5 Plus（RK3588）",
+    "reason": "NPU+大内存跑量化小模型性价比高；生态弱于 Jetson/树莓派，要预留调试时间。",
+    "alternatives": [
+     {
+      "platform": "Jetson",
+      "board": "Jetson Orin Nano 开发套件",
+      "tradeoff": "CUDA 生态最强，价格数千元、功耗散热重"
+     },
+     {
+      "platform": "树莓派",
+      "board": "树莓派 Raspberry Pi 5",
+      "tradeoff": "生态最好、可加 AI HAT，纯 CPU 跑大模型慢"
+     }
+    ],
+    "tradeoffs": "先用云端验证需求，再买本地算力；本地模型效果/速度与云端差距要先说清。"
+   },
+   "hardware": "RK3588 板 + NVMe/SSD（待核实）+ 散热 + 27W 级电源（按板型）",
+   "aiApproach": "本地量化小模型做问答/摘要，复杂任务可路由云端；设备控制走本地 API。",
+   "parts": [
+    {
+     "name": "Orange Pi 5 Plus（RK3588）",
+     "qty": 1,
+     "role": "主控",
+     "optional": false,
+     "priceLow": 649.0,
+     "priceHigh": 1053.0,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内渠道价 / 首发价 2026-12-22",
+     "unverified": false,
+     "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期"
+    },
+    {
+     "name": "Jetson Orin Nano 开发套件",
+     "qty": 1,
+     "role": "高算力备选",
+     "optional": true,
+     "priceLow": 2873,
+     "priceHigh": 3999,
+     "priceKind": "vendor",
+     "kindLabel": "厂商/经销商标价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "微雪标价（4GB ¥3,469 / 8GB ¥3,819）",
+     "unverified": false,
+     "note": "Orin Nano Super同硬件软件解锁67TOPS；2026-07涨价$249→$399，国行¥3189–3699，价格日期2026-12-22"
+    },
+    {
+     "name": "树莓派 Raspberry Pi 5",
+     "qty": 1,
+     "role": "生态备选",
+     "optional": true,
+     "priceLow": 500,
+     "priceHigh": 600,
+     "priceKind": "public_ref",
+     "kindLabel": "公开渠道参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "0oneup 硬件清单（2026 淘宝/立创参考）",
+     "unverified": false,
+     "note": "8GB 版价格源冲突大（¥650–1,550），2026 年内存涨价，下单前登录淘宝复核"
+    },
+    {
+     "name": "AI HAT+ 13 TOPS（Hailo-8L）",
+     "qty": 1,
+     "role": "树莓派视觉加速备选",
+     "optional": true,
+     "priceLow": 504,
+     "priceHigh": 612,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "树莓派官方list price+经销商零售价换算 2026-12-22",
+     "unverified": false,
+     "note": "贵档暂缓；原AI Kit已停产，勿买错停产型号；26TOPS版为Hailo-8 $110"
+    }
+   ],
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "把一句话想法拆成功能需求（输入/输出/联网/AI 在端侧还是云端/供电/外壳），组 BOM 并算已计价合计与待核实项。",
+     "gate": "预算与 MVP 边界确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "iterx 不支持此类 Linux 板：改桌面端先跑通模型量化与 API，再上板验证；标注未仿真，不假装通过。",
+     "gate": "仿真通过才进采购；树莓派/Jetson/RK3588 方案 iterx 不支持，改用桌面端干跑/官方示例验证并标注未仿真"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "先确认内存版本与电源规格再下单；存储与散热另计价、查不到标待核实。",
+     "gate": "未仿真通过（或未完成等价验证）不下单；下单前复核规格陷阱与实时价格"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "散热与电源先装；系统镜像与模型文件备份；机箱留通风。",
+     "gate": "先测通断/极性再上电；大电流、电机、水泵与主控分开供电并共地"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "测首字延迟、生成速度、连续 1 小时温度与断电恢复；与云端同题对比质量。",
+     "gate": "逐项验收并记录实测数据、照片与失败项；未过项回填风险清单"
+    }
+   ],
+   "risks": [
+    "本地小模型效果不及预期",
+    "驱动/生态坑与散热",
+    "整机成本被存储电源散热推高"
+   ],
+   "scoreSuggestion": {
+    "difficulty": 4,
+    "feasibility": 3,
+    "fun": 4,
+    "usefulness": 4,
+    "rationale": "贵且调试重；适合已有明确本地需求时。"
+   },
+   "tags": "本地大模型,边缘AI",
+   "bomTotal": {
+    "priceLow": 649.0,
+    "priceHigh": 1053.0,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
+   },
+   "mvpSteps": "1. iterx 不支持此类 Linux 板：改桌面端先跑通模型量化与 API，再上板验证；标注未仿真，不假装通过。\n2. 散热与电源先装；系统镜像与模型文件备份；机箱留通风。\n3. 测首字延迟、生成速度、连续 1 小时温度与断电恢复；与云端同题对比质量。"
+  }
+ ]
+}
