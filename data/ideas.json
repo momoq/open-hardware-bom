@@ -1500,7 +1500,95 @@
    "resultNote": "iterx desktop-assistant 实证（ESP32-S3+DHT+OLED+语音链）：INMP441+MAX98357A 已录入 iterx，check/build/sim 全过（2026-12-22）；I2S 全双工 GPIO5 BCLK / GPIO6 WS 共用、GPIO7 麦克风 SD、GPIO10 功放 DIN，串口 i2s:ready，OLED 显示 25.0C/50%。仿真由 iterx 驱动（Apache-2.0）。",
    "wiringImage": "assets/sim/desktop-assistant-wiring.png",
    "wiringImageUrl": "https://tangoai.club/tools/assets/hardware/desktop-assistant-wiring.png",
-   "screenOutput": "串口：i2s:ready\nOLED：25.0C / 50%"
+   "screenOutput": "串口：i2s:ready\nOLED：25.0C / 50%",
+   "artifacts": {
+    "idea": "小智桌面助手",
+    "project": "desktop-assistant",
+    "date": "2026-12-22",
+    "tool": "iterx CLI v0.11.0 (Apache-2.0, github.com/iterxlab/iterx-cli)",
+    "stages": [
+     {
+      "name": "check 接线校验",
+      "status": "passed",
+      "seconds": 4.44
+     },
+     {
+      "name": "build 编译",
+      "status": "passed",
+      "seconds": 1.67
+     },
+     {
+      "name": "sim 仿真",
+      "status": "passed",
+      "seconds": 24.53,
+      "simulatedMs": 3020
+     }
+    ],
+    "build": {
+     "flashUsed": 354190,
+     "flashMax": 1310720,
+     "flashPercent": 27,
+     "ramUsed": 23744,
+     "ramMax": 327680,
+     "ramPercent": 7.2,
+     "firmwareBytes": 354336,
+     "fqbn": "esp32:esp32:esp32s3"
+    },
+    "serial": [
+     "ESP-ROM:esp32s3-20210327",
+     "Build:Mar 27 2021",
+     "rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)",
+     "SPIWP:0xee",
+     "mode:DIO, clock div:1",
+     "load:0x3fce2820,len:0x10cc",
+     "load:0x403c8700,len:0xc2c",
+     "load:0x403cb700,len:0x30b0",
+     "entry 0x403c88b8",
+     "i2s:ready",
+     "iterx:ready",
+     "temp:25.00 hum:50.00"
+    ],
+    "timeline": [
+     {
+      "t": "0 ms",
+      "event": "上电启动 ESP-ROM:esp32s3，SPI_FAST_FLASH_BOOT"
+     },
+     {
+      "t": "14.7 ms",
+      "event": "setup() 进入（boot.setupAt）"
+     },
+     {
+      "t": "setup 内",
+      "event": "I2S 初始化完成，串口 i2s:ready（GPIO5 BCLK/6 WS 共用，7 麦克风 SD，10 功放 DIN）"
+     },
+     {
+      "t": "setup 末",
+      "event": "串口 iterx:ready，OLED display_on=true"
+     },
+     {
+      "t": "2000.1 ms",
+      "event": "OLED 绘制 25.0C（x0 y0，scale2）"
+     },
+     {
+      "t": "2000.2 ms",
+      "event": "OLED 绘制 50%（x0 y16），帧摘要 fnv1a32:0fc40a63，点亮像素 472"
+     },
+     {
+      "t": "3000 ms",
+      "event": "串口 temp:25.00 hum:50.00，断言 3/3 通过，verdict passed"
+     }
+    ],
+    "oled": {
+     "image": "assets/sim/desktop-assistant-oled.png",
+     "gif": "assets/sim/desktop-assistant-oled.gif",
+     "text": "25.0C\n50%",
+     "note": "iterx 本地仿真不记录显示像素帧（render sim-frames 如实 skipped：no display pixel frames），此图按仿真文本绘制事件（坐标/字号/时刻）重建，非像素抓帧；帧摘要与点亮像素数为仿真原始输出。"
+    },
+    "wiring": "assets/sim/desktop-assistant-wiring.png",
+    "boundary": "仿真验逻辑与接线：INMP441/MAX98357 驱动在仿真中 bypass（legacy i2s.h），音质/功耗/WiFi 稳定性验不了；过程展示为事件时间线+重建帧动图，无连续像素帧序列/视频。"
+   },
+   "screenImage": "assets/sim/desktop-assistant-oled.png",
+   "screenImageUrl": "https://tangoai.club/tools/assets/hardware/desktop-assistant-oled.png"
   }
  ]
 }

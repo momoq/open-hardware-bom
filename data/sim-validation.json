@@ -1,187 +1,273 @@
 {
-  "flow": [
-    {
-      "detail": "创意库立项：泉定点子与预算，Bodhi 从零件库组 BOM 算账（有价带来源，查不到标待核实）。",
-      "who": "泉定方向，Bodhi 组 BOM",
-      "step": "创意"
-    },
-    {
-      "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。INMP441/MAX98357 目录有件（按型号 add 可录入），查不到的裸模块用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。仿真由 iterx 驱动（Apache-2.0）。",
-      "who": "Bodhi 跑 iterx，泉确认针脚取舍",
-      "step": "仿真验证可行性"
-    },
-    {
-      "detail": "对照 BOM 清单下单，认准规格陷阱（ESP32-S3 N16R8、XIAO Sense 版等）。闸门：未仿真通过不进采购。",
-      "who": "泉确认下单，Bodhi 核规格",
-      "step": "采购"
-    },
-    {
-      "detail": "步骤+图片指导组装，含焊接指导：每步配图、针脚对照、焊接注意事项（温度/顺序/防短路/先测通断再上电）。",
-      "who": "Bodhi 出步骤图，泉动手组装焊接",
-      "step": "组装指导"
-    },
-    {
-      "detail": "点亮验收+记录：功能逐项验、实拍留档、问题回填创意卡，决定是否量产/发内容。",
-      "who": "泉验收，Bodhi 记录复盘",
-      "step": "成品"
-    }
-  ],
-  "principle": "先有创意，仿真验证可行性，然后采购，通过步骤和图片指导组装甚至焊接，最后出成品。BOM 管价格、iterx 管买前验证；未仿真通过的点子不进采购清单。",
-  "statusScale": [
-    "未验证",
-    "已建项目",
-    "编译通过",
-    "仿真通过"
-  ],
-  "statuses": [
-    {
-      "date": "2026-12-22",
-      "idea": "小智桌面助手",
-      "match": "小智",
-      "result": "desktop-assistant 实证（ESP32-S3+DHT22+OLED+INMP441+MAX98357A）：check/build/sim 全过（2026-12-22），I2S 全双工 GPIO5 BCLK/6 WS 共用、7 麦克风 SD、10 功放 DIN，串口 i2s:ready+iterx:ready，OLED 显示 25.0C/50%，无 panic。语音链针脚与 GPIO4/8/9 零冲突。",
-      "status": "仿真通过",
-      "stageStates": [
-        "done",
-        "done",
-        "pending",
-        "todo",
-        "todo"
-      ],
-      "stageNotes": [
-        "创意库立项",
-        "仿真通过 2026-12-22（含语音链）",
-        "待淘宝核价完成",
-        "未开始",
-        "未开始"
-      ],
-      "wiring": "assets/sim/desktop-assistant-wiring.png",
-      "screen": "OLED 25.0C / 50%"
-    },
-    {
-      "date": null,
-      "idea": "BirdNETMic 阳台听鸟站",
-      "match": "BirdNETMic",
-      "result": "待建 iterx 项目；INMP441 目录有件可录入。",
-      "status": "未验证",
-      "stageStates": [
-        "done",
-        "todo",
-        "todo",
-        "todo",
-        "todo"
-      ],
-      "stageNotes": [
-        "创意库立项",
-        "未验证",
-        "未开始",
-        "未开始",
-        "未开始"
-      ]
-    },
-    {
-      "date": null,
-      "idea": "Gizmo 巢箱相机",
-      "match": "Gizmo",
-      "result": "待建 iterx 项目。",
-      "status": "未验证",
-      "stageStates": [
-        "done",
-        "todo",
-        "todo",
-        "todo",
-        "todo"
-      ],
-      "stageNotes": [
-        "创意库立项",
-        "未验证",
-        "未开始",
-        "未开始",
-        "未开始"
-      ]
-    },
-    {
-      "date": null,
-      "idea": "LD2410 在场感知节点",
-      "match": "在场感知",
-      "result": "待建 iterx 项目。",
-      "status": "未验证",
-      "stageStates": [
-        "done",
-        "todo",
-        "todo",
-        "todo",
-        "todo"
-      ],
-      "stageNotes": [
-        "创意库立项",
-        "未验证",
-        "未开始",
-        "未开始",
-        "未开始"
-      ]
-    }
-  ],
-  "tool": "iterx CLI v0.11.0",
-  "stages": [
-    {
-      "detail": "创意库立项：泉定点子与预算，Bodhi 从零件库组 BOM 算账（有价带来源，查不到标待核实）。",
-      "who": "泉定方向，Bodhi 组 BOM",
-      "step": "创意"
-    },
-    {
-      "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。目录查不到的裸模块（INMP441/MAX98357/SSD1306）用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。",
-      "who": "Bodhi 跑 iterx，泉确认针脚取舍",
-      "step": "仿真验证可行性"
-    },
-    {
-      "detail": "对照 BOM 清单下单，认准规格陷阱（ESP32-S3 N16R8、XIAO Sense 版等）。闸门：未仿真通过不进采购。",
-      "who": "泉确认下单，Bodhi 核规格",
-      "step": "采购"
-    },
-    {
-      "detail": "步骤+图片指导组装，含焊接指导：每步配图、针脚对照、焊接注意事项（温度/顺序/防短路/先测通断再上电）。",
-      "who": "Bodhi 出步骤图，泉动手组装焊接",
-      "step": "组装指导"
-    },
-    {
-      "detail": "点亮验收+记录：功能逐项验、实拍留档、问题回填创意卡，决定是否量产/发内容。",
-      "who": "泉验收，Bodhi 记录复盘",
-      "step": "成品"
-    }
-  ],
-  "assemblyTemplate": {
-    "note": "组装指导模板：每个点子进入组装段后按此结构填实，步骤配实拍/示意图，焊接步单独标注意事项。",
-    "steps": [
-      {
-        "title": "清点零件",
-        "image": "配图位：BOM 零件全家福",
-        "detail": "对照 BOM 逐项清点，核规格（主控版本、传感器型号、线材长度）。",
-        "soldering": null
-      },
-      {
-        "title": "面包板预接线",
-        "image": "配图位：接线全景+针脚对照表",
-        "detail": "先面包板跑通再焊接；电源/地先接，信号线按 iterx 针脚定义逐根对。",
-        "soldering": null
-      },
-      {
-        "title": "焊接",
-        "image": "配图位：焊点特写",
-        "detail": "排针先焊对角两点定位再补满；模块逐个焊、逐个测。",
-        "soldering": "烙铁 320–350°C；每焊完一处测通断防短路；热敏件（麦克风/传感器）最后焊、控制加热时间；先不上电。"
-      },
-      {
-        "title": "上电前检查",
-        "image": "配图位：万用表测点",
-        "detail": "测 VCC-GND 不短路、电压档位正确，再上电看串口日志。",
-        "soldering": null
-      },
-      {
-        "title": "装壳与成品验收",
-        "image": "配图位：成品实拍",
-        "detail": "装壳、走线固定；功能逐项验收并记录，问题回填创意卡。",
-        "soldering": null
-      }
-    ]
+ "flow": [
+  {
+   "detail": "创意库立项：泉定点子与预算，Bodhi 从零件库组 BOM 算账（有价带来源，查不到标待核实）。",
+   "who": "泉定方向，Bodhi 组 BOM",
+   "step": "创意"
+  },
+  {
+   "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。INMP441/MAX98357 目录有件（按型号 add 可录入），查不到的裸模块用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。仿真由 iterx 驱动（Apache-2.0）。",
+   "who": "Bodhi 跑 iterx，泉确认针脚取舍",
+   "step": "仿真验证可行性"
+  },
+  {
+   "detail": "对照 BOM 清单下单，认准规格陷阱（ESP32-S3 N16R8、XIAO Sense 版等）。闸门：未仿真通过不进采购。",
+   "who": "泉确认下单，Bodhi 核规格",
+   "step": "采购"
+  },
+  {
+   "detail": "步骤+图片指导组装，含焊接指导：每步配图、针脚对照、焊接注意事项（温度/顺序/防短路/先测通断再上电）。",
+   "who": "Bodhi 出步骤图，泉动手组装焊接",
+   "step": "组装指导"
+  },
+  {
+   "detail": "点亮验收+记录：功能逐项验、实拍留档、问题回填创意卡，决定是否量产/发内容。",
+   "who": "泉验收，Bodhi 记录复盘",
+   "step": "成品"
   }
+ ],
+ "principle": "先有创意，仿真验证可行性，然后采购，通过步骤和图片指导组装甚至焊接，最后出成品。BOM 管价格、iterx 管买前验证；未仿真通过的点子不进采购清单。",
+ "statusScale": [
+  "未验证",
+  "已建项目",
+  "编译通过",
+  "仿真通过"
+ ],
+ "statuses": [
+  {
+   "date": "2026-12-22",
+   "idea": "小智桌面助手",
+   "match": "小智",
+   "result": "desktop-assistant 实证（ESP32-S3+DHT22+OLED+INMP441+MAX98357A）：check/build/sim 全过（2026-12-22），I2S 全双工 GPIO5 BCLK/6 WS 共用、7 麦克风 SD、10 功放 DIN，串口 i2s:ready+iterx:ready，OLED 显示 25.0C/50%，无 panic。语音链针脚与 GPIO4/8/9 零冲突。",
+   "status": "仿真通过",
+   "stageStates": [
+    "done",
+    "done",
+    "pending",
+    "todo",
+    "todo"
+   ],
+   "stageNotes": [
+    "创意库立项",
+    "仿真通过 2026-12-22（含语音链）",
+    "待淘宝核价完成",
+    "未开始",
+    "未开始"
+   ],
+   "wiring": "assets/sim/desktop-assistant-wiring.png",
+   "screen": "OLED 25.0C / 50%",
+   "artifacts": {
+    "idea": "小智桌面助手",
+    "project": "desktop-assistant",
+    "date": "2026-12-22",
+    "tool": "iterx CLI v0.11.0 (Apache-2.0, github.com/iterxlab/iterx-cli)",
+    "stages": [
+     {
+      "name": "check 接线校验",
+      "status": "passed",
+      "seconds": 4.44
+     },
+     {
+      "name": "build 编译",
+      "status": "passed",
+      "seconds": 1.67
+     },
+     {
+      "name": "sim 仿真",
+      "status": "passed",
+      "seconds": 24.53,
+      "simulatedMs": 3020
+     }
+    ],
+    "build": {
+     "flashUsed": 354190,
+     "flashMax": 1310720,
+     "flashPercent": 27,
+     "ramUsed": 23744,
+     "ramMax": 327680,
+     "ramPercent": 7.2,
+     "firmwareBytes": 354336,
+     "fqbn": "esp32:esp32:esp32s3"
+    },
+    "serial": [
+     "ESP-ROM:esp32s3-20210327",
+     "Build:Mar 27 2021",
+     "rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)",
+     "SPIWP:0xee",
+     "mode:DIO, clock div:1",
+     "load:0x3fce2820,len:0x10cc",
+     "load:0x403c8700,len:0xc2c",
+     "load:0x403cb700,len:0x30b0",
+     "entry 0x403c88b8",
+     "i2s:ready",
+     "iterx:ready",
+     "temp:25.00 hum:50.00"
+    ],
+    "timeline": [
+     {
+      "t": "0 ms",
+      "event": "上电启动 ESP-ROM:esp32s3，SPI_FAST_FLASH_BOOT"
+     },
+     {
+      "t": "14.7 ms",
+      "event": "setup() 进入（boot.setupAt）"
+     },
+     {
+      "t": "setup 内",
+      "event": "I2S 初始化完成，串口 i2s:ready（GPIO5 BCLK/6 WS 共用，7 麦克风 SD，10 功放 DIN）"
+     },
+     {
+      "t": "setup 末",
+      "event": "串口 iterx:ready，OLED display_on=true"
+     },
+     {
+      "t": "2000.1 ms",
+      "event": "OLED 绘制 25.0C（x0 y0，scale2）"
+     },
+     {
+      "t": "2000.2 ms",
+      "event": "OLED 绘制 50%（x0 y16），帧摘要 fnv1a32:0fc40a63，点亮像素 472"
+     },
+     {
+      "t": "3000 ms",
+      "event": "串口 temp:25.00 hum:50.00，断言 3/3 通过，verdict passed"
+     }
+    ],
+    "oled": {
+     "image": "assets/sim/desktop-assistant-oled.png",
+     "gif": "assets/sim/desktop-assistant-oled.gif",
+     "text": "25.0C\n50%",
+     "note": "iterx 本地仿真不记录显示像素帧（render sim-frames 如实 skipped：no display pixel frames），此图按仿真文本绘制事件（坐标/字号/时刻）重建，非像素抓帧；帧摘要与点亮像素数为仿真原始输出。"
+    },
+    "wiring": "assets/sim/desktop-assistant-wiring.png",
+    "boundary": "仿真验逻辑与接线：INMP441/MAX98357 驱动在仿真中 bypass（legacy i2s.h），音质/功耗/WiFi 稳定性验不了；过程展示为事件时间线+重建帧动图，无连续像素帧序列/视频。"
+   }
+  },
+  {
+   "date": null,
+   "idea": "BirdNETMic 阳台听鸟站",
+   "match": "BirdNETMic",
+   "result": "待建 iterx 项目；INMP441 目录有件可录入。",
+   "status": "未验证",
+   "stageStates": [
+    "done",
+    "todo",
+    "todo",
+    "todo",
+    "todo"
+   ],
+   "stageNotes": [
+    "创意库立项",
+    "未验证",
+    "未开始",
+    "未开始",
+    "未开始"
+   ]
+  },
+  {
+   "date": null,
+   "idea": "Gizmo 巢箱相机",
+   "match": "Gizmo",
+   "result": "待建 iterx 项目。",
+   "status": "未验证",
+   "stageStates": [
+    "done",
+    "todo",
+    "todo",
+    "todo",
+    "todo"
+   ],
+   "stageNotes": [
+    "创意库立项",
+    "未验证",
+    "未开始",
+    "未开始",
+    "未开始"
+   ]
+  },
+  {
+   "date": null,
+   "idea": "LD2410 在场感知节点",
+   "match": "在场感知",
+   "result": "待建 iterx 项目。",
+   "status": "未验证",
+   "stageStates": [
+    "done",
+    "todo",
+    "todo",
+    "todo",
+    "todo"
+   ],
+   "stageNotes": [
+    "创意库立项",
+    "未验证",
+    "未开始",
+    "未开始",
+    "未开始"
+   ]
+  }
+ ],
+ "tool": "iterx CLI v0.11.0",
+ "stages": [
+  {
+   "detail": "创意库立项：泉定点子与预算，Bodhi 从零件库组 BOM 算账（有价带来源，查不到标待核实）。",
+   "who": "泉定方向，Bodhi 组 BOM",
+   "step": "创意"
+  },
+  {
+   "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。目录查不到的裸模块（INMP441/MAX98357/SSD1306）用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。",
+   "who": "Bodhi 跑 iterx，泉确认针脚取舍",
+   "step": "仿真验证可行性"
+  },
+  {
+   "detail": "对照 BOM 清单下单，认准规格陷阱（ESP32-S3 N16R8、XIAO Sense 版等）。闸门：未仿真通过不进采购。",
+   "who": "泉确认下单，Bodhi 核规格",
+   "step": "采购"
+  },
+  {
+   "detail": "步骤+图片指导组装，含焊接指导：每步配图、针脚对照、焊接注意事项（温度/顺序/防短路/先测通断再上电）。",
+   "who": "Bodhi 出步骤图，泉动手组装焊接",
+   "step": "组装指导"
+  },
+  {
+   "detail": "点亮验收+记录：功能逐项验、实拍留档、问题回填创意卡，决定是否量产/发内容。",
+   "who": "泉验收，Bodhi 记录复盘",
+   "step": "成品"
+  }
+ ],
+ "assemblyTemplate": {
+  "note": "组装指导模板：每个点子进入组装段后按此结构填实，步骤配实拍/示意图，焊接步单独标注意事项。",
+  "steps": [
+   {
+    "title": "清点零件",
+    "image": "配图位：BOM 零件全家福",
+    "detail": "对照 BOM 逐项清点，核规格（主控版本、传感器型号、线材长度）。",
+    "soldering": null
+   },
+   {
+    "title": "面包板预接线",
+    "image": "配图位：接线全景+针脚对照表",
+    "detail": "先面包板跑通再焊接；电源/地先接，信号线按 iterx 针脚定义逐根对。",
+    "soldering": null
+   },
+   {
+    "title": "焊接",
+    "image": "配图位：焊点特写",
+    "detail": "排针先焊对角两点定位再补满；模块逐个焊、逐个测。",
+    "soldering": "烙铁 320–350°C；每焊完一处测通断防短路；热敏件（麦克风/传感器）最后焊、控制加热时间；先不上电。"
+   },
+   {
+    "title": "上电前检查",
+    "image": "配图位：万用表测点",
+    "detail": "测 VCC-GND 不短路、电压档位正确，再上电看串口日志。",
+    "soldering": null
+   },
+   {
+    "title": "装壳与成品验收",
+    "image": "配图位：成品实拍",
+    "detail": "装壳、走线固定；功能逐项验收并记录，问题回填创意卡。",
+    "soldering": null
+   }
+  ]
+ }
 }

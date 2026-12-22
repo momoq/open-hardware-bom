@@ -675,7 +675,24 @@ $("sim-status").innerHTML = ideas.map(idea=>{
   return `<tr><td><a href="#idea-${idea.id}">${esc(idea.title)}</a></td>
   <td>${stageBar(idea)}</td>
   <td><span class="sim-badge ${idea.simStatus==="sim_passed"?"pass":idea.simStatus==="unverified"?"":"mid"}">${esc(SIM_LABEL[idea.simStatus])}${idea.simCheckedAt?" · "+esc(idea.simCheckedAt):""}</span></td>
-  <td>${esc(result)}${rec?`<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="${esc(rec.ideaTitle)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div>`:""}</td></tr>`;}).join("");
+  <td>${esc(result)}${rec?simArtHtml(rec):""}</td></tr>`;}).join("");
+function simArtHtml(rec){
+  const a=rec.artifacts; if(!a) return `<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div>`;
+  const kb=n=>(n/1024).toFixed(0)+" KB";
+  return `<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">仿真产物与过程（${esc(a.date)} · ${esc(a.tool)}）</summary>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${a.stages.map(s=>`<span class="sim-badge pass">✓ ${esc(s.name)} · ${s.seconds}s</span>`).join("")}</div>
+  <div class="meta">编译产物：固件 ${kb(a.build.firmwareBytes)} · Flash ${kb(a.build.flashUsed)}/${kb(a.build.flashMax)}（${a.build.flashPercent}%）· RAM ${kb(a.build.ramUsed)}/${kb(a.build.ramMax)}（${a.build.ramPercent}%）· ${esc(a.build.fqbn)}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+    <figure style="margin:0"><img src="${esc(a.oled.gif)}" alt="OLED 仿真帧动图（重建）" loading="lazy" style="width:256px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#050a0c"><figcaption class="meta">OLED 屏幕（帧动图）</figcaption></figure>
+    <figure style="margin:0"><img src="${esc(a.wiring)}" alt="接线图" loading="lazy" style="width:256px;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"><figcaption class="meta">接线图（iterx render）</figcaption></figure>
+  </div>
+  <div class="meta" style="margin-top:6px">${esc(a.oled.note)}</div>
+  <h4 style="margin:14px 0 6px">仿真过程时间线</h4>
+  <ol style="margin:0;padding-left:20px;line-height:1.9">${a.timeline.map(t=>`<li><b>${esc(t.t)}</b> ${esc(t.event)}</li>`).join("")}</ol>
+  <h4 style="margin:14px 0 6px">串口日志</h4>
+  <pre style="background:var(--surface2);padding:10px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.6">${esc(a.serial.join("\n"))}</pre>
+  <div class="meta">边界：${esc(a.boundary)}</div></details>`;
+}
 $("asm-note").textContent = (sim.assemblyTemplate||{}).note || "";
 $("asm-steps").innerHTML = ((sim.assemblyTemplate||{}).steps||[]).map((f,i)=>`
   <article class="step"><b>${i+1}. ${esc(f.title)}</b>
