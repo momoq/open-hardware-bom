@@ -1,7 +1,7 @@
 # Open Hardware BOM · 开源硬件价格检索
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Parts](https://img.shields.io/badge/parts-134-blue.svg)](data/parts.json)
+[![Parts](https://img.shields.io/badge/parts-186-blue.svg)](data/parts.json)
 [![Verified prices](https://img.shields.io/badge/Taobao%20verified-8-orange.svg)](#淘宝实核价-8-项)
 [![Live page](https://img.shields.io/badge/live%20page-GitHub%20Pages-brightgreen.svg)](https://momoq.github.io/open-hardware-bom/)
 
@@ -17,7 +17,7 @@
 
 | 层 | 内容 | 数据文件 |
 |---|---|---|
-| 1. 零件价格库 | 134 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（31 项带产品图，其余无图占位待补图） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. 零件价格库 | 186 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（31 项带产品图，其余无图占位待补图） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 
@@ -103,7 +103,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 | Layer | Contents | Data |
 |---|---|---|
-| 1. Parts price database | 134 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (31 with product photos, the rest photo-TBD placeholders) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. Parts price database | 186 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (31 with product photos, the rest photo-TBD placeholders) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
 | 3. External DIY project index | 51 verified open-source projects (including 16 Raspberry Pi projects) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
 
