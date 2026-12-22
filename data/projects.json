@@ -89,11 +89,25 @@
      "priceKind": "taobao_ref"
     },
     {
-     "name": "MAX98357A功放+小喇叭+OLED",
+     "name": "MAX98357 功放模块",
+     "qty": 1,
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref"
+    },
+    {
+     "name": "小喇叭",
      "qty": 1,
      "priceLow": null,
      "priceHigh": null,
      "priceKind": "unverified"
+    },
+    {
+     "name": "0.96寸 OLED 显示屏",
+     "qty": 1,
+     "priceLow": 6.7,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref"
     }
    ],
    "totalLow": 13.38,
@@ -123,7 +137,14 @@
      "priceKind": "unverified"
     },
     {
-     "name": "巢箱/防水外壳",
+     "name": "巢箱",
+     "qty": 1,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified"
+    },
+    {
+     "name": "防水外壳/项目盒",
      "qty": 1,
      "priceLow": null,
      "priceHigh": null,
@@ -132,7 +153,7 @@
    ],
    "totalLow": 22.3,
    "totalHigh": 28,
-   "unpricedCount": 2,
+   "unpricedCount": 3,
    "totalNote": "合计只算已计价项，待核实项未计入，不编价。"
   },
   {
@@ -150,16 +171,30 @@
      "priceKind": "taobao_ref"
     },
     {
-     "name": "AM312 PIR+太阳能板+18650+充电模块",
+     "name": "AM312 PIR 人体感应模块",
      "qty": 1,
      "priceLow": null,
      "priceHigh": null,
      "priceKind": "unverified"
+    },
+    {
+     "name": "太阳能板",
+     "qty": 1,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "qty": 1,
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref"
     }
    ],
    "totalLow": 22.3,
    "totalHigh": 28,
-   "unpricedCount": 1,
+   "unpricedCount": 2,
    "totalNote": "合计只算已计价项，待核实项未计入，不编价。"
   },
   {
@@ -231,7 +266,14 @@
      "priceKind": "taobao_ref"
     },
     {
-     "name": "MG90S舵机×2+3D打印件",
+     "name": "MG90S 舵机",
+     "qty": 2,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified"
+    },
+    {
+     "name": "3D 打印结构件",
      "qty": 1,
      "priceLow": null,
      "priceHigh": null,
@@ -240,7 +282,7 @@
    ],
    "totalLow": 48.99,
    "totalHigh": 62,
-   "unpricedCount": 1,
+   "unpricedCount": 2,
    "totalNote": "合计只算已计价项，待核实项未计入，不编价。"
   },
   {
@@ -258,7 +300,14 @@
      "priceKind": "taobao_ref"
     },
     {
-     "name": "250mAh锂电池+打印夹",
+     "name": "250mAh 锂聚合物电池",
+     "qty": 1,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified"
+    },
+    {
+     "name": "3D 打印结构件",
      "qty": 1,
      "priceLow": null,
      "priceHigh": null,
@@ -267,7 +316,7 @@
    ],
    "totalLow": 48.99,
    "totalHigh": 62,
-   "unpricedCount": 1,
+   "unpricedCount": 2,
    "totalNote": "合计只算已计价项，待核实项未计入，不编价。"
   },
   {
@@ -974,6 +1023,483 @@
    ],
    "budget": "超 ¥100，灵感参考",
    "note": "语音指令→大模型生图→MQTT 推墨水屏显示。论坛帖 forums.raspberrypi.com/viewtopic.php?t=352768。"
+  },
+  {
+   "name": "Willow 本地语音助手",
+   "category": "语音助手",
+   "url": "https://github.com/HeyWillow/willow",
+   "license": "Apache-2.0",
+   "difficulty": 3,
+   "parts": [
+    "esp32-s3",
+    "inmp441",
+    "max98357",
+    "speaker"
+   ],
+   "budget": "自搭已知件 ¥13.4–32.6（喇叭待核实）；BOX专用板待核实",
+   "note": "完全本地/自托管Echo替代，离线唤醒+HA集成。约3,151 star。"
+  },
+  {
+   "name": "Home Assistant Voice PE 固件",
+   "category": "语音助手",
+   "url": "https://github.com/esphome/home-assistant-voice-pe",
+   "license": "NOASSERTION（未声明标准许可证）",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3",
+    "inmp441",
+    "max98357",
+    "speaker"
+   ],
+   "budget": "专用硬件待核实；自搭已知件 ¥13.4–32.6",
+   "note": "HA官方语音卫星开源固件，ESPHome驱动。许可证未注明，商用前核对原文。约794 star。"
+  },
+  {
+   "name": "ESP-BOX AIoT 开发平台（乐鑫官方）",
+   "category": "语音助手",
+   "url": "https://github.com/espressif/esp-box",
+   "license": "Apache-2.0",
+   "difficulty": 3,
+   "parts": [
+    "esp32-s3",
+    "inmp441",
+    "oled-096"
+   ],
+   "budget": "专用板待核实，大概率超¥100",
+   "note": "乐鑫官方AIoT参考设计，离线语音+人脸+触摸屏。约1,358 star。"
+  },
+  {
+   "name": "SenseCAP Watcher 固件（Seeed）",
+   "category": "视觉相机",
+   "url": "https://github.com/Seeed-Studio/SenseCAP-Watcher-Firmware",
+   "license": "Apache-2.0",
+   "difficulty": 3,
+   "parts": [
+    "xiao-esp32s3-sense"
+   ],
+   "budget": "专用机待核实；XIAO Sense平替 ¥48.99–62起",
+   "note": "带旋钮AI摄像头，端侧视觉+大模型对话。约80 star。"
+  },
+  {
+   "name": "MaixPy（Sipeed 端侧 AI Python）",
+   "category": "视觉相机",
+   "url": "https://github.com/sipeed/MaixPy",
+   "license": "NOASSERTION（商用前核对LICENSE原文）",
+   "difficulty": 2,
+   "parts": [
+    "maixcam"
+   ],
+   "budget": "¥169–400，超¥100进阶视觉档",
+   "note": "Python写端侧视觉，人脸/物体/二维码。许可证未注明。约888 star。"
+  },
+  {
+   "name": "esp-tflite-micro（乐鑫官方 TinyML）",
+   "category": "视觉相机",
+   "url": "https://github.com/espressif/esp-tflite-micro",
+   "license": "Apache-2.0",
+   "difficulty": 4,
+   "parts": [
+    "esp32-s3",
+    "inmp441",
+    "xiao-esp32s3-sense"
+   ],
+   "budget": "已知件 ¥13.4–24.6",
+   "note": "ESP32跑TFLite Micro官方移植，端侧识别地基。约729 star。"
+  },
+  {
+   "name": "xiaozhi-esp32-pet 桌面宠物机器人",
+   "category": "桌面机器人",
+   "url": "https://github.com/hpy666666/xiaozhi-esp32-pet",
+   "license": "MIT",
+   "difficulty": 3,
+   "parts": [
+    "esp32-s3",
+    "inmp441",
+    "max98357",
+    "speaker",
+    "oled-096",
+    "sg90"
+   ],
+   "budget": "已知件 ¥25.1–57.6（喇叭待核实）",
+   "note": "小智+舵机摇头+表情屏，¥100内桌宠，中文社区。约64 star。"
+  },
+  {
+   "name": "RoboEyes 机器人眼睛库",
+   "category": "桌面机器人",
+   "url": "https://github.com/fluxgarage/RoboEyes",
+   "license": "GPL-3.0",
+   "difficulty": 1,
+   "parts": [
+    "esp32-s3",
+    "arduino-uno-r4",
+    "oled-096"
+   ],
+   "budget": "已知件 ¥17.1–33",
+   "note": "OLED机器人眼睛库。GPL-3.0商用注意传染性。约1,009 star。"
+  },
+  {
+   "name": "LVGL 嵌入式 UI 库",
+   "category": "桌面机器人",
+   "url": "https://github.com/lvgl/lvgl",
+   "license": "MIT",
+   "difficulty": 3,
+   "parts": [
+    "esp32-s3",
+    "m5stack-cores3"
+   ],
+   "budget": "主控 ¥10.4–18起，彩屏待核实",
+   "note": "嵌入式GUI事实标准。约25,438 star。"
+  },
+  {
+   "name": "ESPHome",
+   "category": "感知节点",
+   "url": "https://github.com/esphome/esphome",
+   "license": "NOASSERTION（GPL/MIT混合）",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3",
+    "dht22",
+    "ld2410",
+    "bh1750",
+    "soil-moisture"
+   ],
+   "budget": "节点已知件 ¥13.3–23.3起",
+   "note": "YAML生成固件，HA官方推荐接入。许可证混合，商用前核对原文。约12,333 star。"
+  },
+  {
+   "name": "Tasmota",
+   "category": "感知节点",
+   "url": "https://github.com/arendst/Tasmota",
+   "license": "GPL-3.0",
+   "difficulty": 1,
+   "parts": [
+    "esp32-s3",
+    "relay-module"
+   ],
+   "budget": "自搭已知件 ¥10.4–18起（继电器待核实）",
+   "note": "刷机即用智能家居固件，MQTT+Web。GPL-3.0。约25,103 star。"
+  },
+  {
+   "name": "esp-matter（乐鑫官方 Matter SDK）",
+   "category": "感知节点",
+   "url": "https://github.com/espressif/esp-matter",
+   "license": "Apache-2.0",
+   "difficulty": 4,
+   "parts": [
+    "esp32-s3"
+   ],
+   "budget": "主控 ¥10.4–18起，C6板待核实",
+   "note": "官方Matter路径，苹果/谷歌/亚马逊生态直连。约1,121 star。"
+  },
+  {
+   "name": "Watchy 开源墨水屏手表",
+   "category": "可穿戴",
+   "url": "https://github.com/sqfmi/Watchy",
+   "license": "MIT",
+   "difficulty": 3,
+   "parts": [
+    "epaper-213"
+   ],
+   "budget": "专用板待核实",
+   "note": "全开源可编程墨水屏手表。约2,899 star，2025-08更新。"
+  },
+  {
+   "name": "OpenEPaperLink 电子价签系统",
+   "category": "感知节点",
+   "url": "https://github.com/OpenEPaperLink/OpenEPaperLink",
+   "license": "NOASSERTION（未声明标准许可证）",
+   "difficulty": 3,
+   "parts": [
+    "esp32-s3",
+    "epaper-213"
+   ],
+   "budget": "AP已知件 ¥10.4–18，价签待核实",
+   "note": "二手电子价签改全屋墨水屏信息牌。许可证未注明，商用前核对。约1,914 star。"
+  },
+  {
+   "name": "Meshtastic 离网 Mesh 通信",
+   "category": "感知节点",
+   "url": "https://github.com/meshtastic/firmware",
+   "license": "GPL-3.0",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3",
+    "lora-sx1278-module",
+    "battery-18650-tp4056",
+    "ipex-fpc-antenna"
+   ],
+   "budget": "专用板待核实；LoRa模块参考¥24–40",
+   "note": "无网文字Mesh组网，户外/应急。GPL-3.0。约8,764 star。"
+  },
+  {
+   "name": "ESPresense 蓝牙室内定位节点",
+   "category": "感知节点",
+   "url": "https://github.com/ESPresense/ESPresense",
+   "license": "AGPL-3.0",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3"
+   ],
+   "budget": "单节点 ¥10.4–18",
+   "note": "蓝牙信号判房间，HA人到灯亮。AGPL-3.0商用注意。约1,623 star。"
+  },
+  {
+   "name": "OpenMQTTGateway 多协议网关",
+   "category": "感知节点",
+   "url": "https://github.com/1technophile/OpenMQTTGateway",
+   "license": "GPL-3.0",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3",
+    "hc-05-bluetooth"
+   ],
+   "budget": "主控 ¥10.4–18起，射频模块待核实",
+   "note": "蓝牙/433/红外桥进MQTT/HA。GPL-3.0。约4,140 star。"
+  },
+  {
+   "name": "WLED 智能灯带固件",
+   "category": "灵感参考",
+   "url": "https://github.com/Aircoookie/WLED",
+   "license": "EUPL-1.2",
+   "difficulty": 1,
+   "parts": [
+    "esp32-s3",
+    "ws2812-strip",
+    "inmp441"
+   ],
+   "budget": "已知件 ¥13.4–24.6起（灯带待核实）",
+   "note": "WS2812灯带控制，音乐律动+HA。EUPL-1.2。约19,290 star。"
+  },
+  {
+   "name": "Hailo RPi5 Examples（Pi 5 + Hailo NPU）",
+   "category": "树莓派·视觉相机",
+   "url": "https://github.com/hailo-ai/hailo-rpi5-examples",
+   "license": "MIT",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-5",
+    "ai-hat-hailo8l",
+    "pi-camera-3",
+    "pi-27w-power-supply",
+    "pi5-active-cooler"
+   ],
+   "budget": "已知件约¥680–860+，明显超¥100",
+   "note": "YOLO/姿态/分割GStreamer管线，Pi实时视觉官方路径。约959 star。"
+  },
+  {
+   "name": "Raspberry Pi AI Camera（IMX500）",
+   "category": "树莓派·视觉相机",
+   "url": "https://www.raspberrypi.com/documentation/accessories/ai-camera.html",
+   "license": "文档CC-BY-SA-4.0；示例BSD-2-Clause",
+   "difficulty": 2,
+   "parts": [
+    "pi-zero-2w",
+    "raspberry-pi-5",
+    "microsd-card"
+   ],
+   "budget": "主控¥171起，超¥100；AI Camera待核实",
+   "note": "传感器内推理，Zero 2 W也能实时检测。阳台认鸟相机优选形态。"
+  },
+  {
+   "name": "Frigate NVR（本地 AI 监控）",
+   "category": "树莓派·视觉相机",
+   "url": "https://github.com/blakeblackshear/frigate",
+   "license": "MIT",
+   "difficulty": 4,
+   "parts": [
+    "raspberry-pi-5",
+    "ai-hat-hailo8l"
+   ],
+   "budget": "明显超¥100",
+   "note": "全本地人/车/宠物检测录像，HA深度集成。约38,826 star。"
+  },
+  {
+   "name": "TitPi（AI 喂鸟器认种）",
+   "category": "树莓派·认鸟听鸟",
+   "url": "https://github.com/renanfernandes/titpi",
+   "license": "未注明",
+   "difficulty": 4,
+   "parts": [
+    "pi-zero-2w",
+    "microsd-card",
+    "waterproof-enclosure"
+   ],
+   "budget": "超¥100；AI Camera/外壳待核实",
+   "note": "传感器内检测+本地认种+云端兜底，活动热力图。许可证未注明，商用前核对。"
+  },
+  {
+   "name": "FeatherFeed（三级喂鸟系统）",
+   "category": "树莓派·认鸟听鸟",
+   "url": "https://github.com/pfortune/featherfeed",
+   "license": "未注明",
+   "difficulty": 5,
+   "parts": [
+    "pi-zero-2w",
+    "raspberry-pi-pico-2",
+    "hc-sr04",
+    "dht22"
+   ],
+   "budget": "明显超¥100（多主控/加速器待核实）",
+   "note": "Pico感知/Zero录像/Pi识别分工架构。许可证未注明，2024-03后未更新，维护停滞。"
+  },
+  {
+   "name": "Linux Voice Assistant（HA 语音卫星）",
+   "category": "树莓派·语音助手",
+   "url": "https://github.com/OHF-Voice/linux-voice-assistant",
+   "license": "Apache-2.0",
+   "difficulty": 3,
+   "parts": [
+    "pi-zero-2w",
+    "inmp441",
+    "max98357",
+    "speaker"
+   ],
+   "budget": "已知件 ¥179–312，超¥100",
+   "note": "本地唤醒+ESPHome协议接入HA，Wyoming继任者。约804 star。"
+  },
+  {
+   "name": "Home Assistant（本地智能家居中枢）",
+   "category": "树莓派·感知节点",
+   "url": "https://github.com/home-assistant/core",
+   "license": "Apache-2.0",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-5",
+    "pi-zero-2w",
+    "microsd-card",
+    "pi-27w-power-supply"
+   ],
+   "budget": "超¥100",
+   "note": "本地优先家居自动化大脑，ESPHome生态中心。约93,078 star。"
+  },
+  {
+   "name": "Pi-hole（全屋 DNS 拦截）",
+   "category": "树莓派·桌面小工具",
+   "url": "https://github.com/pi-hole/pi-hole",
+   "license": "EUPL-1.2",
+   "difficulty": 2,
+   "parts": [
+    "pi-zero-2w",
+    "microsd-card"
+   ],
+   "budget": "超¥100（主控决定下限）",
+   "note": "全屋广告/追踪拦截。EUPL-1.2。约62,956 star。"
+  },
+  {
+   "name": "MagicMirror²（智能魔镜/信息屏）",
+   "category": "树莓派·桌面小工具",
+   "url": "https://github.com/MagicMirrorOrg/MagicMirror",
+   "license": "MIT",
+   "difficulty": 3,
+   "parts": [
+    "raspberry-pi-5",
+    "pi-zero-2w",
+    "pir-hc-sr501"
+   ],
+   "budget": "明显超¥100；屏/镜面待核实",
+   "note": "模块化信息屏框架。约24,311 star。"
+  },
+  {
+   "name": "DonkeyCar（模仿学习自动驾驶小车）",
+   "category": "树莓派·机器人",
+   "url": "https://github.com/autorope/donkeycar",
+   "license": "MIT",
+   "difficulty": 4,
+   "parts": [
+    "raspberry-pi-5",
+    "pi-camera-3",
+    "robot-chassis",
+    "battery-18650-tp4056"
+   ],
+   "budget": "已知件 ¥680–860，明显超¥100",
+   "note": "模仿学习自动驾驶Hello World。约3,560 star。"
+  },
+  {
+   "name": "Linorobot2 Hardware（ROS2 底盘固件）",
+   "category": "树莓派·机器人",
+   "url": "https://github.com/linorobot/linorobot2_hardware",
+   "license": "Apache-2.0",
+   "difficulty": 5,
+   "parts": [
+    "raspberry-pi-pico-2",
+    "esp32-s3",
+    "mpu6050-imu",
+    "tb6612-motor-driver",
+    "tt-geared-motor"
+   ],
+   "budget": "下位机可进¥100内，整机含上位机超¥100",
+   "note": "micro-ROS底盘固件，Pico 2 W/ESP32双支持。约195 star。"
+  },
+  {
+   "name": "Pico W WiFi Robot Car（遥控小车）",
+   "category": "树莓派·机器人",
+   "url": "https://github.com/donskytech/raspberry-pi-pico-w-wifi-robot-car",
+   "license": "Apache-2.0",
+   "difficulty": 2,
+   "parts": [
+    "robot-chassis",
+    "battery-18650-tp4056",
+    "tt-geared-motor"
+   ],
+   "budget": "已知件 ¥27–50+Pico W/驱动待核实，可能整机进¥100（待核价）",
+   "note": "MicroPython+WebSocket手机遥控，通用零件。"
+  },
+  {
+   "name": "Raspberry Pi Weather Station（官方气象站）",
+   "category": "树莓派·感知节点",
+   "url": "https://github.com/RaspberryPiFoundation/weather-station",
+   "license": "未注明（仓库已归档）",
+   "difficulty": 4,
+   "parts": [
+    "pi-zero-2w",
+    "bme280-sensor",
+    "waterproof-enclosure"
+   ],
+   "budget": "超¥100；风雨传感待核实",
+   "note": "基金会官方气象站全链路。许可证未注明，仓库已归档，经典参考。约188 star。"
+  },
+  {
+   "name": "Pimoroni Weather HAT + Inky 气象牌",
+   "category": "树莓派·感知节点",
+   "url": "https://github.com/pimoroni/weatherhat-python",
+   "license": "MIT",
+   "difficulty": 2,
+   "parts": [
+    "pi-zero-2w",
+    "bme280-sensor",
+    "epaper-213"
+   ],
+   "budget": "超¥100；Weather HAT/Inky待核实",
+   "note": "HAT测温压湿光+墨水屏常显桌面气象牌。Inky库同为MIT。"
+  },
+  {
+   "name": "RetroPie（复古游戏机）",
+   "category": "树莓派·灵感参考",
+   "url": "https://github.com/RetroPie/RetroPie-Setup",
+   "license": "脚本GPL-3.0；部分模拟器非商用",
+   "difficulty": 2,
+   "parts": [
+    "raspberry-pi-5",
+    "pi-zero-2w",
+    "microsd-card",
+    "pi5-official-case",
+    "pi5-active-cooler"
+   ],
+   "budget": "超¥100",
+   "note": "复古游戏机。镜像含非商用组件不可预装售卖，ROM须自备合法来源。约10,469 star。"
+  },
+  {
+   "name": "PiKVM（IP-KVM 远程控制）",
+   "category": "树莓派·桌面小工具",
+   "url": "https://github.com/pikvm/pikvm",
+   "license": "GPL-3.0",
+   "difficulty": 4,
+   "parts": [
+    "raspberry-pi-5",
+    "pi-zero-2w"
+   ],
+   "budget": "超¥100；HDMI采集待核实",
+   "note": "浏览器远程看屏+键鼠+装系统。GPL-3.0。约10,658 star。"
   }
  ]
 }

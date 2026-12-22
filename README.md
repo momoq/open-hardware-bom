@@ -1,7 +1,7 @@
 # Open Hardware BOM · 开源硬件价格检索
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Parts](https://img.shields.io/badge/parts-36-blue.svg)](data/parts.json)
+[![Parts](https://img.shields.io/badge/parts-134-blue.svg)](data/parts.json)
 [![Verified prices](https://img.shields.io/badge/Taobao%20verified-8-orange.svg)](#淘宝实核价-8-项)
 [![Live page](https://img.shields.io/badge/live%20page-GitHub%20Pages-brightgreen.svg)](https://momoq.github.io/open-hardware-bom/)
 
@@ -17,9 +17,9 @@
 
 | 层 | 内容 | 数据文件 |
 |---|---|---|
-| 1. 零件价格库 | 36 项零件：开发板 / 语音 / 视觉 / 传感 / 执行 / 显示 / 电源 / 辅料，含规格、价格区间、价格类型、来源、核价日期、备注、产品图 | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. 零件价格库 | 134 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（31 项带产品图，其余无图占位待补图） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
-| 3. 外部 DIY 项目索引 | 17 个已核实的开源 AI 硬件项目，含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
+| 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 
 ## 淘宝实核价 8 项
 
@@ -55,27 +55,10 @@
 
 ## 外部 AI 硬件 DIY 项目索引
 
-| 项目 | 分类 | 许可证 | 难度 | 预算口径 |
-|---|---|---|---|---|
-| [小智 XiaoZhi（ESP32 大模型语音助手）](https://github.com/78/xiaozhi-esp32) | 语音助手 | MIT | ★★ | 已知件 ¥13–25，整机大概率 ¥100 内（功放/喇叭/屏待核价） |
-| [ElatoAI 实时语音 AI](https://github.com/akdeb/ElatoAI) | 语音助手 | MIT（README 标注，商用前核对 LICENSE 原文） | ★★★★ | 已知件 ¥13–25 + 待核实件 |
-| [ESP-SR 离线语音命令（乐鑫官方）](https://github.com/espressif/esp-sr) | 语音助手 | 乐鑫官方开源（见仓库 LICENSE） | ★★★ | 已知件 ¥13–25 + 执行件待核实 |
-| [BirdNETMic + BirdNET-Go 阳台听鸟站](https://github.com/Sukecz/esp32-birdnet-mic) | 认鸟听鸟 | BirdNETMic MIT；BirdNET-Go/模型 CC BY-NC-SA 4.0 非商用 | ★★★ | ¥13–25（或 XIAO Sense ¥49–62），服务端用现有电脑 |
-| [Bird_Acoustics 端侧鸟叫识别](https://github.com/arcTanMyAngle/Bird_Acoustics) | 认鸟听鸟 | MIT | ★★★★★ | ¥49–62 + microSD 待核实 |
-| [BirdNET-Pi 鸟叫监听站](https://birdnet.cornell.edu/birdnet-pi) | 认鸟听鸟 | CC BY-NC-SA 非商用 | ★★★ | 超 ¥100（Zero 2 W 本身 ¥171–297，官方推荐 Pi 4/5） |
-| [Gizmo Birdhouse 智能巢箱](https://github.com/open-gizmo/gizmo-birdhouse) | 视觉相机 | MIT | ★★ | ¥22–28 + 待核实件 |
-| [BirdWatch 太阳能 AI 喂鸟器](https://github.com/danielson187/birdwatch/blob/HEAD/RELEASE_NOTES.md) | 视觉相机 | PolyForm Noncommercial 1.0.0 + CC BY-NC-SA，非商用 | ★★★★ | ¥22–28 + 电源件待核实，整机进 ¥100 不能保证 |
-| [ESP-WHO 视觉框架（乐鑫官方）](https://github.com/espressif/esp-who) | 视觉相机 | 乐鑫官方开源（见仓库 LICENSE） | ★★★★ | XIAO Sense ¥49–62（官方板价格待核实） |
-| [lynx 云台跟踪相机](https://github.com/alexnodeland/lynx) | 视觉相机 | MIT | ★★★★ | ¥49–62 + 舵机/打印件待核实 |
-| [MagPi Wildlife Camera 移动触发动物相机](https://magazine.raspberrypi.com/articles/wildlife-camera-object-recognition) | 视觉相机 | 教程项目（Pi-timolo 开源） | ★★ | 原版超预算；ESP32-CAM 迁移版主控+传感器约 ¥30–40 |
-| [MagPi 智能喂鸟器认种（A Bird in the Hand）](https://magazine.raspberrypi.com/articles/a-bird-in-the-hand-smart-bird-feeder) | 认鸟听鸟 | 杂志项目展示 | ★★★ | 原版超预算；ESP32-CAM 迁移版有机会 ¥100 内（外壳另算） |
-| [LD2410 在场感知节点（ESPHome）](https://github.com/Wimboro/esp32-ld2410c-presence) | 感知节点 | MIT（配置样例；成熟度来自 ESPHome 内置 ld2410 组件） | ★ | 已知件约 ¥21–35 + 灯带待核实 |
-| [OpenGlass 开源 AI 眼镜](https://github.com/BasedHardware/OpenGlass) | 可穿戴 | MIT（已停维护，迁移至 Omi） | ★★★ | ¥49–62 + 电池/打印夹待核实 |
-| [StackChan AI 桌面机器人](https://github.com/m5stack/StackChan) | 桌面机器人 | 许可待核实（根目录未见 LICENSE） | ★★★ | 超 ¥100，灵感参考 |
-| [Edison 语音 AI 助手时钟](https://github.com/DevMiser/Edison) | 灵感参考 | 开源（见仓库） | ★★★ | 原版 Pi 4 超预算；ESP32-S3 无屏迁移版 ¥100 内概率高 |
-| [DaVinci 语音生图墨水屏画框](https://github.com/DevMiser/DaVinci_The_Artist) | 灵感参考 | 开源（见仓库） | ★★★★ | 超 ¥100，灵感参考 |
+共 51 个项目，分类计数：语音助手 6；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1。
 
-⚠️ 标注非商用（Noncommercial）的项目只能自用/学习，不能进收费产品；外部项目许可证以各仓库为准。
+完整索引（链接/许可证/难度/预算/所用零件）见在线页或 [`data/projects.json`](data/projects.json) `externalProjects`。树莓派项目整机普遍超 ¥100（Zero 2 W 本身淘宝实核 ¥171–297），价值在借架构与生态，降本靠 ESP32/Pico 替代，逐项已标注。
+️ 标注非商用（Noncommercial）的项目只能自用/学习，不能进收费产品；外部项目许可证以各仓库为准。
 
 ## 数据口径
 
@@ -83,6 +66,7 @@
 - **公开参考价**：厂商/经销商标价或第三方清单，一律标注来源与检索日期。
 - **待核实**（`priceLow: null`）：查不到可信价格就不编价，待核价后回填。
 - 价格会变动，以购买时为准。
+- **BOM 闭包**：51 个外部项目与 25 个整机示例提到的每个硬件零件都在零件库有条目（有价带来源，或待核实占位）；`scripts/build.py` 校验示例 BOM 零件名必须存在于零件库。
 
 ## 本地运行 / 生成
 
@@ -119,9 +103,9 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 | Layer | Contents | Data |
 |---|---|---|
-| 1. Parts price database | 36 parts across dev boards / voice / vision / sensing / actuation / display / power / accessories, each with specs, price range, price type, source, check date, notes and a product photo | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. Parts price database | 134 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (31 with product photos, the rest photo-TBD placeholders) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
-| 3. External DIY project index | 17 verified open-source projects with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
+| 3. External DIY project index | 51 verified open-source projects (including 16 Raspberry Pi projects) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
 
 ## Taobao-verified prices (8 parts)
 
@@ -146,7 +130,7 @@ See the Chinese table above or `data/projects.json` — 25 builds with itemized 
 
 ## External AI hardware DIY projects
 
-See the index table above (17 projects: voice assistants, bird listening/cameras, vision, presence sensing, wearables, desktop robots). ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
+51 projects in total. Category counts (Chinese labels): 语音助手 6；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1. Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
 
 ## Price policy
 
@@ -154,6 +138,7 @@ See the index table above (17 projects: voice assistants, bird listening/cameras
 - **Public reference prices**: vendor/third-party prices, always with source and date.
 - **TBD** (`priceLow: null`): no trustworthy price found — labeled, not invented.
 - Prices change; verify before ordering.
+- **BOM closure**: every hardware part mentioned by the 51 external projects and 25 example builds has an entry in the parts database (priced with source, or TBD placeholder); `scripts/build.py` enforces that example BOM part names exist in the database.
 
 ## Run / build
 

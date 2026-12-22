@@ -37,6 +37,12 @@ def validate(parts, projects):
         for slug in proj["parts"]:
             if slug not in known:
                 errors.append(f"{proj['name']}: unknown part slug {slug}")
+    # BOM closure: every part named in an example BOM must exist in parts.json
+    names = {p["name"] for p in parts}
+    for ex in projects["examples"]:
+        for row in ex["bom"]:
+            if row["name"] not in names:
+                errors.append(f"{ex['title']}: BOM part not in parts.json: {row['name']}")
     return errors
 
 
