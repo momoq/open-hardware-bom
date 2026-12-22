@@ -377,7 +377,7 @@ footer a{color:var(--accent)}
 <h3 style="margin-top:26px">组装指导模板（步骤+图片，含焊接）</h3>
 <p class="sub" id="asm-note"></p>
 <div class="flow" id="asm-steps"></div>
-<p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。iterx 元件目录查不到的裸模块（INMP441 / MAX98357 / SSD1306 等）用虚拟件自定义针脚定义。</p>
+<p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。INMP441 / MAX98357 目录有件可录入，查不到的裸模块用虚拟件自定义针脚。仿真由 iterx 驱动（Apache-2.0，github.com/iterxlab/iterx-cli）。</p>
 
 <footer>
   <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
@@ -565,7 +565,7 @@ const stagesHtml = x => `<div class="stages">${(x.stageStates||[]).map((st,i)=>
 $("sim-status").innerHTML = sim.statuses.map(x=>`<tr><td>${esc(x.idea)}</td>
   <td>${stagesHtml(x)}</td>
   <td><span class="sim-badge ${x.status==="仿真通过"?"pass":x.status==="未验证"?"":"mid"}">${esc(x.status)}${x.date?" · "+esc(x.date):""}</span></td>
-  <td>${esc(x.result)}</td></tr>`).join("");
+  <td>${esc(x.result)}${x.wiring?`<div style="margin-top:8px"><img src="${esc(x.wiring)}" alt="${esc(x.idea)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div>`:""}${x.screen?`<div class="meta">屏幕输出：${esc(x.screen)}</div>`:""}</td></tr>`).join("");
 $("asm-note").textContent = (sim.assemblyTemplate||{}).note || "";
 $("asm-steps").innerHTML = ((sim.assemblyTemplate||{}).steps||[]).map((f,i)=>`
   <article class="step"><b>${i+1}. ${esc(f.title)}</b>

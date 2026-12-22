@@ -6,7 +6,7 @@
       "step": "创意"
     },
     {
-      "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。目录查不到的裸模块（INMP441/MAX98357/SSD1306）用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。",
+      "detail": "iterx 建项目→接线校验 check→编译 build→仿真 sim。INMP441/MAX98357 目录有件（按型号 add 可录入），查不到的裸模块用虚拟件自定义针脚；仿真验逻辑接线，验不了音质/功耗/WiFi。树莓派方案 iterx 不支持。仿真由 iterx 驱动（Apache-2.0）。",
       "who": "Bodhi 跑 iterx，泉确认针脚取舍",
       "step": "仿真验证可行性"
     },
@@ -38,7 +38,7 @@
       "date": "2026-12-22",
       "idea": "小智桌面助手",
       "match": "小智",
-      "result": "desktop-assistant 实证（ESP32-S3+DHT+OLED）：build 成功、sim 成功，OLED 显示 25.0C/50%，无 panic。",
+      "result": "desktop-assistant 实证（ESP32-S3+DHT22+OLED+INMP441+MAX98357A）：check/build/sim 全过（2026-12-22），I2S 全双工 GPIO5 BCLK/6 WS 共用、7 麦克风 SD、10 功放 DIN，串口 i2s:ready+iterx:ready，OLED 显示 25.0C/50%，无 panic。语音链针脚与 GPIO4/8/9 零冲突。",
       "status": "仿真通过",
       "stageStates": [
         "done",
@@ -49,17 +49,19 @@
       ],
       "stageNotes": [
         "创意库立项",
-        "仿真通过 2026-12-22",
+        "仿真通过 2026-12-22（含语音链）",
         "待淘宝核价完成",
         "未开始",
         "未开始"
-      ]
+      ],
+      "wiring": "assets/sim/desktop-assistant-wiring.png",
+      "screen": "OLED 25.0C / 50%"
     },
     {
       "date": null,
       "idea": "BirdNETMic 阳台听鸟站",
       "match": "BirdNETMic",
-      "result": "待建 iterx 项目；INMP441 目录查不到，需虚拟件定义针脚。",
+      "result": "待建 iterx 项目；INMP441 目录有件可录入。",
       "status": "未验证",
       "stageStates": [
         "done",
