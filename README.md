@@ -33,7 +33,41 @@
 | 1. 零件价格库 | 486 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（486 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
-| 4. 买前验证 | iterx 仿真流程与第一梯队状态位（未仿真通过不进采购） | [`data/sim-validation.json`](data/sim-validation.json) |
+| 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |
+| 5. 五段流程与买前验证 | 创意→仿真→采购→组装→成品；iterx 仿真状态全量（未仿真通过不进采购）、已验证接线图/屏幕输出、组装模板 | [`data/sim-validation.json`](data/sim-validation.json) · [`data/ideas.json`](data/ideas.json) `simRecords` |
+
+
+## 创意库 25 点子全量 + 火花碰撞器
+
+工作台「硬件+AI 创意库」全流程同步至本仓：在线页含可交互火花碰撞器（平台 × AI 能力 × 场景三槽随机/手选，命中已有组合展示对应点子，未命中本地生成草稿骨架；不调用模型、不保存——AI 展开与一键跑仿真只在工作台）和 25 点子卡片（评分/状态/五段进度/BOM 明细）。评分顺序：可行性/趣味/实用/成本（成本分由 BOM 中位价推导）。
+
+| 点子 | 平台 | AI 能力 | 场景 | 评分 | BOM 合计 | 状态 | 仿真 |
+|---|---|---|---|---|---|---|---|
+| 桌面 AI 小助手（会听会说带表情） | ESP32 | 大模型对话 | 桌面 | 5/5/3/5 | ¥58.7–97 | 评估中 | 未验证 |
+| 阳台 AI 认鸟相机 | ESP32 | 视觉识别 | 阳台/户外 | 4/5/3/5 | ¥37–64 | 灵感 | 未验证 |
+| 树莓派 5 本地 AI 家庭中枢 | 树莓派 | 本地大模型 | 家居 | 4/4/5/3 | ¥680–860 | 灵感 | 未验证 |
+| 墨水屏 AI 每日一诗台历 | 树莓派 | 内容生成 | 桌面 | 5/4/3/4 | ¥121.59–228.78 | 灵感 | 未验证 |
+| 离线语音智能台灯 | Arduino | 离线语音 | 家居 | 5/3/4/4 | ¥185–211 | 灵感 | 未验证 |
+| Jetson 视觉跟随机器人 | Jetson | 视觉识别 | 机器人 | 3/5/3/1 | ¥3204–4026 | 灵感 | 未验证 |
+| RK3588 本地大模型一体机 | RK3588/国产AI板 | 本地大模型 | 桌面 | 3/4/5/2 | ¥950–950 | 评估中 | 未验证 |
+| M5Stack 桌面宠物机器人 | M5Stack | 大模型对话 | 桌面 | 4/5/2/3 | ¥269–450 | 灵感 | 未验证 |
+| XIAO AI 胸针记录仪 | Seeed XIAO | 多模态理解 | 可穿戴 | 4/4/4/5 | ¥66–123 | 灵感 | 未验证 |
+| micro:bit AI 体感游戏手柄 | micro:bit | 动作识别 | 教育/娱乐 | 5/5/2/4 | ¥140–190 | 灵感 | 未验证 |
+| MaixCAM 手势门禁 | AI 摄像头模组 | 视觉识别 | 家居 | 3/4/4/4 | ¥174–410 | 灵感 | 未验证 |
+| 离线语音开关改造件 | 语音模块 | 离线语音 | 家居 | 4/3/5/5 | ¥9–30（另1项待核实） | 灵感 | 未验证 |
+| AI 翻译/提词智能眼镜 | 智能眼镜 | 多模态理解 | 可穿戴 | 2/5/4/? | ¥0–0（另1项待核实） | 灵感 | 未验证 |
+| AI 健康手环（心率血氧） | 可穿戴设备 | 健康分析 | 可穿戴 | 4/3/4/4 | ¥74–143 | 灵感 | 未验证 |
+| AI 巡逻小车（看家） | 机器人套件 | 视觉识别 | 机器人 | 3/5/3/5 | ¥57–101 | 灵感 | 未验证 |
+| 在场感知 AI 灯光管家 | ESP32 | 传感分析 | 家居 | 5/3/5/5 | ¥50–101 | 评估中 | 未验证 |
+| AI 植物管家 | 树莓派 | 传感分析 | 家居 | 5/3/4/4 | ¥95–190 | 灵感 | 未验证 |
+| Gizmo 智能巢箱相机 | ESP32 | 视觉触发拍照 | 阳台/户外 | 5/4/3/5 | ¥22.3–28（另2项待核实） | 灵感 | 未验证 |
+| BirdNETMic 阳台听鸟站 | ESP32 | 鸟叫识别 | 阳台/户外 | 4/5/4/5 | ¥13.38–24.6（另1项待核实） | 灵感 | 未验证 |
+| BirdWatch 太阳能 AI 喂鸟器 | ESP32 | 视觉识别 | 阳台/户外 | 3/5/4/5 | ¥22.3–28（另1项待核实） | 灵感 | 未验证 |
+| XIAO 端侧鸟叫识别（国内重训） | Seeed XIAO | 端侧鸟叫识别 | 阳台/户外 | 3/5/4/5 | ¥48.99–62（另1项待核实） | 灵感 | 未验证 |
+| 小智 AI 面包板桌面助手 | ESP32 | 大模型对话 | 桌面 | 5/5/4/5 | ¥13.38–24.6（另1项待核实） | 灵感 | 仿真通过 |
+| lynx 云台跟踪相机 | Seeed XIAO | 视觉跟踪 | 内容拍摄 | 3/5/3/5 | ¥48.99–62（另1项待核实） | 灵感 | 未验证 |
+| OpenGlass 开源 AI 眼镜 | 智能眼镜 | 多模态理解 | 可穿戴 | 3/5/3/5 | ¥48.99–62（另1项待核实） | 灵感 | 未验证 |
+| ESP-WHO 手势识别控拍摄 | Seeed XIAO | 手势识别 | 内容拍摄 | 3/4/4/5 | ¥48.99–62 | 灵感 | 未验证 |
 
 ## 淘宝实核价（口径说明）
 
@@ -160,6 +194,10 @@ See the Chinese table above or `data/projects.json` — 25 builds with itemized 
 ## External AI hardware DIY projects
 
 51 projects in total. Category counts (Chinese labels): 语音助手 6；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1. Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
+
+## Idea library (25) + Spark Collider
+
+The full workbench workflow is mirrored here: an interactive Spark Collider (platform × AI capability × scene; matches show existing ideas, new combos get a local draft skeleton — no model calls, nothing saved; AI expansion and one-click simulation live only in the workbench) and all 25 idea cards with scores, status, five-stage progress and BOM details. Data: [`data/ideas.json`](data/ideas.json).
 
 ## Five-stage flow & pre-purchase validation (iterx)
 

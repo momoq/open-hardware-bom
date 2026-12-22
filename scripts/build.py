@@ -287,6 +287,26 @@ footer a{color:var(--accent)}
   .card .meta .cat-tag,.card .meta span:not(.badge):not(.cat-tag){display:none}
   .topbtn{padding:8px 10px}
 }
+
+.spark{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:16px}
+.spark-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
+.spark-slot label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700}
+.spark-slot select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px}
+.spark-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sparkbtn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
+.sparkbtn.ghost{background:transparent;color:var(--accent)}
+.spark-out{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;line-height:1.7}
+.idea .scores{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:10px 0;font-size:12px;color:var(--muted)}
+.scorebar{display:flex;align-items:center;gap:6px}.scorebar .segs{display:flex;gap:2px}
+.scorebar i{width:14px;height:8px;border-radius:2px;background:var(--surface2);display:inline-block}
+.scorebar i.on{background:var(--accent)}
+.stagebar{display:flex;gap:4px;margin:10px 0}
+.stagebar div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.stagebar i{display:block;height:4px;border-radius:2px;background:var(--surface2);margin-bottom:3px}
+.stagebar .done{color:var(--accent);font-weight:700}.stagebar .done i{background:var(--accent)}
+.stagebar .current{color:var(--amber,#d98a1f);font-weight:700}.stagebar .current i{background:var(--amber,#d98a1f)}
+.idea details{margin-top:8px}.idea summary{cursor:pointer;color:var(--accent);font-weight:700;min-height:32px}
+.idea .detail{font-size:13px;line-height:1.7;color:var(--muted);white-space:pre-wrap}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
@@ -296,7 +316,7 @@ footer a{color:var(--accent)}
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">开源硬件价格检索 <i>Open Hardware BOM</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
+    <a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -322,6 +342,27 @@ footer a{color:var(--accent)}
   <div class="stats" id="stats"></div>
 </header>
 
+
+<h2 id="spark-sec">火花碰撞器</h2>
+<p class="sub">平台 × AI 能力 × 场景，三槽组合撞灵感——与工作台同词表。命中创意库已有组合直接展示对应点子；未命中生成草稿骨架（公开版本地模板生成，不调用模型、不保存；工作台版可由 AI 展开成完整点子并入库存档）。</p>
+<div class="spark" id="spark">
+  <div class="spark-slots">
+    <div class="spark-slot"><label for="slotPlatform">平台</label><select id="slotPlatform"></select></div>
+    <div class="spark-slot"><label for="slotAi">AI 能力</label><select id="slotAi"></select></div>
+    <div class="spark-slot"><label for="slotScene">场景</label><select id="slotScene"></select></div>
+  </div>
+  <div class="spark-actions">
+    <button type="button" class="sparkbtn" id="sparkRoll">🎲 随机撞一下</button>
+    <button type="button" class="sparkbtn ghost" id="sparkGo">用这个组合生成草稿</button>
+  </div>
+  <div class="spark-out" id="sparkOut" aria-live="polite"></div>
+</div>
+
+<h2 id="ideas-sec">创意库（25 个点子全量）</h2>
+<p class="sub">工作台创意库全量同步：平台 / AI 能力 / 场景、可行性 · 趣味 · 实用 · 成本四维评分（成本分由 BOM 中位价推导）、状态与五段进度。点开每张卡看硬件方案、AI 路线、MVP 步骤、BOM 明细与风险。</p>
+<div class="pgrid" id="ideas" style="margin-top:16px"></div>
+
+<h2 id="parts-sec-title">BOM 价格册</h2>
 <div class="layout" id="parts-sec">
   <aside class="filters" id="filters" aria-label="零件筛选">
     <h3>价格区间</h3>
@@ -372,7 +413,7 @@ footer a{color:var(--accent)}
 <p class="sub" id="sim-principle"></p>
 <div class="flow" id="sim-flow"></div>
 <div class="gate">🚧 采购闸门：<b>未仿真通过的点子不进采购清单</b>。仿真验逻辑与接线，验不了音质、功耗、WiFi 稳定性——实物到手再测，别拿仿真通过当整机通过。</div>
-<h3 style="margin-top:26px">第一梯队五段进度</h3>
+<h3 style="margin-top:26px">25 个点子五段进度全量</h3>
 <table class="simtable"><thead><tr><th>点子</th><th>五段进度</th><th>仿真状态</th><th>结果</th></tr></thead><tbody id="sim-status"></tbody></table>
 <h3 style="margin-top:26px">组装指导模板（步骤+图片，含焊接）</h3>
 <p class="sub" id="asm-note"></p>
@@ -389,6 +430,7 @@ footer a{color:var(--accent)}
 <script>
 const DATA = __DATA__;
 const parts = DATA.parts, examples = DATA.examples, external = DATA.external, sim = DATA.sim || {flow:[],statuses:[]};
+const ideas = (DATA.ideasDoc||{}).ideas || [], sparkVocab = (DATA.ideasDoc||{}).sparkCollider || {}, simRecords = (DATA.ideasDoc||{}).simRecords || [];
 const partBySlug = Object.fromEntries(parts.map(p => [p.slug, p]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -404,10 +446,10 @@ const priced = parts.filter(p => p.priceLow != null);
 $("sub").title = $("sub").textContent =
   `开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，${parts.length} 项零件带实拍图、规格与价格来源，` +
   `${money(Math.min(...priced.map(p=>p.priceLow)))}–${money(Math.max(...priced.map(p=>p.priceHigh)))} 全覆盖；` +
-  `${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
+  `${ideas.length} 个创意点子 + 火花碰撞器 + 五段流程（创意→仿真→采购→组装→成品），${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
 $("stats").innerHTML = [
   [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
-  [examples.length, "个整机 BOM"], [external.length, "个外部 DIY 项目"]
+  [ideas.length, "个创意点子"], [examples.length, "个整机 BOM"], [external.length, "个外部 DIY 项目"]
 ].map(([n,t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 
 /* ---------- 主题切换 ---------- */
@@ -538,6 +580,71 @@ $("filterToggle").addEventListener("click", () => {
 });
 renderParts();
 
+
+/* ---------- 创意库 + 火花碰撞器 + 五段推导（与工作台同口径） ---------- */
+const STATUS_LABEL = {idea:"灵感",evaluating:"评估中",want:"想做",building:"在做",done:"已完成",dropped:"已放弃"};
+const SIM_LABEL = {unverified:"仿真未验证",project_created:"已建 iterx 项目",build_passed:"编译通过",sim_passed:"仿真通过"};
+const PROCURE_LABEL = {not_started:"未开始",pricing:"待淘宝核价",ordered:"已下单",arrived:"已到货"};
+function bomTotals(bom){let low=0,high=0,priced=0,unpriced=0;for(const r of bom||[]){if(r.priceLow==null||r.priceHigh==null)unpriced++;else{priced++;low+=r.priceLow*r.qty;high+=r.priceHigh*r.qty;}}return{low,high,priced,unpriced};}
+function costScore(bom){const{low,high,priced}=bomTotals(bom);if(!priced)return null;const mid=(low+high)/2;return mid<=100?5:mid<=300?4:mid<=800?3:mid<=2000?2:1;}
+function ideaStages(idea){
+  const simDone=idea.simStatus==="sim_passed", procureDone=idea.procureStatus==="arrived", finished=!!idea.finishedAt;
+  return [
+    {label:"创意",state:"done",detail:"已立项进创意库"},
+    {label:"仿真验证",state:simDone?"done":"current",detail:SIM_LABEL[idea.simStatus]+(idea.simCheckedAt?" · "+idea.simCheckedAt:"")},
+    {label:"采购",state:procureDone?"done":(idea.procureStatus!=="not_started"||simDone)?"current":"todo",detail:simDone?PROCURE_LABEL[idea.procureStatus]:"未仿真通过，不进采购"},
+    {label:"组装",state:finished?"done":procureDone?"current":"todo",detail:finished?"组装完成":(idea.assemblySteps||[]).length?idea.assemblySteps.length+" 步指导已备":"步骤+图片指导待备"},
+    {label:"成品",state:finished?"done":"todo",detail:finished?"验收 "+idea.finishedAt:"点亮验收+记录"}];
+}
+const stageBar = idea => `<div class="stagebar" role="img" aria-label="五段进度">${ideaStages(idea).map(st=>
+  `<div class="${st.state}" title="${esc(st.label)}：${esc(st.detail)}"><i></i>${esc(st.label)}${st.state==="done"?" ✓":""}</div>`).join("")}</div>`;
+const scoreBar = (label,v) => `<div class="scorebar"><span>${label}</span><span class="segs">${[1,2,3,4,5].map(i=>`<i class="${v!=null&&i<=v?"on":""}"></i>`).join("")}</span><b>${v??"?"}</b></div>`;
+$("ideas").innerHTML = ideas.map(idea=>{
+  const t=bomTotals(idea.bom), cost=costScore(idea.bom);
+  const dims=[idea.feasibility,idea.fun,idea.usefulness,...(cost!=null?[cost]:[])];
+  const composite=(dims.reduce((a,b)=>a+b,0)/dims.length).toFixed(1);
+  const rec=simRecords.find(r=>r.ideaId===idea.id);
+  return `<article class="proj idea" id="idea-${idea.id}">
+    <div class="proj-head"><div class="name">${esc(idea.title)}</div>
+      <div class="total">${t.priced?money(t.low)+(t.high!==t.low?"–"+money(t.high):""):"待核实"}</div></div>
+    <div class="tags" style="margin:8px 0"><span class="tag cat">${esc(idea.platform)}</span><span class="tag cat">${esc(idea.aiCapability)}</span><span class="tag cat">${esc(idea.scene)}</span><span class="tag ${idea.simStatus==="sim_passed"?"ver":"warn"}">${esc(SIM_LABEL[idea.simStatus])}</span><span class="tag date">${esc(STATUS_LABEL[idea.status]||idea.status)} · 综合 ${composite}</span></div>
+    <div class="note" style="-webkit-line-clamp:3">${esc(idea.pitch)}</div>
+    <div class="scores">${scoreBar("可行",idea.feasibility)}${scoreBar("趣味",idea.fun)}${scoreBar("实用",idea.usefulness)}${scoreBar("成本",cost)}</div>
+    ${stageBar(idea)}
+    <div class="meta">难度 ${"★".repeat(idea.difficulty)}${"☆".repeat(5-idea.difficulty)}${t.unpriced?` · BOM 另 ${t.unpriced} 项待核实未计入`:" · BOM 已全部计价"}</div>
+    <details><summary>方案 / BOM / 风险详情</summary><div class="detail">硬件：${esc(idea.hardware)}
+AI 路线：${esc(idea.aiApproach)}
+MVP 步骤：
+${esc(idea.mvpSteps)}
+BOM 明细：
+${(idea.bom||[]).map(r=>`· ${r.name} ×${r.qty} ${r.priceLow==null?"价格待核实":money(r.priceLow)+"–"+money(r.priceHigh)}（${r.sourceLabel||""} ${r.checkedAt||""}）`).join("\n")}
+风险：${esc(idea.risks)}${idea.simNote?`\n仿真记录：${esc(idea.simNote)}`:""}${idea.procureNote?`\n采购：${esc(idea.procureNote)}`:""}${(idea.assemblySteps||[]).length?`\n组装指导（${idea.assemblySteps.length} 步）：\n`+idea.assemblySteps.map((st,i)=>`${i+1}. ${st.title}——${st.detail}（${st.image}${st.solder?"；焊接："+st.solder:""}）`).join("\n"):""}${idea.solderNotes?`\n焊接注意：${esc(idea.solderNotes)}`:""}${idea.finishedNote?`\n成品记录：${esc(idea.finishedNote)}`:""}</div>
+    ${rec?`<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="${esc(rec.ideaTitle)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div></div>`:""}
+    </details>
+  </article>`;}).join("");
+
+/* 火花碰撞器 */
+const fillSelect=(id,vals,def)=>{$(id).innerHTML=vals.map(v=>`<option ${v===def?"selected":""}>${esc(v)}</option>`).join("");};
+fillSelect("slotPlatform",sparkVocab.platforms||[],"ESP32");
+fillSelect("slotAi",sparkVocab.aiCapabilities||[],"大模型对话");
+fillSelect("slotScene",sparkVocab.scenes||[],"桌面");
+function sparkRender(){
+  const p=$("slotPlatform").value,a=$("slotAi").value,sc=$("slotScene").value;
+  const hits=ideas.filter(i=>i.platform===p&&i.aiCapability===a&&i.scene===sc);
+  const near=ideas.filter(i=>[i.platform===p,i.aiCapability===a,i.scene===sc].filter(Boolean).length===2);
+  $("sparkOut").innerHTML = `<b>${esc(p)} × ${esc(a)} × ${esc(sc)}</b>` + (hits.length
+    ? `<div>创意库已有 ${hits.length} 个同组合点子：${hits.map(i=>`<a href="#idea-${i.id}">${esc(i.title)}</a>`).join("、")}</div>`
+    : `<div>新组合，草稿骨架：用 ${esc(p)} 做${esc(sc)}场景的「${esc(a)}」设备——先从价格册挑主控与关键模块组 BOM 算账，再进 iterx 仿真验证，未仿真通过不进采购。</div>`)
+    + (near.length?`<div class="meta">相邻组合参考：${near.slice(0,4).map(i=>`<a href="#idea-${i.id}">${esc(i.title)}</a>`).join("、")}</div>`:"");
+}
+$("sparkGo").addEventListener("click",sparkRender);
+$("sparkRoll").addEventListener("click",()=>{
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  $("slotPlatform").value=pick(sparkVocab.platforms);$("slotAi").value=pick(sparkVocab.aiCapabilities);$("slotScene").value=pick(sparkVocab.scenes);
+  sparkRender();
+});
+sparkRender();
+
 /* ---------- 整机 BOM ---------- */
 $("examples").innerHTML = examples.map(e => `
   <article class="proj">
@@ -562,10 +669,13 @@ $("sim-flow").innerHTML = sim.flow.map((f,i)=>`
 const stageNames = sim.flow.map(f=>f.step);
 const stagesHtml = x => `<div class="stages">${(x.stageStates||[]).map((st,i)=>
   `<span class="${st}" title="${esc((x.stageNotes||[])[i]||"")}">${st==="done"?"✓ ":""}${esc(stageNames[i]||"")}</span>`).join("")}</div>`;
-$("sim-status").innerHTML = sim.statuses.map(x=>`<tr><td>${esc(x.idea)}</td>
-  <td>${stagesHtml(x)}</td>
-  <td><span class="sim-badge ${x.status==="仿真通过"?"pass":x.status==="未验证"?"":"mid"}">${esc(x.status)}${x.date?" · "+esc(x.date):""}</span></td>
-  <td>${esc(x.result)}${x.wiring?`<div style="margin-top:8px"><img src="${esc(x.wiring)}" alt="${esc(x.idea)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div>`:""}${x.screen?`<div class="meta">屏幕输出：${esc(x.screen)}</div>`:""}</td></tr>`).join("");
+$("sim-status").innerHTML = ideas.map(idea=>{
+  const rec=simRecords.find(r=>r.ideaId===idea.id);
+  const result = idea.simNote || (idea.simStatus==="unverified" ? "待建 iterx 项目验证。" : SIM_LABEL[idea.simStatus]);
+  return `<tr><td><a href="#idea-${idea.id}">${esc(idea.title)}</a></td>
+  <td>${stageBar(idea)}</td>
+  <td><span class="sim-badge ${idea.simStatus==="sim_passed"?"pass":idea.simStatus==="unverified"?"":"mid"}">${esc(SIM_LABEL[idea.simStatus])}${idea.simCheckedAt?" · "+esc(idea.simCheckedAt):""}</span></td>
+  <td>${esc(result)}${rec?`<div style="margin-top:8px"><img src="${esc(rec.wiringImage)}" alt="${esc(rec.ideaTitle)} 接线图" loading="lazy" style="max-width:320px;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff"></div><div class="meta">屏幕/串口输出：${esc(rec.screenOutput)}</div>`:""}</td></tr>`;}).join("");
 $("asm-note").textContent = (sim.assemblyTemplate||{}).note || "";
 $("asm-steps").innerHTML = ((sim.assemblyTemplate||{}).steps||[]).map((f,i)=>`
   <article class="step"><b>${i+1}. ${esc(f.title)}</b>
@@ -611,6 +721,7 @@ def main():
     parts_doc = load("parts.json")
     projects = load("projects.json")
     sim = load("sim-validation.json")
+    ideas_doc = load("ideas.json")
     parts = parts_doc["parts"]
     errors = validate(parts, projects)
     if errors:
@@ -620,7 +731,7 @@ def main():
         return 1
     write_csv(parts)
     data = {"parts": parts, "examples": projects["examples"],
-            "external": projects["externalProjects"], "sim": sim}
+            "external": projects["externalProjects"], "sim": sim, "ideasDoc": ideas_doc}
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(TEMPLATE.replace("__DATA__", embedded), encoding="utf-8")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "
