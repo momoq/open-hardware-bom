@@ -228,6 +228,16 @@ aside.filters{position:sticky;top:calc(var(--topbar-h) + 11px);z-index:30;max-he
 .lic.unknown{background:var(--surface2);color:var(--muted)}
 .stars{color:var(--amber);letter-spacing:2px;font-size:13px}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
+.sim-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.sim-badge.pass{background:var(--accent-soft);color:var(--accent)}
+.sim-badge.mid{background:var(--amber-soft);color:var(--amber)}
+.flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.flow .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.flow .step b{color:var(--accent)}
+.flow .who{font-size:12px;color:var(--muted);margin:6px 0}
+.gate{margin-top:16px;padding:12px 16px;border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--radius);font-size:14px}
+.simtable{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.simtable th,.simtable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.85}
 footer a{color:var(--accent)}
 
@@ -282,7 +292,7 @@ footer a{color:var(--accent)}
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">开源硬件价格检索 <i>Open Hardware BOM</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a>
+    <a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -347,12 +357,20 @@ footer a{color:var(--accent)}
 </div>
 
 <h2 id="examples-sec">整机项目示例（BOM 合计）</h2>
-<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。</p>
+<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。第一梯队点子带「仿真验证」状态位——未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
 <div class="pgrid" id="examples" style="margin-top:16px"></div>
 
 <h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
+
+<h2 id="sim-sec">买前验证流程（iterx 仿真）</h2>
+<p class="sub" id="sim-principle"></p>
+<div class="flow" id="sim-flow"></div>
+<div class="gate">🚧 采购闸门：<b>未仿真通过的点子不进采购清单</b>。仿真验逻辑与接线，验不了音质、功耗、WiFi 稳定性——实物到手再测，别拿仿真通过当整机通过。</div>
+<h3 style="margin-top:26px">第一梯队仿真验证状态</h3>
+<table class="simtable"><thead><tr><th>点子</th><th>状态</th><th>日期</th><th>结果</th></tr></thead><tbody id="sim-status"></tbody></table>
+<p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。iterx 元件目录查不到的裸模块（INMP441 / MAX98357 / SSD1306 等）用虚拟件自定义针脚定义。</p>
 
 <footer>
   <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
@@ -363,7 +381,7 @@ footer a{color:var(--accent)}
 
 <script>
 const DATA = __DATA__;
-const parts = DATA.parts, examples = DATA.examples, external = DATA.external;
+const parts = DATA.parts, examples = DATA.examples, external = DATA.external, sim = DATA.sim || {flow:[],statuses:[]};
 const partBySlug = Object.fromEntries(parts.map(p => [p.slug, p]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -519,6 +537,7 @@ $("examples").innerHTML = examples.map(e => `
     <div class="proj-head"><div class="name">${esc(e.title)}</div>
       <div class="total">${e.totalLow == null ? "价格待核实" :
         money(e.totalLow) + (e.totalHigh !== e.totalLow ? "–" + money(e.totalHigh) : "")}</div></div>
+    ${(()=>{const st=sim.statuses.find(x=>e.title.includes(x.match));return st?`<div style="margin:8px 0"><span class="sim-badge ${st.status==="仿真通过"?"pass":st.status==="未验证"?"":"mid"}">仿真验证：${esc(st.status)}${st.date?" · "+esc(st.date):""}</span></div>`:"";})()}
     <div class="note" style="-webkit-line-clamp:3">${esc(e.pitch)}</div>
     <ul class="bom">${e.bom.map(r =>
       `<li><span>${esc(r.name)} ×${r.qty}</span><b>${r.priceLow == null ? "待核实" :
@@ -527,6 +546,15 @@ $("examples").innerHTML = examples.map(e => `
     <div class="meta">${esc(e.platform)} · ${esc(e.aiCapability)} · ${esc(e.scene || "")}` +
     `${e.unpricedCount ? ` · 另 ${e.unpricedCount} 项待核实未计入` : " · BOM 已全部计价"}</div>
   </article>`).join("");
+
+/* ---------- 买前验证 ---------- */
+$("sim-principle").textContent = sim.principle || "";
+$("sim-flow").innerHTML = sim.flow.map((f,i)=>`
+  <article class="step"><b>${i+1}. ${esc(f.step)}</b>
+    <div class="who">${esc(f.who)}</div><div class="meta">${esc(f.detail)}</div></article>`).join("");
+$("sim-status").innerHTML = sim.statuses.map(x=>`<tr><td>${esc(x.idea)}</td>
+  <td><span class="sim-badge ${x.status==="仿真通过"?"pass":x.status==="未验证"?"":"mid"}">${esc(x.status)}</span></td>
+  <td>${esc(x.date || "—")}</td><td>${esc(x.result)}</td></tr>`).join("");
 
 /* ---------- 外部项目 ---------- */
 function licClass(lic) {
@@ -566,6 +594,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
 def main():
     parts_doc = load("parts.json")
     projects = load("projects.json")
+    sim = load("sim-validation.json")
     parts = parts_doc["parts"]
     errors = validate(parts, projects)
     if errors:
@@ -575,7 +604,7 @@ def main():
         return 1
     write_csv(parts)
     data = {"parts": parts, "examples": projects["examples"],
-            "external": projects["externalProjects"]}
+            "external": projects["externalProjects"], "sim": sim}
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "index.html").write_text(TEMPLATE.replace("__DATA__", embedded), encoding="utf-8")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "

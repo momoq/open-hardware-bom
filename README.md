@@ -33,6 +33,7 @@
 | 1. 零件价格库 | 486 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（486 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
+| 4. 买前验证 | iterx 仿真流程与第一梯队状态位（未仿真通过不进采购） | [`data/sim-validation.json`](data/sim-validation.json) |
 
 ## 淘宝实核价（口径说明）
 
@@ -72,6 +73,21 @@
 
 完整索引（链接/许可证/难度/预算/所用零件）见在线页或 [`data/projects.json`](data/projects.json) `externalProjects`。树莓派项目整机普遍超 ¥100（Zero 2 W 本身淘宝实核 ¥171–297），价值在借架构与生态，降本靠 ESP32/Pico 替代，逐项已标注。
 ️ 标注非商用（Noncommercial）的项目只能自用/学习，不能进收费产品；外部项目许可证以各仓库为准。
+
+## 买前验证（iterx 仿真）
+
+BOM 管价格、iterx 管买前验证：第一梯队点子先仿真、后采购。**闸门：未仿真通过的点子不进采购清单。**
+
+流程：立项（泉定点子与预算，Bodhi 从本库组 BOM）→ iterx 建项目（Bodhi，支持 Arduino/ESP32/RP2040 系，树莓派不支持）→ 接线校验（`check`；目录查不到的裸模块如 INMP441/MAX98357/SSD1306 用虚拟件自定义针脚）→ 编译（`build`）→ 仿真（`sim`，验逻辑与接线；**验不了音质、功耗、WiFi 稳定性**）→ 对照 BOM 采购（泉确认下单）。
+
+状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过，数据在 [`data/sim-validation.json`](data/sim-validation.json)，在线页「买前验证」区与整机 BOM 卡片同步显示。
+
+| 点子 | 状态 | 日期 | 结果 |
+|---|---|---|---|
+| 小智桌面助手 | 仿真通过 | 2026-12-22 | desktop-assistant 实证（ESP32-S3+DHT+OLED）：build 成功、sim 成功，OLED 显示 25.0C/50% |
+| BirdNETMic 阳台听鸟站 | 未验证 | — | 待建项目；INMP441 需虚拟件定义针脚 |
+| Gizmo 巢箱相机 | 未验证 | — | 待建项目 |
+| LD2410 在场感知节点 | 未验证 | — | 待建项目 |
 
 ## 数据口径
 
@@ -144,6 +160,14 @@ See the Chinese table above or `data/projects.json` — 25 builds with itemized 
 ## External AI hardware DIY projects
 
 51 projects in total. Category counts (Chinese labels): 语音助手 6；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1. Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
+
+## Pre-purchase validation (iterx simulation)
+
+This repo prices the parts; [iterx](https://iterx.dev) validates the build before buying: first-tier ideas are simulated first, purchased second. **Gate: ideas that have not passed simulation do not enter the purchase list.**
+
+Flow: pick an idea and budget → create an iterx project (Arduino/ESP32/RP2040; Raspberry Pi not supported) → wiring check (bare modules missing from the catalog, e.g. INMP441/MAX98357/SSD1306, get virtual parts with custom pin definitions) → compile (`build`) → simulate (`sim`; validates logic and wiring, **not** audio quality, power draw, or WiFi stability) → buy against the BOM.
+
+Status scale: unverified → project created → build passed → simulation passed. Data lives in [`data/sim-validation.json`](data/sim-validation.json) and is shown on the live page and on example-build cards. As of 2026-12-22 the desktop-assistant proof (ESP32-S3+DHT+OLED) passed simulation (OLED showed 25.0C/50%); BirdNETMic, Gizmo nest camera and the LD2410 presence node are unverified.
 
 ## Price policy
 
