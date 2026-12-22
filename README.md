@@ -36,6 +36,7 @@
 | 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |
 | 6. 需求拆解 Skill + 本地规则 | 一句话想法→功能拆解→平台选型→BOM→五段步骤→风险；本地规则引擎关键词匹配生成草稿（非 AI 生成） | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
 | 5. 五段流程与买前验证 | 创意→仿真→采购→组装→成品；iterx 仿真状态全量（未仿真通过不进采购）、已验证接线图/屏幕输出、组装模板 | [`data/sim-validation.json`](data/sim-validation.json) · [`data/ideas.json`](data/ideas.json) `simRecords` |
+| 7. 3D/热点板卡查看器 | 项目详情内整机可旋转/缩放/翻面，组件编号热点与索引联动，点看参数/接线针脚/价格册，组装步骤与 BOM 行联动高亮（CSS 3D 自写实现，纯前端离线） | [`data/board-viewer.json`](data/board-viewer.json) |
 
 
 ## 创意库 25 点子全量 + 火花碰撞器
@@ -121,6 +122,8 @@
 先有创意，仿真验证可行性，然后采购，通过步骤和图片指导组装甚至焊接，最后出成品。BOM 管价格、iterx 管买前验证。**闸门：未仿真通过的点子不进采购清单。**
 
 五段：①创意（创意库立项，Bodhi 从本库组 BOM）→ ②仿真验证可行性（iterx 建项目→`check` 接线校验，目录查不到的裸模块如 INMP441/MAX98357/SSD1306 用虚拟件自定义针脚→`build` 编译→`sim` 仿真，验逻辑接线、**验不了音质/功耗/WiFi**；树莓派 iterx 不支持）→ ③采购（对照 BOM 下单，泉确认）→ ④组装指导（步骤+图片，含焊接指导与注意事项，模板见数据文件 `assemblyTemplate`）→ ⑤成品（点亮验收+记录）。每个点子带五段进度指示。
+
+**整机 3D/热点查看器**：小智桌面助手详情的仿真段内嵌查看器——拖动旋转、滚轮/双指缩放、翻转背面、自动旋转；9 个组件热点（ESP32-S3/OLED/INMP441/MAX98357A/DHT22/喇叭/18650+TP4056/排针焊点/USB-C）与正/背面索引联动，点击看参数、接线针脚（GPIO5/6/7/10 等）与价格册入口；组装步骤点击亮起对应热点，BOM 行 hover/点击定位组件。CSS 3D 重建示意、非官方渲染，参数以接线图/BOM 为准；交互形式灵感来自浏览器内硬件说明书式查看器（如 @NebulaInscribe 的 ESP32-S31 查看器），自写实现、未用其素材/模型/文案。数据：[`data/board-viewer.json`](data/board-viewer.json)。
 
 状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过，数据在 [`data/sim-validation.json`](data/sim-validation.json)，在线页「买前验证」区与整机 BOM 卡片同步显示。
 
@@ -220,6 +223,8 @@ The full workbench workflow is mirrored here: an interactive Spark Collider (pla
 Idea first, simulate feasibility, then buy, assemble (even solder) with step-by-step photo guidance, and ship a finished product. This repo prices the parts; iterx validates before buying. **Gate: ideas that have not passed simulation do not enter the purchase list.**
 
 Stages: ① Idea (BOM from this repo) → ② Simulation (iterx project → wiring `check`, virtual parts for catalog-missing modules like INMP441/MAX98357/SSD1306 → `build` → `sim`; validates logic/wiring, **not** audio quality, power draw, or WiFi; Raspberry Pi unsupported) → ③ Purchase against the BOM → ④ Assembly guidance (steps + photos, incl. soldering notes; template in `assemblyTemplate`) → ⑤ Finished product (power-on acceptance + record). Each idea shows a five-stage progress indicator.
+
+**3D/hotspot board viewer**: the Xiaozhi desktop assistant detail embeds a viewer in its simulation stage — drag to rotate, wheel/pinch to zoom, flip to the back, auto-rotate; 9 component hotspots (ESP32-S3/OLED/INMP441/MAX98357A/DHT22/speaker/18650+TP4056/solder joints/USB-C) linked with front/back index, click for specs, wiring pins (GPIO5/6/7/10 etc.) and price-library links; assembly steps light up their hotspots and BOM rows locate components. CSS-3D reconstruction for illustration, not an official render — wiring diagram/BOM prevail. Interaction form inspired by in-browser hardware-manual viewers (e.g. @NebulaInscribe's ESP32-S31 viewer); independently implemented, no assets/models/copy reused. Data: [`data/board-viewer.json`](data/board-viewer.json).
 
 Status scale: unverified → project created → build passed → simulation passed. Data lives in [`data/sim-validation.json`](data/sim-validation.json) and is shown on the live page and on example-build cards. As of 2026-12-22 the desktop-assistant proof (ESP32-S3+DHT+OLED) passed simulation (OLED showed 25.0C/50%); BirdNETMic, Gizmo nest camera and the LD2410 presence node are unverified.
 

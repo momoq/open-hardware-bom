@@ -1,0 +1,177 @@
+{
+ "meta": {
+  "note": "3D/热点板卡查看器数据：CSS 3D 重建示意、非官方渲染，参数以接线图/BOM为准；交互形式灵感来自浏览器内硬件说明书式查看器，自写实现。",
+  "inspiration": "@NebulaInscribe ESP32-S31 browser 3D viewer (interaction form only)"
+ },
+ "viewers": {
+  "22": {
+   "title": "桌面 AI 助手整机查看器",
+   "components": [
+    {
+     "id": "mcu",
+     "no": 1,
+     "side": "front",
+     "name": "ESP32-S3 开发板",
+     "sub": "N16R8 主控",
+     "x": 8,
+     "y": 16,
+     "w": 34,
+     "h": 62,
+     "desc": "整机主控：跑固件、连云端语音对话 API、驱动 I2S 全双工与 OLED。16MB Flash + 8MB PSRAM（小智类项目必需）。",
+     "pins": "GPIO5 BCLK · GPIO6 WS（与麦克风/功放共用时钟）\nGPIO7 麦克风 SD · GPIO10 功放 DIN\nGPIO8 OLED SDA · GPIO9 OLED SCL · GPIO4 DHT22 DATA",
+     "part": "ESP32-S3 开发板",
+     "bomKey": "ESP32-S3",
+     "steps": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "oled",
+     "no": 2,
+     "side": "front",
+     "name": "0.96寸 OLED",
+     "sub": "SSD1306 I2C",
+     "x": 47,
+     "y": 12,
+     "w": 24,
+     "h": 34,
+     "desc": "显示温湿度与表情。仿真产物：25.0C / 50%（重建帧，非像素抓帧）。",
+     "pins": "SDA → GPIO8 · SCL → GPIO9\nVCC → 3V3 · GND → GND",
+     "part": "0.96寸 OLED 显示屏",
+     "bomKey": "OLED",
+     "steps": [
+      2,
+      5
+     ]
+    },
+    {
+     "id": "mic",
+     "no": 3,
+     "side": "front",
+     "name": "INMP441 麦克风",
+     "sub": "I2S 数字麦",
+     "x": 75,
+     "y": 12,
+     "w": 19,
+     "h": 28,
+     "desc": "拾音输入。L/R 接地选左声道，与功放同声道时隙，固件单声道收发。",
+     "pins": "SCK → GPIO5 · WS → GPIO6 · SD → GPIO7\nVDD → 3V3 · GND/L/R → GND（左声道）",
+     "part": "INMP441 麦克风模块",
+     "bomKey": "INMP441",
+     "steps": [
+      3
+     ]
+    },
+    {
+     "id": "amp",
+     "no": 4,
+     "side": "front",
+     "name": "MAX98357A 功放",
+     "sub": "I2S D类功放",
+     "x": 75,
+     "y": 47,
+     "w": 19,
+     "h": 28,
+     "desc": "音频输出。5V 供电音量余量更大；GAIN 悬空为默认增益；OUT+/OUT− 接喇叭、都不接地。",
+     "pins": "BCLK → GPIO5 · LRC → GPIO6 · DIN → GPIO10\nVIN → 5V · SD_MODE 拉高（左声道）· OUT± → 喇叭",
+     "part": "MAX98357 功放模块",
+     "bomKey": "MAX98357",
+     "steps": [
+      3
+     ]
+    },
+    {
+     "id": "dht",
+     "no": 5,
+     "side": "front",
+     "name": "DHT22 温湿度",
+     "sub": "单总线",
+     "x": 47,
+     "y": 55,
+     "w": 18,
+     "h": 30,
+     "desc": "环境温湿度采集，OLED 显示与语音播报的数据来源。仿真串口 temp:25.00 hum:50.00。",
+     "pins": "DATA → GPIO4 · VCC → 3V3 · GND → GND",
+     "part": "DHT22 温湿度传感器",
+     "bomKey": "DHT",
+     "steps": [
+      2
+     ]
+    },
+    {
+     "id": "spk",
+     "no": 6,
+     "side": "front",
+     "name": "小喇叭",
+     "sub": "4–8Ω 带腔体",
+     "x": 56,
+     "y": 82,
+     "w": 22,
+     "h": 15,
+     "desc": "功放输出负载。带腔体的小喇叭音质明显好于裸喇叭；两线都不接地，注意正负极。",
+     "pins": "OUT+ / OUT− ← MAX98357A（差分输出）",
+     "part": "小喇叭",
+     "bomKey": "喇叭",
+     "steps": [
+      3
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 7,
+     "side": "back",
+     "name": "18650 + TP4056",
+     "sub": "供电与充电",
+     "x": 10,
+     "y": 22,
+     "w": 38,
+     "h": 34,
+     "desc": "电池供电与充电管理。供电走线单独确认，通电前万用表测 VCC-GND 不短路。",
+     "pins": "TP4056 OUT → 主控 5V/3V3（按板子供电口）\n充电口 USB · 与主控共地",
+     "part": "18650 锂电池+TP4056 充电模块",
+     "bomKey": "18650",
+     "steps": [
+      4
+     ]
+    },
+    {
+     "id": "solder",
+     "no": 8,
+     "side": "back",
+     "name": "排针焊点",
+     "sub": "转正式装配",
+     "x": 56,
+     "y": 20,
+     "w": 34,
+     "h": 40,
+     "desc": "面包板验证通过后，排针与电源座焊到洞洞板/转接板。烙铁 320–350℃，每点 2–3 秒，焊完查虚焊/连锡。",
+     "pins": "焊接顺序：先低后高 · 先电源后信号\n焊后检查：虚焊 / 连锡 / VCC-GND 短路",
+     "part": "杜邦线",
+     "bomKey": "",
+     "steps": [
+      4
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 9,
+     "side": "back",
+     "name": "USB-C 接口",
+     "sub": "烧录 / 供电",
+     "x": 14,
+     "y": 68,
+     "w": 24,
+     "h": 16,
+     "desc": "固件烧录与 USB 供电。避开 GPIO19/20（USB）、43/44（串口）等保留脚。",
+     "pins": "USB D-/D+ = GPIO19/20（保留，勿占用）",
+     "part": "",
+     "bomKey": "",
+     "steps": [
+      2
+     ]
+    }
+   ]
+  }
+ }
+}
