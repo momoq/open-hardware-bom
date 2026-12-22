@@ -13,6 +13,20 @@
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club 版](https://tangoai.club/tools/hardware.html)
 
+## 一键部署
+
+本站为纯静态站（根目录 `index.html` + `assets/` + `data/`，无构建步骤），可一键部署到任意静态托管：
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/momoq/open-hardware-bom)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/momoq/open-hardware-bom)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/momoq/open-hardware-bom)
+
+- GitHub Pages：已上线 https://momoq.github.io/open-hardware-bom/ （Settings → Pages → main / root）
+- Vercel：仓库含 `vercel.json`（cleanUrls）
+- Netlify：仓库含 `netlify.toml`（publish 为根目录）
+- Cloudflare：仓库含 `wrangler.toml`（静态资产目录为根）；也可在 Cloudflare Pages 控制台连接本仓库，构建命令留空、输出目录填 `/`
+
+
 ## 这是什么
 
 | 层 | 内容 | 数据文件 |
@@ -156,3 +170,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Every price needs a source link, a check
 ## License
 
 Code and data curation: [MIT](LICENSE). **Images excluded**: photos in `assets/` are third-party product images shown for part identification only; see [CREDITS.md](CREDITS.md). External projects keep their own licenses.
+
+## One-click deploy
+
+Pure static site (root `index.html` + `assets/` + `data/`, no build step):
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/momoq/open-hardware-bom)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/momoq/open-hardware-bom)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/momoq/open-hardware-bom)
+
+- GitHub Pages: live at https://momoq.github.io/open-hardware-bom/ (Settings → Pages → main / root)
+- Vercel: `vercel.json` included (cleanUrls)
+- Netlify: `netlify.toml` included (publish = root)
+- Cloudflare: `wrangler.toml` included (static assets = root); or connect the repo in Cloudflare Pages with no build command and output directory `/`
+
