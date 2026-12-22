@@ -74,17 +74,17 @@
 完整索引（链接/许可证/难度/预算/所用零件）见在线页或 [`data/projects.json`](data/projects.json) `externalProjects`。树莓派项目整机普遍超 ¥100（Zero 2 W 本身淘宝实核 ¥171–297），价值在借架构与生态，降本靠 ESP32/Pico 替代，逐项已标注。
 ️ 标注非商用（Noncommercial）的项目只能自用/学习，不能进收费产品；外部项目许可证以各仓库为准。
 
-## 买前验证（iterx 仿真）
+## 五段流程与买前验证（iterx 仿真）
 
-BOM 管价格、iterx 管买前验证：第一梯队点子先仿真、后采购。**闸门：未仿真通过的点子不进采购清单。**
+先有创意，仿真验证可行性，然后采购，通过步骤和图片指导组装甚至焊接，最后出成品。BOM 管价格、iterx 管买前验证。**闸门：未仿真通过的点子不进采购清单。**
 
-流程：立项（泉定点子与预算，Bodhi 从本库组 BOM）→ iterx 建项目（Bodhi，支持 Arduino/ESP32/RP2040 系，树莓派不支持）→ 接线校验（`check`；目录查不到的裸模块如 INMP441/MAX98357/SSD1306 用虚拟件自定义针脚）→ 编译（`build`）→ 仿真（`sim`，验逻辑与接线；**验不了音质、功耗、WiFi 稳定性**）→ 对照 BOM 采购（泉确认下单）。
+五段：①创意（创意库立项，Bodhi 从本库组 BOM）→ ②仿真验证可行性（iterx 建项目→`check` 接线校验，目录查不到的裸模块如 INMP441/MAX98357/SSD1306 用虚拟件自定义针脚→`build` 编译→`sim` 仿真，验逻辑接线、**验不了音质/功耗/WiFi**；树莓派 iterx 不支持）→ ③采购（对照 BOM 下单，泉确认）→ ④组装指导（步骤+图片，含焊接指导与注意事项，模板见数据文件 `assemblyTemplate`）→ ⑤成品（点亮验收+记录）。每个点子带五段进度指示。
 
 状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过，数据在 [`data/sim-validation.json`](data/sim-validation.json)，在线页「买前验证」区与整机 BOM 卡片同步显示。
 
 | 点子 | 状态 | 日期 | 结果 |
 |---|---|---|---|
-| 小智桌面助手 | 仿真通过 | 2026-12-22 | desktop-assistant 实证（ESP32-S3+DHT+OLED）：build 成功、sim 成功，OLED 显示 25.0C/50% |
+| 小智桌面助手 | 仿真通过 | 2026-12-22 | 五段：创意✓ 仿真✓ 采购待淘宝核价完成 组装/成品未开始；desktop-assistant 实证（ESP32-S3+DHT+OLED）OLED 显示 25.0C/50% |
 | BirdNETMic 阳台听鸟站 | 未验证 | — | 待建项目；INMP441 需虚拟件定义针脚 |
 | Gizmo 巢箱相机 | 未验证 | — | 待建项目 |
 | LD2410 在场感知节点 | 未验证 | — | 待建项目 |
@@ -161,11 +161,11 @@ See the Chinese table above or `data/projects.json` — 25 builds with itemized 
 
 51 projects in total. Category counts (Chinese labels): 语音助手 6；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1. Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
 
-## Pre-purchase validation (iterx simulation)
+## Five-stage flow & pre-purchase validation (iterx)
 
-This repo prices the parts; [iterx](https://iterx.dev) validates the build before buying: first-tier ideas are simulated first, purchased second. **Gate: ideas that have not passed simulation do not enter the purchase list.**
+Idea first, simulate feasibility, then buy, assemble (even solder) with step-by-step photo guidance, and ship a finished product. This repo prices the parts; iterx validates before buying. **Gate: ideas that have not passed simulation do not enter the purchase list.**
 
-Flow: pick an idea and budget → create an iterx project (Arduino/ESP32/RP2040; Raspberry Pi not supported) → wiring check (bare modules missing from the catalog, e.g. INMP441/MAX98357/SSD1306, get virtual parts with custom pin definitions) → compile (`build`) → simulate (`sim`; validates logic and wiring, **not** audio quality, power draw, or WiFi stability) → buy against the BOM.
+Stages: ① Idea (BOM from this repo) → ② Simulation (iterx project → wiring `check`, virtual parts for catalog-missing modules like INMP441/MAX98357/SSD1306 → `build` → `sim`; validates logic/wiring, **not** audio quality, power draw, or WiFi; Raspberry Pi unsupported) → ③ Purchase against the BOM → ④ Assembly guidance (steps + photos, incl. soldering notes; template in `assemblyTemplate`) → ⑤ Finished product (power-on acceptance + record). Each idea shows a five-stage progress indicator.
 
 Status scale: unverified → project created → build passed → simulation passed. Data lives in [`data/sim-validation.json`](data/sim-validation.json) and is shown on the live page and on example-build cards. As of 2026-12-22 the desktop-assistant proof (ESP32-S3+DHT+OLED) passed simulation (OLED showed 25.0C/50%); BirdNETMic, Gizmo nest camera and the LD2410 presence node are unverified.
 

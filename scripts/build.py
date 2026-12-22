@@ -238,6 +238,10 @@ aside.filters{position:sticky;top:calc(var(--topbar-h) + 11px);z-index:30;max-he
 .gate{margin-top:16px;padding:12px 16px;border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--radius);font-size:14px}
 .simtable{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
 .simtable th,.simtable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.stages{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.stages span{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--surface2);color:var(--muted)}
+.stages span.done{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.stages span.pending{background:var(--amber-soft);color:var(--amber);font-weight:700}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.85}
 footer a{color:var(--accent)}
 
@@ -364,12 +368,15 @@ footer a{color:var(--accent)}
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
 
-<h2 id="sim-sec">买前验证流程（iterx 仿真）</h2>
+<h2 id="sim-sec">五段流程：创意 → 仿真 → 采购 → 组装 → 成品</h2>
 <p class="sub" id="sim-principle"></p>
 <div class="flow" id="sim-flow"></div>
 <div class="gate">🚧 采购闸门：<b>未仿真通过的点子不进采购清单</b>。仿真验逻辑与接线，验不了音质、功耗、WiFi 稳定性——实物到手再测，别拿仿真通过当整机通过。</div>
-<h3 style="margin-top:26px">第一梯队仿真验证状态</h3>
-<table class="simtable"><thead><tr><th>点子</th><th>状态</th><th>日期</th><th>结果</th></tr></thead><tbody id="sim-status"></tbody></table>
+<h3 style="margin-top:26px">第一梯队五段进度</h3>
+<table class="simtable"><thead><tr><th>点子</th><th>五段进度</th><th>仿真状态</th><th>结果</th></tr></thead><tbody id="sim-status"></tbody></table>
+<h3 style="margin-top:26px">组装指导模板（步骤+图片，含焊接）</h3>
+<p class="sub" id="asm-note"></p>
+<div class="flow" id="asm-steps"></div>
 <p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。iterx 元件目录查不到的裸模块（INMP441 / MAX98357 / SSD1306 等）用虚拟件自定义针脚定义。</p>
 
 <footer>
@@ -537,7 +544,7 @@ $("examples").innerHTML = examples.map(e => `
     <div class="proj-head"><div class="name">${esc(e.title)}</div>
       <div class="total">${e.totalLow == null ? "价格待核实" :
         money(e.totalLow) + (e.totalHigh !== e.totalLow ? "–" + money(e.totalHigh) : "")}</div></div>
-    ${(()=>{const st=sim.statuses.find(x=>e.title.includes(x.match));return st?`<div style="margin:8px 0"><span class="sim-badge ${st.status==="仿真通过"?"pass":st.status==="未验证"?"":"mid"}">仿真验证：${esc(st.status)}${st.date?" · "+esc(st.date):""}</span></div>`:"";})()}
+    ${(()=>{const st=sim.statuses.find(x=>e.title.includes(x.match));return st?`<div style="margin:8px 0"><span class="sim-badge ${st.status==="仿真通过"?"pass":st.status==="未验证"?"":"mid"}">仿真验证：${esc(st.status)}${st.date?" · "+esc(st.date):""}</span><div class="stages">${(st.stageStates||[]).map((v,i)=>`<span class="${v}">${v==="done"?"✓ ":""}${esc(sim.flow[i]?.step||"")}</span>`).join("")}</div></div>`:"";})()}
     <div class="note" style="-webkit-line-clamp:3">${esc(e.pitch)}</div>
     <ul class="bom">${e.bom.map(r =>
       `<li><span>${esc(r.name)} ×${r.qty}</span><b>${r.priceLow == null ? "待核实" :
@@ -552,9 +559,18 @@ $("sim-principle").textContent = sim.principle || "";
 $("sim-flow").innerHTML = sim.flow.map((f,i)=>`
   <article class="step"><b>${i+1}. ${esc(f.step)}</b>
     <div class="who">${esc(f.who)}</div><div class="meta">${esc(f.detail)}</div></article>`).join("");
+const stageNames = sim.flow.map(f=>f.step);
+const stagesHtml = x => `<div class="stages">${(x.stageStates||[]).map((st,i)=>
+  `<span class="${st}" title="${esc((x.stageNotes||[])[i]||"")}">${st==="done"?"✓ ":""}${esc(stageNames[i]||"")}</span>`).join("")}</div>`;
 $("sim-status").innerHTML = sim.statuses.map(x=>`<tr><td>${esc(x.idea)}</td>
-  <td><span class="sim-badge ${x.status==="仿真通过"?"pass":x.status==="未验证"?"":"mid"}">${esc(x.status)}</span></td>
-  <td>${esc(x.date || "—")}</td><td>${esc(x.result)}</td></tr>`).join("");
+  <td>${stagesHtml(x)}</td>
+  <td><span class="sim-badge ${x.status==="仿真通过"?"pass":x.status==="未验证"?"":"mid"}">${esc(x.status)}${x.date?" · "+esc(x.date):""}</span></td>
+  <td>${esc(x.result)}</td></tr>`).join("");
+$("asm-note").textContent = (sim.assemblyTemplate||{}).note || "";
+$("asm-steps").innerHTML = ((sim.assemblyTemplate||{}).steps||[]).map((f,i)=>`
+  <article class="step"><b>${i+1}. ${esc(f.title)}</b>
+    <div class="who">🖼 ${esc(f.image)}</div><div class="meta">${esc(f.detail)}</div>
+    ${f.soldering?`<div class="meta" style="margin-top:6px">🔥 焊接注意：${esc(f.soldering)}</div>`:""}</article>`).join("");
 
 /* ---------- 外部项目 ---------- */
 function licClass(lic) {
