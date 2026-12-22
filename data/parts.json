@@ -618,7 +618,7 @@
    "sourceUrl": "",
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
-   "image": null,
+   "image": "assets/ws2812-strip.jpg",
    "currency": "CNY"
   },
   {
@@ -637,7 +637,7 @@
    "sourceUrl": "",
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
-   "image": null,
+   "image": "assets/hc-sr04.jpg",
    "currency": "CNY"
   },
   {
@@ -656,7 +656,7 @@
    "sourceUrl": "",
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
-   "image": null,
+   "image": "assets/bh1750.jpg",
    "currency": "CNY"
   },
   {
@@ -675,7 +675,7 @@
    "sourceUrl": "",
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
-   "image": null,
+   "image": "assets/mg90s.jpg",
    "currency": "CNY"
   },
   {
@@ -694,7 +694,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "来源不一致：京东自营16GB¥29.9/32GB¥39.9与指南¥46.9–89冲突，区间并列待淘宝核价",
-   "image": null,
+   "image": "assets/microsd-card.jpg",
    "currency": "CNY"
   },
   {
@@ -713,7 +713,7 @@
    "sourceUrl": "https://www.seeedstudio.com/JST-2-Pin-power-connector-p-649.html",
    "checkedAt": "2026-12-22",
    "note": "锂电池/传感器防呆连接；单根带线约¥0.4，套件约¥5",
-   "image": null,
+   "image": "assets/jst-connector-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -732,7 +732,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-iphone-18-yuan-zhuang-shu-ju-xian-v1",
    "checkedAt": "2026-12-22",
    "note": "开发板供电/烧录/串口调试；以下单页为准",
-   "image": null,
+   "image": "assets/usb-c-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -751,7 +751,7 @@
    "sourceUrl": "https://list.szlcsc.com/catalog/645.html?spm=sc.bidn.xh10.zy.l___sc.cidn.xh6.zy.p&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRVFaUldQQ1VYVztW",
    "checkedAt": "2026-12-22",
    "note": "按条计价，规格不同价差大",
-   "image": null,
+   "image": "assets/pin-headers.jpg",
    "currency": "CNY"
   },
   {
@@ -770,7 +770,7 @@
    "sourceUrl": "https://www.adafruit.com/product/321",
    "checkedAt": "2026-12-22",
    "note": "免焊临时搭电与测试连接；套装约¥3.5/根",
-   "image": null,
+   "image": "assets/alligator-clip-leads.jpg",
    "currency": "CNY"
   },
   {
@@ -789,7 +789,7 @@
    "sourceUrl": "https://thepihut.com/collections/prototyping-pcbs-and-perfboard",
    "checkedAt": "2026-12-22",
    "note": "通用款约¥5.2/张；品牌款海外价偏高，国内通用款通常更低",
-   "image": null,
+   "image": "assets/perfboard.jpg",
    "currency": "CNY"
   },
   {
@@ -808,7 +808,7 @@
    "sourceUrl": "https://www.keyestudio.com/products/keyestudio-esp32-io-shield-for-arduino-esp32-core-board",
    "checkedAt": "2026-12-22",
    "note": "接多路外设方便；海外零售价，国内同类可能更低",
-   "image": null,
+   "image": "assets/esp32-io-shield.jpg",
    "currency": "CNY"
   },
   {
@@ -827,7 +827,7 @@
    "sourceUrl": "https://www.adafruit.com/product/3816",
    "checkedAt": "2026-12-22",
    "note": "固定开发板/叠层/外壳；480件大混装约¥141.9不计入常规区间",
-   "image": null,
+   "image": "assets/standoff-screw-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -846,7 +846,7 @@
    "sourceUrl": "https://www.adafruit.com/product/275",
    "checkedAt": "2026-12-22",
    "note": "海外品牌价偏高，国内定制亚克力通常更低",
-   "image": null,
+   "image": "assets/acrylic-base-plate.jpg",
    "currency": "CNY"
   },
   {
@@ -865,7 +865,7 @@
    "sourceUrl": "http://extendernova.com/products/ov2640-camera-board",
    "checkedAt": "2026-12-22",
    "note": "ESP32-CAM 常用传感器；海外经销商价偏高",
-   "image": null,
+   "image": "assets/ov2640-camera.jpg",
    "currency": "CNY"
   },
   {
@@ -884,7 +884,7 @@
    "sourceUrl": "https://www.beemong.com/product/ov3660-camera-module-3mp-60fps-69-high-speed-sensor",
    "checkedAt": "2026-12-22",
    "note": "带板载扩展的 M5Stack 型约¥70.2；XIAO Sense 板载此传感器",
-   "image": null,
+   "image": "assets/ov3660-camera.jpg",
    "currency": "CNY"
   },
   {
@@ -903,7 +903,7 @@
    "sourceUrl": "https://www.robotshop.com/products/waveshare-ov5640-camera-board-a-5-mp-2592x1944",
    "checkedAt": "2026-12-22",
    "note": "高清/鱼眼进阶视觉；注意与主控接口匹配，海外价偏高",
-   "image": null,
+   "image": "assets/ov5640-camera.jpg",
    "currency": "CNY"
   },
   {
@@ -922,7 +922,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1713",
    "checkedAt": "2026-12-22",
    "note": "模拟音频输入；品牌板海外价偏高，数字麦克风优先 INMP441",
-   "image": null,
+   "image": "assets/max9814-mic.jpg",
    "currency": "CNY"
   },
   {
@@ -941,7 +941,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1064",
    "checkedAt": "2026-12-22",
    "note": "自制麦克风放大电路拾音元件",
-   "image": null,
+   "image": "assets/electret-microphone.jpg",
    "currency": "CNY"
   },
   {
@@ -960,7 +960,7 @@
    "sourceUrl": "https://so.szlcsc.com/global.html?k=PJ-320A",
    "checkedAt": "2026-12-22",
    "note": "小批量约¥0.32/只",
-   "image": null,
+   "image": "assets/audio-jack-35mm.jpg",
    "currency": "CNY"
   },
   {
@@ -979,7 +979,7 @@
    "sourceUrl": "https://blog.csdn.net/weixin_33461476/article/details/166835153",
    "checkedAt": "2026-12-22",
    "note": "给无蓝牙主控加无线串口；非经销商商品页价，可信度较低，下单前再核",
-   "image": null,
+   "image": "assets/hc-05-bluetooth.jpg",
    "currency": "CNY"
   },
   {
@@ -998,7 +998,7 @@
    "sourceUrl": "https://so.szlcsc.com/global.html?k=NRF24L01",
    "checkedAt": "2026-12-22",
    "note": "低成本2.4G点对点/星型数传",
-   "image": null,
+   "image": "assets/nrf24l01-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1017,7 +1017,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-plant-4855",
    "checkedAt": "2026-12-22",
    "note": "公里级低功耗远传；Meshtastic 等项目可用（注意频段法规）",
-   "image": null,
+   "image": "assets/lora-sx1278-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1036,7 +1036,7 @@
    "sourceUrl": "https://item.szlcsc.com/747117.html?fromZone=s_s__%2522KH-FPC4G-1.13IPEX-100%2522",
    "checkedAt": "2026-12-22",
    "note": "贴壳内内置天线",
-   "image": null,
+   "image": "assets/ipex-fpc-antenna.jpg",
    "currency": "CNY"
   },
   {
@@ -1055,7 +1055,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/977824.html",
    "checkedAt": "2026-12-22",
    "note": "外置全向天线；防水/吸盘款¥12.7–19不计入常规区间",
-   "image": null,
+   "image": "assets/antenna-24g-rod.jpg",
    "currency": "CNY"
   },
   {
@@ -1074,7 +1074,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-outdoor-1483",
    "checkedAt": "2026-12-22",
    "note": "户外定位/授时/轨迹；非经销商商品页价，下单前再核",
-   "image": null,
+   "image": "assets/gps-neo6m-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1093,7 +1093,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/21748693.html",
    "checkedAt": "2026-12-22",
    "note": "品牌头预算；海外Adafruit约¥56为旁证",
-   "image": null,
+   "image": "assets/power-adapter-5v2a.jpg",
    "currency": "CNY"
   },
   {
@@ -1112,7 +1112,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-1475.html",
    "checkedAt": "2026-12-22",
    "note": "单节锂电/AA升5V；海外厂商价偏高",
-   "image": null,
+   "image": "assets/usb-boost-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1131,7 +1131,7 @@
    "sourceUrl": "https://www.beemong.com/product/3-7v-single-cell-dual-mso-protection-board-with-nickel-plates-for-18650-polymer-battery-packs-spot-weldable",
    "checkedAt": "2026-12-22",
    "note": "国内单买价待淘宝核价",
-   "image": null,
+   "image": "assets/lipo-protection-1s.jpg",
    "currency": "CNY"
   },
   {
@@ -1150,7 +1150,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-877.html",
    "checkedAt": "2026-12-22",
    "note": "海外品牌包价偏高，国内散件通常明显更低",
-   "image": null,
+   "image": "assets/led-kit-5mm.jpg",
    "currency": "CNY"
   },
   {
@@ -1169,7 +1169,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-756.html",
    "checkedAt": "2026-12-22",
    "note": "海外品牌包价偏高，国内散件通常明显更低",
-   "image": null,
+   "image": "assets/resistor-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -1188,7 +1188,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-431.html",
    "checkedAt": "2026-12-22",
    "note": "陶瓷包检索时缺货；海外品牌包价偏高",
-   "image": null,
+   "image": "assets/capacitor-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -1207,7 +1207,7 @@
    "sourceUrl": "https://www.adafruit.com/product/367",
    "checkedAt": "2026-12-22",
    "note": "海外品牌包价偏高，国内散件通常明显更低",
-   "image": null,
+   "image": "assets/tactile-buttons.jpg",
    "currency": "CNY"
   },
   {
@@ -1226,7 +1226,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/dfrobot/SEN0235/7597223",
    "checkedAt": "2026-12-22",
    "note": "旋钮输入音量/菜单/参数",
-   "image": null,
+   "image": "assets/rotary-encoder-ec11.jpg",
    "currency": "CNY"
   },
   {
@@ -1245,7 +1245,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/dfrobot/DFR0032/1738-1142-ND/6588564",
    "checkedAt": "2026-12-22",
    "note": "提示音/报警；国内通用模块通常更低",
-   "image": null,
+   "image": "assets/buzzer-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1264,7 +1264,7 @@
    "sourceUrl": "https://www.adafruit.com/product/805",
    "checkedAt": "2026-12-22",
    "note": "电源/模式切换自锁开关",
-   "image": null,
+   "image": "assets/toggle-switch-spdt.jpg",
    "currency": "CNY"
   },
   {
@@ -1283,7 +1283,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-1704.html",
    "checkedAt": "2026-12-22",
    "note": "智能小车首选，效率高、压降小",
-   "image": null,
+   "image": "assets/tb6612-motor-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -1302,7 +1302,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-66.html",
    "checkedAt": "2026-12-22",
    "note": "品牌模块价；国产裸芯片¥3–6，国内通用模块远低于此价，预算勿直接用上限",
-   "image": null,
+   "image": "assets/l298n-motor-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -1321,7 +1321,7 @@
    "sourceUrl": "https://www.adafruit.com/product/3777",
    "checkedAt": "2026-12-22",
    "note": "小车动力源，配TB6612/L298N；国内通用款通常更低",
-   "image": null,
+   "image": "assets/tt-geared-motor.jpg",
    "currency": "CNY"
   },
   {
@@ -1340,7 +1340,7 @@
    "sourceUrl": "https://www.makerfabs.com/28byj-48-stepper-motor-5v.html",
    "checkedAt": "2026-12-22",
    "note": "带驱动板套装约¥49、A4988模块版约¥70，入库价为裸电机，勿混口径",
-   "image": null,
+   "image": "assets/stepper-28byj48.jpg",
    "currency": "CNY"
   },
   {
@@ -1359,7 +1359,7 @@
    "sourceUrl": "https://www.robotshop.com/products/waveshare-mg996r-servo-metal-gear-high-torque?variant=51837815652716&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card",
    "checkedAt": "2026-12-22",
    "note": "机械臂/转向/云台大扭力执行器",
-   "image": null,
+   "image": "assets/mg996r-servo.jpg",
    "currency": "CNY"
   },
   {
@@ -1378,7 +1378,7 @@
    "sourceUrl": "https://item.szlcsc.com/428380.html?fromZone=s_s__%2522BME280%2520Environmental%2520Sensor%2522",
    "checkedAt": "2026-12-22",
    "note": "品牌板价明显高于通用小板，便宜档优先通用板并另核价",
-   "image": null,
+   "image": "assets/bme280-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -1397,7 +1397,7 @@
    "sourceUrl": "https://www.mechsen.com/mpu6050-sensor-guide/",
    "checkedAt": "2026-12-22",
    "note": "芯片已停产，学习可用、新设计慎选；品牌板为上限",
-   "image": null,
+   "image": "assets/mpu6050-imu.jpg",
    "currency": "CNY"
   },
   {
@@ -1416,7 +1416,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-access-0490",
    "checkedAt": "2026-12-22",
    "note": "门禁/考勤/指纹锁；国内常见约¥42，下单前再核",
-   "image": null,
+   "image": "assets/as608-fingerprint.jpg",
    "currency": "CNY"
   },
   {
@@ -1435,7 +1435,7 @@
    "sourceUrl": "https://www.0oneup.com/resources/hardware-list",
    "checkedAt": "2026-12-22",
    "note": "常见¥8–12；勿接5V；海外品牌板约¥75为旁证",
-   "image": null,
+   "image": "assets/rc522-rfid.jpg",
    "currency": "CNY"
   },
   {
@@ -1454,7 +1454,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
    "checkedAt": "2026-12-22",
    "note": "带排针版约¥43；无线版Pico 2 W另计",
-   "image": null,
+   "image": "assets/raspberry-pi-pico-2.jpg",
    "currency": "CNY"
   },
   {
@@ -1473,7 +1473,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/27w-power-supply/?variant=27w-power-supply-eu-white",
    "checkedAt": "2026-12-22",
    "note": "Pi 5满功率供电解锁USB 1.6A",
-   "image": null,
+   "image": "assets/pi-27w-power-supply.jpg",
    "currency": "CNY"
   },
   {
@@ -1492,7 +1492,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/active-cooler/",
    "checkedAt": "2026-12-22",
    "note": "list价与零售差距大，预算按零售区间估",
-   "image": null,
+   "image": "assets/pi5-active-cooler.jpg",
    "currency": "CNY"
   },
   {
@@ -1511,7 +1511,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/raspberry-pi-5-case/?variant=raspberry-pi-5-case-white",
    "checkedAt": "2026-12-22",
    "note": "防护兼主动散热",
-   "image": null,
+   "image": "assets/pi5-official-case.jpg",
    "currency": "CNY"
   },
   {
@@ -1530,7 +1530,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/ai-hat/",
    "checkedAt": "2026-12-22",
    "note": "贵档暂缓；原AI Kit已停产，勿买错停产型号；26TOPS版为Hailo-8 $110",
-   "image": null,
+   "image": "assets/ai-hat-hailo8l.jpg",
    "currency": "CNY"
   },
   {
@@ -1549,7 +1549,7 @@
    "sourceUrl": "https://www.beemong.com/product/mini-am312-pir-motion-sensor-module-compact-sc0322-based-human-body-infrared-detection-board",
    "checkedAt": "2026-12-22",
    "note": "微型PIR 3–5m",
-   "image": null,
+   "image": "assets/am312-pir.jpg",
    "currency": "CNY"
   },
   {
@@ -1568,7 +1568,7 @@
    "sourceUrl": "https://www.adafruit.com/product/5367",
    "checkedAt": "2026-12-22",
    "note": "小尺寸裸板批发¥5–26（1–5W），品牌ETFE 1.2W约¥106/5W约¥252；国内零售待核实，标瓦数勿混",
-   "image": null,
+   "image": "assets/solar-panel.jpg",
    "currency": "CNY"
   },
   {
@@ -1587,7 +1587,7 @@
    "sourceUrl": "https://www.makerfabs.com/solar-panel-lipo-charger-mppt-cn3791.html",
    "checkedAt": "2026-12-22",
    "note": "MPPT单节锂电，分6/9/12V版须按板电压选",
-   "image": null,
+   "image": "assets/solar-charge-controller.jpg",
    "currency": "CNY"
   },
   {
@@ -1606,7 +1606,7 @@
    "sourceUrl": "https://m-3dp.jlc.com/technicalColumnsDetails/60783.html",
    "checkedAt": "2026-12-22",
    "note": "最低¥0.25/克，50–150g材料费估算，非正式报价",
-   "image": null,
+   "image": "assets/3d-printed-parts.jpg",
    "currency": "CNY"
   },
   {
@@ -1625,7 +1625,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/mikroelektronika/MIKROE-4471/13679389",
    "checkedAt": "2026-12-22",
    "note": "海外品牌价偏高仅作上限，国内通用款待核实",
-   "image": null,
+   "image": "assets/lipo-battery-250mah.jpg",
    "currency": "CNY"
   },
   {
@@ -1644,7 +1644,7 @@
    "sourceUrl": "https://www.adafruit.com/category/917",
    "checkedAt": "2026-12-22",
    "note": "500mAh约¥56至10050mAh约¥216；极性须逐型号核对，国内通常更低",
-   "image": null,
+   "image": "assets/lipo-battery.jpg",
    "currency": "CNY"
   },
   {
@@ -1663,7 +1663,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/wood-bird-nest.html",
    "checkedAt": "2026-12-22",
    "note": "批发¥28–35、手工零售约¥216，国内单件待核实",
-   "image": null,
+   "image": "assets/bird-nest-box.jpg",
    "currency": "CNY"
   },
   {
@@ -1682,7 +1682,7 @@
    "sourceUrl": "https://www.espressif.com/en/products/devkits",
    "checkedAt": "2026-12-22",
    "note": "含LCD双麦扬声器Pmod扩展",
-   "image": null,
+   "image": "assets/esp32-s3-box-3.jpg",
    "currency": "CNY"
   },
   {
@@ -1701,7 +1701,7 @@
    "sourceUrl": "https://www.home-assistant.io/voice-pe",
    "checkedAt": "2026-12-22",
    "note": "整机含麦克风阵列扬声器旋钮",
-   "image": null,
+   "image": "assets/voice-pe-hardware.jpg",
    "currency": "CNY"
   },
   {
@@ -1720,7 +1720,7 @@
    "sourceUrl": "https://files.seeedstudio.com/Bazaar/product_pdf/113991275.pdf",
    "checkedAt": "2026-12-22",
    "note": "ESP32-S3+Himax NPU整机",
-   "image": null,
+   "image": "assets/sensecap-watcher.jpg",
    "currency": "CNY"
   },
   {
@@ -1739,7 +1739,7 @@
    "sourceUrl": "http://www.crowdsupply.com/sqfmi/watchy",
    "checkedAt": "2026-12-22",
    "note": "套件含PCB屏电池壳表带需组装；$60与$69两说冲突待核实",
-   "image": null,
+   "image": "assets/watchy-board.jpg",
    "currency": "CNY"
   },
   {
@@ -1758,7 +1758,7 @@
    "sourceUrl": "https://www.tindie.com/products/youtechitfromhere/openepaperlink-diy-e-ink-screen-nebular-213/",
    "checkedAt": "2026-12-22",
    "note": "国内二手几块到十几块量级闲鱼价待核实；须认准支持型号，项目CC BY-NC-SA非商用",
-   "image": null,
+   "image": "assets/epaper-price-tag.jpg",
    "currency": "CNY"
   },
   {
@@ -1777,7 +1777,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/led-display-module-for-arduino.html",
    "checkedAt": "2026-12-22",
    "note": "白牌约¥20–40，Adafruit品牌版约¥120",
-   "image": null,
+   "image": "assets/st7789-tft-display.jpg",
    "currency": "CNY"
   },
   {
@@ -1796,7 +1796,7 @@
    "sourceUrl": "https://www.accio.com/plp/waveshare-oled",
    "checkedAt": "2026-12-22",
    "note": "按具体尺寸/驱动选，1.3寸多为SH1106须核驱动",
-   "image": null,
+   "image": "assets/small-display.jpg",
    "currency": "CNY"
   },
   {
@@ -1815,7 +1815,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "7寸HDMI 1024×600 IPS电容触摸；立创带壳版更高",
-   "image": null,
+   "image": "assets/touch-display-7inch.jpg",
    "currency": "CNY"
   },
   {
@@ -1834,7 +1834,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "规格未定（尺寸/接口不一）无单一可信价，选型后核价",
-   "image": null,
+   "image": "assets/portable-display.jpg",
    "currency": "CNY"
   },
   {
@@ -1853,7 +1853,7 @@
    "sourceUrl": "https://www.seeedstudio.com/blog/2026/12/01/esp32c5-vs-esp32c3-vs-esp32c6-vs-esp32s3/",
    "checkedAt": "2026-12-22",
    "note": "XIAO/FireBeetle代表价",
-   "image": null,
+   "image": "assets/esp32-c6-board.jpg",
    "currency": "CNY"
   },
   {
@@ -1872,7 +1872,7 @@
    "sourceUrl": "https://www.hackster.io/news/waveshare-puts-espressif-s-latest-esp32-p4-module-on-a-raspberry-pi-style-single-board-computer-a12b51bda56a.amp",
    "checkedAt": "2026-12-22",
    "note": "P4无原生无线，WIFI6版靠协处理器；微雪国内版另有¥86–107条目",
-   "image": null,
+   "image": "assets/esp32-p4-board.jpg",
    "currency": "CNY"
   },
   {
@@ -1891,7 +1891,7 @@
    "sourceUrl": "https://pdf.direnc.net/upload/pico-2-datasheet.pdf",
    "checkedAt": "2026-12-22",
    "note": "RP2350 Wi-Fi+BLE",
-   "image": null,
+   "image": "assets/raspberry-pi-pico-2w.jpg",
    "currency": "CNY"
   },
   {
@@ -1910,7 +1910,7 @@
    "sourceUrl": "https://raspberry.tips/en/raspberrypi-infos/raspberry-pi-prices-lifecycle",
    "checkedAt": "2026-12-22",
    "note": "带排针WH版约¥50",
-   "image": null,
+   "image": "assets/raspberry-pi-pico-w.jpg",
    "currency": "CNY"
   },
   {
@@ -1929,7 +1929,7 @@
    "sourceUrl": "https://item.szlcsc.com/334756.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh12.zy.t___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRVFWVFFVQVdXXjtW",
    "checkedAt": "2026-12-22",
    "note": "微雪黑白200×200 SPI局部刷新；彩色版价格不同勿混用",
-   "image": null,
+   "image": "assets/epaper-154.jpg",
    "currency": "CNY"
   },
   {
@@ -1948,7 +1948,7 @@
    "sourceUrl": "https://item.szlcsc.com/334760.html",
    "checkedAt": "2026-12-22",
    "note": "微雪黑白296×128 SPI局部刷新",
-   "image": null,
+   "image": "assets/epaper-29.jpg",
    "currency": "CNY"
   },
   {
@@ -1967,7 +1967,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/mhz-transmitter-module_5.html",
    "checkedAt": "2026-12-22",
    "note": "ASK收发一对；国内零售价待核实，Seeed套件海外偏高",
-   "image": null,
+   "image": "assets/rf-433mhz-module.jpg",
    "currency": "CNY"
   },
   {
@@ -1986,7 +1986,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-351.html",
    "checkedAt": "2026-12-22",
    "note": "38kHz接收+发射一对",
-   "image": null,
+   "image": "assets/ir-transceiver-module.jpg",
    "currency": "CNY"
   },
   {
@@ -2005,7 +2005,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/ai-camera/",
    "checkedAt": "2026-12-22",
    "note": "IMX500传感器内推理",
-   "image": null,
+   "image": "assets/pi-ai-camera-imx500.jpg",
    "currency": "CNY"
   },
   {
@@ -2024,7 +2024,7 @@
    "sourceUrl": "https://www.seeedstudio.com/Coral-USB-Accelerator-p-2899.html?p=4",
    "checkedAt": "2026-12-22",
    "note": "生命周期风险库存近乎为零溢价明显，新项目不建议默认依赖",
-   "image": null,
+   "image": "assets/coral-usb-tpu.jpg",
    "currency": "CNY"
   },
   {
@@ -2043,7 +2043,7 @@
    "sourceUrl": "https://vilros.com/products/official-raspberry-pi-4-hq-camera",
    "checkedAt": "2026-12-22",
    "note": "本体价镜头另购，本体+6mm约¥532–580，库存价待核实",
-   "image": null,
+   "image": "assets/pi-hq-camera.jpg",
    "currency": "CNY"
   },
   {
@@ -2062,7 +2062,7 @@
    "sourceUrl": "https://www.seeedstudio.com/back-in-stock-products.html",
    "checkedAt": "2026-12-22",
    "note": "双麦阵列带3.5mm输出",
-   "image": null,
+   "image": "assets/respeaker-2mic-hat.jpg",
    "currency": "CNY"
   },
   {
@@ -2081,7 +2081,7 @@
    "sourceUrl": "https://www.adafruit.com/product/3367",
    "checkedAt": "2026-12-22",
    "note": "免驱迷你USB麦克风",
-   "image": null,
+   "image": "assets/usb-microphone.jpg",
    "currency": "CNY"
   },
   {
@@ -2100,7 +2100,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1475",
    "checkedAt": "2026-12-22",
    "note": "USB音频耳机+麦克风口免驱",
-   "image": null,
+   "image": "assets/usb-sound-card.jpg",
    "currency": "CNY"
   },
   {
@@ -2119,7 +2119,7 @@
    "sourceUrl": "https://so.szlcsc.com/global.html?k=DS18B20+",
    "checkedAt": "2026-12-22",
    "note": "不锈钢探头1m IP67 ±0.5℃ 1-Wire",
-   "image": null,
+   "image": "assets/ds18b20-probe.jpg",
    "currency": "CNY"
   },
   {
@@ -2138,7 +2138,7 @@
    "sourceUrl": "https://www.adafruit.com/product/2738",
    "checkedAt": "2026-12-22",
    "note": "8×8 LED矩阵+多传感",
-   "image": null,
+   "image": "assets/sense-hat.jpg",
    "currency": "CNY"
   },
   {
@@ -2157,7 +2157,7 @@
    "sourceUrl": "https://vilros.com/products/pimoroni-weather-hat-hat-only",
    "checkedAt": "2026-12-22",
    "note": "疑似停产当前可买价待核实，风雨传感另购",
-   "image": null,
+   "image": "assets/weather-hat.jpg",
    "currency": "CNY"
   },
   {
@@ -2176,7 +2176,7 @@
    "sourceUrl": "https://www.sparkfun.com/weather-meter-kit.html",
    "checkedAt": "2026-12-22",
    "note": "风速风向雨量套件RJ11",
-   "image": null,
+   "image": "assets/wind-rain-sensor-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -2195,7 +2195,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/4754/13426653",
    "checkedAt": "2026-12-22",
    "note": "九轴融合输出四元数，海外品牌价",
-   "image": null,
+   "image": "assets/bno085-imu.jpg",
    "currency": "CNY"
   },
   {
@@ -2214,7 +2214,7 @@
    "sourceUrl": "https://www.adafruit.com/category/product/3317",
    "checkedAt": "2026-12-22",
    "note": "通用板约¥53，品牌板约¥108",
-   "image": null,
+   "image": "assets/vl53l0x-tof.jpg",
    "currency": "CNY"
   },
   {
@@ -2233,7 +2233,7 @@
    "sourceUrl": "https://www.aichaos.wang/insights/physical-ai-dog/",
    "checkedAt": "2026-12-22",
    "note": "16路12位PWM I2C；Adafruit版约¥108海外偏高",
-   "image": null,
+   "image": "assets/pca9685-servo-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -2252,7 +2252,7 @@
    "sourceUrl": "https://www.adafruit.com/product/3297",
    "checkedAt": "2026-12-22",
    "note": "双路H桥1.2A/路",
-   "image": null,
+   "image": "assets/drv8833-motor-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -2271,7 +2271,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-1458.html",
    "checkedAt": "2026-12-22",
    "note": "单只价，小车2只约¥99–107",
-   "image": null,
+   "image": "assets/encoder-tt-motor.jpg",
    "currency": "CNY"
   },
   {
@@ -2290,7 +2290,7 @@
    "sourceUrl": "https://docs.donkeycar.com/guide/build_hardware/",
    "checkedAt": "2026-12-22",
    "note": "1/16 RC整车口径，在售替代车型价待核实",
-   "image": null,
+   "image": "assets/rc-car-chassis.jpg",
    "currency": "CNY"
   },
   {
@@ -2309,7 +2309,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/raspberry-pi-zero-case/",
    "checkedAt": "2026-12-22",
    "note": "官方三盖板机箱，摄像头盖与Module3不兼容",
-   "image": null,
+   "image": "assets/pi-zero-case.jpg",
    "currency": "CNY"
   },
   {
@@ -2328,7 +2328,7 @@
    "sourceUrl": "https://raspberry.tips/en/raspberrypi-tutorials/nvme-ssd-raspberry-pi-5-buying-guide",
    "checkedAt": "2026-12-22",
    "note": "官方标价与库存价严重背离，当前可买价待核实",
-   "image": null,
+   "image": "assets/nvme-hat-ssd.jpg",
    "currency": "CNY"
   },
   {
@@ -2347,7 +2347,7 @@
    "sourceUrl": "https://www.itechguides.com/best-raspberry-pi-battery-in-2026-pi-5-pi-4-pi-zero-and-ups-picks/",
    "checkedAt": "2026-12-22",
    "note": "Waveshare B/E型不含电池，型号代际差异大",
-   "image": null,
+   "image": "assets/ups-hat.jpg",
    "currency": "CNY"
   },
   {
@@ -2366,7 +2366,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/adafruit-industries-llc/5211/15650057",
    "checkedAt": "2026-12-22",
    "note": "Zero窄口15转22pin，检索时缺货",
-   "image": null,
+   "image": "assets/csi-camera-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -2385,7 +2385,7 @@
    "sourceUrl": "https://parseshelf.com/best-sellers/asin/B014I8SIJY/",
    "checkedAt": "2026-12-22",
    "note": "来源较弱渠道参考价",
-   "image": null,
+   "image": "assets/hdmi-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -2404,7 +2404,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1358",
    "checkedAt": "2026-12-22",
    "note": "转接头本体约¥49–50，转接线¥25–85",
-   "image": null,
+   "image": "assets/micro-hdmi-adapter.jpg",
    "currency": "CNY"
   },
   {
@@ -2423,7 +2423,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1099",
    "checkedAt": "2026-12-22",
    "note": "普通OTG不等于PiKVM电源分离器",
-   "image": null,
+   "image": "assets/otg-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -2442,7 +2442,7 @@
    "sourceUrl": "https://specpicks.com/product/B0BGMYPBF4",
    "checkedAt": "2026-12-22",
    "note": "USB采集1080p30档¥142–165、60档¥184–238；CSI转接板另列",
-   "image": null,
+   "image": "assets/hdmi-capture.jpg",
    "currency": "CNY"
   },
   {
@@ -2461,7 +2461,7 @@
    "sourceUrl": "https://www.bestbuy.com/product/8bitdo-pro-2-bluetooth-controller-for-switch-windows-macos-android-and-steam-deck-with-hall-effect-joysticks-gray/CZY3JSJL78/sku/6590320?utm_source=meta&utm_medium=feed&fs=tp6fpc",
    "checkedAt": "2026-12-22",
    "note": "8BitDo Pro2代表价，促销价不作常规区间",
-   "image": null,
+   "image": "assets/bluetooth-gamepad.jpg",
    "currency": "CNY"
   },
   {
@@ -2480,7 +2480,7 @@
    "sourceUrl": "https://sonoff.tech/products/sonoff-zigbee-3-0-usb-dongle-plus-zbdongle-e",
    "checkedAt": "2026-12-22",
    "note": "ZBDongle-E ¥149–179，ZBT-2约¥348–353",
-   "image": null,
+   "image": "assets/zigbee-thread-coordinator.jpg",
    "currency": "CNY"
   },
   {
@@ -2499,7 +2499,7 @@
    "sourceUrl": "https://mirrorahome.com/diy-smart-mirror/",
    "checkedAt": "2026-12-22",
    "note": "亚克力¥142–288、玻璃¥284–576，国内定制价待核实",
-   "image": null,
+   "image": "assets/two-way-mirror.jpg",
    "currency": "CNY"
   },
   {
@@ -2518,7 +2518,7 @@
    "sourceUrl": "https://computingforgeeks.com/best-poe-cameras-frigate-nvr/",
    "checkedAt": "2026-12-22",
    "note": "Reolink RLC-520A代表，需PoE供电不含",
-   "image": null,
+   "image": "assets/rtsp-ip-camera.jpg",
    "currency": "CNY"
   },
   {
@@ -2537,7 +2537,7 @@
    "sourceUrl": "https://raspberry.tips/en/raspberrypi-tutorials/nvme-ssd-raspberry-pi-5-buying-guide",
    "checkedAt": "2026-12-22",
    "note": "2230 SSD 256GB约¥213至1TB约¥504，当前库存价待核实",
-   "image": null,
+   "image": "assets/large-storage-drive.jpg",
    "currency": "CNY"
   },
   {
@@ -2556,7 +2556,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "PiKVM专用线公开零售价未查到",
-   "image": null,
+   "image": "assets/atx-control-cable.jpg",
    "currency": "CNY"
   },
   {
@@ -2575,7 +2575,7 @@
    "sourceUrl": "https://electricalflux.com/mcu-peripherals/ssd1306-vs-sh1106-oled-display-with-arduino",
    "checkedAt": "2026-12-22",
    "note": "海外零售偏高，国内散件通常更低",
-   "image": null,
+   "image": "assets/oled-13-sh1106.jpg",
    "currency": "CNY"
   },
   {
@@ -2594,7 +2594,7 @@
    "sourceUrl": "https://item.szlcsc.com/6230043.html?fromZone=l_c__%2522catalog%2522",
    "checkedAt": "2026-12-22",
    "note": "智能表盘/圆形仪表",
-   "image": null,
+   "image": "assets/display-128-gc9a01.jpg",
    "currency": "CNY"
   },
   {
@@ -2613,7 +2613,7 @@
    "sourceUrl": "https://www.accio.com/plp/st7789-240x240-spi-display",
    "checkedAt": "2026-12-22",
    "note": "海外模块价偏高",
-   "image": null,
+   "image": "assets/display-154-st7789.jpg",
    "currency": "CNY"
   },
   {
@@ -2632,7 +2632,7 @@
    "sourceUrl": "https://www.accio.com/plp/st7789-240x240-spi-display",
    "checkedAt": "2026-12-22",
    "note": "微雪海外零售约$14.99偏高",
-   "image": null,
+   "image": "assets/display-20-st7789.jpg",
    "currency": "CNY"
   },
   {
@@ -2651,7 +2651,7 @@
    "sourceUrl": "https://www.accio.com/plp/esp32-ili9341",
    "checkedAt": "2026-12-22",
    "note": "带触摸小型人机界面",
-   "image": null,
+   "image": "assets/display-24-ili9341.jpg",
    "currency": "CNY"
   },
   {
@@ -2670,7 +2670,7 @@
    "sourceUrl": "https://www.accio.com/plp/esp32-ili9341",
    "checkedAt": "2026-12-22",
    "note": "Adafruit版$33明显偏高，通用模块约¥29–40",
-   "image": null,
+   "image": "assets/display-28-ili9341.jpg",
    "currency": "CNY"
   },
   {
@@ -2689,7 +2689,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "树莓派掌机/桌面终端",
-   "image": null,
+   "image": "assets/pi-display-35-gpio.jpg",
    "currency": "CNY"
   },
   {
@@ -2708,7 +2708,7 @@
    "sourceUrl": "https://www.ecer.com/corp/details-uuuf9yn-p1khryj-3-5-inch-tft-resistive-touch-screen-480-320-resolution-lcd-display-module.html",
    "checkedAt": "2026-12-22",
    "note": "批发100件起，单件零售待核实",
-   "image": null,
+   "image": "assets/pi-display-35-hdmi.jpg",
    "currency": "CNY"
   },
   {
@@ -2727,7 +2727,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "立创价略高¥207.57–263.72",
-   "image": null,
+   "image": "assets/display-5-hdmi.jpg",
    "currency": "CNY"
   },
   {
@@ -2746,7 +2746,7 @@
    "sourceUrl": "https://item.szlcsc.com/334761.html",
    "checkedAt": "2026-12-22",
    "note": "桌面日历/天气站/电子相框；彩色版价格不同勿混用",
-   "image": null,
+   "image": "assets/epaper-42.jpg",
    "currency": "CNY"
   },
   {
@@ -2765,7 +2765,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "大尺寸日历/公告牌",
-   "image": null,
+   "image": "assets/epaper-75.jpg",
    "currency": "CNY"
   },
   {
@@ -2784,7 +2784,7 @@
    "sourceUrl": "https://www.accio.com/plp/8x8-led-matrix-game",
    "checkedAt": "2026-12-22",
    "note": "Adafruit NeoMatrix约¥252明显偏高不计入",
-   "image": null,
+   "image": "assets/ws2812-matrix-8x8.jpg",
    "currency": "CNY"
   },
   {
@@ -2803,7 +2803,7 @@
    "sourceUrl": "https://www.accio.com/plp/led-matrix-arduino",
    "checkedAt": "2026-12-22",
    "note": "滚动文字/时钟",
-   "image": null,
+   "image": "assets/max7219-matrix.jpg",
    "currency": "CNY"
   },
   {
@@ -2822,7 +2822,7 @@
    "sourceUrl": "https://electricalflux.com/mcu-peripherals/led-display-arduino-matrix-vs-7-segment",
    "checkedAt": "2026-12-22",
    "note": "Seeed Grove版偏高",
-   "image": null,
+   "image": "assets/tm1637-display.jpg",
    "currency": "CNY"
   },
   {
@@ -2841,7 +2841,7 @@
    "sourceUrl": "https://www.accio.com/business/lcd1602-dimensions",
    "checkedAt": "2026-12-22",
    "note": "DFRobot Gravity版海外偏高，通用模块约¥7–8",
-   "image": null,
+   "image": "assets/lcd1602-i2c.jpg",
    "currency": "CNY"
   },
   {
@@ -2860,7 +2860,7 @@
    "sourceUrl": "https://item.szlcsc.com/53008605.html?fromZone=s_s__%252240MM-4%25CE%25A93W-JFHM%2522",
    "checkedAt": "2026-12-22",
    "note": "小音箱/语音助手发声",
-   "image": null,
+   "image": "assets/speaker-3w-40mm.jpg",
    "currency": "CNY"
   },
   {
@@ -2879,7 +2879,7 @@
    "sourceUrl": "https://files.seeedstudio.com/Bazaar/product_pdf/114993346.pdf",
    "checkedAt": "2026-12-22",
    "note": "国内裸喇叭散件价待核实，海外价偏高",
-   "image": null,
+   "image": "assets/speaker-5w-40mm.jpg",
    "currency": "CNY"
   },
   {
@@ -2898,7 +2898,7 @@
    "sourceUrl": "https://list.szlcsc.com/catalog/538.html?spm=sc.it.bc.2&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRlRdV1RRQlFaUDtW",
    "checkedAt": "2026-12-22",
    "note": "免自制音腔；海外Adafruit约¥28偏高",
-   "image": null,
+   "image": "assets/speaker-cavity.jpg",
    "currency": "CNY"
   },
   {
@@ -2917,7 +2917,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1674",
    "checkedAt": "2026-12-22",
    "note": "国内单件散买价待核实，Adafruit零售约¥64偏高",
-   "image": null,
+   "image": "assets/bone-conduction-transducer.jpg",
    "currency": "CNY"
   },
   {
@@ -2936,7 +2936,7 @@
    "sourceUrl": "https://tw.1688.com/item/-D2F4C6B5B9A6C2CAB7C5B4F3C6F7C4A3BFE9.html",
    "checkedAt": "2026-12-22",
    "note": "最便宜立体声小功放；海外模块偏高",
-   "image": null,
+   "image": "assets/pam8403-amp.jpg",
    "currency": "CNY"
   },
   {
@@ -2955,7 +2955,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-1121.html",
    "checkedAt": "2026-12-22",
    "note": "待淘宝复核；DFRobot原厂约¥42.5出口价偏高",
-   "image": null,
+   "image": "assets/dfplayer-mini.jpg",
    "currency": "CNY"
   },
   {
@@ -2974,7 +2974,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/mp3-recorder/WKg4708olpt2ps",
    "checkedAt": "2026-12-22",
    "note": "Adafruit约¥179海外大幅偏高",
-   "image": null,
+   "image": "assets/vs1053-audio-module.jpg",
    "currency": "CNY"
   },
   {
@@ -2993,7 +2993,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-D2F4CFE4B4F3B9A6B7C5B0E5.html",
    "checkedAt": "2026-12-22",
    "note": "12V桌面音箱",
-   "image": null,
+   "image": "assets/pam8610-amp.jpg",
    "currency": "CNY"
   },
   {
@@ -3012,7 +3012,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-D2F4CFE4B4F3B9A6B7C5B0E5.html",
    "checkedAt": "2026-12-22",
    "note": "大功率DIY音箱进阶档",
-   "image": null,
+   "image": "assets/tpa3116-amp.jpg",
    "currency": "CNY"
   },
   {
@@ -3031,7 +3031,7 @@
    "sourceUrl": "https://github.com/weiexcelpro-tech/markrust/blob/HEAD/tests/fixtures/ESP32-C3-SuperMini-%E5%88%B7%E6%9C%BA%E6%95%99%E7%A8%8B%E4%B8%8E%E7%A4%BA%E4%BE%8B%E7%A8%8F%E5%BA%8F.md",
    "checkedAt": "2026-12-22",
    "note": "无统一品牌，裸板常见约¥13",
-   "image": null,
+   "image": "assets/esp32-c3-supermini.jpg",
    "currency": "CNY"
   },
   {
@@ -3050,7 +3050,7 @@
    "sourceUrl": "https://www.seeedstudio.com/blog/2025/05/28/turn-your-xiao-projects-into-reality-with-fusion-30-percent-off-pcba/",
    "checkedAt": "2026-12-22",
    "note": "Matter/Thread/Zigbee迷你板",
-   "image": null,
+   "image": "assets/xiao-esp32c6.jpg",
    "currency": "CNY"
   },
   {
@@ -3069,7 +3069,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/ESP32.htm",
    "checkedAt": "2026-12-22",
    "note": "带摄像头/PoE套餐¥146起",
-   "image": null,
+   "image": "assets/waveshare-esp32-p4.jpg",
    "currency": "CNY"
   },
   {
@@ -3088,7 +3088,7 @@
    "sourceUrl": "https://item.szlcsc.com/2895632.html?fromZone=s_s__%2522NODEMCU(12F)%2522",
    "checkedAt": "2026-12-22",
    "note": "克隆约¥9–14，原厂版¥30.6",
-   "image": null,
+   "image": "assets/esp8266-nodemcu.jpg",
    "currency": "CNY"
   },
   {
@@ -3107,7 +3107,7 @@
    "sourceUrl": "https://store-usa.arduino.cc/collections/boards-modules/products/nano-every",
    "checkedAt": "2026-12-22",
    "note": "海外原装偏高，国内克隆远低",
-   "image": null,
+   "image": "assets/arduino-nano-every.jpg",
    "currency": "CNY"
   },
   {
@@ -3126,7 +3126,7 @@
    "sourceUrl": "https://blog.csdn.net/linyujiang/article/details/163841340",
    "checkedAt": "2026-12-22",
    "note": "无统一品牌，常见¥15–25",
-   "image": null,
+   "image": "assets/stm32-blue-pill.jpg",
    "currency": "CNY"
   },
   {
@@ -3145,7 +3145,7 @@
    "sourceUrl": "https://item.szlcsc.com/6136910.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh26.zy.n___sc.bidn.xh16.zy.l&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRlVbVldXT1haXjtW",
    "checkedAt": "2026-12-22",
    "note": "Pico迷你USB-C版",
-   "image": null,
+   "image": "assets/rp2040-zero.jpg",
    "currency": "CNY"
   },
   {
@@ -3164,7 +3164,7 @@
    "sourceUrl": "https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html",
    "checkedAt": "2026-12-22",
    "note": "XIAO生态无无线迷你板",
-   "image": null,
+   "image": "assets/xiao-rp2040.jpg",
    "currency": "CNY"
   },
   {
@@ -3183,7 +3183,7 @@
    "sourceUrl": "https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html?p=7",
    "checkedAt": "2026-12-22",
    "note": "基础版约¥71，Sense约¥114–122",
-   "image": null,
+   "image": "assets/xiao-nrf52840-sense.jpg",
    "currency": "CNY"
   },
   {
@@ -3202,7 +3202,7 @@
    "sourceUrl": "https://shop.m5stack.com/products/m5stickc-plus2-with-watch-accessories?variant=44291638198529",
    "checkedAt": "2026-12-22",
    "note": "官方已EOL，继任M5StickS3",
-   "image": null,
+   "image": "assets/m5stickc-plus2.jpg",
    "currency": "CNY"
   },
   {
@@ -3221,7 +3221,7 @@
    "sourceUrl": "https://shop.m5stack.com/products/atoms3-dev-kit-w-0-85-inch-screen",
    "checkedAt": "2026-12-22",
    "note": "官方已EOL，继任AtomS3R约¥126",
-   "image": null,
+   "image": "assets/m5atoms3.jpg",
    "currency": "CNY"
   },
   {
@@ -3240,7 +3240,7 @@
    "sourceUrl": "https://lilygo.cc/products/t-display-s3",
    "checkedAt": "2026-12-22",
    "note": "自带长条彩屏信息终端",
-   "image": null,
+   "image": "assets/lilygo-t-display-s3.jpg",
    "currency": "CNY"
   },
   {
@@ -3259,7 +3259,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/10011008.html",
    "checkedAt": "2026-12-22",
    "note": "CNC金属壳版¥146.45",
-   "image": null,
+   "image": "assets/waveshare-esp32s3-touch-128.jpg",
    "currency": "CNY"
   },
   {
@@ -3278,7 +3278,7 @@
    "sourceUrl": "https://www.eet-china.com/mp/a232902.html",
    "checkedAt": "2026-12-22",
    "note": "百元级Linux小主机",
-   "image": null,
+   "image": "assets/orange-pi-zero-3.jpg",
    "currency": "CNY"
   },
   {
@@ -3297,7 +3297,7 @@
    "sourceUrl": "https://shop.allnetchina.cn/collections/rock-3/products/copy-of-radxa-zero-3w?variant=47222881321276",
    "checkedAt": "2026-12-22",
    "note": "海外经销价偏高，多配置缺货",
-   "image": null,
+   "image": "assets/radxa-zero-3w.jpg",
    "currency": "CNY"
   },
   {
@@ -3316,7 +3316,7 @@
    "sourceUrl": "https://www.vtera.net/index.php?route=product/search&tag=Single",
    "checkedAt": "2026-12-22",
    "note": "海外溢价明显，国内可信零售待核实",
-   "image": null,
+   "image": "assets/banana-pi-bpi-m5.jpg",
    "currency": "CNY"
   },
   {
@@ -3335,7 +3335,7 @@
    "sourceUrl": "https://blog.csdn.net/weixin_33461476/article/details/166079242",
    "checkedAt": "2026-12-22",
    "note": "Adafruit版海外偏高且停产",
-   "image": null,
+   "image": "assets/dht11-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -3354,7 +3354,7 @@
    "sourceUrl": "https://www.accio.com/plp/mh-rd-raindrops-module",
    "checkedAt": "2026-12-22",
    "note": "国内零售价待核实，海外单件偏高",
-   "image": null,
+   "image": "assets/rain-sensor-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3373,7 +3373,7 @@
    "sourceUrl": "https://www.mechsen.com/best-sensors-for-arduino/",
    "checkedAt": "2026-12-22",
    "note": "国内零售价待核实",
-   "image": null,
+   "image": "assets/flame-sensor-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3392,7 +3392,7 @@
    "sourceUrl": "https://www.accio.com/business/small-sound-sensor-arduino",
    "checkedAt": "2026-12-22",
    "note": "国内零售价待核实，Grove版海外偏高",
-   "image": null,
+   "image": "assets/sound-sensor-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3411,7 +3411,7 @@
    "sourceUrl": "https://tools.mickeybee.cn/tools/modules/motion-position",
    "checkedAt": "2026-12-22",
    "note": "转速计数/限位/门磁",
-   "image": null,
+   "image": "assets/hall-sensor-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3430,7 +3430,7 @@
    "sourceUrl": "https://protosupplies.com/product/g3mb-202p-solid-state-relay-2a/",
    "checkedAt": "2026-12-22",
    "note": "国内模块零售价待核实",
-   "image": null,
+   "image": "assets/ssr-module-g3mb.jpg",
    "currency": "CNY"
   },
   {
@@ -3449,7 +3449,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-C4A3BFE9BEA7CCE5B9DC.html",
    "checkedAt": "2026-12-22",
    "note": "PWM驱动电机/灯带/水泵",
-   "image": null,
+   "image": "assets/mosfet-driver-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3468,7 +3468,7 @@
    "sourceUrl": "https://www.schematik.io/parts/ina219-high-side-dc-current-sensor-breakout-stemma-qt",
    "checkedAt": "2026-12-22",
    "note": "国内通用模块价待核实，海外偏高",
-   "image": null,
+   "image": "assets/ina219-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -3487,7 +3487,7 @@
    "sourceUrl": "https://www.chuangzaomi.com/product/66706.html",
    "checkedAt": "2026-12-22",
    "note": "环境光检测/光控灯",
-   "image": null,
+   "image": "assets/ldr-sensor-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3506,7 +3506,7 @@
    "sourceUrl": "https://www.accio.com/business/ps2-potentiometer-adjustment",
    "checkedAt": "2026-12-22",
    "note": "国内单件零售价待核实",
-   "image": null,
+   "image": "assets/joystick-module-ky023.jpg",
    "currency": "CNY"
   },
   {
@@ -3525,7 +3525,7 @@
    "sourceUrl": "https://www.chuangzaomi.com/product/5836.html",
    "checkedAt": "2026-12-22",
    "note": "遥控机器人小车/机械臂",
-   "image": null,
+   "image": "assets/ps2-controller-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -3544,7 +3544,7 @@
    "sourceUrl": "https://electricalflux.com/mcu-general/ir-remote-control-arduino-decode-relay-tutorial",
    "checkedAt": "2026-12-22",
    "note": "国内套件零售价待核实，海外偏高",
-   "image": null,
+   "image": "assets/ir-remote-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -3563,7 +3563,7 @@
    "sourceUrl": "https://www.seeedstudio.com/back-in-stock-products.html",
    "checkedAt": "2026-12-22",
    "note": "远场拾音声源定位",
-   "image": null,
+   "image": "assets/respeaker-4mic-array.jpg",
    "currency": "CNY"
   },
   {
@@ -3582,7 +3582,7 @@
    "sourceUrl": "https://kunkunead.com/products/lm386-small-audio-amplifier-module-board-dc-5v-12v-ampl-6652dd5b0adafd3216846671-2426757",
    "checkedAt": "2026-12-22",
    "note": "商家标10W虚标，实际约0.3–1W",
-   "image": null,
+   "image": "assets/lm386-amp.jpg",
    "currency": "CNY"
   },
   {
@@ -3601,7 +3601,7 @@
    "sourceUrl": "https://blog.csdn.net/weixin_41784968/article/details/154400434",
    "checkedAt": "2026-12-22",
    "note": "官方疑似下架，历史价¥9.9–12.9，当前价待核实",
-   "image": null,
+   "image": "assets/hezhou-esp32c3.jpg",
    "currency": "CNY"
   },
   {
@@ -3620,7 +3620,7 @@
    "sourceUrl": "https://lilygo.cc/products/t-display",
    "checkedAt": "2026-12-22",
    "note": "官方店检索时售罄",
-   "image": null,
+   "image": "assets/ttgo-t-display.jpg",
    "currency": "CNY"
   },
   {
@@ -3639,7 +3639,7 @@
    "sourceUrl": "https://openhardware.directory/devices/lilygo-t-embed",
    "checkedAt": "2026-12-22",
    "note": "射频版另价勿混",
-   "image": null,
+   "image": "assets/lilygo-t-embed.jpg",
    "currency": "CNY"
   },
   {
@@ -3658,7 +3658,7 @@
    "sourceUrl": "https://shop.aerpu.com/product/esp32-s3-lcd-1-28/",
    "checkedAt": "2026-12-22",
    "note": "无触摸¥89.77，触摸版约¥149–166",
-   "image": null,
+   "image": "assets/waveshare-esp32s3-round.jpg",
    "currency": "CNY"
   },
   {
@@ -3677,7 +3677,7 @@
    "sourceUrl": "http://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008344-DS-7-raspberry-pi-4-product-brief.pdf",
    "checkedAt": "2026-12-22",
    "note": "多轮涨价旧价勿用，4GB约¥710–720",
-   "image": null,
+   "image": "assets/raspberry-pi-4.jpg",
    "currency": "CNY"
   },
   {
@@ -3696,7 +3696,7 @@
    "sourceUrl": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
    "checkedAt": "2026-12-22",
    "note": "电池供电小节点",
-   "image": null,
+   "image": "assets/xiao-esp32c3.jpg",
    "currency": "CNY"
   },
   {
@@ -3715,7 +3715,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/touch-display-2/",
    "checkedAt": "2026-12-22",
    "note": "DSI非HDMI，Zero不兼容",
-   "image": null,
+   "image": "assets/pi-touch-display2-5.jpg",
    "currency": "CNY"
   },
   {
@@ -3734,7 +3734,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/touch-display-2/",
    "checkedAt": "2026-12-22",
    "note": "DSI非HDMI，Zero不兼容",
-   "image": null,
+   "image": "assets/pi-touch-display2-7.jpg",
    "currency": "CNY"
   },
   {
@@ -3753,7 +3753,7 @@
    "sourceUrl": "https://www.robotshop.com/products/arducam-16mp-imx519-pdaf-and-cdaf-autofocus-camera-module-for-raspberry-pi-and-nvidia-jetson-orin",
    "checkedAt": "2026-12-22",
    "note": "FeatherFeed用",
-   "image": null,
+   "image": "assets/arducam-imx519.jpg",
    "currency": "CNY"
   },
   {
@@ -3772,7 +3772,7 @@
    "sourceUrl": "https://shop.pimoroni.com/products/inky-impression",
    "checkedAt": "2026-12-22",
    "note": "低功耗信息牌",
-   "image": null,
+   "image": "assets/inky-phat.jpg",
    "currency": "CNY"
   },
   {
@@ -3791,7 +3791,7 @@
    "sourceUrl": "https://www.adafruit.com/product/6471",
    "checkedAt": "2026-12-22",
    "note": "低功耗常显大屏",
-   "image": null,
+   "image": "assets/inky-impression-73.jpg",
    "currency": "CNY"
   },
   {
@@ -3810,7 +3810,7 @@
    "sourceUrl": "https://mcuatlas.com/projects/pikvm-open-source-ip-kvm-on-raspberry-pi/",
    "checkedAt": "2026-12-22",
    "note": "必须认准TC358743，PiKVM首选",
-   "image": null,
+   "image": "assets/csi-hdmi-adapter-tc358743.jpg",
    "currency": "CNY"
   },
   {
@@ -3829,7 +3829,7 @@
    "sourceUrl": "https://files.seeedstudio.com/Bazaar/product_pdf/114090053.pdf",
    "checkedAt": "2026-12-22",
    "note": "裸盒约¥11，带保护USB盒¥70–76，与18650+TP4056组合口径不同",
-   "image": null,
+   "image": "assets/battery-holder-18650.jpg",
    "currency": "CNY"
   },
   {
@@ -3848,7 +3848,7 @@
    "sourceUrl": "https://www.target.com/s/phone+power+bank",
    "checkedAt": "2026-12-22",
    "note": "国内10000mAh 22.5W约¥69–139，海外大容量至¥504；小电流自动关机，Pi5需PD高功率档",
-   "image": null,
+   "image": "assets/power-bank.jpg",
    "currency": "CNY"
   },
   {
@@ -3867,7 +3867,7 @@
    "sourceUrl": "https://meshfield.site/best-for-beginners/",
    "checkedAt": "2026-12-22",
    "note": "Meshtastic主力板，选频段须合国内法规，天线电池另购",
-   "image": null,
+   "image": "assets/heltec-wifi-lora32-v3.jpg",
    "currency": "CNY"
   },
   {
@@ -3886,7 +3886,7 @@
    "sourceUrl": "https://nodakmesh.org/meshtastic/devices",
    "checkedAt": "2026-12-22",
    "note": "认准SX1262版，频段法规，天线电池另购",
-   "image": null,
+   "image": "assets/lilygo-t-beam.jpg",
    "currency": "CNY"
   },
   {
@@ -3905,7 +3905,7 @@
    "sourceUrl": "https://ebyteiot.com/products/sx1262-868mhz-module-electronic-components-22dbm-wireless-transceiver-lora-gfsk-iot-long-range-7km-ebyte-e22-900m22s-spi",
    "checkedAt": "2026-12-22",
    "note": "裸模块约¥42，成品约¥156–158分口径",
-   "image": null,
+   "image": "assets/lora-sx1262-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3924,7 +3924,7 @@
    "sourceUrl": "https://www.elechouse.com/product/pn532-nfc-rfid-module-v4/",
    "checkedAt": "2026-12-22",
    "note": "通用套件更低，价差大分口径",
-   "image": null,
+   "image": "assets/pn532-nfc-module.jpg",
    "currency": "CNY"
   },
   {
@@ -3943,7 +3943,7 @@
    "sourceUrl": "https://shop.pimoroni.com/en-us/products/ltr-559-light-proximity-sensor-breakout",
    "checkedAt": "2026-12-22",
    "note": "低价批次接口接线有误降价，须注明",
-   "image": null,
+   "image": "assets/ltr559-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -3962,7 +3962,7 @@
    "sourceUrl": "https://www.mechsen.com/sht31-temperature-humidity-sensor/",
    "checkedAt": "2026-12-22",
    "note": "通用约¥36–58，Adafruit约¥100",
-   "image": null,
+   "image": "assets/sht31-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -3981,7 +3981,7 @@
    "sourceUrl": "https://www.adafruit.com/product/5187",
    "checkedAt": "2026-12-22",
    "note": "芯片立创¥97.62、淘宝参考¥120、海外品牌至¥324分口径；真CO2带温湿度",
-   "image": null,
+   "image": "assets/scd40-co2-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4000,7 +4000,7 @@
    "sourceUrl": "https://ydlbattery.com/products/ydl-4025100-1000mah-3-7v-lithium-polymer-battery-4x25x102mm-with-ph2-0-connector?variant=48361012068505&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card",
    "checkedAt": "2026-12-22",
    "note": "节点移动供电",
-   "image": null,
+   "image": "assets/lipo-battery-1000mah.jpg",
    "currency": "CNY"
   },
   {
@@ -4019,7 +4019,7 @@
    "sourceUrl": "https://www.sunsky-online.com/zh_CN/p/TBD0603339701A/Outdoor-Hanging-Collapsible-Bird-Feeder-Garden-Sun-and-Frost-Resistant-Bird-Cage-Green-.htm",
    "checkedAt": "2026-12-22",
    "note": "塑料约¥36，雪松¥99–216",
-   "image": null,
+   "image": "assets/bird-feeder-shell.jpg",
    "currency": "CNY"
   },
   {
@@ -4038,7 +4038,7 @@
    "sourceUrl": "https://www.adafruit.com/product/4468",
    "checkedAt": "2026-12-22",
    "note": "密闭外壳散热",
-   "image": null,
+   "image": "assets/cooling-fan-5v.jpg",
    "currency": "CNY"
   },
   {
@@ -4057,7 +4057,7 @@
    "sourceUrl": "https://www.cytron.io/p-aluminum-heatsinks-for-raspberry-pi-5-4-pcs-blue",
    "checkedAt": "2026-12-22",
    "note": "被动散热",
-   "image": null,
+   "image": "assets/aluminum-heatsink-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -4076,7 +4076,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/5705273.html?comefrom=buyAndbuy",
    "checkedAt": "2026-12-22",
    "note": "非固定SKU，组件价见调研",
-   "image": null,
+   "image": "assets/auxiliary-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -4095,7 +4095,7 @@
    "sourceUrl": "https://www.makerfabs.com/uln2003-stepper-motor-driver.html",
    "checkedAt": "2026-12-22",
    "note": "小型步进驱动",
-   "image": null,
+   "image": "assets/uln2003-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -4114,7 +4114,7 @@
    "sourceUrl": "https://www.pololu.com/product/1182",
    "checkedAt": "2026-12-22",
    "note": "国内通用StepStick价待核实，海外品牌偏高",
-   "image": null,
+   "image": "assets/a4988-stepper-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -4133,7 +4133,7 @@
    "sourceUrl": "https://www.Pololu.com/product/950/blog",
    "checkedAt": "2026-12-22",
    "note": "2WD小车第三接触点",
-   "image": null,
+   "image": "assets/caster-wheel.jpg",
    "currency": "CNY"
   },
   {
@@ -4152,7 +4152,7 @@
    "sourceUrl": "https://www.adafruit.com/product/4990",
    "checkedAt": "2026-12-22",
    "note": "塑料四轮约¥127–129，钢制套装¥295–348，注明口径",
-   "image": null,
+   "image": "assets/mecanum-wheels.jpg",
    "currency": "CNY"
   },
   {
@@ -4171,7 +4171,7 @@
    "sourceUrl": "https://www.solderatlas.com/product/mechanical-arm-diy-kit-with-4-servos-black-blue-acrylic-black-acrylic/",
    "checkedAt": "2026-12-22",
    "note": "低价渠道可信度一般，分支架/含舵机版",
-   "image": null,
+   "image": "assets/robot-arm-kit-sg90.jpg",
    "currency": "CNY"
   },
   {
@@ -4190,7 +4190,7 @@
    "sourceUrl": "https://www.accio.com/plp/ultrasonic-mist-maker-module",
    "checkedAt": "2026-12-22",
    "note": "配水位检测防干烧，与1.7MHz驱动不通用",
-   "image": null,
+   "image": "assets/mist-maker-108khz.jpg",
    "currency": "CNY"
   },
   {
@@ -4209,7 +4209,7 @@
    "sourceUrl": "https://www.accio.com/plp/1-10pcs-1-2w-ultrasonic-mist-maker-fogger-atomizer-transducer-atomizer-film-plate-accessories-humidifier-rubber-gasket",
    "checkedAt": "2026-12-22",
    "note": "片¥3–14，带驱动套装约¥50国内零售待核实，不可干烧",
-   "image": null,
+   "image": "assets/mist-maker-17mhz.jpg",
    "currency": "CNY"
   },
   {
@@ -4228,7 +4228,7 @@
    "sourceUrl": "https://www.accio.com/wow/product-humidification-modules.html",
    "checkedAt": "2026-12-22",
    "note": "GPIO经MOS通断，配棉棒即加湿单元",
-   "image": null,
+   "image": "assets/usb-mist-module.jpg",
    "currency": "CNY"
   },
   {
@@ -4247,7 +4247,7 @@
    "sourceUrl": "https://www.b2b168.com/k-xishuimianbang/",
    "checkedAt": "2026-12-22",
    "note": "单支价，1–3月更换，直径须匹配",
-   "image": null,
+   "image": "assets/humidifier-cotton-wick.jpg",
    "currency": "CNY"
   },
   {
@@ -4266,7 +4266,7 @@
    "sourceUrl": "https://dipscout.com/product/xkc-y25-liquid-sensing-switch-water-level-detection-non-contact-liquid-level-sensor-well-l-i3256803979542010",
    "checkedAt": "2026-12-22",
    "note": "XKC须选5V版，12/24V版烧GPIO",
-   "image": null,
+   "image": "assets/capacitive-water-level-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4285,7 +4285,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/level-switches/WKg20kjkh260w0",
    "checkedAt": "2026-12-22",
    "note": "最便宜液位，怕水垢卡滞",
-   "image": null,
+   "image": "assets/float-level-switch.jpg",
    "currency": "CNY"
   },
   {
@@ -4304,7 +4304,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-mi-ni-shui-beng-v1",
    "checkedAt": "2026-12-22",
    "note": "MOS驱动+续流二极管，扬程留余量",
-   "image": null,
+   "image": "assets/mini-submersible-pump.jpg",
    "currency": "CNY"
   },
   {
@@ -4323,7 +4323,7 @@
    "sourceUrl": "https://chinese.alibaba.com/g/cheap-mini-peristaltic-pump.html",
    "checkedAt": "2026-12-22",
    "note": "裸泵¥30–47，带驱动品牌版约¥179",
-   "image": null,
+   "image": "assets/peristaltic-pump.jpg",
    "currency": "CNY"
   },
   {
@@ -4342,7 +4342,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-1530.html",
    "checkedAt": "2026-12-22",
    "note": "MOS/继电器+续流，优先常闭断电关水",
-   "image": null,
+   "image": "assets/solenoid-valve-12v.jpg",
    "currency": "CNY"
   },
   {
@@ -4361,7 +4361,7 @@
    "sourceUrl": "https://www.accio.com/plp/5v-flow-control-solenoid-valve",
    "checkedAt": "2026-12-22",
    "note": "自锁型适合电池灌溉，微型阀勿接自来水压",
-   "image": null,
+   "image": "assets/solenoid-valve-5v.jpg",
    "currency": "CNY"
   },
   {
@@ -4380,7 +4380,7 @@
    "sourceUrl": "https://www.accio.com/plp/yf-s201-water-flow-sensor-hall-effect-turbine",
    "checkedAt": "2026-12-22",
    "note": "批发¥8–19零售约¥50，估算级精度",
-   "image": null,
+   "image": "assets/yf-s201-flow-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4399,7 +4399,7 @@
    "sourceUrl": "https://www.digikey.com:443/en/products/detail/dfrobot/SEN0244/8019062?s=N4Ig7CBcoIYE5QIwA5EGYA0IYBcmZAAcBLKZZAJjErAF9ag",
    "checkedAt": "2026-12-22",
    "note": "注意极化温度补偿定期校准",
-   "image": null,
+   "image": "assets/tds-sensor-sen0244.jpg",
    "currency": "CNY"
   },
   {
@@ -4418,7 +4418,7 @@
    "sourceUrl": "https://chinese.alibaba.com/g/electric-dc-turbo-fan_1.html",
    "checkedAt": "2026-12-22",
    "note": "送雾/风道散热，PWM版可调速",
-   "image": null,
+   "image": "assets/turbo-fan-5015.jpg",
    "currency": "CNY"
   },
   {
@@ -4437,7 +4437,7 @@
    "sourceUrl": "https://www.dfmyw.cn/dfmyw/offerlist?keywords=7530鼓风扇",
    "checkedAt": "2026-12-22",
    "note": "净化/烘干风源，电流噪音大",
-   "image": null,
+   "image": "assets/turbo-fan-7530.jpg",
    "currency": "CNY"
   },
   {
@@ -4456,7 +4456,7 @@
    "sourceUrl": "https://www.accio.com/plp/ptc-heizelement-12v",
    "checkedAt": "2026-12-22",
    "note": "仍须温控闭环+保险丝",
-   "image": null,
+   "image": "assets/ptc-heater-element.jpg",
    "currency": "CNY"
   },
   {
@@ -4475,7 +4475,7 @@
    "sourceUrl": "https://www.accio.com/plp/polyimide-film-heater",
    "checkedAt": "2026-12-22",
    "note": "贴面加热防凝露，升温慢",
-   "image": null,
+   "image": "assets/polyimide-heater-film.jpg",
    "currency": "CNY"
   },
   {
@@ -4494,7 +4494,7 @@
    "sourceUrl": "https://www.dfrobot.com/product-340.html",
    "checkedAt": "2026-12-22",
    "note": "纯支架¥47，含舵机套件¥108",
-   "image": null,
+   "image": "assets/pan-tilt-bracket.jpg",
    "currency": "CNY"
   },
   {
@@ -4513,7 +4513,7 @@
    "sourceUrl": "https://www.chinarealreviews.com/blog/smart-curtain-motors-tuya-aqara-review",
    "checkedAt": "2026-12-22",
    "note": "电机¥569–599，含轨道¥698–748，官方现价待核实",
-   "image": null,
+   "image": "assets/curtain-motor-zigbee.jpg",
    "currency": "CNY"
   },
   {
@@ -4532,7 +4532,7 @@
    "sourceUrl": "https://post.smzdm.com/p/alvmkwg/",
    "checkedAt": "2026-12-22",
    "note": "220V预埋电源，射频型可433接管",
-   "image": null,
+   "image": "assets/curtain-motor-wifi.jpg",
    "currency": "CNY"
   },
   {
@@ -4551,7 +4551,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-B5E7BFA8CBF8.html",
    "checkedAt": "2026-12-22",
    "note": "安全件买成品不自制，先量门厚孔距",
-   "image": null,
+   "image": "assets/smart-lock-body.jpg",
    "currency": "CNY"
   },
   {
@@ -4570,7 +4570,7 @@
    "sourceUrl": "https://www.eet-china.com/mp/a386766.html",
    "checkedAt": "2026-12-22",
    "note": "HA经米家网关/Miot云端或Gateway3本地；DIY价值在开放协议非省钱，强电安规",
-   "image": null,
+   "image": "assets/xiaomi-smart-switch-1.jpg",
    "currency": "CNY"
   },
   {
@@ -4589,7 +4589,7 @@
    "sourceUrl": "https://www.eet-china.com/mp/a386766.html",
    "checkedAt": "2026-12-22",
    "note": "HA同单键；双路仅贵¥10成品边际成本极低",
-   "image": null,
+   "image": "assets/xiaomi-smart-switch-2.jpg",
    "currency": "CNY"
   },
   {
@@ -4608,7 +4608,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-wen-shi-du-ji-shi-nei-gao-jing-du-v1",
    "checkedAt": "2026-12-22",
    "note": "HA Xiaomi BLE本地开放/刷pvvx BTHome；最强价格锚DIY难更便宜",
-   "image": null,
+   "image": "assets/mijia-thermo-hygro-2.jpg",
    "currency": "CNY"
   },
   {
@@ -4627,7 +4627,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-xiao-mi-wen-shi-du-ji-shi-nei-gao-jing-du-v1",
    "checkedAt": "2026-12-22",
    "note": "HA BLE支持待核实；单块墨水屏已接近整机价",
-   "image": null,
+   "image": "assets/mijia-thermo-hygro-pro.jpg",
    "currency": "CNY"
   },
   {
@@ -4646,7 +4646,7 @@
    "sourceUrl": "https://home.mi.com/app/shop/content?id=u44f110398625fe27",
    "checkedAt": "2026-12-22",
    "note": "HA Xiaomi BLE本地开放；DIY价值在有线常供电",
-   "image": null,
+   "image": "assets/xiaomi-door-sensor-2.jpg",
    "currency": "CNY"
   },
   {
@@ -4665,7 +4665,7 @@
    "sourceUrl": "https://m.kafan.cn/news/18091.html",
    "checkedAt": "2026-12-22",
    "note": "2S开源HA支持待核实，保底米家网关云端",
-   "image": null,
+   "image": "assets/xiaomi-motion-sensor-2s.jpg",
    "currency": "CNY"
   },
   {
@@ -4684,7 +4684,7 @@
    "sourceUrl": "https://news.mydrivers.com/1/662/662393.htm",
    "checkedAt": "2026-12-22",
    "note": "在售状态待核实，功能已被多合一取代",
-   "image": null,
+   "image": "assets/mijia-light-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4703,7 +4703,7 @@
    "sourceUrl": "https://www.ithome.com/0/896/207.htm",
    "checkedAt": "2026-12-22",
    "note": "新款HA开源支持待核实；DIY价值在多点位有线",
-   "image": null,
+   "image": "assets/xiaomi-water-guard-2.jpg",
    "currency": "CNY"
   },
   {
@@ -4722,7 +4722,7 @@
    "sourceUrl": "https://www.ithome.com/0/959/099.htm",
    "checkedAt": "2026-12-22",
    "note": "不可DIY替代，消防认证；HA新款支持待核实",
-   "image": null,
+   "image": "assets/xiaomi-smoke-guard-2.jpg",
    "currency": "CNY"
   },
   {
@@ -4741,7 +4741,7 @@
    "sourceUrl": "https://www.ithome.com/0/552/282.htm",
    "checkedAt": "2026-12-22",
    "note": "不可DIY替代；HA实体待核实",
-   "image": null,
+   "image": "assets/xiaomi-gas-guard.jpg",
    "currency": "CNY"
   },
   {
@@ -4760,7 +4760,7 @@
    "sourceUrl": "https://finance.sina.com.cn/tech/digi/2025-02-12/doc-inekerfk1974676.shtml",
    "checkedAt": "2026-12-22",
    "note": "HA Miot Auto，本地模式待核实；强电警告",
-   "image": null,
+   "image": "assets/mijia-smart-plug-3.jpg",
    "currency": "CNY"
   },
   {
@@ -4779,7 +4779,7 @@
    "sourceUrl": "https://www.zigbee2mqtt.io/devices/ZNCZ02LM.html",
    "checkedAt": "2026-12-22",
    "note": "HA Zigbee2MQTT本地开放；在售状态待核实",
-   "image": null,
+   "image": "assets/mijia-smart-plug-zigbee.jpg",
    "currency": "CNY"
   },
   {
@@ -4798,7 +4798,7 @@
    "sourceUrl": "https://home.mi.com/app/shop/content?id=t539c10390e1c77c6",
    "checkedAt": "2026-12-22",
    "note": "少数DIY能赢：ESP32+红外协议全开放；HA实体待核实",
-   "image": null,
+   "image": "assets/mijia-ir-remote.jpg",
    "currency": "CNY"
   },
   {
@@ -4817,7 +4817,7 @@
    "sourceUrl": "https://www.zigbee2mqtt.io/devices/WSDCGQ11LM.html",
    "checkedAt": "2026-12-22",
    "note": "HA Z2M本地开放；T1中国区现价待核实",
-   "image": null,
+   "image": "assets/aqara-thermo-hygro.jpg",
    "currency": "CNY"
   },
   {
@@ -4836,7 +4836,7 @@
    "sourceUrl": "https://www.zigbee2mqtt.io/devices/MCCGQ11LM.html",
    "checkedAt": "2026-12-22",
    "note": "HA Z2M本地开放；溢价在协议",
-   "image": null,
+   "image": "assets/aqara-door-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4855,7 +4855,7 @@
    "sourceUrl": "https://www.zigbee2mqtt.io/information/zigbee_network.html",
    "checkedAt": "2026-12-22",
    "note": "HA Z2M本地开放；P1现价待核实",
-   "image": null,
+   "image": "assets/aqara-motion-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4874,7 +4874,7 @@
    "sourceUrl": "https://www.home-assistant.io/integrations/qingping",
    "checkedAt": "2026-12-22",
    "note": "HA Qingping蓝牙本地开放；不测TVOC甲醛，DIY同等五项易超价",
-   "image": null,
+   "image": "assets/qingping-air-lite.jpg",
    "currency": "CNY"
   },
   {
@@ -4893,7 +4893,7 @@
    "sourceUrl": "https://item.szlcsc.com/78489.html?fromZone=s_s__%2522SHT30-DIS-B2.5KS%2522",
    "checkedAt": "2026-12-22",
    "note": "芯片¥10，变送器¥32，海外带线¥64分口径",
-   "image": null,
+   "image": "assets/sht30-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4912,7 +4912,7 @@
    "sourceUrl": "https://item.szlcsc.com/3046541.html?fromZone=s_s__%2522C2848306%2522",
    "checkedAt": "2026-12-22",
    "note": "芯片¥5.7–6.7，注意3.6V上限",
-   "image": null,
+   "image": "assets/sht40-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4931,7 +4931,7 @@
    "sourceUrl": "https://item.szlcsc.com/2874650.html",
    "checkedAt": "2026-12-22",
    "note": "芯片¥2.6–4.9模块¥6–12，¥100内整机默认",
-   "image": null,
+   "image": "assets/aht20-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4950,7 +4950,7 @@
    "sourceUrl": "https://www.accio.com/plp/max6675-thermocouple-module-wiring",
    "checkedAt": "2026-12-22",
    "note": "批发¥10–18零售¥28–54",
-   "image": null,
+   "image": "assets/max6675-thermocouple.jpg",
    "currency": "CNY"
   },
   {
@@ -4969,7 +4969,7 @@
    "sourceUrl": "https://www.accio.com/plp/ir-temperature-sensor-module",
    "checkedAt": "2026-12-22",
    "note": "批发¥25–36国内参考¥60，分视场角",
-   "image": null,
+   "image": "assets/mlx90614-ir-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -4988,7 +4988,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-shi-nei-wen-du-ji-niu-kou-dian-chi-v1",
    "checkedAt": "2026-12-22",
    "note": "校准对照基准，非计量级",
-   "image": null,
+   "image": "assets/digital-thermometer-finished.jpg",
    "currency": "CNY"
   },
   {
@@ -5007,7 +5007,7 @@
    "sourceUrl": "https://www.beemong.com/product/original-mh-z19b-ndir-co2-sensor-400-5000ppm-high-precision-infrared-carbon-dioxide-detector",
    "checkedAt": "2026-12-22",
    "note": "国内参考¥65待淘宝核价，真CO2",
-   "image": null,
+   "image": "assets/mh-z19b-co2.jpg",
    "currency": "CNY"
   },
   {
@@ -5026,7 +5026,7 @@
    "sourceUrl": "https://item.szlcsc.com/92620.html",
    "checkedAt": "2026-12-22",
    "note": "立创¥96.8缺货，选型参考¥60–120",
-   "image": null,
+   "image": "assets/pms5003-pm-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5045,7 +5045,7 @@
    "sourceUrl": "https://files.seeedstudio.com/Bazaar/product_pdf/101020512.pdf",
    "checkedAt": "2026-12-22",
    "note": "eCO2非真CO2，原厂EOL慎选",
-   "image": null,
+   "image": "assets/sgp30-tvoc.jpg",
    "currency": "CNY"
   },
   {
@@ -5064,7 +5064,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-security-1232",
    "checkedAt": "2026-12-22",
    "note": "国内参考¥9，不能替代国标报警器",
-   "image": null,
+   "image": "assets/mq2-gas-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5083,7 +5083,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-security-1232",
    "checkedAt": "2026-12-22",
    "note": "CO2读数不可信只看趋势",
-   "image": null,
+   "image": "assets/mq135-air-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5102,7 +5102,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/sensors/WKg3lj63rsfo5c",
    "checkedAt": "2026-12-22",
    "note": "1688¥27经销¥46–58",
-   "image": null,
+   "image": "assets/ze08-ch2o-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5121,7 +5121,7 @@
    "sourceUrl": "https://www.accio.com/plp/door-position-switches",
    "checkedAt": "2026-12-22",
    "note": "国内零售待核实，零待机",
-   "image": null,
+   "image": "assets/door-magnet-switch.jpg",
    "currency": "CNY"
   },
   {
@@ -5140,7 +5140,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/sensors/WKg2m2t9h9patc",
    "checkedAt": "2026-12-22",
    "note": "模块版，灵敏度可调",
-   "image": null,
+   "image": "assets/sw420-vibration-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5159,7 +5159,7 @@
    "sourceUrl": "https://so.szlcsc.com/global.html?k=SW-520D",
    "checkedAt": "2026-12-22",
    "note": "机械抖动需消抖",
-   "image": null,
+   "image": "assets/sw520d-tilt-switch.jpg",
    "currency": "CNY"
   },
   {
@@ -5178,7 +5178,7 @@
    "sourceUrl": "https://www.accio.com/plp/glass-break-sensor-price",
    "checkedAt": "2026-12-22",
    "note": "国产有线款，品牌款数百元对照，国内零售待核实",
-   "image": null,
+   "image": "assets/glass-break-sensor.jpg",
    "currency": "CNY"
   },
   {
@@ -5197,7 +5197,7 @@
    "sourceUrl": "https://www.lain.com.cn/tech-qa/kitozer-ktr-wl6-ji-fang-lou-shui-jian-ce-sheng-bu-ding-wei-shi-20-mi.html",
    "checkedAt": "2026-12-22",
    "note": "每米价，控制器另计，联动电磁阀关水",
-   "image": null,
+   "image": "assets/leak-detection-rope.jpg",
    "currency": "CNY"
   },
   {
@@ -5216,7 +5216,7 @@
    "sourceUrl": "https://www.zave.xin/dzdrb/2649",
    "checkedAt": "2026-12-22",
    "note": "低电流自动关机对深睡节点不友好",
-   "image": null,
+   "image": "assets/ip5306-power-board.jpg",
    "currency": "CNY"
   },
   {
@@ -5235,7 +5235,7 @@
    "sourceUrl": "https://www.1688.com/market/-CEDECFDFB3E4B5E7B7A2C9E4C4A3BFE9.html",
    "checkedAt": "2026-12-22",
    "note": "密封外壳免开孔，对齐影响效率",
-   "image": null,
+   "image": "assets/qi-wireless-charging-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -5254,7 +5254,7 @@
    "sourceUrl": "https://www.1688.com/market/-313276B5E7D4B4CACAC5E4C6F7.html",
    "checkedAt": "2026-12-22",
    "note": "认证款¥10.7–13.9",
-   "image": null,
+   "image": "assets/power-adapter-12v2a.jpg",
    "currency": "CNY"
   },
   {
@@ -5273,7 +5273,7 @@
    "sourceUrl": "https://www.1688.com/market/-3576B5E7D4B4C4A3BFE9.html",
    "checkedAt": "2026-12-22",
    "note": "满载需散热，先空载调压",
-   "image": null,
+   "image": "assets/dcdc-buck-module.jpg",
    "currency": "CNY"
   },
   {
@@ -5292,7 +5292,7 @@
    "sourceUrl": "https://www.1688.com/market/-B5E7C1F7B5E7D1B9BCECB2E2D2C7.html",
    "checkedAt": "2026-12-22",
    "note": "基础款¥1.9–8.5彩屏¥12.7–30，微安级需专用表",
-   "image": null,
+   "image": "assets/usb-power-meter.jpg",
    "currency": "CNY"
   },
   {
@@ -5311,7 +5311,7 @@
    "sourceUrl": "https://www.btf-lighting.com/products/12v-ws2811-5050-smd-chasing-led-strip",
    "checkedAt": "2026-12-22",
    "note": "12V 长距离幻彩氛围/招牌轮廓，压降小于 5V 灯带，配 ESP32+WLED 做跑马追光。",
-   "image": null,
+   "image": "assets/ws2811.jpg",
    "currency": "CNY"
   },
   {
@@ -5330,7 +5330,7 @@
    "sourceUrl": "https://www.1688.com/market/-726762B5C6B4F8.html",
    "checkedAt": "2026-12-22",
    "note": "需要真白光的幻彩灯带，做桌面氛围灯/显示器背光，白光不靠 RGB 混色。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/sk6812-rgbw.jpg",
    "currency": "CNY"
   },
   {
@@ -5349,7 +5349,7 @@
    "sourceUrl": "https://s.1688.com/kq/-434F42CBABC9ABCEC2B5C6B4F8.html",
    "checkedAt": "2026-12-22",
    "note": "线性无光斑照明，做橱柜/衣柜/吊顶线条灯与拍照补光条。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/cob-v-v.jpg",
    "currency": "CNY"
   },
   {
@@ -5368,7 +5368,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/led-aluminum-pcb/WKg2ifpuj88o3k",
    "checkedAt": "2026-12-22",
    "note": "铝基板做 DIY 筒灯/投光光源，HUB75 面板做像素屏/信息牌（区别于已有 8×8 点阵）。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-3.jpg",
    "currency": "CNY"
   },
   {
@@ -5387,7 +5387,7 @@
    "sourceUrl": "https://www.made-in-china.com/products-search/hot-china-products/Led_Uv.html",
    "checkedAt": "2026-12-22",
    "note": "UV 胶/树脂固化、荧光检测、验钞与夜光材料激发；注意紫外伤眼伤肤，须遮光与护目。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/uv-led-nm.jpg",
    "currency": "CNY"
   },
   {
@@ -5406,7 +5406,7 @@
    "sourceUrl": "https://www.accio.com/plp/ir-emitter-and-receiver",
    "checkedAt": "2026-12-22",
    "note": "夜视补光、红外遥控发射、光电对射与距离感应光源；850nm 微红曝、940nm 更隐蔽。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-5.jpg",
    "currency": "CNY"
   },
   {
@@ -5425,7 +5425,7 @@
    "sourceUrl": "https://www.accio.com/plp/quantum-board-grow",
    "checkedAt": "2026-12-22",
    "note": "室内育苗/多肉/热植补光，配定时与调光做智能种植箱光源。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-6.jpg",
    "currency": "CNY"
   },
   {
@@ -5444,7 +5444,7 @@
    "sourceUrl": "https://www.oggmlu.cn/shtml/jlxzdjsdtbjzrdsdgzcjgddqsbbncjgqxxdlgzdaqcsqlcjjxszzzyncg.html",
    "checkedAt": "2026-12-22",
    "note": "激光对准/水平线、光电断束传感器、DIY 投影与测距光源。**安全：5mW 属 Class 3R（旧称 IIIa），≤1mW 为 Class 2；严禁直视光束、严禁照射人眼/动物/车辆/飞行器，避开镜面反射，儿童不可当玩具，>5mW（Class 3B 起）须专用护目镜且不建议家用 DIY。**",
-   "image": null,
+   "image": "assets/灯光-7.jpg",
    "currency": "CNY"
   },
   {
@@ -5463,7 +5463,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-C6FBB3B5B9E2CFCBB5C6.html",
    "checkedAt": "2026-12-22",
    "note": "星空顶/满天星吊顶、影音室与车顶氛围，一台光机带数百个光点。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-8.jpg",
    "currency": "CNY"
   },
   {
@@ -5482,7 +5482,7 @@
    "sourceUrl": "https://www.1688.com/market/-726762B5C6B4F8.html",
    "checkedAt": "2026-12-22",
    "note": "DIY 霓虹招牌/造型字、门头轮廓与房间氛围线条。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-9.jpg",
    "currency": "CNY"
   },
   {
@@ -5501,7 +5501,7 @@
    "sourceUrl": "https://www.1688.com/jiage/-302D313076B5F7B9E2C6F7.html",
    "checkedAt": "2026-12-22",
    "note": "灯带/COB/植物灯无极调亮度；选型须匹配驱动类型，错配会闪烁或关不死。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/pwm-v.jpg",
    "currency": "CNY"
   },
   {
@@ -5520,7 +5520,7 @@
    "sourceUrl": "https://www.digikey.com/en/products/detail/mean-well-usa-inc/LDD-700L/7704757",
    "checkedAt": "2026-12-22",
    "note": "驱动 1–10W 大功率灯珠/UV/IR 阵列恒流工作，ESP32 PWM 直接调光。",
-   "image": null,
+   "image": "assets/灯光-11.jpg",
    "currency": "CNY"
   },
   {
@@ -5539,7 +5539,7 @@
    "sourceUrl": "https://m.made-in-china.com/wholesale/stage-par-light.html",
    "checkedAt": "2026-12-22",
    "note": "派对/KTV/直播间染色氛围成品参照，评估自制 DMX 灯具的成本锚点。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/灯光-12.jpg",
    "currency": "CNY"
   },
   {
@@ -5558,7 +5558,7 @@
    "sourceUrl": "https://www.accio.com/plp/mp3-decoder",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/mp3-decoder ；https://www.alibaba.com/showroom/bluetooth-audio-module-xs3868.html；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/音频-13.jpg",
    "currency": "CNY"
   },
   {
@@ -5577,7 +5577,7 @@
    "sourceUrl": "https://tw.1688.com/item/-C1A2CCE5C9F9CAD5D2F4C4A3BFE9.html",
    "checkedAt": "2026-12-22",
    "note": "https://tw.1688.com/item/-C1A2CCE5C9F9CAD5D2F4C4A3BFE9.html ；https://www.accio.com/plp/diy-radio-receiver-module；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/fm-rda5807-tea5767.jpg",
    "currency": "CNY"
   },
   {
@@ -5596,7 +5596,7 @@
    "sourceUrl": "https://www.accio.com/plp/midi-keyboards",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/midi-keyboards ；https://www.accio.com/plp/midi-to-keyboard-converter ；https://www.guitarcenter.com/MIDI-Controllers.gc?N=1075%2018197&Ns=bM&price=-200&source=4SMDD8BC&utm_source=facebook&utm_med",
-   "image": null,
+   "image": "assets/midi-midi.jpg",
    "currency": "CNY"
   },
   {
@@ -5615,7 +5615,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/piezoceramic/WKg37edw334u0w",
    "checkedAt": "2026-12-22",
    "note": "https://wiki.1688.com/zh/piezoceramic/WKg37edw334u0w ；https://www.adafruit.com/product/1740 ；https://www.adafruit.com/product/1739；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/音频-16.jpg",
    "currency": "CNY"
   },
   {
@@ -5634,7 +5634,7 @@
    "sourceUrl": "https://b2bwiki.aipage.com/article/aw_2723caa8d6e7adc5678c0c800b44e41a",
    "checkedAt": "2026-12-22",
    "note": "https://b2bwiki.aipage.com/article/aw_2723caa8d6e7adc5678c0c800b44e41a ；https://www.threads.com/@relaxfans/post/DgR9v48E5_U ；https://www.ielviro.store/uxcell-piezo-transducers-review-high-sensitivity-low-power-pickups-fo",
-   "image": null,
+   "image": "assets/音频-17.jpg",
    "currency": "CNY"
   },
   {
@@ -5653,7 +5653,7 @@
    "sourceUrl": "https://zhuanlan.zhihu.com/p/470166229",
    "checkedAt": "2026-12-22",
    "note": "https://zhuanlan.zhihu.com/p/470166229 ；https://huayunxin.net/product/huayunxin-dd-hs40/ ；https://huayunxin.net/product/huayunxin-dd-hn40ac/",
-   "image": null,
+   "image": "assets/音频-18.jpg",
    "currency": "CNY"
   },
   {
@@ -5672,7 +5672,7 @@
    "sourceUrl": "https://blog.csdn.net/weixin_30036289/article/details/166544159",
    "checkedAt": "2026-12-22",
    "note": "https://blog.csdn.net/weixin_30036289/article/details/166544159 ；https://blog.csdn.net/weixin_29169505/article/details/166545569 ；https://www.adafruit.com/product/6250",
-   "image": null,
+   "image": "assets/i2s-dac-pcm5102.jpg",
    "currency": "CNY"
   },
   {
@@ -5691,7 +5691,7 @@
    "sourceUrl": "https://them5stack.shop/products/m5stack-audio-module-es8388",
    "checkedAt": "2026-12-22",
    "note": "https://them5stack.shop/products/m5stack-audio-module-es8388 ；https://pcbartists.com/product/es8388-module/ ；https://www.robotshop.com/products/botstore-esp32-a1s-wifibt-audio-development-board-esp32-cam ；https://www.uts",
-   "image": null,
+   "image": "assets/es8388.jpg",
    "currency": "CNY"
   },
   {
@@ -5710,7 +5710,7 @@
    "sourceUrl": "https://blog.csdn.net/weixin_34353714/article/details/93898138",
    "checkedAt": "2026-12-22",
    "note": "https://blog.csdn.net/weixin_34353714/article/details/93898138 ；https://zh.accio.com/plp/%E6%AD%A3%E8%AF%AD ；https://zh.accio.com/plp/%E8%AF%AD%E9%9F%B3%E8%AF%86%E5%88%AB%E8%8A%AF%E7%89%87；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ld3320.jpg",
    "currency": "CNY"
   },
   {
@@ -5729,7 +5729,7 @@
    "sourceUrl": "https://www.accio.com/plp/voice-string",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/voice-string ；https://www.accio.com/plp/text-to-speech-voice-synthesizer；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/tts-syn6288-xfs5152.jpg",
    "currency": "CNY"
   },
   {
@@ -5748,7 +5748,7 @@
    "sourceUrl": "https://djdeals.com/yololiv-ground-loop-noise-isolator-with-3-5mm-audio-cable-for-car-audio-and-home-stereo-systems/",
    "checkedAt": "2026-12-22",
    "note": "https://djdeals.com/yololiv-ground-loop-noise-isolator-with-3-5mm-audio-cable-for-car-audio-and-home-stereo-systems/ ；https://www.bhphotovideo.com/c/product/1979077-REG/javelin_gli_3_5mm_3_5mm_compact_stereo_ground_loop.",
-   "image": null,
+   "image": "assets/音频-23.jpg",
    "currency": "CNY"
   },
   {
@@ -5767,7 +5767,7 @@
    "sourceUrl": "https://www.accio.com/plp/brains-audio-tone-control",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/brains-audio-tone-control ；https://www.accio.com/plp/ne5532-riaa-preamp-schematic；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/音频-24.jpg",
    "currency": "CNY"
   },
   {
@@ -5786,7 +5786,7 @@
    "sourceUrl": "https://www.accio.com/plp/isd1820-module",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/isd1820-module ；https://longan-labs.cc/products/2030010 ；https://www.beemong.com/product/isd1820-replayable-voice-module-high-clarity-mic-embedded-new；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/isd1820.jpg",
    "currency": "CNY"
   },
   {
@@ -5805,7 +5805,7 @@
    "sourceUrl": "https://chinese.alibaba.com/g/pulse-oximetry-monitor.html",
    "checkedAt": "2026-12-22",
    "note": "比已有的 MAX30102 更老的低成本 PPG 备选，做心率/血氧原型；非医疗器械、仅供学习/原型、不能用于诊断。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/max30100.jpg",
    "currency": "CNY"
   },
   {
@@ -5824,7 +5824,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/human-body-temperature-sensor.html",
    "checkedAt": "2026-12-22",
    "note": "腕带/贴片式皮肤温度趋势记录；非医疗器械、仅供学习/原型、不能用于诊断（测的是皮肤/芯片温度，不等于核心体温）。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/max30205.jpg",
    "currency": "CNY"
   },
   {
@@ -5843,7 +5843,7 @@
    "sourceUrl": "https://www.accio.com/plp/ad8232-ecg-sensor-price",
    "checkedAt": "2026-12-22",
    "note": "采集单导联心电波形做心率/波形可视化原型；非医疗器械、仅供学习/原型、不能用于诊断（SparkFun 页面亦明示此点）。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ad8232.jpg",
    "currency": "CNY"
   },
   {
@@ -5862,7 +5862,7 @@
    "sourceUrl": "https://www.accio.com/plp/myoware-emg-module",
    "checkedAt": "2026-12-22",
    "note": "用肌肉发力做手势/假肢/互动控制输入；非医疗器械、仅供学习/原型、不能用于诊断。注：SparkFun 曾暂停 MyoWare 2.0 销售，下单前确认供货。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/myoware-emg.jpg",
    "currency": "CNY"
   },
   {
@@ -5881,7 +5881,7 @@
    "sourceUrl": "https://www.accio.com/wow/supplier-spo2-probe-manufacturer.html",
    "checkedAt": "2026-12-22",
    "note": "给自制血氧主机配指夹式探头（光路比裸模块稳定）；非医疗器械、仅供学习/原型、不能用于诊断。注意：探头不能直接接 MAX30100/30102 模块，须配对应模拟前端与连接器定义。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/spo2.jpg",
    "currency": "CNY"
   },
   {
@@ -5900,7 +5900,7 @@
    "sourceUrl": "https://baike.baidu.com/item/%E5%B0%8F%E7%B1%B3%E6%89%8B%E7%8E%AF9/64656497",
    "checkedAt": "2026-12-22",
    "note": "自制手环的成本/功能对标锚：成品整机已在 ¥249 起，自制只适合学习与定制功能；其健康数据同样非医疗诊断依据。注：单独「手环主板」公开零售价未查到可信来源，待核实。",
-   "image": null,
+   "image": "assets/可穿戴健康-31.jpg",
    "currency": "CNY"
   },
   {
@@ -5919,7 +5919,7 @@
    "sourceUrl": "https://www.jlc-fpc.com/?jlc_vid=QQBcUVAERgVXA1cAEQBfAgBRRlFdV1EDRAALVQAFQlQxVlNfQFVeUlFUQFBcXjtWKAkaExQVTU5BCBcOAAkbBUoFGAxRDQlbHxQMSQwMDw%3D%3D",
    "checkedAt": "2026-12-22",
    "note": "做可弯折的腕带/贴片电路与传感器排线；价格随尺寸、层数、补强、表面处理浮动大，下单以在线计价为准。",
-   "image": null,
+   "image": "assets/pcb-fpc.jpg",
    "currency": "CNY"
   },
   {
@@ -5938,7 +5938,7 @@
    "sourceUrl": "https://www.adafruit.com/product/640",
    "checkedAt": "2026-12-22",
    "note": "把 LED/传感器缝进衣物做电子纺织与柔性电极；电阻随长度/洗涤变化，只适合低电流信号与触摸电极。",
-   "image": null,
+   "image": "assets/可穿戴健康-33.jpg",
    "currency": "CNY"
   },
   {
@@ -5957,7 +5957,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1201",
    "checkedAt": "2026-12-22",
    "note": "手环/贴片的静默震动提醒与触觉反馈；注意驱动电流与反电动势，勿用 MCU 引脚直驱大电流型号。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/可穿戴健康-34.jpg",
    "currency": "CNY"
   },
   {
@@ -5976,7 +5976,7 @@
    "sourceUrl": "https://shop.seeedstudio.com.cn/Grove-GSR-sensor-p-1614.html?c_event_medium=product%3A%3Arecommend%3A%3AB%3A%3A102010469&c_event_id=69695209%3A%3A80228fbd%3A%3A102010469",
    "checkedAt": "2026-12-22",
    "note": "情绪/压力相关的皮肤电导变化实验与互动装置；非医疗器械、仅供学习/原型、不能用于诊断（Seeed 页面亦明示）。",
-   "image": null,
+   "image": "assets/gsr-grove.jpg",
    "currency": "CNY"
   },
   {
@@ -5995,7 +5995,7 @@
    "sourceUrl": "https://www.adafruit.com/product/519",
    "checkedAt": "2026-12-22",
    "note": "自制呼吸频率/深度趋势胸带原型；非医疗器械、仅供学习/原型、不能用于诊断。注：拉伸绳非线性、批次差异与噪声大，须平滑与个体校准，只看相对变化。",
-   "image": null,
+   "image": "assets/可穿戴健康-36.jpg",
    "currency": "CNY"
   },
   {
@@ -6014,7 +6014,7 @@
    "sourceUrl": "https://shiyao.ltd/yanglao/smart-monitoring-elderly/",
    "checkedAt": "2026-12-22",
    "note": "老人跌倒报警的成品对标与 DIY 可行性判断；非医疗器械、仅供学习/原型、不能用于诊断，DIY 方案误报/漏报不可避免，不能替代合规成品与人工照护，报警链路（蜂窝/Wi-Fi/家人通知）比传感器本身更关键。",
-   "image": null,
+   "image": "assets/可穿戴健康-37.jpg",
    "currency": "CNY"
   },
   {
@@ -6033,7 +6033,7 @@
    "sourceUrl": "https://www.haiots.com/product/52422.html",
    "checkedAt": "2026-12-22",
    "note": "田间/大棚测土配方施肥、追肥时机判断的养分趋势监测。",
-   "image": null,
+   "image": "assets/npk-rs485.jpg",
    "currency": "CNY"
   },
   {
@@ -6052,7 +6052,7 @@
    "sourceUrl": "https://www.accio.com/plp/rs485-7-in-1-soil-sensor-price",
    "checkedAt": "2026-12-22",
    "note": "监测土壤盐分/酸碱漂移，指导灌溉水肥与调酸补钙。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ec-ph-rs485.jpg",
    "currency": "CNY"
   },
   {
@@ -6071,7 +6071,7 @@
    "sourceUrl": "https://www.adafruit.com/product/1918",
    "checkedAt": "2026-12-22",
    "note": "户外气象站测 UV 指数，评估作物/人体的紫外暴露。",
-   "image": null,
+   "image": "assets/guva-s12sd-veml6075-ml8511.jpg",
    "currency": "CNY"
   },
   {
@@ -6090,7 +6090,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-weather-1427",
    "checkedAt": "2026-12-22",
    "note": "农田/楼顶气象站测风速，做大风预警与喷药窗口判断。",
-   "image": null,
+   "image": "assets/农业户外-41.jpg",
    "currency": "CNY"
   },
   {
@@ -6109,7 +6109,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-weather-1210",
    "checkedAt": "2026-12-22",
    "note": "与风速配对记录风向，判断漂移/扬尘与微气候来风方向。",
-   "image": null,
+   "image": "assets/农业户外-42.jpg",
    "currency": "CNY"
   },
   {
@@ -6128,7 +6128,7 @@
    "sourceUrl": "https://www.59im.net/p/zz-weather-2849",
    "checkedAt": "2026-12-22",
    "note": "累计小时/日降雨量，决定是否推迟灌溉与排水预警。",
-   "image": null,
+   "image": "assets/农业户外-43.jpg",
    "currency": "CNY"
   },
   {
@@ -6147,7 +6147,7 @@
    "sourceUrl": "https://www.adafruit.com/product/3966",
    "checkedAt": "2026-12-22",
    "note": "气象站测气压趋势辅助判雨，或户外设备做高度计。",
-   "image": null,
+   "image": "assets/bmp280-bmp388.jpg",
    "currency": "CNY"
   },
   {
@@ -6166,7 +6166,7 @@
    "sourceUrl": "https://www.accio.com/plp/hmc5883l-compass-sensor",
    "checkedAt": "2026-12-22",
    "note": "给风向标/移动气象站/小车提供航向角与北向校准。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/hmc5883l-qmc5883l.jpg",
    "currency": "CNY"
   },
   {
@@ -6185,7 +6185,7 @@
    "sourceUrl": "https://www.beemong.com/product/gy-291-adxl345-digital-3-axis-accelerometer-module-with-pin-header-tilt-gravity-sensor-original-chips",
    "checkedAt": "2026-12-22",
    "note": "测设备倾斜/震动，如气象杆倾倒告警、巢箱/蜂箱扰动检测。",
-   "image": null,
+   "image": "assets/adxl345.jpg",
    "currency": "CNY"
   },
   {
@@ -6204,7 +6204,7 @@
    "sourceUrl": "https://www.sensecap.io/product/sensecap-m2-multi-platform-lorawan-indoor-gatewaysx1302-eu868/",
    "checkedAt": "2026-12-22",
    "note": "汇聚大田多点土壤/气象 LoRa 节点数据回传服务器（模块本身已在库，此为网关整机参照）。",
-   "image": null,
+   "image": "assets/lora-lorawan.jpg",
    "currency": "CNY"
   },
   {
@@ -6223,7 +6223,7 @@
    "sourceUrl": "https://b2bwiki.aipage.com/article/aw_d587329deac930170bb84946e228ac8a",
    "checkedAt": "2026-12-22",
    "note": "配合已在库电磁阀+土壤湿度做阳台/小菜园自动滴灌。",
-   "image": null,
+   "image": "assets/农业户外-48.jpg",
    "currency": "CNY"
   },
   {
@@ -6242,7 +6242,7 @@
    "sourceUrl": "https://www.1688.com/jiage/-36D0BEBABDBFD5B2E5CDB7.html",
    "checkedAt": "2026-12-22",
    "note": "户外传感器线缆穿防水外壳时的可拆卸密封连接。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/gx12-m12.jpg",
    "currency": "CNY"
   },
   {
@@ -6261,7 +6261,7 @@
    "sourceUrl": "https://yuzhouzhiwang.github.io/knowledge/02-technologies/embedded/01-hardware-layer/05-actuator-control/beginner/03-servo-motor-control.html",
    "checkedAt": "2026-12-22",
    "note": "国内对照表 ¥35：https://yuzhouzhiwang.github.io/knowledge/02-technologies/embedded/01-hardware-layer/05-actuator-control/beginner/03-servo-motor-control.html ；横评单价 40–60 元：https://www.aiddithome.com/p/7cf2a55d8e3f.html ；海外 $22",
-   "image": null,
+   "image": "assets/ds3218-servo.jpg",
    "currency": "CNY"
   },
   {
@@ -6280,7 +6280,7 @@
    "sourceUrl": "https://www.hiwonder.com/products/lx-16a?variant=39969152893015&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card",
    "checkedAt": "2026-12-22",
    "note": "厂商 $16.99：https://www.hiwonder.com/products/lx-16a?variant=39969152893015&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card ；RobotShop $20.99：https://www.robotshop.com/products/hiwonder-hiwonder-lx-16a-f",
-   "image": null,
+   "image": "assets/lx-16a-bus-servo.jpg",
    "currency": "CNY"
   },
   {
@@ -6299,7 +6299,7 @@
    "sourceUrl": "https://3dprintedrobotarm.com/robots/feetech-sts3215",
    "checkedAt": "2026-12-22",
    "note": "BOM 汇总（淘宝 ¥97.72 / $13.89）：https://3dprintedrobotarm.com/robots/feetech-sts3215 ；国内 BOM ¥110：https://ansv.net/knowledge-base/5dof-robotic-lamp/02-bom-selection-and-pitfalls/ ；12V 版 $22 数据表：https://files.seeedstudio.com/B",
-   "image": null,
+   "image": "assets/sts3215-bus-servo.jpg",
    "currency": "CNY"
   },
   {
@@ -6318,7 +6318,7 @@
    "sourceUrl": "https://woobestfinds.com/2g-digital-servo-micro-mini-servo-260-degrees-rotation-car-model-micro-servos-indoor-flight-airplane-models-servo-high-quality/",
    "checkedAt": "2026-12-22",
    "note": "https://woobestfinds.com/2g-digital-servo-micro-mini-servo-260-degrees-rotation-car-model-micro-servos-indoor-flight-airplane-models-servo-high-quality/ ；台币价参考（未换算）：https://www.ruten.com.tw/search/%E5%BE%AE%E5%9E%8B%E8%8",
-   "image": null,
+   "image": "assets/micro-servo-2g.jpg",
    "currency": "CNY"
   },
   {
@@ -6337,7 +6337,7 @@
    "sourceUrl": "https://classamotor.com/products/series/st42",
    "checkedAt": "2026-12-22",
    "note": "国产 ¥22–80 汇总：https://classamotor.com/products/series/st42 ；鸣志官网型号价：https://www.moons.com.cn/c/stepper-motors-cn01/filter/framesize-NEMA17(42mm)",
-   "image": null,
+   "image": "assets/nema17-stepper-motor.jpg",
    "currency": "CNY"
   },
   {
@@ -6356,7 +6356,7 @@
    "sourceUrl": "https://www.accio.com/t-v2/plp/tmc2209-module",
    "checkedAt": "2026-12-22",
    "note": "模块 $1.54–1.95：https://www.accio.com/t-v2/plp/tmc2209-module ；国内 BOM ¥14.88：https://oshwhub.com/ymengo/project_mraukvnb ；芯片立创：https://item.szlcsc.com/2242757.html；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/tmc2209-stepper-driver.jpg",
    "currency": "CNY"
   },
   {
@@ -6375,7 +6375,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/reducer/WKg20gnv128qv4",
    "checkedAt": "2026-12-22",
    "note": "1688 ¥5.41 全金属齿版：https://wiki.1688.com/zh/reducer/WKg20gnv128qv4 ；1688 ¥11.25：https://wiki.1688.com/zh/motor/WKg1f1v1hc1kw0 ；海外横评价：https://www.aiddithome.com/p/59c52a7c991df.html；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/n20-gear-motor.jpg",
    "currency": "CNY"
   },
   {
@@ -6394,7 +6394,7 @@
    "sourceUrl": "https://classamotor.com/products/series/gm37",
    "checkedAt": "2026-12-22",
    "note": "https://classamotor.com/products/series/gm37 ；无编码器海外 $9.95（≈¥72，偏高）：https://www.seeedstudio.com/Geared-Motor-ASLONG-JGB37-520-107RP-p-2167.html",
-   "image": null,
+   "image": "assets/jgb37-520-encoder-motor.jpg",
    "currency": "CNY"
   },
   {
@@ -6413,7 +6413,7 @@
    "sourceUrl": "https://makeronsite.com/blog/2026/05/bldcintro-detailed/",
    "checkedAt": "2026-12-22",
    "note": "国内清单：https://makeronsite.com/blog/2026/05/bldcintro-detailed/ ；海外套装 $17.99：https://fidgettoysprices.com/product/hobbypower-a2212-1000kv-brushless-motor-30a-esc-for-multicopter-450-x525/ZPP654",
-   "image": null,
+   "image": "assets/a2212-brushless-esc-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -6432,7 +6432,7 @@
    "sourceUrl": "https://item.szlcsc.com/23975185.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh25.zy.n___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRVFaUlVfQldbUDtW",
    "checkedAt": "2026-12-22",
    "note": "立创 ¥2.29：https://item.szlcsc.com/23975185.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh25.zy.n___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRVFaUlVfQldbUDtW ；1688 批发：https://www.1688.c",
-   "image": null,
+   "image": "assets/coin-vibration-motor-1027.jpg",
    "currency": "CNY"
   },
   {
@@ -6451,7 +6451,7 @@
    "sourceUrl": "https://www.accio.com/plp/hy01-24-50-linear-actuator",
    "checkedAt": "2026-12-22",
    "note": "微型款 $10–11：https://www.accio.com/plp/hy01-24-50-linear-actuator ；50mm/1500N $20–25：https://www.sourcingai.com/smart-products/linearactuator/12v-50mm-stroke-load-max-1500n-mini-linear-actuators-shPYOMiLYGax ；Actuonix 国内价：",
-   "image": null,
+   "image": "assets/linear-actuator-12v.jpg",
    "currency": "CNY"
   },
   {
@@ -6470,7 +6470,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/6133990.html?fromZone=s_s__%2522null%2522&spm=mro.cidn.xh7.t___sc.cid.hd.ca.12-3&lcsc_vid=Q1ENUQFXRVMLBF1TT1ELBlwERlRZVVIDFQVcAgZWRlQxVlNQQ1BfUlZWQlVfUTtW",
    "checkedAt": "2026-12-22",
    "note": "立创 ¥14.73：https://item.szlcsc.com/mro/6133990.html?fromZone=s_s__%2522null%2522&spm=mro.cidn.xh7.t___sc.cid.hd.ca.12-3&lcsc_vid=Q1ENUQFXRVMLBF1TT1ELBlwERlRZVVIDFQVcAgZWRlQxVlNQQ1BfUlZWQlVfUTtW ；国内散件 ¥13.20 起：https://www.",
-   "image": null,
+   "image": "assets/electromagnet-p25-20.jpg",
    "currency": "CNY"
   },
   {
@@ -6489,7 +6489,7 @@
    "sourceUrl": "https://www.coovee.com/detail46488667.html",
    "checkedAt": "2026-12-22",
    "note": "经销商 ¥12–16：https://www.coovee.com/detail46488667.html ；批发 ¥6–6.5：https://www.qwcgw.cn/qwcgw/offerlist?keywords=微型隔膜泵 ；规格页：https://shopee.tw/%E5%BE%AE%E5%9E%8B%E7%9C%9F%E7%A9%BA%E6%B3%B5-%E7%9B%B4%E6%B5%81DC-3%EF%BD%9E6V%",
-   "image": null,
+   "image": "assets/mini-vacuum-pump-370.jpg",
    "currency": "CNY"
   },
   {
@@ -6508,7 +6508,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/24020725.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh12.zy.t___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRldZUFZfR1VcVDtW",
    "checkedAt": "2026-12-22",
    "note": "立创 ¥3.12：https://item.szlcsc.com/mro/24020725.html?fromZone=l_c__%2522catalog%2522&spm=sc.cidn.xh12.zy.t___sc.ctg.ca.cal.6&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRldZUFZfR1VcVDtW ；1688 区间：https://wiki.1",
-   "image": null,
+   "image": "assets/silicone-vacuum-cup.jpg",
    "currency": "CNY"
   },
   {
@@ -6527,7 +6527,7 @@
    "sourceUrl": "https://www.chuangzaomi.com/product/38676.html?add_to_wishlist=38676&_wpnonce=0c70db839c",
    "checkedAt": "2026-12-22",
    "note": "https://www.chuangzaomi.com/product/38676.html?add_to_wishlist=38676&_wpnonce=0c70db839c ；遥控版：https://www.chuangzaomi.com/product/9257.html?add_to_wishlist=9257&_wpnonce=3e57c44b21",
-   "image": null,
+   "image": "assets/robot-arm-6dof-metal-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -6546,7 +6546,7 @@
    "sourceUrl": "https://www.accio.com/plp/omnidirectional-wheel",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/omnidirectional-wheel；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/omni-wheel-58mm.jpg",
    "currency": "CNY"
   },
   {
@@ -6565,7 +6565,7 @@
    "sourceUrl": "https://www.accio.com/plp/arduino-tank-chassis",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/arduino-tank-chassis ；https://www.accio.com/plp/tracked-chassis-for-pipeline-robot；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/tracked-chassis-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -6584,7 +6584,7 @@
    "sourceUrl": "https://www.cn-bearing.com/blog/58316.html",
    "checkedAt": "2026-12-22",
    "note": "https://www.cn-bearing.com/blog/58316.html ；https://www.cn-bearing.com/blog/58345.html",
-   "image": null,
+   "image": "assets/bearing-608.jpg",
    "currency": "CNY"
   },
   {
@@ -6603,7 +6603,7 @@
    "sourceUrl": "https://www.alibaba.com/category/Linear-Bearings_100005064.html",
    "checkedAt": "2026-12-22",
    "note": "https://www.alibaba.com/category/Linear-Bearings_100005064.html ；https://www.ato.com/lm8uu-metric-size-linear-ball-bearings；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/linear-bearing-lm8uu.jpg",
    "currency": "CNY"
   },
   {
@@ -6622,7 +6622,7 @@
    "sourceUrl": "https://homediyer.com/products/flexible-plum-coupling-shaft-coupler-3-8mm-cnc-stepper-motor-3d-printer?utm_content=Facebook_UA&utm_source=facebook&variant=52421869142290",
    "checkedAt": "2026-12-22",
    "note": "https://homediyer.com/products/flexible-plum-coupling-shaft-coupler-3-8mm-cnc-stepper-motor-3d-printer?utm_content=Facebook_UA&utm_source=facebook&variant=52421869142290 ；https://homediyer.com/products/d25-l30-flexible-p",
-   "image": null,
+   "image": "assets/jaw-coupling-5x8.jpg",
    "currency": "CNY"
   },
   {
@@ -6641,7 +6641,7 @@
    "sourceUrl": "https://www.accio.com/plp/leadscrew-t8-f-pitch-2mm",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/leadscrew-t8-f-pitch-2mm ；https://gajed.com/product/t8-trapezoidal-lead-screw-8mm-diameter-stainless-steel?variation=83291；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/t8-leadscrew-300mm.jpg",
    "currency": "CNY"
   },
   {
@@ -6660,7 +6660,7 @@
    "sourceUrl": "https://www.accio.com/plp/linear-rod-shaft",
    "checkedAt": "2026-12-22",
    "note": "https://www.accio.com/plp/linear-rod-shaft ；https://www.accio.com/business/linear-motion-track；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/linear-shaft-8mm-300mm.jpg",
    "currency": "CNY"
   },
   {
@@ -6679,7 +6679,7 @@
    "sourceUrl": "http://hmn.eialuminum.com/news/whats-the-price-of-aluminum-profile-per-meter-specially-created-aluminum-industry/",
    "checkedAt": "2026-12-22",
    "note": "http://hmn.eialuminum.com/news/whats-the-price-of-aluminum-profile-per-meter-specially-created-aluminum-industry/ ；https://www.haian.cn/zixun/Article-hsGcMz-1631191.html",
-   "image": null,
+   "image": "assets/aluminum-extrusion-2020.jpg",
    "currency": "CNY"
   },
   {
@@ -6698,7 +6698,7 @@
    "sourceUrl": "https://www.jinjiuyi.net/carbon-fiber-sheets/",
    "checkedAt": "2026-12-22",
    "note": "https://www.jinjiuyi.net/carbon-fiber-sheets/ ；https://melovo.shop/3d-printers/ebon-200x300mm-3k-colored-carbon-fiber-sheet-thickness-0-5-3-3256805509096332/",
-   "image": null,
+   "image": "assets/carbon-fiber-plate-200x300x2.jpg",
    "currency": "CNY"
   },
   {
@@ -6717,7 +6717,7 @@
    "sourceUrl": "https://fidgettoysprices.com/category/vehicle-bodies-scale-accessories/17",
    "checkedAt": "2026-12-22",
    "note": "https://fidgettoysprices.com/category/vehicle-bodies-scale-accessories/17",
-   "image": null,
+   "image": "assets/universal-joint-coupling.jpg",
    "currency": "CNY"
   },
   {
@@ -6736,7 +6736,7 @@
    "sourceUrl": "https://deal.ai/p/200-piece-compression-and-extension-spring-assortment-6b1a6912cb375b294a035cf4?v=cj%3Acj%3ACE745601-E613-4FEA-81CA-2598C2365740",
    "checkedAt": "2026-12-22",
    "note": "https://deal.ai/p/200-piece-compression-and-extension-spring-assortment-6b1a6912cb375b294a035cf4?v=cj%3Acj%3ACE745601-E613-4FEA-81CA-2598C2365740",
-   "image": null,
+   "image": "assets/spring-assortment-200pcs.jpg",
    "currency": "CNY"
   },
   {
@@ -6755,7 +6755,7 @@
    "sourceUrl": "https://linkmejor.com/products/linkmejor-92-pcs-small-neodymium-magnets-assortment-storage-case-included?variant=55210886005108",
    "checkedAt": "2026-12-22",
    "note": "https://linkmejor.com/products/linkmejor-92-pcs-small-neodymium-magnets-assortment-storage-case-included?variant=55210886005108 ；https://www.buyneomagnets.com/p/20mm-dia-x-20mm-thick-n35-super-strong-round-cylinder-disc-",
-   "image": null,
+   "image": "assets/neodymium-magnet-assortment.jpg",
    "currency": "CNY"
   },
   {
@@ -6774,7 +6774,7 @@
    "sourceUrl": "https://bearinglab.shop/products/mgn12-300mm-linear-guide-rail-kit-with-mgn12h-carr-4348",
    "checkedAt": "2026-12-22",
    "note": "https://bearinglab.shop/products/mgn12-300mm-linear-guide-rail-kit-with-mgn12h-carr-4348 ；https://kb-3d.com/store/motion/377-5160-kb3d-mgn12h-linear-rail-guide-with-carriage-multiple-lengths-1646161437836.html",
-   "image": null,
+   "image": "assets/linear-rail-mgn12-300mm.jpg",
    "currency": "CNY"
   },
   {
@@ -6793,7 +6793,7 @@
    "sourceUrl": "https://zippyplaza.com/products/3dsway-3d-printer-kit-2m-pu-white-6mm-2gt-timing-belt-with-steel-core-wire-gt2-t-32810444632",
    "checkedAt": "2026-12-22",
    "note": "https://zippyplaza.com/products/3dsway-3d-printer-kit-2m-pu-white-6mm-2gt-timing-belt-with-steel-core-wire-gt2-t-32810444632 ；https://www.accio.com/business/gt2-20-teeth-pulley-dimensions；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/gt2-belt-pulley-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -6812,7 +6812,7 @@
    "sourceUrl": "https://lovelydepot.com/products/1bag-75-piece-assorted-plastic-gear-set-diy-robot-parts-model-accessories-for-ca-1005009685279843",
    "checkedAt": "2026-12-22",
    "note": "https://lovelydepot.com/products/1bag-75-piece-assorted-plastic-gear-set-diy-robot-parts-model-accessories-for-ca-1005009685279843",
-   "image": null,
+   "image": "assets/plastic-gear-assortment-75pcs.jpg",
    "currency": "CNY"
   },
   {
@@ -6831,7 +6831,7 @@
    "sourceUrl": "https://homediyer.com/products/roller-chain-drive-sprocket-04c-25h-6-35mm-pitch-45-steel-8t-80t?utm_content=Facebook_UA&utm_source=facebook&variant=52423447445778",
    "checkedAt": "2026-12-22",
    "note": "https://homediyer.com/products/roller-chain-drive-sprocket-04c-25h-6-35mm-pitch-45-steel-8t-80t?utm_content=Facebook_UA&utm_source=facebook&variant=52423447445778 ；https://homediyer.com/products/04c-25h-roller-chain-spro",
-   "image": null,
+   "image": "assets/roller-chain-sprocket-25h.jpg",
    "currency": "CNY"
   },
   {
@@ -6850,7 +6850,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内平台参考价",
-   "image": null,
+   "image": "assets/pla-filament-1kg.jpg",
    "currency": "CNY"
   },
   {
@@ -6869,7 +6869,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内平台参考价",
-   "image": null,
+   "image": "assets/petg-filament-1kg.jpg",
    "currency": "CNY"
   },
   {
@@ -6888,7 +6888,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内指南/品牌区间",
-   "image": null,
+   "image": "assets/tpu-filament-1kg.jpg",
    "currency": "CNY"
   },
   {
@@ -6907,7 +6907,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售参考/平台参考价",
-   "image": null,
+   "image": "assets/uv-resin-405nm-1kg.jpg",
    "currency": "CNY"
   },
   {
@@ -6926,7 +6926,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售（含税）",
-   "image": null,
+   "image": "assets/hot-glue-gun-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -6945,7 +6945,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售（含税）",
-   "image": null,
+   "image": "assets/cable-ties-100pcs.jpg",
    "currency": "CNY"
   },
   {
@@ -6964,7 +6964,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内平台参考价",
-   "image": null,
+   "image": "assets/m2-m3-screw-assortment.jpg",
    "currency": "CNY"
   },
   {
@@ -6983,7 +6983,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内B2B参考",
-   "image": null,
+   "image": "assets/laser-cut-acrylic-3mm.jpg",
    "currency": "CNY"
   },
   {
@@ -7002,7 +7002,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内市场零售参考",
-   "image": null,
+   "image": "assets/pvc-foam-board-5mm.jpg",
    "currency": "CNY"
   },
   {
@@ -7021,7 +7021,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售价待核实，仅台币/欧元/批发美元价，不编价",
-   "image": null,
+   "image": "assets/basswood-plywood-3mm.jpg",
    "currency": "CNY"
   },
   {
@@ -7040,7 +7040,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "批发/零售分层；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/epoxy-ab-glue-50ml.jpg",
    "currency": "CNY"
   },
   {
@@ -7059,7 +7059,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "1688批发/盒装；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/sandpaper-assortment.jpg",
    "currency": "CNY"
   },
   {
@@ -7078,7 +7078,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售/平台参考价",
-   "image": null,
+   "image": "assets/soldering-iron-kit-60w.jpg",
    "currency": "CNY"
   },
   {
@@ -7097,7 +7097,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "国内零售/批发/海外零售；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/heat-shrink-tubing-kit.jpg",
    "currency": "CNY"
   },
   {
@@ -7116,7 +7116,7 @@
    "sourceUrl": "https://detail.1688.com/offer/784889124618.html",
    "checkedAt": "2026-12-22",
    "note": "裸电芯无保护，须配保护板；平头/尖头与设备触点先核对；勿与 18650 混用混充；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-95.jpg",
    "currency": "CNY"
   },
   {
@@ -7135,7 +7135,7 @@
    "sourceUrl": "https://m.dyaibot.com/pr.jsp?groupId=284",
    "checkedAt": "2026-12-22",
    "note": "软包怕刺穿挤压，勿折弯；确认是否带保护板与引线极性（JST 极性各家不一）；鼓包立即停用",
-   "image": null,
+   "image": "assets/电源-96.jpg",
    "currency": "CNY"
   },
   {
@@ -7154,7 +7154,7 @@
    "sourceUrl": "https://www.opencroquet.org/cuu3s2k-tacbattery/guu40t7-3-2v-lifepo4-battery.html",
    "checkedAt": "2026-12-22",
    "note": "充电截止 3.65V，不能用 4.2V 三元锂充电器；组包必须配磷酸铁锂专用 BMS/均衡；电压平台与三元不同勿混串；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-97.jpg",
    "currency": "CNY"
   },
   {
@@ -7173,7 +7173,7 @@
    "sourceUrl": "https://www.earthpp.com/101982f.html",
    "checkedAt": "2026-12-22",
    "note": "只能用镍氢专用充电器，勿用锂电充电器；1.2V 低于碱性 1.5V，部分设备会误报低电；勿与碱性电池混用",
-   "image": null,
+   "image": "assets/aa-aaa.jpg",
    "currency": "CNY"
   },
   {
@@ -7192,7 +7192,7 @@
    "sourceUrl": "https://www.earthpp.com/1018677.html",
    "checkedAt": "2026-12-22",
    "note": "一次性电池严禁充电；纽扣电池对儿童有吞食危险，妥善存放；勿与可充 LIR2032（3.6V）混淆",
-   "image": null,
+   "image": "assets/cr2032.jpg",
    "currency": "CNY"
   },
   {
@@ -7211,7 +7211,7 @@
    "sourceUrl": "https://www.1688.com/market/-32303332B5E7B3D8D7F9.html",
    "checkedAt": "2026-12-22",
    "note": "焊接温度勿过高防塑料变形；装电池前核对正负极标记；SMT 型注意回流焊耐温等级；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/cr2032-2.jpg",
    "currency": "CNY"
   },
   {
@@ -7230,7 +7230,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/battery_box/WKg2t8qhyu6tc0",
    "checkedAt": "2026-12-22",
    "note": "串联节数决定电压，先算再接；触点弹簧易氧化，大电流场景压降明显；长期不用取出电池防漏液；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-101.jpg",
    "currency": "CNY"
   },
   {
@@ -7249,7 +7249,7 @@
    "sourceUrl": "https://www.accio.com/plp/injoinic-ip2368",
    "checkedAt": "2026-12-22",
    "note": "不是 BMS，电池组必须另配保护板+均衡；100W 需 5A E-Marker 线且散热要跟上；双向 C 口勿互连另一块双向模块；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ip2368.jpg",
    "currency": "CNY"
   },
   {
@@ -7268,7 +7268,7 @@
    "sourceUrl": "https://www.accio.com/plp/type-c-usb-input-high-current-3a-polymer-ternary-lithium-battery-quick-fast-charging-board-ip2312-cc-cv-mode-5v-to-4-2v",
    "checkedAt": "2026-12-22",
    "note": "3A 只适合大容量/高倍率电芯，小电池须降流（改采样电阻）；不适用 3.2V 磷酸铁锂；确认 4.2V/4.35V 版本与电芯匹配；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ip2312.jpg",
    "currency": "CNY"
   },
   {
@@ -7287,7 +7287,7 @@
    "sourceUrl": "https://en.yiwugo.com/product/detail/987706209.html?spm=ZW4ueWl3dWdvLmNvbS9wcm9kdWN0L2RldGFpbC85ODY5ODY5MzguaHRtbA.ZW4ueWl3dWdvLmNvbS9zaG9wZGV0YWlsLzEvNzk2MDMwXzEuaHRtbA",
    "checkedAt": "2026-12-22",
    "note": "先接电池再接光伏板（顺序反了易烧）；电池类型（铅酸/锂电）参数必须选对；光伏板开路电压勿超控制器上限；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/pwm-mppt-v.jpg",
    "currency": "CNY"
   },
   {
@@ -7306,7 +7306,7 @@
    "sourceUrl": "https://www.1688.com/chanpin/-.html?keywords=%C4%A3%BF%E9%BA%E3%C1%F7%B5%E7%D4%B4",
    "checkedAt": "2026-12-22",
    "note": "5A 需散热片且实际连续电流要降额；先空载调好电压再接负载；恒流充电不能替代保护板/BMS；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/xl4015.jpg",
    "currency": "CNY"
   },
   {
@@ -7325,7 +7325,7 @@
    "sourceUrl": "https://k.sina.com.cn/article_7879995970_1d5af324206802pae0.html",
    "checkedAt": "2026-12-22",
    "note": "点烟器口通常限 120–150W，满功率须直夹电瓶并配粗线+保险丝；220V 输出注意绝缘防触电；看额定功率勿看峰值",
-   "image": null,
+   "image": "assets/电源-106.jpg",
    "currency": "CNY"
   },
   {
@@ -7344,7 +7344,7 @@
    "sourceUrl": "https://www.accio.com/plp/usb-c-pd-decoy-module",
    "checkedAt": "2026-12-22",
    "note": "选错档位会烧负载，接负载前万用表实测输出；充电器不支持的档位协商不出来；大电流注意线材与发热；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/usb-pd.jpg",
    "currency": "CNY"
   },
   {
@@ -7363,7 +7363,7 @@
    "sourceUrl": "https://www.accio.com/plp/usb-c-female-breakout",
    "checkedAt": "2026-12-22",
    "note": "只取电时 CC 脚需 5.1kΩ 下拉否则 PD 电源不输出 5V；16P/24P 与沉板高度按外壳选；大电流走线宽度要够；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/type-c.jpg",
    "currency": "CNY"
   },
   {
@@ -7382,7 +7382,7 @@
    "sourceUrl": "https://tw.1688.com/item/-C4B8D7F9C2DDCBBF.html",
    "checkedAt": "2026-12-22",
    "note": "5521 与 5525（内径 2.5）易混，量准再买；极性多为内正外负但须实测；细线勿过大电流；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-109.jpg",
    "currency": "CNY"
   },
   {
@@ -7401,7 +7401,7 @@
    "sourceUrl": "https://www.accio.com/plp/xt30-connector-specs",
    "checkedAt": "2026-12-22",
    "note": "焊接时防短路（一次只焊一极并套热缩）；公母极性按惯例（电池端母头）勿接反；电流等级与线径匹配；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/xt30-xt60.jpg",
    "currency": "CNY"
   },
   {
@@ -7420,7 +7420,7 @@
    "sourceUrl": "https://www.1688.com/jiage/-C6FBB3B5B1A3CFD5C6ACB2E5C6AC.html",
    "checkedAt": "2026-12-22",
    "note": "保险丝额定按线径与负载选，勿用铜丝代替；PPTC 动作慢且有压降，大电流主回路优先熔断式；装在靠近电池正极处；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-111.jpg",
    "currency": "CNY"
   },
   {
@@ -7439,7 +7439,7 @@
    "sourceUrl": "https://tw.1688.com/item/-C6F7C6BDBAE2B3E4.html",
    "checkedAt": "2026-12-22",
    "note": "平衡充必须同时接主线+均衡线并选对电池类型/串数，选错会过充；充电时人不离场、远离易燃物；槽式充电器确认支持磷酸铁锂档再充铁锂；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/电源-112.jpg",
    "currency": "CNY"
   },
   {
@@ -7458,7 +7458,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-da-gong-lv-dian-lao-tie-v1",
    "checkedAt": "2026-12-22",
    "note": "固定工位选 936（烙铁头通用便宜），外出/宿舍限功率选 USB PD 款，8W 款只够细焊点。",
-   "image": null,
+   "image": "assets/工具耗材-113.jpg",
    "currency": "CNY"
   },
   {
@@ -7477,7 +7477,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/56169454.html",
    "checkedAt": "2026-12-22",
    "note": "新手 0.8mm 最顺手；有铅熔点低好焊但注意通风与洗手，无铅需更高烙铁温度；小卷（50–100g）零售价待核实。",
-   "image": null,
+   "image": "assets/工具耗材-114.jpg",
    "currency": "CNY"
   },
   {
@@ -7496,7 +7496,7 @@
    "sourceUrl": "https://item.szlcsc.com/8428704.html",
    "checkedAt": "2026-12-22",
    "note": "拖焊贴片、救氧化焊盘必备；免清洗型残留少，普通松香焊后建议酒精清理。",
-   "image": null,
+   "image": "assets/工具耗材-115.jpg",
    "currency": "CNY"
   },
   {
@@ -7515,7 +7515,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/58029993.html?mro=1",
    "checkedAt": "2026-12-22",
    "note": "直插拆件用吸锡器、贴片拖锡清理用吸锡带，两样都便宜建议同备。",
-   "image": null,
+   "image": "assets/工具耗材-116.jpg",
    "currency": "CNY"
   },
   {
@@ -7534,7 +7534,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-re-feng-qiang-shou-ji-wei-xiu-v1",
    "checkedAt": "2026-12-22",
    "note": "拆贴片 IC、热缩管、ESP32 模组返修；先练废板控温控风，别对塑料件直吹。",
-   "image": null,
+   "image": "assets/工具耗材-117.jpg",
    "currency": "CNY"
   },
   {
@@ -7553,7 +7553,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-830-wan-yong-biao-v1",
    "checkedAt": "2026-12-22",
    "note": "硬件调试直接上真有效值档并看防烧/保险；测市电前确认 CAT 等级，别用入门表测强电。",
-   "image": null,
+   "image": "assets/工具耗材-118.jpg",
    "currency": "CNY"
   },
   {
@@ -7572,7 +7572,7 @@
    "sourceUrl": "https://x-gen-lab.github.io/knowledge-os/02-technologies/embedded/08-toolchain/02-debugging-testing/beginner/04-logic-analyzer/",
    "checkedAt": "2026-12-22",
    "note": "调 I2C/SPI 时序性价比极高；注意固定 TTL 门限，1.8V 信号可能识别不了。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/工具耗材-119.jpg",
    "currency": "CNY"
   },
   {
@@ -7591,7 +7591,7 @@
    "sourceUrl": "https://bluegrays.com/en/blog/best-oscilloscope-for-beginners",
    "checkedAt": "2026-12-22",
    "note": "DSO138 是练焊接的学习套件、带宽很快到顶；真测 PWM/纹波建议直接手持双通道档。",
-   "image": null,
+   "image": "assets/dso138.jpg",
    "currency": "CNY"
   },
   {
@@ -7610,7 +7610,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/5881499.html",
    "checkedAt": "2026-12-22",
    "note": "做线束、剥硅胶线不伤芯；确认最小线径覆盖 28AWG 杜邦线再买。",
-   "image": null,
+   "image": "assets/工具耗材-121.jpg",
    "currency": "CNY"
   },
   {
@@ -7629,7 +7629,7 @@
    "sourceUrl": "https://www.iwiss.com/products/sn-28b-dupont-crimping-tool-for-3-96mm-2-54mm-2-5mm-pitch-dupont-jst-xh-vh-connectors-awg-18-to-28",
    "checkedAt": "2026-12-22",
    "note": "自制杜邦/XH 线束必备，压接比焊接牢；国内零售价待核实，勿与 SN-2549 可换模套装混价。",
-   "image": null,
+   "image": "assets/sn-b.jpg",
    "currency": "CNY"
   },
   {
@@ -7648,7 +7648,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/56611503.html?redirect_source=item",
    "checkedAt": "2026-12-22",
    "note": "焊点绝缘、线束标识；选 2:1 收缩比起步，带胶双壁款防水更好但价另计。",
-   "image": null,
+   "image": "assets/工具耗材-123.jpg",
    "currency": "CNY"
   },
   {
@@ -7667,7 +7667,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/5518253.html",
    "checkedAt": "2026-12-22",
    "note": "临时绝缘/捆扎用，长期绝缘优先热缩管；认准阻燃与耐压标称。",
-   "image": null,
+   "image": "assets/工具耗材-124.jpg",
    "currency": "CNY"
   },
   {
@@ -7686,7 +7686,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/thermal-paste/WKg20gjqbfrf28",
    "checkedAt": "2026-12-22",
    "note": "芯片贴散热片：间隙小用硅脂、间隙大/需绝缘用硅胶片按厚度选；硅脂薄涂即可，勿用导电液金。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/工具耗材-125.jpg",
    "currency": "CNY"
   },
   {
@@ -7705,7 +7705,7 @@
    "sourceUrl": "https://www.hebeifangdi.com/list3-399.html",
    "checkedAt": "2026-12-22",
    "note": "配合 SN-28B 自制线束；入库时建议按「端子 100 个 + 常用胶壳」组合估价并标注待核实，勿把单价当套装价。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/工具耗材-126.jpg",
    "currency": "CNY"
   },
   {
@@ -7724,7 +7724,7 @@
    "sourceUrl": "https://m.51dz.com/0/s-3-23-0-6-1.htm",
    "checkedAt": "2026-12-22",
    "note": "面包板走线比软杜邦线整洁、接触稳；与已有面包板/杜邦线互补不重复。",
-   "image": null,
+   "image": "assets/工具耗材-127.jpg",
    "currency": "CNY"
   },
   {
@@ -7743,7 +7743,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-nie-zi-tao-zhuang-v1",
    "checkedAt": "2026-12-22",
    "note": "夹贴片元件认准防静电标注与尖头对齐度，弯头镊子焊贴片最顺手。",
-   "image": null,
+   "image": "assets/工具耗材-128.jpg",
    "currency": "CNY"
   },
   {
@@ -7762,7 +7762,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/19377425.html",
    "checkedAt": "2026-12-22",
    "note": "剪引脚、扎带、细线；别剪钢丝/粗铜线崩刃，水口钳与斜口钳分开用。",
-   "image": null,
+   "image": "assets/工具耗材-129.jpg",
    "currency": "CNY"
   },
   {
@@ -7781,7 +7781,7 @@
    "sourceUrl": "https://www.tianmao.org/news/1000010000085040.html",
    "checkedAt": "2026-12-22",
    "note": "拆开发板/外壳确认含 PH00/PH0 与 T5/T6；低价套装批头易磨花，常用规格单买好批头。",
-   "image": null,
+   "image": "assets/工具耗材-130.jpg",
    "currency": "CNY"
   },
   {
@@ -7800,7 +7800,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/anti-static/WKg470pf33l5vk",
    "checkedAt": "2026-12-22",
    "note": "摸 CMOS/射频模组前戴有线手环并真接地，无线手环效果存疑不推荐；台垫兼作耐热焊接垫。；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/工具耗材-131.jpg",
    "currency": "CNY"
   },
   {
@@ -7819,7 +7819,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-han-jie-fu-zhu-jia-ju-v1",
    "checkedAt": "2026-12-22",
    "note": "焊线束/贴片时解放双手；大板选卡槽式夹具，小件选多臂鳄鱼夹，注意夹持别压坏元件。",
-   "image": null,
+   "image": "assets/工具耗材-132.jpg",
    "currency": "CNY"
   },
   {
@@ -7838,7 +7838,7 @@
    "sourceUrl": "https://blog.csdn.net/m0_64584318/article/details/172416482",
    "checkedAt": "2026-12-22",
    "note": "给 Android 车机/手机做只读诊断与数据流显示；用完拔下防亏电，清码慎用；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/obd2-elm327.jpg",
    "currency": "CNY"
   },
   {
@@ -7857,7 +7857,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/mcp2515-module.html",
    "checkedAt": "2026-12-22",
    "note": "给无 CAN 外设的 MCU（Arduino/STM32/ESP32）加 CAN 接口做 J1939 只读监听；5V 逻辑，接 3.3V MCU 需电平处理，上车前先台架验证；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/can-mcp2515-tja1050.jpg",
    "currency": "CNY"
   },
   {
@@ -7876,7 +7876,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/communication-module/WKg2t3vv1gzmdc",
    "checkedAt": "2026-12-22",
    "note": "3.3V 系统（ESP32/STM32）直连车载 CAN 的物理层；诊断口为总线支线，勿在适配器内再加 120Ω 终端；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/can-sn65hvd230-v.jpg",
    "currency": "CNY"
   },
   {
@@ -7895,7 +7895,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-fei-li-pu-che-pin-v1",
    "checkedAt": "2026-12-22",
    "note": "驾驶室手机/平板/笔记本补电；总功率≠每口满功率，注意点烟器口保险额定（常见 10–15A）；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/汽车电子-136.jpg",
    "currency": "CNY"
   },
   {
@@ -7914,7 +7914,7 @@
    "sourceUrl": "https://www.sina.cn/gc/article/nkcqqww9877271.html",
    "checkedAt": "2026-12-22",
    "note": "成品参照价锚点，自研主板 BOM 须低于此才有意义；停车监控常电接线加低压保护，营运车另核 JT/T 1078 要求；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/汽车电子-137.jpg",
    "currency": "CNY"
   },
   {
@@ -7933,7 +7933,7 @@
    "sourceUrl": "https://www.hilltonic.com.cn/qccs/202611/210500.html",
    "checkedAt": "2026-12-22",
    "note": "老车/商用车尾部近距障碍提示；打孔与取倒车灯信号属改装，确认不影响原车雷达/灯光电路；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/汽车电子-138.jpg",
    "currency": "CNY"
   },
   {
@@ -7952,7 +7952,7 @@
    "sourceUrl": "https://www.sina.cn/gc/article/nkcypvh4610109.html",
    "checkedAt": "2026-12-22",
    "note": "无原厂 TPMS 车辆补胎压/胎温报警；商用车注意轮胎数量多、压力范围高，须选商用车专用量程款（待核实具体型号）；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/tpms.jpg",
    "currency": "CNY"
   },
   {
@@ -7971,7 +7971,7 @@
    "sourceUrl": "https://www.china-only.cn/news/company/599.html",
    "checkedAt": "2026-12-22",
    "note": "私家车防盗/车队位置管理；营运重货不能用它替代 JT/T 794 部标终端，远程断油电功能合规风险高、不建议启用；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/gps-g.jpg",
    "currency": "CNY"
   },
   {
@@ -7990,7 +7990,7 @@
    "sourceUrl": "https://b2b.baidu.com/shop?name=山东云则信息技术有限公司&xzhid=32433982",
    "checkedAt": "2026-12-22",
    "note": "车载终端联网上报（位置/车况/远程诊断）的低成本通信心脏；需物联网 SIM 与流量费，24V 系统须先降压到 3.8V 左右并做浪涌防护；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/g-cat-air780e.jpg",
    "currency": "CNY"
   },
   {
@@ -8009,7 +8009,7 @@
    "sourceUrl": "https://www.accio.com/plp/nbiot",
    "checkedAt": "2026-12-22",
    "note": "低频小数据上报（电量/胎压/资产状态）；NB-IoT 移动性与时延弱于 Cat.1，不适合行车实时定位主链路；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/nb-iot-bc26.jpg",
    "currency": "CNY"
   },
   {
@@ -8028,7 +8028,7 @@
    "sourceUrl": "https://www.accio.com/plp/mini560-dc-dc-step-down",
    "checkedAt": "2026-12-22",
    "note": "给记录仪/定位终端/开发板在 24V 商用车上稳定供 5V；上车须加保险、TVS 浪涌与反接保护，廉价模块勿直接接常电；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-143.jpg",
    "currency": "CNY"
   },
   {
@@ -8047,7 +8047,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/24163101.html?fromZone=s_s__%2522null%2522",
    "checkedAt": "2026-12-22",
    "note": "记录仪/雷达等小功率加装的可逆取电；只插备用位或低风险回路，禁止取制动/转向/气囊等安全回路保险位；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-144.jpg",
    "currency": "CNY"
   },
   {
@@ -8066,7 +8066,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/auto-accessories/WKg33s5ij8bx1c",
    "checkedAt": "2026-12-22",
    "note": "临时取电与延长供电的最可逆方案；接触电阻大、大电流易发热，冰箱/逆变器等大负载勿长期靠它；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-145.jpg",
    "currency": "CNY"
   },
   {
@@ -8085,7 +8085,7 @@
    "sourceUrl": "https://www.alibaba.com/showroom/1.5m-obd2-extension-cable.html",
    "checkedAt": "2026-12-22",
    "note": "诊断口位置隐蔽时把 ELM327/诊断仪引到顺手处；劣质线缺针/线细会导致通信不稳，选 16 芯全通款；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-146.jpg",
    "currency": "CNY"
   },
   {
@@ -8104,7 +8104,7 @@
    "sourceUrl": "https://www.hardwarebook.info/SAE_J1939_Diagnostic",
    "checkedAt": "2026-12-22",
    "note": "商用车 J1939 只读诊断/数据采集入口，Android 车机侧重项；诊断口是已终端匹配总线的支线、勿加终端电阻，B 脚为常电防短路，禁止注入控制报文；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/j1939-deutsch.jpg",
    "currency": "CNY"
   },
   {
@@ -8123,7 +8123,7 @@
    "sourceUrl": "https://www.sina.cn/gc/article/nkcvikx4624528.html",
    "checkedAt": "2026-12-22",
    "note": "长途商用车驾驶室冷藏；熄火续跑必须设低电保护防亏电，固定牢靠防急刹移位；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标",
-   "image": null,
+   "image": "assets/汽车电子-148.jpg",
    "currency": "CNY"
   },
   {
@@ -8142,7 +8142,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/truck-ac/WKg2eo7qjl88w0",
    "checkedAt": "2026-12-22",
    "note": "货车驻车休息熄火制冷、省怠速油耗；顶置改装涉及车顶开孔与外廓/结构，年检与营运合规须先核对当地口径，大电流接线加保险与低压保护；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-149.jpg",
    "currency": "CNY"
   },
   {
@@ -8161,7 +8161,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/car-cameras/WKg3sp7t9yrmdc",
    "checkedAt": "2026-12-22",
    "note": "配合车机/记录仪做倒车影像；接倒车灯信号属改装走线，不得遮挡号牌，商用车长车身注意线长衰减与防水接头；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/汽车电子-150.jpg",
    "currency": "CNY"
   },
   {
@@ -8180,7 +8180,7 @@
    "sourceUrl": "https://www.accio.com/plp/car-blind-spot-detection-lane-change-assist-microwave-radar-system-24ghz",
    "checkedAt": "2026-12-22",
    "note": "变道/转弯盲区预警，商用车右侧盲区价值高；属辅助预警不能替代后视镜与观察，安装角度需标定，营运车加装核对年检口径；合规：不影响制动转向气囊、CAN/OBD只读优先、不私改电路、营运车JT/T794部标；含批发口径价，单买零售待核实",
-   "image": null,
+   "image": "assets/ghz-bsd.jpg",
    "currency": "CNY"
   },
   {
@@ -8199,7 +8199,7 @@
    "sourceUrl": "https://www.ithome.com/0/979/840.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/jetson-orin-nx-gb.jpg",
    "currency": "CNY"
   },
   {
@@ -8218,7 +8218,7 @@
    "sourceUrl": "https://physicalailab.io/en/jetson-agx-orin-price-64gb-32gb-industrial/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/jetson-agx-orin-gb.jpg",
    "currency": "CNY"
   },
   {
@@ -8237,7 +8237,7 @@
    "sourceUrl": "https://ai.it168.com/a2026/1209/6962/000006962188.shtml",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/orange-pi-plus-rk3588.jpg",
    "currency": "CNY"
   },
   {
@@ -8256,7 +8256,7 @@
    "sourceUrl": "https://sbc.compare/radxa-rock-5b",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/radxa-rock-b-rk3588.jpg",
    "currency": "CNY"
   },
   {
@@ -8275,7 +8275,7 @@
    "sourceUrl": "https://www.hackster.io/news/orange-pi-goes-after-high-performance-edge-ai-partners-with-huawei-for-orange-pi-aipro-ba9d79068797",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/aipro-b.jpg",
    "currency": "CNY"
   },
   {
@@ -8294,7 +8294,7 @@
    "sourceUrl": "https://www.ithome.com/1/037/659.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/贵档计算-157.jpg",
    "currency": "CNY"
   },
   {
@@ -8313,7 +8313,7 @@
    "sourceUrl": "https://physicalailab.io/en/google-coral-tpu-edge-tpu-status-coral-npu/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；停产/生命周期信号见调研",
-   "image": null,
+   "image": "assets/google-coral-dev-board-coral-m-accelerator.jpg",
    "currency": "CNY"
   },
   {
@@ -8332,7 +8332,7 @@
    "sourceUrl": "https://ai.it168.com/a2026/1206/6961/000006961380.shtml",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/hailo-m-ai-hat-tops.jpg",
    "currency": "CNY"
   },
   {
@@ -8351,7 +8351,7 @@
    "sourceUrl": "https://news.sina.cn/ai/2026-04-08/detail-inhtuiyh1630289.d.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/x3-pi-rdk-x3-rdk-x5.jpg",
    "currency": "CNY"
   },
   {
@@ -8370,7 +8370,7 @@
    "sourceUrl": "https://www.ithome.com/0/725/728.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/k230-canmv-k230.jpg",
    "currency": "CNY"
   },
   {
@@ -8389,7 +8389,7 @@
    "sourceUrl": "https://www.iotdt.com/news/xingyezixun/1912.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期",
-   "image": null,
+   "image": "assets/bm1684x-se5-ai.jpg",
    "currency": "CNY"
   },
   {
@@ -8408,7 +8408,7 @@
    "sourceUrl": "https://pc.zol.com.cn/1282/12828205.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；成品参照价",
-   "image": null,
+   "image": "assets/intel-n100.jpg",
    "currency": "CNY"
   },
   {
@@ -8427,7 +8427,7 @@
    "sourceUrl": "https://www.apple.com.cn/mac/compare/?modelList=Mac-mini-M6,Mac-mini-M4",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；成品参照价",
-   "image": null,
+   "image": "assets/mac-mini-m4.jpg",
    "currency": "CNY"
   },
   {
@@ -8446,7 +8446,7 @@
    "sourceUrl": "https://physicalailab.io/en/intel-realsense-spinout-cameras-buy-sdk-2026/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；停产/生命周期信号见调研；¥2,873",
-   "image": null,
+   "image": "assets/realsense-d435i.jpg",
    "currency": "CNY"
   },
   {
@@ -8465,7 +8465,7 @@
    "sourceUrl": "https://shop.luxonis.com/products/oak-d-lite-1",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥1,937",
-   "image": null,
+   "image": "assets/luxonis-oak-d-lite.jpg",
    "currency": "CNY"
   },
   {
@@ -8484,7 +8484,7 @@
    "sourceUrl": "https://www.waveshare.net/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥384",
-   "image": null,
+   "image": "assets/mlx90640.jpg",
    "currency": "CNY"
   },
   {
@@ -8503,7 +8503,7 @@
    "sourceUrl": "https://groupgets.com/products/flir-lepton-3-5",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥2,102",
-   "image": null,
+   "image": "assets/flir-lepton-purethermal.jpg",
    "currency": "CNY"
   },
   {
@@ -8522,7 +8522,7 @@
    "sourceUrl": "https://www.slamtec.com/cn/news/detail/196",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥582–713",
-   "image": null,
+   "image": "assets/rplidar-a1-a1m8.jpg",
    "currency": "CNY"
   },
   {
@@ -8541,7 +8541,7 @@
    "sourceUrl": "https://www.slamtec.com/cn/news/detail/196",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥497–713",
-   "image": null,
+   "image": "assets/rplidar-c1.jpg",
    "currency": "CNY"
   },
   {
@@ -8560,7 +8560,7 @@
    "sourceUrl": "https://store.dji.com/cn/product/livox-mid-360s?from=site-nav&position=1&set_region=CN&total_result=11&vid=219111",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；停产/生命周期信号见调研；¥3,599–3,999",
-   "image": null,
+   "image": "assets/livox-mid-mid-s.jpg",
    "currency": "CNY"
   },
   {
@@ -8579,7 +8579,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；模块 ¥80–120；EVB 约 ¥248",
-   "image": null,
+   "image": "assets/uwb-dwm3000-evb.jpg",
    "currency": "CNY"
   },
   {
@@ -8598,7 +8598,7 @@
    "sourceUrl": "https://www.sparkfun.com/sparkfun-gps-rtk2-board-zed-f9p-qwiic-gps-15136.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥1,872–2,009",
-   "image": null,
+   "image": "assets/rtk-gps-zed-f9p-sparkfun-gps-rtk2.jpg",
    "currency": "CNY"
   },
   {
@@ -8617,7 +8617,7 @@
    "sourceUrl": "https://github.com/fanhao375/microduck-replica/blob/master/docs/%E7%94%B5%E6%8E%A7%E9%87%87%E8%B4%AD%E6%B8%95%E5%8D%95.md",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥45–144",
-   "image": null,
+   "image": "assets/vl53l5cx-tof.jpg",
    "currency": "CNY"
   },
   {
@@ -8636,7 +8636,7 @@
    "sourceUrl": "https://www.ti.com/product/IWR6843",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥1,455",
-   "image": null,
+   "image": "assets/ti-iwr6843isk.jpg",
    "currency": "CNY"
   },
   {
@@ -8655,7 +8655,7 @@
    "sourceUrl": "https://wiki.1688.com/zh/camera/WKg37ctucx85q8",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥465–1,108（待核实）",
-   "image": null,
+   "image": "assets/mv-cs016.jpg",
    "currency": "CNY"
   },
   {
@@ -8674,7 +8674,7 @@
    "sourceUrl": "https://store.dji.com/cn?set_region=CN",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；¥2,399 起",
-   "image": null,
+   "image": "assets/dji-osmo-pocket.jpg",
    "currency": "CNY"
   },
   {
@@ -8693,7 +8693,7 @@
    "sourceUrl": "https://alexnld.com/product/waveshare-imx219-83-stereo-camera-8mp-binocular-camera-module-depth-vision-dual-imx219-8-megapixels-supports-nvidia-jetson-nano-developer-kit/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22，2026内存涨价后旧价过期；约 ¥628（待核实国内价）",
-   "image": null,
+   "image": "assets/imx219.jpg",
    "currency": "CNY"
   },
   {
@@ -8712,7 +8712,7 @@
    "sourceUrl": "https://www.aiddithome.com/p/19451ca94d4f7e.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/mycobot.jpg",
    "currency": "CNY"
   },
   {
@@ -8731,7 +8731,7 @@
    "sourceUrl": "https://physicalailab.io/en/so-101-robot-arm-kit-cost-buy-setup/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/lerobot-so-so-arm101.jpg",
    "currency": "CNY"
   },
   {
@@ -8750,7 +8750,7 @@
    "sourceUrl": "https://ozrobotics.com/shop/mini-pupper-quadruped-open-source-educational-ai-robot-pre-assembled-kit/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/mini-pupper-mangdang.jpg",
    "currency": "CNY"
   },
   {
@@ -8769,7 +8769,7 @@
    "sourceUrl": "https://droidgadgets.net/holybro-pixhawk-6c/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/pixhawk-c-holybro.jpg",
    "currency": "CNY"
   },
   {
@@ -8788,7 +8788,7 @@
    "sourceUrl": "https://www.tianmao.org/news/1000010000041367.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/dji-mini-k.jpg",
    "currency": "CNY"
   },
   {
@@ -8807,7 +8807,7 @@
    "sourceUrl": "https://www.cnbeta.com.tw/articles/tech/1376999.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；停产/清仓信号见调研",
-   "image": null,
+   "image": "assets/cybergear.jpg",
    "currency": "CNY"
   },
   {
@@ -8826,7 +8826,7 @@
    "sourceUrl": "https://gyropup.com/site/pages/research-wheel-motors-md",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/ddsm115.jpg",
    "currency": "CNY"
   },
   {
@@ -8845,7 +8845,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/hat.jpg",
    "currency": "CNY"
   },
   {
@@ -8864,7 +8864,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/hat-2.jpg",
    "currency": "CNY"
   },
   {
@@ -8883,7 +8883,7 @@
    "sourceUrl": "https://shop.boox.com/collections/all-products/13-3+bsr",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/boox-note-max-tab-x-c.jpg",
    "currency": "CNY"
   },
   {
@@ -8902,7 +8902,7 @@
    "sourceUrl": "https://www.ithome.com/0/717/212.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价；停产/清仓信号见调研",
-   "image": null,
+   "image": "assets/xreal-air-ar.jpg",
    "currency": "CNY"
   },
   {
@@ -8921,7 +8921,7 @@
    "sourceUrl": "https://news.qq.com/rain/a/20251210A0792C00",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/meta-quest.jpg",
    "currency": "CNY"
   },
   {
@@ -8940,7 +8940,7 @@
    "sourceUrl": "https://dir.jd.com/guide/jd-geo-guide-shou-chi-tou-ying-yi-v1",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/play6.jpg",
    "currency": "CNY"
   },
   {
@@ -8959,7 +8959,7 @@
    "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/hat-d.jpg",
    "currency": "CNY"
   },
   {
@@ -8978,7 +8978,7 @@
    "sourceUrl": "https://robots-maker.com/best-robot-dogs-made-in-china-price-compared/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/unitree-go2.jpg",
    "currency": "CNY"
   },
   {
@@ -8997,7 +8997,7 @@
    "sourceUrl": "https://item.szlcsc.com/mro/5863265.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/ds1102z-e-fnirsi-d.jpg",
    "currency": "CNY"
   },
   {
@@ -9016,7 +9016,7 @@
    "sourceUrl": "https://www.seeedstudio.com/HackRF-One-p-2870.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/hackrf-one-sdr.jpg",
    "currency": "CNY"
   },
   {
@@ -9035,7 +9035,7 @@
    "sourceUrl": "https://www.rtl-sdr.com/tag/rtl-sdr-blog/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/rtl-sdr-blog-v4.jpg",
    "currency": "CNY"
   },
   {
@@ -9054,7 +9054,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/fy6900-dg1022z.jpg",
    "currency": "CNY"
   },
   {
@@ -9073,7 +9073,7 @@
    "sourceUrl": "https://www.smzdm.com/p/120022895/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/bambu-lab-a1.jpg",
    "currency": "CNY"
   },
   {
@@ -9092,7 +9092,7 @@
    "sourceUrl": "https://www.smzdm.com/p/120022895/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价；停产/清仓信号见调研",
-   "image": null,
+   "image": "assets/bambu-lab-p1s.jpg",
    "currency": "CNY"
   },
   {
@@ -9111,7 +9111,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/atomstack-a5-pro-xtool-d1-pro.jpg",
    "currency": "CNY"
   },
   {
@@ -9130,7 +9130,7 @@
    "sourceUrl": "https://desktopcncguide.com/articles/3018-vs-4040-cnc-routers",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/cnc.jpg",
    "currency": "CNY"
   },
   {
@@ -9149,7 +9149,7 @@
    "sourceUrl": "https://www.vtera.net/sipeed",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/sipeed-tang-nano-k-k.jpg",
    "currency": "CNY"
   },
   {
@@ -9168,7 +9168,7 @@
    "sourceUrl": "https://www.fpgalearn.com/question/34511.html",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/zynq.jpg",
    "currency": "CNY"
   },
   {
@@ -9187,7 +9187,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/lora-rak7268-dragino-lps8.jpg",
    "currency": "CNY"
   },
   {
@@ -9206,7 +9206,7 @@
    "sourceUrl": "",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/g-rm500q-simcom-sim8202g-m2.jpg",
    "currency": "CNY"
   },
   {
@@ -9225,7 +9225,7 @@
    "sourceUrl": "https://store.groundcontrol.com/products/rockblock-9603",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22",
-   "image": null,
+   "image": "assets/rockblock.jpg",
    "currency": "CNY"
   },
   {
@@ -9244,7 +9244,7 @@
    "sourceUrl": "https://i2c.net/best-logic-analyzers/",
    "checkedAt": "2026-12-22",
    "note": "贵档价格带日期2026-12-22；成品参照价",
-   "image": null,
+   "image": "assets/saleae-logic-dslogic-plus.jpg",
    "currency": "CNY"
   }
  ]

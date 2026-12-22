@@ -100,7 +100,7 @@ footer a{color:var(--accent)}
 <div class="wrap">
 <header>
 <h1>开源硬件价格检索 · Open Hardware BOM</h1>
-<p class="sub">做 AI 硬件先算账：ESP32、树莓派、XIAO、传感器与辅料零件价格库，每项带规格、价格来源与核价日期。淘宝实核价与公开参考价分开标注，查不到的如实标「待核实」，不编价。便宜档优先，整机目标 ¥100 内；贵的收进「暂缓」组。</p>
+<p class="sub" id="sub"></p>
 <div class="stats" id="stats"></div>
 </header>
 
@@ -140,6 +140,8 @@ const priceText = p => p.priceLow == null ? "价格待核实" :
   (p.priceLow === p.priceHigh ? money(p.priceLow) : money(p.priceLow) + "–" + money(p.priceHigh));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+document.getElementById("sub").textContent =
+  `做 AI 硬件先算账：开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，${parts.length} 项零件带实拍图、规格与价格来源，¥${Math.min(...parts.filter(p=>p.priceLow).map(p=>p.priceLow))}–¥${Math.max(...parts.filter(p=>p.priceHigh).map(p=>p.priceHigh)).toLocaleString()} 全覆盖；${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
 document.getElementById("stats").innerHTML =
   `<span><b>${parts.length}</b> 项零件</span><span><b>${parts.filter(p=>p.verified).length}</b> 项淘宝实核价</span>` +
   `<span><b>${parts.filter(p=>p.priceLow==null).length}</b> 项待核实</span><span><b>${external.length}</b> 个外部 DIY 项目</span>`;

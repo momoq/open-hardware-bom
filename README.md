@@ -7,7 +7,7 @@
 
 **中文** · [English](#english)
 
-> 做 AI 硬件，先算账。ESP32、树莓派、XIAO、传感器与辅料的零件价格库 + 整机 BOM 示例 + 外部 AI 硬件 DIY 项目索引。便宜档优先，整机目标 ¥100 内。查不到的价格标「待核实」，不编价。
+> 做 AI 硬件先算账：开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，486 项零件带实拍图、规格与价格来源，¥0.03–¥29,999 全覆盖；25 个整机 BOM 示例 + 51 个外部 DIY 项目索引。查不到的价格标待核实，不编价。整机示例仍以 ¥100 内为主。（数字截至 2026-12-22）
 
 ![Open Hardware BOM](assets/cover.png)
 
@@ -17,7 +17,7 @@
 
 | 层 | 内容 | 数据文件 |
 |---|---|---|
-| 1. 零件价格库 | 486 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（31 项带产品图，其余无图占位待补图） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. 零件价格库 | 486 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（486 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 
@@ -93,7 +93,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#open-hardware-bom--开源硬件价格检索) · **English**
 
-> Price the parts before building AI hardware. A parts price database (ESP32, Raspberry Pi, XIAO, sensors, accessories) + ready-to-build project BOMs + an index of external open-source AI hardware DIY projects. Budget-first: whole builds target under ¥100. Prices we cannot verify are labeled TBD — never invented.
+> Price the parts before building AI hardware: 486 parts from dev boards, sensors, displays, audio, robotics and smart-home gear to premium AI hardware, each with a photo, specs and a price source, spanning ¥0.03–¥29,999; plus 25 ready-to-build BOM examples and an index of 51 external DIY projects. Unverifiable prices are labeled TBD — never invented. Example builds still mostly target under ¥100. (Figures as of 2026-12-22.)
 
 ![Open Hardware BOM](assets/cover.png)
 
@@ -103,7 +103,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 | Layer | Contents | Data |
 |---|---|---|
-| 1. Parts price database | 486 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (31 with product photos, the rest photo-TBD placeholders) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. Parts price database | 486 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (all 486 with product photos; sources in CREDITS.md) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
 | 3. External DIY project index | 51 verified open-source projects (including 16 Raspberry Pi projects) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
 
