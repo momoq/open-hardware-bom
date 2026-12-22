@@ -134,16 +134,16 @@ h2{font-size:22px;margin:42px 0 6px;scroll-margin-top:76px}
 h3.cat{font-size:16px;margin:26px 0 12px;color:var(--muted)}
 
 /* ---------- 布局：筛选栏 + 主区 ---------- */
-.layout{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;margin-top:14px}
-aside.filters{position:sticky;top:72px;background:var(--surface);border:1px solid var(--line);
+.layout{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start;margin-top:14px}
+aside.filters{position:sticky;top:72px;z-index:30;max-height:calc(100vh - 84px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
 .filters h3{font-size:13px;margin:18px 0 8px;color:var(--muted);letter-spacing:.04em}
 .filters h3:first-child{margin-top:0}
-.fbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;
+.fbtn{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;line-height:1.45;overflow-wrap:anywhere;width:100%;text-align:left;
   border:0;background:transparent;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px;min-height:40px;color:var(--ink)}
 .fbtn:hover{background:var(--surface2)}
 .fbtn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
-.fbtn .n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fbtn .n{flex:none;padding-top:2px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .fbtn[aria-pressed="true"] .n{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
@@ -232,7 +232,7 @@ footer a{color:var(--accent)}
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
   aside.filters{position:static;display:none}
-  aside.filters.open{display:block}
+  aside.filters.open{display:block;max-height:70vh;overflow-y:auto;overscroll-behavior:contain}
   .filter-toggle{display:inline-flex}
   .toolbar{top:57px}
   .topnav{display:none}
@@ -289,10 +289,10 @@ footer a{color:var(--accent)}
 
 <div class="layout" id="parts-sec">
   <aside class="filters" id="filters" aria-label="零件筛选">
-    <h3>分组</h3>
-    <div id="groupList"></div>
     <h3>价格区间</h3>
     <div class="chips" id="priceChips"></div>
+    <h3>分组</h3>
+    <div id="groupList"></div>
     <h3>价格状态</h3>
     <div class="chips">
       <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
