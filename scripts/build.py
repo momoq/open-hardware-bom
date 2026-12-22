@@ -62,8 +62,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>开源硬件价格检索 · Open Hardware BOM</title>
-<meta name="description" content="开源硬件零件价格库：开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，带实拍图、规格与价格来源；整机 BOM 示例与 AI 硬件 DIY 项目索引。">
+<title>AI 硬件工坊 · Open Hardware Workshop</title>
+<meta name="description" content="一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。486 项零件价格库、25 个点子、五段全流程开源。">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
 (function(){try{var p=localStorage.getItem("ohb-theme")||"system";
@@ -482,7 +482,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="#">开源硬件价格检索 <i>Open Hardware BOM</i></a>
+  <a class="brand" href="#">AI 硬件工坊 <i>Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
     <a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
@@ -505,7 +505,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 
 <div class="wrap">
 <header class="hero">
-  <h1>做 AI 硬件，先算账</h1>
+  <h1>AI 硬件工坊</h1>
   <p class="sub" id="sub"></p>
   <div class="stats" id="stats"></div>
 </header>
@@ -661,9 +661,8 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
 $("sub").title = $("sub").textContent =
-  `开发板、传感器、显示、音频、机器人、智能家居到高端 AI 硬件，${parts.length} 项零件带实拍图、规格与价格来源，` +
-  `${money(Math.min(...priced.map(p=>p.priceLow)))}–${money(Math.max(...priced.map(p=>p.priceHigh)))} 全覆盖；` +
-  `${ideas.length} 个创意点子 + 火花碰撞器 + 五段流程（创意→仿真→采购→组装→成品），${examples.length} 个整机 BOM 示例 + ${external.length} 个外部 DIY 项目索引。查不到的价格标待核实，不编价。`;
+  `一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
+  `${parts.length} 项零件价格库、${ideas.length} 个点子、五段全流程开源。`;
 $("stats").innerHTML = [
   [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
   [ideas.length, "个创意点子"], [examples.length, "个整机 BOM"], [external.length, "个外部 DIY 项目"]
