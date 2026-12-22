@@ -1,0 +1,37 @@
+id,name,slug,category,group,spec,priceLow,priceHigh,currency,priceKind,verified,kindLabel,sourceLabel,sourceUrl,checkedAt,note,image
+1,ESP32-S3 开发板,esp32-s3,开发板,主控板,N16R8（16MB Flash + 8MB PSRAM）裸板,10.4,18,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥18，多数包邮,https://detail.tmall.com/item.htm?id=887690740161,2026-12-22,¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮,assets/esp32-s3.jpg
+2,ESP32-CAM,esp32-cam,开发板,主控板,AI-Thinker，含 OV2640 摄像头,22.3,28,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥28，多数包邮,https://detail.tmall.com/item.htm?id=1090829814996,2026-12-22,含摄像头+烧录座典型¥25–32；代表商品¥25.98包邮,assets/esp32-cam.jpg
+3,树莓派 Raspberry Pi 5,raspberry-pi-5,开发板,暂缓（贵，先不碰）,4GB 版,500,600,CNY,public_ref,False,公开渠道参考价,0oneup 硬件清单（2026 淘宝/立创参考）,https://www.0oneup.com/resources/hardware-list,2026-12-22,"8GB 版价格源冲突大（¥650–1,550），2026 年内存涨价，下单前登录淘宝复核",assets/raspberry-pi-5.jpg
+4,树莓派 Zero 2 W,pi-zero-2w,开发板,主控板,带 Wi-Fi/蓝牙,171,297,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥297，多数包邮,https://item.taobao.com/item.htm?id=682418411188,2026-12-22,比参考价贵很多；结果混Zero/Zero W/套件，下单前确认2W裸板,assets/pi-zero-2w.jpg
+5,Arduino Uno R4 WiFi,arduino-uno-r4,开发板,主控板,原装,171,171,CNY,vendor,False,厂商/经销商标价,微雪官网标价,https://www.waveshare.net/left_column/Arduino.html,2026-12-22,Nano R4 ¥80–91；Nano 兼容版 ¥15–30,assets/arduino-uno-r4.jpg
+6,Jetson Orin Nano 开发套件,jetson-orin-nano,AI 开发板,暂缓（贵，先不碰）,4GB/8GB 套件,3189,3999,CNY,vendor,False,厂商/经销商标价,"微雪标价（4GB ¥3,469 / 8GB ¥3,819）",https://www.waveshare.net/left_column/NVIDIA-Jetson-AI.htm,2026-12-22,"2026-07 官方涨价，旧淘宝区间 ¥1,800–2,800 已过时",assets/jetson-orin-nano.jpg
+7,香橙派 Orange Pi 5,orange-pi-5,AI 开发板,暂缓（贵，先不碰）,RK3588S，8GB 版,950,950,CNY,public_ref,False,公开渠道参考价,什么值得买 2026-10-16 国内电商价,https://post.smzdm.com/p/ad7weovz/,2026-12-22,"5 Plus 32GB 另有淘宝采集价 ¥1,052.63–1,237.10（2026-12-09，it168）；5 Pro 裸板 ¥450–600",assets/orange-pi-5.jpg
+8,M5Stack CoreS3,m5stack-cores3,开发板,暂缓（贵，先不碰）,ESP32-S3，带屏/摄像头/麦克风,259,430,CNY,taobao_ref,False,淘宝参考价·第三方清单,小智AI 文档参考价 ¥259（附淘宝链接）,https://xiaozhi.me/xz-docs/docs/dev-boards/xiaozhi-ai-supports-dev-board/,2026-12-22,另一来源约 ¥430，两说冲突；淘宝商品 id=799408192499，实时价需登录核实,assets/m5stack-cores3.jpg
+9,Seeed XIAO ESP32S3 Sense,xiao-esp32s3-sense,开发板,主控板,带摄像头+麦克风的拇指大小开发板,48.99,62,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥62，多数包邮,https://item.taobao.com/item.htm?id=1093462183132,2026-12-22,认准Sense版（带OV3660 ¥49包邮）；¥22.77起为无摄像头标准版,assets/xiao-esp32s3-sense.jpg
+10,micro:bit V2,microbit-v2,开发板,主控板,官方版,140,190,CNY,public_ref,False,公开渠道参考价,DigiKey 中国 GO 套装 ¥158.94,https://www.digikey.cn/zh/products/detail/kitronik-ltd/56104/26832931,2026-12-22,国内兼容板约 ¥60–100,assets/microbit-v2.jpg
+11,MaixCAM AI 摄像头,maixcam,AI 摄像头,传感器与摄像头,Sipeed 视觉 AI 模块,169,400,CNY,vendor,False,厂商/经销商标价,Sipeed 文档价 ¥169/249（两版本）,https://www.spotpear.cn/wiki/MaixPy.html,2026-12-22,第三方清单另有 ¥300–400，冲突大；K210 模块约 ¥100,assets/maixcam.jpg
+12,SU-03T 离线语音模块,su-03t,语音模块,主控板,离线语音识别，免联网,7.79,9.1,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥9.1，部分包邮,https://item.taobao.com/item.htm?id=981114183398,2026-12-22,完整模块典型¥7.8–11.9；¥1–3.65为引流起价,assets/su-03t.jpg
+13,INMP441 麦克风模块,inmp441,传感器,传感器与摄像头,I2S 数字麦克风,2.98,6.6,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮,https://detail.tmall.com/item.htm?id=902138226066,2026-12-22,混兼容版；代表商品¥8.64包邮1000+人付款,assets/inmp441.jpg
+14,MAX98357 功放模块,max98357,模块,输出与执行,I2S 数字功放,5,8,CNY,public_ref,False,公开渠道参考价,公开采购清单 ¥5–8,https://blog.csdn.net/weixin_42627902/article/details/172333956,2026-12-22,品牌模块（如 DFRobot）约 ¥30；喇叭另购,assets/max98357.jpg
+15,0.96寸 OLED 显示屏,oled-096,显示,输出与执行,SSD1306，I2C 接口,6.7,15,CNY,taobao_ref,False,淘宝参考价·第三方清单,模块清单标注淘宝参考 ¥12（2026-12-03）,https://www.eastwutong.com/modules/,2026-12-22,多源区间,assets/oled-096.jpg
+16,2.13寸墨水屏模块,epaper-213,显示,输出与执行,250×122，黑白,41.59,78.78,CNY,vendor,False,厂商/经销商标价,微雪官网 HAT 模块 ¥78.78,https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm,2026-12-22,裸屏立创商城约 ¥41.59（索引显示缺货）,assets/epaper-213.jpg
+17,LD2410 毫米波雷达,ld2410,传感器,传感器与摄像头,人体存在感应,7.5,11.7,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥11.7，部分包邮,https://item.taobao.com/item.htm?id=692645927850,2026-12-22,混LD2410B/C/D变体，按后缀选；代表商品¥12.72包邮,assets/ld2410.jpg
+18,MAX30102 心率血氧模块,max30102,传感器,传感器与摄像头,光电心率/血氧,8,20,CNY,taobao_ref,False,淘宝参考价·第三方清单,模块清单标注淘宝区间 ¥8–28,https://tools.mickeybee.cn/tools/modules/specialized,2026-12-22,多源区间取 ¥8–20,assets/max30102.jpg
+19,土壤湿度传感器,soil-moisture,传感器,传感器与摄像头,电容式,5,15,CNY,taobao_ref,False,淘宝参考价·第三方清单,模块清单标注淘宝参考 ¥8（2026-12-03）,https://www.eastwutong.com/modules/,2026-12-22,,assets/soil-moisture.jpg
+20,SG90 舵机,sg90,执行器,输出与执行,9g 微型舵机,5,10,CNY,taobao_ref,False,淘宝参考价·第三方清单,模块清单标注淘宝参考 ¥6（2026-12-03）,https://www.eastwutong.com/modules/,2026-12-22,,assets/sg90.jpg
+21,智能小车底盘套件,robot-chassis,机器人套件,输出与执行,2WD 带减速电机,15,27,CNY,vendor,False,厂商/经销商标价,伍陆电子 2WD 套件 ¥15,https://www.56dz.com/p/2767.html,2026-12-22,4WD 版 ¥24.68–52.73,assets/robot-chassis.jpg
+22,树莓派摄像头 Camera Module 3,pi-camera-3,AI 摄像头,传感器与摄像头,标准版,180,260,CNY,vendor,False,厂商/经销商标价,微雪官网 ¥211.09,https://www.waveshare.net/left_column/Raspberry-Pi-Camera.htm,2026-12-22,广角版约 ¥200–280,assets/pi-camera-3.jpg
+23,DHT22 温湿度传感器,dht22,传感器,传感器与摄像头,数字温湿度,2.9,5.3,CNY,taobao_ref,True,淘宝实核价,淘宝登录核价 2026-12-22，中位约¥5.3，多数包邮,https://item.taobao.com/item.htm?id=994544341927,2026-12-22,DHT22/AM2302模块典型¥4.3–6.5；代表商品¥4.62包邮,assets/dht22.jpg
+24,18650 锂电池+TP4056 充电模块,battery-18650-tp4056,电源,电源与辅料,电芯+电池盒+带保护充电板,12,23,CNY,taobao_ref,False,淘宝参考价·第三方清单,模块清单标注淘宝参考（2026-12-03）,https://www.eastwutong.com/modules/,2026-12-22,电芯+盒 ¥10–18，TP4056 带保护 ¥2–5,assets/battery-18650-tp4056.jpg
+25,智能眼镜开发套件,smart-glasses-kit,可穿戴,暂缓（贵，先不碰）,带显示/摄像头的眼镜形态开发套件,,,CNY,unverified,False,价格待核实,,,,淘宝需登录查看，未找到可信公开标价，价格待核实,assets/smart-glasses-kit.jpg
+26,继电器模块,relay-module,模块,输出与执行,单路光耦隔离,,,CNY,unverified,False,价格待核实,,,2026-12-22,本次检索未单独核价，价格待核实,assets/relay-module.jpg
+27,杜邦线,dupont-wires,辅料,电源与辅料,公对母/母对母，40P 20cm 常用,,,CNY,unverified,False,价格待核实,,,,价格待核实，淘宝核价时一并核,assets/dupont-wires.jpg
+28,面包板,breadboard,辅料,电源与辅料,830 孔免焊实验板,,,CNY,unverified,False,价格待核实,,,,价格待核实，淘宝核价时一并核,assets/breadboard.jpg
+29,小喇叭,speaker,输出,输出与执行,8Ω 1W，桌面助手/语音类项目用,,,CNY,unverified,False,价格待核实,,,,价格待核实，淘宝核价时一并核,assets/speaker.jpg
+30,PIR 人体红外传感器,pir-hc-sr501,传感器,传感器与摄像头,HC-SR501 类人体感应模块,,,CNY,unverified,False,价格待核实,,,,价格待核实，淘宝核价时一并核,assets/pir-hc-sr501.jpg
+31,防水外壳/项目盒,waterproof-enclosure,辅料,电源与辅料,按主控尺寸选，阳台/户外项目必备,,,CNY,unverified,False,价格待核实,,,,价格待核实，淘宝核价时一并核,assets/waterproof-enclosure.jpg
+32,WS2812 灯带,ws2812-strip,输出,输出与执行,可寻址 RGB 灯带，1 米常见规格,,,CNY,unverified,False,价格待核实,,,,扩充占位，待淘宝核价,
+33,HC-SR04 超声波测距模块,hc-sr04,传感器,传感器与摄像头,超声波测距，喂鸟器触发/避障常用,,,CNY,unverified,False,价格待核实,,,,扩充占位，待淘宝核价,
+34,BH1750 光照传感器,bh1750,传感器,传感器与摄像头,I2C 数字光照强度传感器,,,CNY,unverified,False,价格待核实,,,,扩充占位，待淘宝核价,
+35,MG90S 舵机,mg90s,执行器,输出与执行,金属齿微型舵机，云台常用,,,CNY,unverified,False,价格待核实,,,,扩充占位，待淘宝核价,
+36,microSD 卡,microsd-card,辅料,电源与辅料,相机/记录仪存储，容量按项目选,,,CNY,unverified,False,价格待核实,,,,扩充占位，待淘宝核价,
