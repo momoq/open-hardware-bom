@@ -897,7 +897,10 @@
    "parts": [
     "esp32-cam",
     "pir-hc-sr501",
-    "battery-18650-tp4056"
+    "battery-18650-tp4056",
+    "solar-panel",
+    "solar-charge-controller",
+    "am312-pir"
    ],
    "budget": "¥22–28 + 电源件待核实，整机进 ¥100 不能保证",
    "note": "PIR 唤醒拍照深睡+太阳能，服务端认种看板，含 3D 打印外壳。"
@@ -1034,7 +1037,8 @@
     "esp32-s3",
     "inmp441",
     "max98357",
-    "speaker"
+    "speaker",
+    "esp32-s3-box-3"
    ],
    "budget": "自搭已知件 ¥13.4–32.6（喇叭待核实）；BOX专用板待核实",
    "note": "完全本地/自托管Echo替代，离线唤醒+HA集成。约3,151 star。"
@@ -1049,7 +1053,8 @@
     "esp32-s3",
     "inmp441",
     "max98357",
-    "speaker"
+    "speaker",
+    "voice-pe-hardware"
    ],
    "budget": "专用硬件待核实；自搭已知件 ¥13.4–32.6",
    "note": "HA官方语音卫星开源固件，ESPHome驱动。许可证未注明，商用前核对原文。约794 star。"
@@ -1063,7 +1068,8 @@
    "parts": [
     "esp32-s3",
     "inmp441",
-    "oled-096"
+    "oled-096",
+    "esp32-s3-box-3"
    ],
    "budget": "专用板待核实，大概率超¥100",
    "note": "乐鑫官方AIoT参考设计，离线语音+人脸+触摸屏。约1,358 star。"
@@ -1075,7 +1081,8 @@
    "license": "Apache-2.0",
    "difficulty": 3,
    "parts": [
-    "xiao-esp32s3-sense"
+    "xiao-esp32s3-sense",
+    "sensecap-watcher"
    ],
    "budget": "专用机待核实；XIAO Sense平替 ¥48.99–62起",
    "note": "带旋钮AI摄像头，端侧视觉+大模型对话。约80 star。"
@@ -1198,7 +1205,9 @@
    "license": "MIT",
    "difficulty": 3,
    "parts": [
-    "epaper-213"
+    "epaper-213",
+    "watchy-board",
+    "epaper-154"
    ],
    "budget": "专用板待核实",
    "note": "全开源可编程墨水屏手表。约2,899 star，2025-08更新。"
@@ -1211,7 +1220,8 @@
    "difficulty": 3,
    "parts": [
     "esp32-s3",
-    "epaper-213"
+    "epaper-213",
+    "epaper-price-tag"
    ],
    "budget": "AP已知件 ¥10.4–18，价签待核实",
    "note": "二手电子价签改全屋墨水屏信息牌。许可证未注明，商用前核对。约1,914 star。"
@@ -1226,7 +1236,10 @@
     "esp32-s3",
     "lora-sx1278-module",
     "battery-18650-tp4056",
-    "ipex-fpc-antenna"
+    "ipex-fpc-antenna",
+    "heltec-wifi-lora32-v3",
+    "lilygo-t-beam",
+    "lora-sx1262-module"
    ],
    "budget": "专用板待核实；LoRa模块参考¥24–40",
    "note": "无网文字Mesh组网，户外/应急。GPL-3.0。约8,764 star。"
@@ -1251,7 +1264,10 @@
    "difficulty": 2,
    "parts": [
     "esp32-s3",
-    "hc-05-bluetooth"
+    "hc-05-bluetooth",
+    "rf-433mhz-module",
+    "ir-transceiver-module",
+    "pn532-nfc-module"
    ],
    "budget": "主控 ¥10.4–18起，射频模块待核实",
    "note": "蓝牙/433/红外桥进MQTT/HA。GPL-3.0。约4,140 star。"
@@ -1281,7 +1297,8 @@
     "ai-hat-hailo8l",
     "pi-camera-3",
     "pi-27w-power-supply",
-    "pi5-active-cooler"
+    "pi5-active-cooler",
+    "nvme-hat-ssd"
    ],
    "budget": "已知件约¥680–860+，明显超¥100",
    "note": "YOLO/姿态/分割GStreamer管线，Pi实时视觉官方路径。约959 star。"
@@ -1295,7 +1312,9 @@
    "parts": [
     "pi-zero-2w",
     "raspberry-pi-5",
-    "microsd-card"
+    "microsd-card",
+    "pi-ai-camera-imx500",
+    "csi-camera-cable"
    ],
    "budget": "主控¥171起，超¥100；AI Camera待核实",
    "note": "传感器内推理，Zero 2 W也能实时检测。阳台认鸟相机优选形态。"
@@ -1308,7 +1327,9 @@
    "difficulty": 4,
    "parts": [
     "raspberry-pi-5",
-    "ai-hat-hailo8l"
+    "ai-hat-hailo8l",
+    "rtsp-ip-camera",
+    "large-storage-drive"
    ],
    "budget": "明显超¥100",
    "note": "全本地人/车/宠物检测录像，HA深度集成。约38,826 star。"
@@ -1322,7 +1343,10 @@
    "parts": [
     "pi-zero-2w",
     "microsd-card",
-    "waterproof-enclosure"
+    "waterproof-enclosure",
+    "pi-ai-camera-imx500",
+    "bird-feeder-shell",
+    "3d-printed-parts"
    ],
    "budget": "超¥100；AI Camera/外壳待核实",
    "note": "传感器内检测+本地认种+云端兜底，活动热力图。许可证未注明，商用前核对。"
@@ -1337,7 +1361,11 @@
     "pi-zero-2w",
     "raspberry-pi-pico-2",
     "hc-sr04",
-    "dht22"
+    "dht22",
+    "raspberry-pi-4",
+    "coral-usb-tpu",
+    "arducam-imx519",
+    "raspberry-pi-pico-w"
    ],
    "budget": "明显超¥100（多主控/加速器待核实）",
    "note": "Pico感知/Zero录像/Pi识别分工架构。许可证未注明，2024-03后未更新，维护停滞。"
@@ -1352,7 +1380,8 @@
     "pi-zero-2w",
     "inmp441",
     "max98357",
-    "speaker"
+    "speaker",
+    "respeaker-2mic-hat"
    ],
    "budget": "已知件 ¥179–312，超¥100",
    "note": "本地唤醒+ESPHome协议接入HA，Wyoming继任者。约804 star。"
@@ -1367,7 +1396,9 @@
     "raspberry-pi-5",
     "pi-zero-2w",
     "microsd-card",
-    "pi-27w-power-supply"
+    "pi-27w-power-supply",
+    "nvme-hat-ssd",
+    "zigbee-thread-coordinator"
    ],
    "budget": "超¥100",
    "note": "本地优先家居自动化大脑，ESPHome生态中心。约93,078 star。"
@@ -1394,7 +1425,10 @@
    "parts": [
     "raspberry-pi-5",
     "pi-zero-2w",
-    "pir-hc-sr501"
+    "pir-hc-sr501",
+    "two-way-mirror",
+    "hdmi-cable",
+    "touch-display-7inch"
    ],
    "budget": "明显超¥100；屏/镜面待核实",
    "note": "模块化信息屏框架。约24,311 star。"
@@ -1409,7 +1443,10 @@
     "raspberry-pi-5",
     "pi-camera-3",
     "robot-chassis",
-    "battery-18650-tp4056"
+    "battery-18650-tp4056",
+    "rc-car-chassis",
+    "pca9685-servo-driver",
+    "bluetooth-gamepad"
    ],
    "budget": "已知件 ¥680–860，明显超¥100",
    "note": "模仿学习自动驾驶Hello World。约3,560 star。"
@@ -1425,7 +1462,9 @@
     "esp32-s3",
     "mpu6050-imu",
     "tb6612-motor-driver",
-    "tt-geared-motor"
+    "tt-geared-motor",
+    "encoder-tt-motor",
+    "raspberry-pi-pico-2w"
    ],
    "budget": "下位机可进¥100内，整机含上位机超¥100",
    "note": "micro-ROS底盘固件，Pico 2 W/ESP32双支持。约195 star。"
@@ -1439,7 +1478,9 @@
    "parts": [
     "robot-chassis",
     "battery-18650-tp4056",
-    "tt-geared-motor"
+    "tt-geared-motor",
+    "raspberry-pi-pico-w",
+    "drv8833-motor-driver"
    ],
    "budget": "已知件 ¥27–50+Pico W/驱动待核实，可能整机进¥100（待核价）",
    "note": "MicroPython+WebSocket手机遥控，通用零件。"
@@ -1453,7 +1494,10 @@
    "parts": [
     "pi-zero-2w",
     "bme280-sensor",
-    "waterproof-enclosure"
+    "waterproof-enclosure",
+    "ds18b20-probe",
+    "wind-rain-sensor-kit",
+    "solar-panel"
    ],
    "budget": "超¥100；风雨传感待核实",
    "note": "基金会官方气象站全链路。许可证未注明，仓库已归档，经典参考。约188 star。"
@@ -1467,7 +1511,9 @@
    "parts": [
     "pi-zero-2w",
     "bme280-sensor",
-    "epaper-213"
+    "epaper-213",
+    "weather-hat",
+    "inky-phat"
    ],
    "budget": "超¥100；Weather HAT/Inky待核实",
    "note": "HAT测温压湿光+墨水屏常显桌面气象牌。Inky库同为MIT。"
@@ -1483,7 +1529,9 @@
     "pi-zero-2w",
     "microsd-card",
     "pi5-official-case",
-    "pi5-active-cooler"
+    "pi5-active-cooler",
+    "bluetooth-gamepad",
+    "hdmi-cable"
    ],
    "budget": "超¥100",
    "note": "复古游戏机。镜像含非商用组件不可预装售卖，ROM须自备合法来源。约10,469 star。"
@@ -1496,7 +1544,11 @@
    "difficulty": 4,
    "parts": [
     "raspberry-pi-5",
-    "pi-zero-2w"
+    "pi-zero-2w",
+    "csi-hdmi-adapter-tc358743",
+    "hdmi-capture",
+    "otg-cable",
+    "atx-control-cable"
    ],
    "budget": "超¥100；HDMI采集待核实",
    "note": "浏览器远程看屏+键鼠+装系统。GPL-3.0。约10,658 star。"
