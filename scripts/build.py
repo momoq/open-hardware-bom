@@ -97,7 +97,7 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 18px 64px}
 
 /* ---------- 顶栏 ---------- */
-.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1280px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -156,7 +156,7 @@ aside.filters{position:sticky;top:72px;background:var(--surface);border:1px soli
 .filter-toggle{display:none}
 
 /* ---------- 工具栏 ---------- */
-.toolbar{position:sticky;top:61px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+.toolbar{position:sticky;top:61px;z-index:40;background:var(--bg);box-shadow:0 -24px 0 var(--bg);
   backdrop-filter:blur(10px);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .search{flex:1;min-width:200px;position:relative}
 .search input{width:100%;min-height:46px;padding:11px 14px 11px 40px;border:1px solid var(--line);
