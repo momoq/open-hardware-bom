@@ -540,6 +540,45 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 .gen-panel{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
 .gen-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
 .gen-error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:14px;line-height:1.65}
+/* ---------- 参数化外壳生成（组装子步，灵感：Claude 3D Builds 参数化思路，自写实现） ---------- */
+.enc{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);min-width:0}
+.enc h4{margin-top:0}
+.enc-note{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:13px;line-height:1.65}
+.enc-sub{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0 0}
+.enc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.enc-ctl{display:grid;gap:10px;align-content:start;min-width:0}
+.enc-row{display:grid;grid-template-columns:86px minmax(0,1fr) 76px;gap:8px;align-items:center;font-size:13px}
+.enc-row label{color:var(--muted);font-weight:700}
+.enc-row input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
+.enc-row input[type=number],.enc-row select{min-height:36px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14px}
+.enc-row .enc-unit{grid-column:3;color:var(--muted);font-size:12px}
+.enc-tol{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.enc-tol label{color:var(--muted);font-weight:700}
+.enc-tol select{min-height:38px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14px}
+.enc-board{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.enc-board label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}
+.enc-board input{min-height:36px;width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14px}
+.enc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.enc-stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.enc-stat span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.enc-stat b{display:block;margin-top:2px;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.enc-stat small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+.enc-checks{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;line-height:1.6}
+.enc-checks li{padding:8px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.enc-checks li.warn{background:var(--amber-soft);border-color:var(--amber)}
+.enc-checks li.bad{background:var(--red-soft);border-color:var(--red)}
+.enc-stage{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);overflow:hidden}
+.enc-stage canvas{display:block;width:100%;height:auto;aspect-ratio:900/600;cursor:grab;touch-action:pan-y}
+.enc-stage canvas:active{cursor:grabbing}
+.enc-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 12px;font-size:12px;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+.enc-dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.enc-legend button{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--accent);border-radius:8px;padding:5px 10px;font-weight:700;cursor:pointer;min-height:32px}
+.enc-dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.enc-dl button{flex:1 1 150px;min-height:42px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:800;cursor:pointer;padding:8px 10px}
+.enc-dl button.ghost{background:transparent;color:var(--accent)}
+.enc-dl button:hover{filter:brightness(1.06)}
+.enc-fine{font-size:12px;color:var(--muted);line-height:1.65;margin:10px 0 0}
+@media (max-width:720px){.enc-grid{grid-template-columns:1fr}.enc-row{grid-template-columns:74px minmax(0,1fr) 68px}.enc-tol{grid-template-columns:74px minmax(0,1fr)}}
 
 @media (max-width:720px){.gen-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
@@ -1449,6 +1488,504 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     }
     return html;
   }
+  /* ---------- 参数化外壳生成（组装子步） ----------
+     灵感来自 Claude 3D Builds 的参数化建模思路（改参数即重算模型并导出打印文件），
+     本实现为自写：结构盒体拼装（带开口的面板分解为长方体集合），纯前端生成
+     binary STL / 3MF（store-only zip + CRC32 自写），不引入新 CDN。
+     共享规格：boardL=62.74、boardW=25.40（ESP32-S3 官方尺寸）、wall=2.0、gap=1.0、
+     innerH=24；公差档 loose/normal/tight 间隙修正 +0.3/0/-0.2；
+     outerL=boardL+20+2*gap+2*wall，outerW=boardW+30+2*gap+2*wall，总高=2*wall+innerH。 */
+  var ENC_TOL = {loose: 0.3, normal: 0, tight: -0.2};
+  var ENC_TOL_LABEL = {loose: "宽松", normal: "标准", tight: "紧配"};
+  function encFmt(v, n) { return (+v).toFixed(n == null ? 1 : n); }
+  function enclosureHtml(idea) {
+    if (idea.id !== 1)
+      return '<p class="enc-note">参数化外壳：外壳模板待适配（板类模板批量中）。' +
+        "当前仅「桌面 AI 小助手」已接入 ESP32-S3 板类模板。</p>";
+    function row(key, label, min, max, step, val) {
+      return '<div class="enc-row"><label for="enc-' + key + '">' + label + "</label>" +
+        '<input type="range" id="enc-' + key + '" data-enc-range="' + key + '" min="' + min +
+        '" max="' + max + '" step="' + step + '" value="' + val + '" aria-label="' + label + '">' +
+        '<input type="number" data-enc-num="' + key + '" min="' + min + '" max="' + max +
+        '" step="' + step + '" value="' + val + '" aria-label="' + label + '（mm）"></div>';
+    }
+    return '<div class="enc" data-enc>' +
+      "<h4>子步 · 参数化外壳生成（3D 打印）</h4>" +
+      '<p class="enc-sub">按 ESP32-S3 官方板尺寸 62.74 × 25.40 mm 参数化生成底壳 + 上盖：' +
+      "底板、四壁（前壁 USB 开口 12 × 6、侧壁散热槽）、上盖（OLED 窗 28 × 16、喇叭槽、拾音孔）、" +
+      "4 螺丝柱与板定位筋。改参数即联动重算尺寸、耗材与打印校验，预览可拖动旋转。" +
+      "参数化思路灵感来自 Claude 3D Builds，自写实现，未使用其代码或模型。</p>" +
+      '<div class="enc-grid"><div class="enc-ctl">' +
+      row("wall", "壁厚", 1.2, 3.6, 0.2, 2.0) +
+      row("gap", "装配间隙", 0.4, 2.5, 0.1, 1.0) +
+      row("innerH", "内高", 16, 40, 1, 24) +
+      row("explode", "爆炸间距", 0, 34, 1, 18) +
+      '<div class="enc-tol"><label for="enc-tol">公差档位</label>' +
+      '<select id="enc-tol" data-enc-tol>' +
+      '<option value="loose">宽松 loose（间隙 +0.3，首打/未校准）</option>' +
+      '<option value="normal" selected>标准 normal（间隙 ±0）</option>' +
+      '<option value="tight">紧配 tight（间隙 −0.2，已校准）</option></select></div>' +
+      '<div class="enc-board">' +
+      '<div><label for="enc-boardL">板长 boardL（mm）</label>' +
+      '<input type="number" id="enc-boardL" data-enc-num="boardL" min="40" max="90" step="0.01" value="62.74"></div>' +
+      '<div><label for="enc-boardW">板宽 boardW（mm）</label>' +
+      '<input type="number" id="enc-boardW" data-enc-num="boardW" min="18" max="45" step="0.01" value="25.40"></div></div>' +
+      '<p class="enc-fine">外形公式：长 = 板长 + 20 + 2×有效间隙 + 2×壁厚；宽 = 板宽 + 30 + 2×有效间隙 + 2×壁厚；' +
+      "总高 = 2×壁厚 + 内高。有效间隙 = 装配间隙 + 公差修正。导出为打印姿态：底壳开口朝上，上盖翻面平放（外表面贴床）。</p>" +
+      '</div><div><div class="enc-stats" data-enc-stats></div>' +
+      '<ul class="enc-checks" data-enc-checks></ul></div></div>' +
+      '<div class="enc-stage"><canvas data-enc-canvas width="900" height="600" ' +
+      'aria-label="外壳三维预览，拖动可旋转"></canvas>' +
+      '<div class="enc-legend"><span><i class="enc-dot" style="background:#0b7a6e"></i>底壳</span>' +
+      '<span><i class="enc-dot" style="background:#d98a1f"></i>上盖（爆炸视图）</span>' +
+      "<span>拖动旋转 · 尺寸为合盖外形</span>" +
+      '<button type="button" data-enc-reset>重置视角</button></div></div>' +
+      '<div class="enc-dl">' +
+      '<button type="button" data-enc-dl="base-stl">下载底壳 STL</button>' +
+      '<button type="button" data-enc-dl="lid-stl">下载上盖 STL</button>' +
+      '<button type="button" class="ghost" data-enc-dl="both-stl">合并 STL（并排）</button>' +
+      '<button type="button" class="ghost" data-enc-dl="both-3mf">3MF（双对象）</button></div>' +
+      '<p class="enc-fine">校验与耗材为粗估（PLA、壳体为主、约 85% 有效体积），非工业认证；' +
+      "首打建议先打底壳试装主板与 USB 对位，再打上盖。螺丝柱孔径约 2.2 mm，按 M3 自攻螺丝预留，勿用力过猛。</p></div>";
+  }
+  function encCompute(p) {
+    var corr = ENC_TOL[p.tol] || 0;
+    var gapEff = Math.max(0.1, p.gap + corr);
+    return {boardL: p.boardL, boardW: p.boardW, wall: p.wall, gap: p.gap, gapEff: gapEff,
+      innerH: p.innerH, tol: p.tol, corr: corr, explode: p.explode,
+      L: p.boardL + 20 + 2 * gapEff + 2 * p.wall,
+      W: p.boardW + 30 + 2 * gapEff + 2 * p.wall,
+      H: 2 * p.wall + p.innerH};
+  }
+  function encBox(list, x0, y0, z0, x1, y1, z1) {
+    if (x1 - x0 > 0.01 && y1 - y0 > 0.01 && z1 - z0 > 0.01)
+      list.push({x0: x0, y0: y0, z0: z0, x1: x1, y1: y1, z1: z1});
+  }
+  /* 带矩形开口的面板分解：沿 u 向切条，每条内扣掉开口的 v 区间，
+     得到无布尔运算的长方体集合，开口真实贯通。axis 为面板法向。 */
+  function encPanel(list, axis, f0, f1, u0, u1, v0, v1, holes) {
+    var cuts = [u0, u1];
+    holes.forEach(function (h) {
+      cuts.push(Math.max(u0, Math.min(u1, h[0])), Math.max(u0, Math.min(u1, h[2])));
+    });
+    cuts = cuts.sort(function (a, b) { return a - b; })
+      .filter(function (v, i, a) { return i === 0 || v - a[i - 1] > 1e-6; });
+    for (var i = 0; i + 1 < cuts.length; i++) {
+      var a = cuts[i], b = cuts[i + 1], mid = (a + b) / 2, segs = [[v0, v1]];
+      holes.forEach(function (h) {
+        if (mid <= h[0] || mid >= h[2]) return;
+        var next = [];
+        segs.forEach(function (s) {
+          if (h[1] > s[0]) next.push([s[0], Math.min(s[1], h[1])]);
+          if (h[3] < s[1]) next.push([Math.max(s[0], h[3]), s[1]]);
+        });
+        segs = next;
+      });
+      segs.forEach(function (s) {
+        if (axis === "y") encBox(list, a, f0, s[0], b, f1, s[1]);
+        else if (axis === "x") encBox(list, f0, a, s[0], f1, b, s[1]);
+        else encBox(list, a, s[0], f0, b, s[1], f1);
+      });
+    }
+  }
+  function encGeometry(c) {
+    var L = c.L, W = c.W, wall = c.wall, zTop = wall + c.innerH;
+    var base = [], lid = [];
+    /* 底壳：底板 + 四壁 */
+    encBox(base, 0, 0, 0, L, W, wall);
+    var usbCx = L / 2;
+    encPanel(base, "y", 0, wall, 0, L, wall, zTop,
+      [[usbCx - 6, wall + 1.5, usbCx + 6, wall + 7.5]]);            /* 前壁 USB 12×6 */
+    encPanel(base, "y", W - wall, W, 0, L, wall, zTop, []);          /* 后壁 */
+    var ventLen = Math.min(32, (W - 2 * wall) * 0.55), ventCx = W / 2, vents = [];
+    for (var vi = 0; vi < 4; vi++) {
+      var vz = wall + c.innerH * 0.34 + vi * (c.innerH * 0.15);
+      vents.push([ventCx - ventLen / 2, vz, ventCx + ventLen / 2, vz + 2.6]);
+    }
+    encPanel(base, "x", 0, wall, wall, W - wall, wall, zTop, vents); /* 左壁散热槽 */
+    encPanel(base, "x", L - wall, L, wall, W - wall, wall, zTop, vents);
+    /* 4 螺丝柱（方柱 + 2.2 方孔，M3 自攻预留） */
+    var posts = [[8, 8], [L - 8, 8], [8, W - 8], [L - 8, W - 8]];
+    posts.forEach(function (pt) {
+      var cx = pt[0], cy = pt[1];
+      encBox(base, cx - 3, cy - 3, wall, cx - 1.1, cy + 3, zTop);
+      encBox(base, cx + 1.1, cy - 3, wall, cx + 3, cy + 3, zTop);
+      encBox(base, cx - 1.1, cy - 3, wall, cx + 1.1, cy - 1.1, zTop);
+      encBox(base, cx - 1.1, cy + 1.1, wall, cx + 1.1, cy + 3, zTop);
+    });
+    /* 主板定位筋：两条长轨 + 两端挡块（中部留走线口）+ 喇叭/电池区分隔筋 */
+    var bx = (L - c.boardL) / 2, by = wall + c.gapEff + 4;
+    encBox(base, bx, by - 1.6, wall, bx + c.boardL, by, wall + 3);
+    encBox(base, bx, by + c.boardW, wall, bx + c.boardL, by + c.boardW + 1.6, wall + 3);
+    [bx - 1.6, bx + c.boardL].forEach(function (ex) {
+      encBox(base, ex, by, wall, ex + 1.6, by + c.boardW / 2 - 7, wall + 3);
+      encBox(base, ex, by + c.boardW / 2 + 7, wall, ex + 1.6, by + c.boardW, wall + 3);
+    });
+    var divY = Math.min(W - wall - 8, by + c.boardW + 7);
+    if (divY > by + c.boardW + 3)
+      encBox(base, wall + 10, divY, wall, L - wall - 10, divY + 1.6, wall + 4);
+    /* 上盖：盖板（OLED 窗 / 喇叭槽 / 拾音孔 / 螺丝孔）+ 内侧定位唇边 */
+    var holes = [];
+    var oledX = Math.max(11, Math.min(16, L * 0.16));
+    var oledY = Math.max(9, Math.min(W - 25, by + (c.boardW - 16) / 2));
+    holes.push([oledX, oledY, oledX + 28, oledY + 16]);              /* OLED 窗 28×16 */
+    var spkLen = Math.min(20, L * 0.26), spkX = L - 12 - spkLen;
+    var spkY0 = Math.max(oledY + 18, W - 33);
+    for (var si = 0; si < 5; si++)
+      holes.push([spkX, spkY0 + si * 4.6, spkX + spkLen, spkY0 + si * 4.6 + 2.4]);
+    var micX = L - 19, micY = 12;                                     /* 拾音孔（十字近似 Ø3） */
+    holes.push([micX - 0.75, micY - 1.5, micX + 0.75, micY + 1.5]);
+    holes.push([micX - 1.5, micY - 0.75, micX + 1.5, micY + 0.75]);
+    posts.forEach(function (pt) {
+      holes.push([pt[0] - 1.7, pt[1] - 1.7, pt[0] + 1.7, pt[1] + 1.7]);
+    });
+    encPanel(lid, "z", zTop, c.H, 0, L, 0, W, holes);
+    var lip = wall + 0.4, lipH = Math.min(4, c.innerH * 0.3);
+    encBox(lid, lip, lip, zTop - lipH, lip + 1.6, W - lip, zTop);
+    encBox(lid, L - lip - 1.6, lip, zTop - lipH, L - lip, W - lip, zTop);
+    encBox(lid, lip + 1.6, lip, zTop - lipH, L - lip - 1.6, lip + 1.6, zTop);
+    encBox(lid, lip + 1.6, W - lip - 1.6, zTop - lipH, L - lip - 1.6, W - lip, zTop);
+    return {base: base, lid: lid};
+  }
+  function encVolume(boxes) {
+    return boxes.reduce(function (s, b) {
+      return s + (b.x1 - b.x0) * (b.y1 - b.y0) * (b.z1 - b.z0);
+    }, 0) / 1000; /* cm³ */
+  }
+  function encBoxTris(b, part, tf) {
+    var p = [[b.x0, b.y0, b.z0], [b.x1, b.y0, b.z0], [b.x1, b.y1, b.z0], [b.x0, b.y1, b.z0],
+             [b.x0, b.y0, b.z1], [b.x1, b.y0, b.z1], [b.x1, b.y1, b.z1], [b.x0, b.y1, b.z1]]
+      .map(tf);
+    var faces = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4],
+                 [2, 3, 7], [2, 7, 6], [0, 4, 7], [0, 7, 3], [1, 2, 6], [1, 6, 5]];
+    return faces.map(function (f) {
+      return {part: part, pts: [p[f[0]], p[f[1]], p[f[2]]]};
+    });
+  }
+  function encTris(c, geo, mode) {
+    /* mode: preview（爆炸）/ base / lid（翻面）/ both（并排打印姿态） */
+    var out = [];
+    if (mode !== "lid")
+      geo.base.forEach(function (b) {
+        out = out.concat(encBoxTris(b, "base", function (pt) { return pt.slice(); }));
+      });
+    if (mode !== "base")
+      geo.lid.forEach(function (b) {
+        out = out.concat(encBoxTris(b, "lid", function (pt) {
+          if (mode === "preview") return [pt[0], pt[1], pt[2] + c.explode];
+          var x = pt[0] + (mode === "both" ? c.L + 8 : 0);
+          return [x, c.W - pt[1], c.H - pt[2]]; /* 绕 X 轴翻面，外表面贴床 */
+        }));
+      });
+    return out;
+  }
+  function encNormal(t) {
+    var a = t.pts[0], b = t.pts[1], d = t.pts[2];
+    var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+    var vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2];
+    var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    var len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    return [nx / len, ny / len, nz / len];
+  }
+  function encStlBlob(tris) {
+    var buf = new ArrayBuffer(84 + tris.length * 50);
+    var dv = new DataView(buf);
+    var head = "Open Hardware Workshop parametric enclosure (self-written generator)";
+    for (var i = 0; i < Math.min(80, head.length); i++) dv.setUint8(i, head.charCodeAt(i));
+    dv.setUint32(80, tris.length, true);
+    tris.forEach(function (t, ti) {
+      var o = 84 + ti * 50, n = encNormal(t);
+      [n[0], n[1], n[2]].concat(t.pts[0], t.pts[1], t.pts[2]).forEach(function (v, vi) {
+        dv.setFloat32(o + vi * 4, v, true);
+      });
+      dv.setUint16(o + 48, 0, true);
+    });
+    return new Blob([buf], {type: "model/stl"});
+  }
+  var ENC_CRC_TABLE = null;
+  function encCrc32(bytes) {
+    if (!ENC_CRC_TABLE) {
+      ENC_CRC_TABLE = [];
+      for (var n = 0; n < 256; n++) {
+        var v = n;
+        for (var k = 0; k < 8; k++) v = (v & 1) ? (0xEDB88320 ^ (v >>> 1)) : (v >>> 1);
+        ENC_CRC_TABLE[n] = v >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++)
+      crc = ENC_CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function encZipStore(files) {
+    /* store-only zip：本地头 + 中央目录 + EOCD，无压缩 */
+    var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+    files.forEach(function (f) {
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = encCrc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0x0800, true); /* UTF-8 文件名 */
+      lh.setUint16(8, 0, true);      /* store */
+      lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); /* 1980-01-01 */
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(lh.buffer), name, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, name.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), name);
+      offset += 30 + name.length + data.length;
+    });
+    var cdSize = central.reduce(function (s, x) { return s + x.length; }, 0);
+    var eo = new DataView(new ArrayBuffer(22));
+    eo.setUint32(0, 0x06054b50, true);
+    eo.setUint16(8, files.length, true); eo.setUint16(10, files.length, true);
+    eo.setUint32(12, cdSize, true); eo.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(eo.buffer)]),
+      {type: "model/3mf"});
+  }
+  function encMeshXml(tris) {
+    var index = {}, verts = [], faces = [];
+    tris.forEach(function (t) {
+      var ids = t.pts.map(function (pt) {
+        var key = pt.map(function (v) { return v.toFixed(3); }).join(",");
+        if (!(key in index)) { index[key] = verts.length; verts.push(pt); }
+        return index[key];
+      });
+      faces.push(ids);
+    });
+    return "<mesh><vertices>" + verts.map(function (v) {
+        return '<vertex x="' + v[0].toFixed(3) + '" y="' + v[1].toFixed(3) +
+          '" z="' + v[2].toFixed(3) + '"/>';
+      }).join("") + "</vertices><triangles>" + faces.map(function (f) {
+        return '<triangle v1="' + f[0] + '" v2="' + f[1] + '" v3="' + f[2] + '"/>';
+      }).join("") + "</triangles></mesh>";
+  }
+  function enc3mfBlob(c, geo) {
+    var baseTris = encTris(c, geo, "base"), lidTris = encTris(c, geo, "lid");
+    var model = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<model unit="millimeter" xml:lang="zh-CN" ' +
+      'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">' +
+      '<metadata name="Title">桌面 AI 小助手参数化外壳</metadata>' +
+      '<metadata name="Description">底壳与上盖双对象，上盖已翻面为打印姿态并排放置。' +
+      "参数 wall=" + c.wall + " gap=" + c.gap + " innerH=" + c.innerH + " tol=" + c.tol +
+      '</metadata><resources>' +
+      '<object id="1" name="base" type="model">' + encMeshXml(baseTris) + "</object>" +
+      '<object id="2" name="lid" type="model">' + encMeshXml(lidTris) + "</object>" +
+      '</resources><build><item objectid="1"/>' +
+      '<item objectid="2" transform="1 0 0 0 1 0 0 0 1 ' + (c.L + 8).toFixed(2) + ' 0 0"/>' +
+      "</build></model>";
+    return encZipStore([
+      {name: "[Content_Types].xml", text: '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'},
+      {name: "_rels/.rels", text: '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Target="/3D/3dmodel.model" Id="rel0" ' +
+        'Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'},
+      {name: "3D/3dmodel.model", text: model}]);
+  }
+  function encDownload(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function encChecks(c, vol) {
+    var out = [];
+    function add(level, text) { out.push({level: level, text: text}); }
+    if (c.wall < 1.6) add("warn", "壁厚 " + encFmt(c.wall) + " mm 偏薄：0.4 喷嘴不足 4 道线宽，建议 ≥1.6 mm。");
+    else if (c.wall > 3) add("warn", "壁厚 " + encFmt(c.wall) + " mm 偏厚：耗材与翘曲风险上升，一般 2.0 mm 足够。");
+    else add("ok", "壁厚 " + encFmt(c.wall) + " mm：约 " + Math.round(c.wall / 0.4) + " 道 0.4 线宽，可整道打印。");
+    if (c.gapEff < 0.5) add("warn", "有效间隙 " + encFmt(c.gapEff, 2) + " mm 偏紧：主板/唇边可能装不进，先打公差片验证。");
+    else if (c.gapEff > 2) add("warn", "有效间隙 " + encFmt(c.gapEff, 2) + " mm 偏大：主板会晃动，靠定位筋与螺丝柱限位。");
+    else add("ok", "有效间隙 " + encFmt(c.gapEff, 2) + " mm（" + ENC_TOL_LABEL[c.tol] + "档修正 " +
+      (c.corr > 0 ? "+" : "") + c.corr + "）：常规 FDM 可装配。");
+    if (c.tol === "tight") add("warn", "紧配档：仅适合已做流量/尺寸校准的打印机，首打请用宽松档。");
+    if (c.innerH < 18) add("warn", "内高 " + c.innerH + " mm 偏矮：OLED 排线、喇叭腔体与电池叠放空间紧张。");
+    else if (c.innerH > 36) add("warn", "内高 " + c.innerH + " mm 偏高：打印时间与重心上升，确认确有叠放需求。");
+    else add("ok", "内高 " + c.innerH + " mm：可容纳主板 + 模块叠放与走线。");
+    add("warn", "悬垂/桥接：墙体垂直无悬垂；上盖 OLED 窗跨度 28 mm、USB 开口跨度 12 mm 需桥接，" +
+      "上盖外表面朝下平放、桥接风扇拉满，一般无需支撑。");
+    if (c.L > 220 || c.W > 220) add("bad", "单件外形 " + encFmt(c.L) + " × " + encFmt(c.W) +
+      " mm 超过常见 220 × 220 热床，需大尺寸打印机或分件。");
+    else if (2 * c.L + 8 > 220) add("warn", "合并并排宽 " + encFmt(2 * c.L + 8) +
+      " mm 超过 220 热床：合并文件请在切片软件里重新排版，或分开打印两件。");
+    else add("ok", "热床：单件与合并并排均可放进 220 × 220 热床。");
+    add("ok", "模型实体体积约 " + encFmt(vol, 1) + " cm³（底壳+上盖），为几何粗估。");
+    return out;
+  }
+  function initEnclosure(root, idea) {
+    var box = root.querySelector("[data-enc]");
+    if (!box || idea.id !== 1) return;
+    var canvas = box.querySelector("[data-enc-canvas]"),
+        statsEl = box.querySelector("[data-enc-stats]"),
+        checksEl = box.querySelector("[data-enc-checks]");
+    var az = -38, el = 30, cur = null, geo = null;
+    function readParams() {
+      var p = {tol: box.querySelector("[data-enc-tol]").value};
+      box.querySelectorAll("[data-enc-num]").forEach(function (inp) {
+        p[inp.dataset.encNum] = parseFloat(inp.value);
+      });
+      p.wall = Math.min(3.6, Math.max(1.2, p.wall || 2));
+      p.gap = Math.min(2.5, Math.max(0.4, p.gap || 1));
+      p.innerH = Math.min(40, Math.max(16, p.innerH || 24));
+      p.boardL = Math.min(90, Math.max(40, p.boardL || 62.74));
+      p.boardW = Math.min(45, Math.max(18, p.boardW || 25.4));
+      p.explode = Math.min(34, Math.max(0, p.explode == null ? 18 : p.explode));
+      return p;
+    }
+    function draw() {
+      if (!cur || !canvas) return;
+      var ctx = canvas.getContext("2d"), Wpx = canvas.width, Hpx = canvas.height;
+      var cs = getComputedStyle(document.documentElement);
+      var ink = cs.getPropertyValue("--ink").trim() || "#16211c";
+      var muted = cs.getPropertyValue("--muted").trim() || "#52625a";
+      ctx.clearRect(0, 0, Wpx, Hpx);
+      var azr = az * Math.PI / 180, elr = el * Math.PI / 180;
+      var cosA = Math.cos(azr), sinA = Math.sin(azr), cosE = Math.cos(elr), sinE = Math.sin(elr);
+      var cz = (cur.H + cur.explode) / 2;
+      function proj(pt) {
+        var x = pt[0] - cur.L / 2, y = pt[1] - cur.W / 2, z = pt[2] - cz;
+        var x1 = x * cosA - y * sinA, y1 = x * sinA + y * cosA;
+        return {x: x1, y: -(z * cosE + y1 * sinE), depth: -y1 * cosE + z * sinE};
+      }
+      var tris = encTris(cur, geo, "preview").map(function (t) {
+        var n = encNormal(t);
+        var ny1 = n[0] * sinA + n[1] * cosA;
+        var facing = -ny1 * cosE + n[2] * sinE;
+        var pts = t.pts.map(proj);
+        return {part: t.part, n: n, facing: facing, pts: pts,
+          depth: (pts[0].depth + pts[1].depth + pts[2].depth) / 3};
+      }).filter(function (t) { return t.facing > 0.02; });
+      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      tris.forEach(function (t) { t.pts.forEach(function (p) {
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+        minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      }); });
+      var scale = Math.min((Wpx - 150) / (maxX - minX), (Hpx - 130) / (maxY - minY));
+      var ox = Wpx / 2 - (minX + maxX) / 2 * scale, oy = Hpx / 2 - (minY + maxY) / 2 * scale;
+      function scr(p) { return [p.x * scale + ox, p.y * scale + oy]; }
+      tris.sort(function (a, b) { return a.depth - b.depth; }); /* 画家算法：远先画 */
+      var light = [-0.35, -0.55, 0.76];
+      tris.forEach(function (t) {
+        var rgb = t.part === "lid" ? [217, 138, 31] : [11, 122, 110];
+        var d = Math.max(0, t.n[0] * light[0] + t.n[1] * light[1] + t.n[2] * light[2]);
+        var f = 0.52 + 0.55 * d;
+        ctx.beginPath();
+        t.pts.forEach(function (p, i) {
+          var s = scr(p); if (i === 0) ctx.moveTo(s[0], s[1]); else ctx.lineTo(s[0], s[1]);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgb(" + rgb.map(function (v) {
+          return Math.min(255, Math.round(v * f));
+        }).join(",") + ")";
+        ctx.fill();
+        ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1; ctx.stroke(); /* 同色描边消三角接缝 */
+      });
+      /* 尺寸标注：长 / 宽沿底边、高沿竖边，屏幕空间偏移 */
+      ctx.font = "600 25px system-ui, sans-serif";
+      function dim(a, b, off, label) {
+        var pa = scr(proj(a)), pb = scr(proj(b));
+        var dx = pb[0] - pa[0], dy = pb[1] - pa[1], len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var nx = -dy / len * off, ny = dx / len * off;
+        ctx.strokeStyle = muted; ctx.fillStyle = ink; ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(pa[0] + nx, pa[1] + ny); ctx.lineTo(pb[0] + nx, pb[1] + ny);
+        ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pa[0] + nx * 1.25, pa[1] + ny * 1.25);
+        ctx.moveTo(pb[0], pb[1]); ctx.lineTo(pb[0] + nx * 1.25, pb[1] + ny * 1.25);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillText(label, (pa[0] + pb[0]) / 2 + nx * 1.7, (pa[1] + pb[1]) / 2 + ny * 1.7 + 7);
+      }
+      dim([0, 0, 0], [cur.L, 0, 0], 30, "长 " + encFmt(cur.L));
+      dim([cur.L, 0, 0], [cur.L, cur.W, 0], 30, "宽 " + encFmt(cur.W));
+      dim([cur.L, 0, 0], [cur.L, 0, cur.H], 34, "高 " + encFmt(cur.H) + "（合盖）");
+    }
+    function update() {
+      cur = encCompute(readParams());
+      geo = encGeometry(cur);
+      var volBase = encVolume(geo.base), volLid = encVolume(geo.lid), vol = volBase + volLid;
+      var effVol = vol * 0.85, mass = effVol * 1.24;
+      var filamentM = effVol / (Math.PI * 0.0875 * 0.0875) / 100;
+      var hours = effVol / 9 + 0.3;
+      function stat(label, value, sub) {
+        return '<div class="enc-stat"><span>' + label + "</span><b>" + value + "</b><small>" +
+          sub + "</small></div>";
+      }
+      statsEl.innerHTML =
+        stat("外形尺寸（合盖）", encFmt(cur.L) + " × " + encFmt(cur.W) + " × " + encFmt(cur.H) + " mm",
+          "长 × 宽 × 高") +
+        stat("内腔", encFmt(cur.L - 2 * cur.wall) + " × " + encFmt(cur.W - 2 * cur.wall) +
+          " × " + encFmt(cur.innerH, 0) + " mm", "板 " + encFmt(cur.boardL, 2) + " × " +
+          encFmt(cur.boardW, 2) + "，有效间隙 " + encFmt(cur.gapEff, 2) + " mm") +
+        stat("耗材估算（PLA）", "约 " + encFmt(mass, 0) + " g · " + encFmt(filamentM, 1) + " m",
+          "底壳 " + encFmt(volBase, 1) + " + 上盖 " + encFmt(volLid, 1) + " cm³ 实体，85% 有效体积粗估") +
+        stat("打印时长粗估", "约 " + encFmt(hours, 1) + " 小时", "按约 9 cm³/h 挤出速度，含预热粗估");
+      checksEl.innerHTML = encChecks(cur, vol).map(function (ch) {
+        return '<li class="' + (ch.level === "ok" ? "" : ch.level) + '">' +
+          (ch.level === "ok" ? "✓ " : ch.level === "bad" ? "✕ " : "⚠ ") + esc(ch.text) + "</li>";
+      }).join("");
+      draw();
+    }
+    box.querySelectorAll("[data-enc-range]").forEach(function (range) {
+      range.addEventListener("input", function () {
+        var num = box.querySelector('[data-enc-num="' + range.dataset.encRange + '"]');
+        if (num) num.value = range.value;
+        update();
+      });
+    });
+    box.querySelectorAll("[data-enc-num]").forEach(function (num) {
+      num.addEventListener("input", function () {
+        var range = box.querySelector('[data-enc-range="' + num.dataset.encNum + '"]');
+        if (range && num.value !== "") range.value = num.value;
+        update();
+      });
+    });
+    box.querySelector("[data-enc-tol]").addEventListener("change", update);
+    box.querySelector("[data-enc-reset]").addEventListener("click", function () {
+      az = -38; el = 30; draw();
+    });
+    var drag = null;
+    canvas.addEventListener("pointerdown", function (e) {
+      drag = {x: e.clientX, y: e.clientY};
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      az += (e.clientX - drag.x) * 0.45;
+      el = Math.min(78, Math.max(-12, el + (e.clientY - drag.y) * 0.35));
+      drag = {x: e.clientX, y: e.clientY};
+      draw();
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      canvas.addEventListener(ev, function () { drag = null; });
+    });
+    box.querySelectorAll("[data-enc-dl]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!cur || !geo) update();
+        var tag = "L" + encFmt(cur.L) + "xW" + encFmt(cur.W) + "xH" + encFmt(cur.H) +
+          "_wall" + encFmt(cur.wall) + "_gap" + encFmt(cur.gap) +
+          "_inner" + encFmt(cur.innerH, 0) + "_" + cur.tol;
+        var kind = btn.dataset.encDl;
+        if (kind === "base-stl")
+          encDownload(encStlBlob(encTris(cur, geo, "base")), "enclosure_base_" + tag + ".stl");
+        else if (kind === "lid-stl")
+          encDownload(encStlBlob(encTris(cur, geo, "lid")), "enclosure_lid_" + tag + ".stl");
+        else if (kind === "both-stl")
+          encDownload(encStlBlob(encTris(cur, geo, "both")), "enclosure_both_" + tag + ".stl");
+        else encDownload(enc3mfBlob(cur, geo), "enclosure_" + tag + ".3mf");
+      });
+    });
+    update();
+  }
   function renderIdea(idea) {
     var rec = simRecords.filter(function (r) { return r.ideaId === idea.id; })[0] || null;
     var sts = stageStates(idea), t = bomTotals(idea.bom), cost = costScore(idea.bom);
@@ -1491,6 +2028,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       assembly += '<p class="muted">接线图见上方「仿真验证」段，装配时对照针脚逐项核对。</p>';
     if (idea.solderNotes)
       assembly += "<h4>焊接注意</h4><p class=\"pre\">" + esc(idea.solderNotes) + "</p>";
+    assembly += enclosureHtml(idea);
     var finished = idea.finishedAt || idea.finishedNote
       ? '<p class="pre">' + esc([idea.finishedAt ? "验收：" + idea.finishedAt : "", idea.finishedNote]
           .filter(Boolean).join("\n")) + "</p>"
@@ -1504,6 +2042,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       sectionHtml(3, sts[3], assembly) +
       sectionHtml(4, sts[4], finished + risks);
     initBoardViewer(dBody, idea);
+    initEnclosure(dBody, idea);
     dBody.scrollTop = 0;
   }
   function renderExample(ex) {

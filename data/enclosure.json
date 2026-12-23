@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "generator": "scripts/enclosure.py",
+    "units": "mm",
+    "inspiration": "借鉴 Claude 3D Builds 参数化思路自写，未使用其资产/代码",
+    "disclaimer": "参数化原型粗估，非工业认证；打印前请用切片软件复核。"
+  },
+  "templates": [
+    {
+      "id": "xiaozhi-desktop",
+      "name": "小智桌面助手外壳",
+      "board": {
+        "l": 62.74,
+        "w": 25.4,
+        "source": "ESP32-S3 DevKitC-1 官方尺寸（Espressif PCB V1.1 layout, 62.74x25.40mm）"
+      },
+      "params": {
+        "boardL": 62.74,
+        "boardW": 25.4,
+        "wall": 2.0,
+        "gap": 1.0,
+        "innerH": 24.0,
+        "tol": "normal"
+      },
+      "tolCorrections": {
+        "loose": 0.3,
+        "normal": 0.0,
+        "tight": -0.2
+      },
+      "derived": {
+        "tolCorrection": 0.0,
+        "effGap": 1.0,
+        "fitClearance": 0.3,
+        "outerL": 88.74,
+        "outerW": 61.4,
+        "totalH": 28.0,
+        "bottomH": 26.0,
+        "cavityL": 84.74,
+        "cavityW": 57.4
+      },
+      "features": [
+        "底板 2.0mm",
+        "前壁 USB 开口 12x6mm（居左）",
+        "右侧壁散热槽 5 条（24x2.2mm）",
+        "螺丝柱 x4（外 Ø6.4 / 中心孔 Ø1.7, M2 自攻）",
+        "板卡定位筋 + 垫高块 x4（板区 62.74x25.40mm）",
+        "上盖 OLED 屏幕窗 28x16mm",
+        "上盖喇叭孔阵列槽 x5（3x24mm）",
+        "上盖拾音孔 x3（4x1.6mm 小槽）",
+        "上盖螺丝过孔 x4（3.4mm 方孔近似 Ø3.4）",
+        "上盖定位唇 x2 + 卡扣凸点 x4（干涉 0.65mm）"
+      ],
+      "files": {
+        "bottomStl": "assets/enclosure/xiaozhi/bottom.stl",
+        "lidStl": "assets/enclosure/xiaozhi/lid.stl",
+        "threeMf": "assets/enclosure/xiaozhi/enclosure.3mf",
+        "glb": "assets/enclosure/xiaozhi/enclosure.glb",
+        "params": "assets/enclosure/xiaozhi/params.json",
+        "preview": "assets/enclosure/xiaozhi/preview.png"
+      },
+      "printNotes": [
+        "壁厚 2.00mm >= 1.2mm 最小壁厚, OK",
+        "悬垂/桥接提示: 上盖 OLED 窗边（28mm 跨度）与 USB 开口上沿（12mm）、散热槽上沿为桥接面 —— 上盖翻面（顶面朝下）打印可免支撑；底壳开口上沿桥接 12mm 一般可直打, 垂丝明显时开局部支撑",
+        "公差档位 normal: 间隙修正 +0.0mm, 有效间隙 effGap=1.00mm, 上盖定位唇配合间隙 0.30mm（loose 更松/易装, tight 更紧/卡扣更牢, 首打建议 normal 试配）",
+        "估算体积: 底壳 27.8cm3 + 上盖 9.9cm3 = 37.8cm3; PLA(1.24g/cm3) 按 3 层墙+15%填充(有效系数 0.90)粗估耗材约 42.2g",
+        "粗估非工业认证: 拼装几何重叠区体积重复计、未做强度/热仿真, 打印前请在切片软件复核尺寸与支撑"
+      ],
+      "estimate": {
+        "volumeCm3": {
+          "bottom": 27.84,
+          "lid": 9.94,
+          "total": 37.78
+        },
+        "filamentGramsPLA": 42.2,
+        "assumptions": {
+          "plaDensityGCm3": 1.24,
+          "infillFactor": 0.9,
+          "infillNote": "3 层墙 + 15% 填充粗估"
+        }
+      }
+    }
+  ]
+}

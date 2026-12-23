@@ -127,6 +127,8 @@
 
 **55 项板类 3D 模型**：价格册中开发板/AI 开发板/模块/树莓派配件共 55 项带「🧊 3D 查看」，点开懒加载 GLB（`assets/models/`，单项 30–558KB）旋转/翻面/点热点看组件。29 项按官方公开尺寸/参考设计程序化重建（ESP32-S3 为乐鑫 DevKitC-1 参考设计坐标），26 项无公开参考设计、用产品图照片贴图兜底并标注；逐项来源与路线见 [`data/models.json`](data/models.json)，生成脚本 [`scripts/build_models.py`](scripts/build_models.py)。全部为重建示意、非官方渲染。
 
+**参数化外壳生成（组装子步）**：桌面 AI 小助手详情的组装段内嵌外壳生成器——按 ESP32-S3 官方尺寸（62.74×25.40mm）参数化生成底壳+上盖（USB 开口、OLED 窗、喇叭槽、拾音孔、散热槽、螺丝柱/卡扣），壁厚/间隙/内高/公差档可调、联动重算外形与耗材，纯前端导出 STL/3MF 可直接打印，附打印校验提示（粗估、非工业认证）。参数化思路灵感来自 Claude 3D Builds，自写实现、未用其服务/代码/素材。离线生成脚本 [`scripts/enclosure.py`](scripts/enclosure.py)，数据格式 [`data/enclosure.json`](data/enclosure.json)，样例文件 [`assets/enclosure/xiaozhi/`](assets/enclosure/xiaozhi/)（STL/3MF/GLB/预览图）。
+
 状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过，数据在 [`data/sim-validation.json`](data/sim-validation.json)，在线页「买前验证」区与整机 BOM 卡片同步显示。
 
 | 点子 | 状态 | 日期 | 结果 |
@@ -239,6 +241,8 @@ Status scale: unverified → project created → build passed → simulation pas
 - **TBD** (`priceLow: null`): no trustworthy price found — labeled, not invented.
 - Prices change; verify before ordering.
 - **BOM closure**: every hardware part mentioned by the 51 external projects and 25 example builds has an entry in the parts database (priced with source, or TBD placeholder); `scripts/build.py` enforces that example BOM part names exist in the database.
+
+**Parametric enclosure generator (assembly sub-step)**: the desktop AI assistant detail embeds an enclosure generator in its assembly stage — bottom shell + lid sized from official ESP32-S3 dimensions (62.74x25.40mm) with USB cutout, OLED window, speaker slots, mic holes, vents and screw posts; wall/gap/height/tolerance parameters recompute size and filament estimates live, exporting print-ready STL/3MF entirely in the browser with rough print checks (not industrial certification). Parametric approach inspired by Claude 3D Builds; independently implemented, no service/code/assets reused. Offline generator [`scripts/enclosure.py`](scripts/enclosure.py), data format [`data/enclosure.json`](data/enclosure.json), samples in [`assets/enclosure/xiaozhi/`](assets/enclosure/xiaozhi/).
 
 ## Run / build
 
