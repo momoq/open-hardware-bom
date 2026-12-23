@@ -182,6 +182,7 @@ aside.filters{position:sticky;top:calc(var(--topbar-h) + 11px);z-index:30;max-he
 .name{font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .spec{color:var(--muted);font-size:13px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.amz{font-size:12.5px;color:var(--muted,#667);font-variant-numeric:tabular-nums;line-height:1.35}.amz b{color:#b7791f;font-weight:700}.amz a{color:inherit}
 .price{font-size:18px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25}
 .price.none{color:var(--amber);font-size:16px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -869,7 +870,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 </section>
 
 <footer>
-  <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
+  <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。核心 100 项另有 Amazon.com 美元价（2026-12-23 核，人民币按汇率 7.15 折算，多件装注明换算口径），其余标「Amazon 价待补」；BOM 预估单默认国内价口径，Amazon 价为海外采购参考。价格随促销与规格浮动，下单前请到商品页复核。</p>
   <p>图片为第三方产品图，仅作零件识别示意，不在 MIT 许可范围内，来源见仓库 CREDITS.md，权利人可要求移除。</p>
   <p>开源仓库 <a href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">github.com/momoq/open-hardware-bom</a>（MIT）· 网站版 <a href="https://tangoai.club/tools/hardware.html">tangoai.club/tools/hardware.html</a></p>
 </footer>
@@ -951,6 +952,16 @@ function badge(p) {
   if (p.priceLow == null) return `<span class="tag warn">${esc(p.kindLabel)}</span>`;
   return `<span class="tag ref">${esc(p.kindLabel)}</span>`;
 }
+const AMZ_RATE = 7.15;
+function amzLine(p){
+  const a = p.amazon;
+  if (!a) return `<div class="amz">Amazon 价待补</div>`;
+  if (a.usdLow == null) return `<div class="amz" title="${esc(a.note||"")}">Amazon 价待核实</div>`;
+  const usd = a.usdLow === a.usdHigh ? "$" + a.usdLow.toFixed(2) : "$" + a.usdLow.toFixed(2) + "–$" + a.usdHigh.toFixed(2);
+  const cny = a.usdLow === a.usdHigh ? "¥" + Math.round(a.usdLow*AMZ_RATE) : "¥" + Math.round(a.usdLow*AMZ_RATE) + "–¥" + Math.round(a.usdHigh*AMZ_RATE);
+  const inner = `Amazon <b>${usd}</b>（约 ${cny}，汇率 ${AMZ_RATE}）`;
+  return `<div class="amz" title="${esc(a.note||"")} · 核价 ${esc(a.checkedAt||"")}">${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${inner} ↗</a>` : inner}</div>`;
+}
 function card(p) {
   return `<article class="card">
     <div class="thumb">${p.image
@@ -960,6 +971,7 @@ function card(p) {
       <div class="name">${esc(p.name)}</div>
       <div class="spec" title="${esc(p.spec)}">${esc(p.spec)}</div>
       <div class="price ${p.priceLow==null?"none":""}">${priceText(p)}</div>
+      ${amzLine(p)}
       <div class="tags">${badge(p)}<span class="tag cat">${esc(p.category)}</span>${p.checkedAt ? `<span class="tag date">检索 ${esc(p.checkedAt)}</span>` : ""}</div>
       ${p.note ? `<div class="note" title="${esc(p.note)}">${esc(p.note)}</div>` : ""}
       <div class="src">${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">价格来源 ↗</a>` : ""}</div>

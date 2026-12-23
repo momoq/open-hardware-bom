@@ -30,7 +30,7 @@
 
 | 层 | 内容 | 数据文件 |
 |---|---|---|
-| 1. 零件价格库 | 598 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（598 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. 零件价格库 | 598 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（598 项均带产品图，来源见 CREDITS.md）；核心 100 项另有 Amazon.com 美元价（89 项核到、11 项待核实，2026-12-23 核，人民币按汇率 7.15 折算，多件装注明换算，数据 [`data/amazon-core100.json`](data/amazon-core100.json)），其余标「Amazon 价待补」 | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 | 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |

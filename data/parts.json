@@ -10,6 +10,12 @@
    "verified": 8,
    "unverified": 13,
    "withImage": 598
+  },
+  "amazonCore": {
+   "count": 100,
+   "priced": 89,
+   "checkedAt": "2026-12-23",
+   "rate": 7.15
   }
  },
  "parts": [
@@ -30,7 +36,15 @@
    "checkedAt": "2026-12-22",
    "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮",
    "image": "assets/esp32-s3.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.33,
+    "usdHigh": 8.0,
+    "url": "https://www.amazon.com/dp/B0F5QCK6X5",
+    "note": "N16R8克隆板3件装$18.99–23.99单件换算",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 2,
@@ -49,7 +63,15 @@
    "checkedAt": "2026-12-22",
    "note": "含摄像头+烧录座典型¥25–32；代表商品¥25.98包邮",
    "image": "assets/esp32-cam.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.0,
+    "usdHigh": 9.0,
+    "url": "https://www.amazon.com/dp/B09TB1GJ7P",
+    "note": "2件装单件换算，不含烧录底座",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 3,
@@ -68,7 +90,15 @@
    "checkedAt": "2026-12-22",
    "note": "8GB 版价格源冲突大（¥650–1,550），2026 年内存涨价，下单前登录淘宝复核",
    "image": "assets/raspberry-pi-5.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 137.99,
+    "usdHigh": 156.99,
+    "url": "https://www.amazon.com/dp/B0CK3L9WD3",
+    "note": "4GB裸板，远超官方价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 4,
@@ -87,7 +117,15 @@
    "checkedAt": "2026-12-22",
    "note": "比参考价贵很多；结果混Zero/Zero W/套件，下单前确认2W裸板",
    "image": "assets/pi-zero-2w.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 21.99,
+    "usdHigh": 23.9,
+    "url": "https://www.amazon.com/dp/B09KLVX4RT",
+    "note": "裸板单块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 5,
@@ -106,7 +144,15 @@
    "checkedAt": "2026-12-22",
    "note": "Nano R4 ¥80–91；Nano 兼容版 ¥15–30",
    "image": "assets/arduino-uno-r4.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 20.63,
+    "usdHigh": 27.5,
+    "url": "https://maker-verdict.com/reviews/microcontroller-boards-arduino-uno-r4-wifi/",
+    "note": "官方Uno R4 WiFi单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 6,
@@ -125,7 +171,15 @@
    "checkedAt": "2026-12-22",
    "note": "Orin Nano Super同硬件软件解锁67TOPS；2026-07涨价$249→$399，国行¥3189–3699，价格日期2026-12-22",
    "image": "assets/jetson-orin-nano.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 399,
+    "usdHigh": 679.99,
+    "url": "https://specpicks.com/product/B0BZJTQ5YP",
+    "note": "Orin Nano Super 8GB官方套件至第三方含SSD套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 7,
@@ -144,7 +198,15 @@
    "checkedAt": "2026-12-22",
    "note": "5 Plus 32GB 另有淘宝采集价 ¥1,052.63–1,237.10（2026-12-09，it168）；5 Pro 裸板 ¥450–600",
    "image": "assets/orange-pi-5.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 183.99,
+    "usdHigh": 195.99,
+    "url": "https://specpicks.com/product/B0BN17BRYY",
+    "note": "RK3588S 8GB，含电源版略高",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 8,
@@ -163,7 +225,15 @@
    "checkedAt": "2026-12-22",
    "note": "另一来源约 ¥430，两说冲突；淘宝商品 id=799408192499，实时价需登录核实",
    "image": "assets/m5stack-cores3.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 77.9,
+    "usdHigh": 77.9,
+    "url": null,
+    "note": "CoreS3完整套装官方店，链接待核实",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 9,
@@ -182,7 +252,15 @@
    "checkedAt": "2026-12-22",
    "note": "认准Sense版（带OV3660 ¥49包邮）；¥22.77起为无摄像头标准版",
    "image": "assets/xiao-esp32s3-sense.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 19.95,
+    "usdHigh": 25.99,
+    "url": "https://www.amazon.com/dp/B0DRNW6KMG",
+    "note": "Sense版单块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 10,
@@ -201,7 +279,15 @@
    "checkedAt": "2026-12-22",
    "note": "国内兼容板约 ¥60–100",
    "image": "assets/microbit-v2.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 25.39,
+    "usdHigh": 27.89,
+    "url": "https://pcnmobile.com/get-to-know-the-bbc-microbit-what-it-is-and-how-to-get-started/",
+    "note": "V2 Go Kit",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 11,
@@ -220,7 +306,15 @@
    "checkedAt": "2026-12-22",
    "note": "第三方清单另有 ¥300–400，冲突大；K210 模块约 ¥100",
    "image": "assets/maixcam.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 39.99,
+    "usdHigh": 41.99,
+    "url": "https://specpicks.com/product/B0D475XH29",
+    "note": "Lite至标准版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 12,
@@ -239,7 +333,15 @@
    "checkedAt": "2026-12-22",
    "note": "完整模块典型¥7.8–11.9；¥1–3.65为引流起价",
    "image": "assets/su-03t.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com美元价未核到",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 13,
@@ -258,7 +360,15 @@
    "checkedAt": "2026-12-22",
    "note": "混兼容版；代表商品¥8.64包邮1000+人付款",
    "image": "assets/inmp441.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 2.4,
+    "usdHigh": 3.0,
+    "url": "https://www.amazon.com/dp/B0C1C64R8S",
+    "note": "5件装$11.99–12.99单件换算",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 14,
@@ -277,7 +387,15 @@
    "checkedAt": "2026-12-22",
    "note": "品牌模块（如 DFRobot）约 ¥30；喇叭另购",
    "image": "assets/max98357.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 3.33,
+    "usdHigh": 5.99,
+    "url": "https://www.amazon.com/dp/B0FPJ8HW7X",
+    "note": "3件装折$3.33，单块$5.99",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 15,
@@ -296,7 +414,15 @@
    "checkedAt": "2026-12-22",
    "note": "多源区间",
    "image": "assets/oled-096.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 3.0,
+    "usdHigh": 3.33,
+    "url": "https://www.amazon.com/dp/B00O2LLT30",
+    "note": "SSD1306多件装单件换算，单块约$6.99",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 16,
@@ -315,7 +441,15 @@
    "checkedAt": "2026-12-22",
    "note": "裸屏立创商城约 ¥41.59（索引显示缺货）",
    "image": "assets/epaper-213.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 13.59,
+    "usdHigh": 23.03,
+    "url": "https://www.amazon.com/dp/B07Z1WYRQH",
+    "note": "2.13寸单块，Waveshare HAT版$23.03",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 17,
@@ -334,7 +468,15 @@
    "checkedAt": "2026-12-22",
    "note": "混LD2410B/C/D变体，按后缀选；代表商品¥12.72包邮",
    "image": "assets/ld2410.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.33,
+    "usdHigh": 11.99,
+    "url": null,
+    "note": "LD2410C多件装换算至单块，链接待核实",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 18,
@@ -353,7 +495,15 @@
    "checkedAt": "2026-12-22",
    "note": "多源区间取 ¥8–20",
    "image": "assets/max30102.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.88,
+    "usdHigh": 10.99,
+    "url": "https://macmyths.com/how-to-use-a-max30102-pulse-oximeter-and-heart-rate-sensor-with-esp32-in-arduino-ide/",
+    "note": "单件模块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 19,
@@ -372,7 +522,15 @@
    "checkedAt": "2026-12-22",
    "note": "",
    "image": "assets/soil-moisture.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.67,
+    "usdHigh": 12.99,
+    "url": "https://www.itechguides.com/arduino-capacitive-soil-moisture-sensor-diy-with-esp32-wiring-code-and-calibration/",
+    "note": "多件装价3–10件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 20,
@@ -391,7 +549,15 @@
    "checkedAt": "2026-12-22",
    "note": "",
    "image": "assets/sg90.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 1.75,
+    "usdHigh": 2.4,
+    "url": "https://www.amazon.com/dp/B07MLR1498",
+    "note": "多件装单件换算",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 21,
@@ -410,7 +576,15 @@
    "checkedAt": "2026-12-22",
    "note": "4WD 版 ¥24.68–52.73",
    "image": "assets/robot-chassis.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 13.99,
+    "usdHigh": 19.99,
+    "url": "https://www.amazon.com/dp/B0GR4SBHVJ",
+    "note": "2WD裸底盘套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 22,
@@ -429,7 +603,15 @@
    "checkedAt": "2026-12-22",
    "note": "广角版约 ¥200–280",
    "image": "assets/pi-camera-3.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 35.99,
+    "usdHigh": 45.99,
+    "url": "https://specpicks.com/product/B0GS5MNHJB",
+    "note": "广角版至含外壳套装，Amazon价经第三方核价站",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 23,
@@ -448,7 +630,15 @@
    "checkedAt": "2026-12-22",
    "note": "DHT22/AM2302模块典型¥4.3–6.5；代表商品¥4.62包邮",
    "image": "assets/dht22.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 2.8,
+    "usdHigh": 3.33,
+    "url": "https://www.amazon.com/HiLetgo-Temperature-Humidity-Electronic-Practice/dp/B01N9BA0O4/",
+    "note": "多件装单件换算，单块约$9.39",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 24,
@@ -467,7 +657,15 @@
    "checkedAt": "2026-12-22",
    "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
    "image": "assets/battery-18650-tp4056.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.3,
+    "usdHigh": 8.0,
+    "url": "https://www.amazon.com/dp/B00LTQU2RK",
+    "note": "18650单节+TP4056单模块分别核价相加",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 25,
@@ -486,7 +684,15 @@
    "checkedAt": "",
    "note": "淘宝需登录、公开渠道无可信标价，待淘宝核价",
    "image": "assets/smart-glasses-kit.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 60,
+    "usdHigh": 60,
+    "url": "https://sekin.in/lilygo-t-glass-review-a-low-cost-esp32-s3-platform-for-prism-hud-projects/",
+    "note": "LILYGO T-Glass HUD套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 26,
@@ -505,7 +711,15 @@
    "checkedAt": "2026-12-22",
    "note": "淘宝核价被身份验证挡住，公开渠道未单独核价",
    "image": "assets/relay-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.69,
+    "usdHigh": 6.99,
+    "url": "https://www.itechguides.com/basic-setup-for-arduino-with-a-relay-wiring-code-and-troubleshooting/",
+    "note": "单路单件至4件装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 27,
@@ -524,7 +738,15 @@
    "checkedAt": "2026-12-22",
    "note": "40P 20cm可撕分；批发约¥2.1–2.4/排、零售约¥14.2/排，国内到手价待淘宝核价",
    "image": "assets/dupont-wires.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 2.09,
+    "usdHigh": 2.33,
+    "url": "https://www.amazon.com/dp/B01EV70C78",
+    "note": "ELEGOO 120根整包$6.28–6.98折每40P",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 28,
@@ -543,7 +765,15 @@
    "checkedAt": "2026-12-22",
    "note": "830孔全尺寸品牌板价；国内通用款通常更低，待淘宝核价回填",
    "image": "assets/breadboard.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 3.0,
+    "usdHigh": 3.0,
+    "url": "https://www.amazon.com/dp/B072DRP4RQ",
+    "note": "830孔3件装$8.99单件换算",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 29,
@@ -562,7 +792,15 @@
    "checkedAt": "2026-12-22",
    "note": "8Ω1W椭圆小喇叭海外价，国内散件通常更低",
    "image": "assets/speaker.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 1.75,
+    "usdHigh": 1.75,
+    "url": null,
+    "note": "8Ω1W 4件装$6.99单件换算，链接待核实",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 30,
@@ -581,7 +819,15 @@
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
    "image": "assets/pir-hc-sr501.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.29,
+    "usdHigh": 9.49,
+    "url": "https://www.itechguides.com/arduino-motion-detection-activated-lamp-with-pir-sensor/",
+    "note": "多件装价2–5件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 31,
@@ -600,7 +846,15 @@
    "checkedAt": "2026-12-22",
    "note": "IP65 ABS盒；批发约¥14、海外零售¥113–185，国内零售待核实",
    "image": "assets/waterproof-enclosure.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 4.25,
+    "usdHigh": 8.99,
+    "url": "https://www.amazon.com/dp/B07RT6NWTR",
+    "note": "IP65项目盒含尺寸差异",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 32,
@@ -619,7 +873,15 @@
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
    "image": "assets/ws2812-strip.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.99,
+    "usdHigh": 8.99,
+    "url": "https://specpicks.com/product/B097BX7LRT",
+    "note": "WS2812B 1m/60LED单条",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 33,
@@ -638,7 +900,15 @@
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
    "image": "assets/hc-sr04.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.99,
+    "usdHigh": 8.99,
+    "url": "https://www.itechguides.com/ultrasonic-sensor-with-arduino-lesson-16-distance-meter-with-hc-sr04-style-sensor-and-i2c-lcd/",
+    "note": "多件装价2–5件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 34,
@@ -657,7 +927,15 @@
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
    "image": "assets/bh1750.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.88,
+    "usdHigh": 7.49,
+    "url": "https://www.itechguides.com/how-to-connect-a-bh1750-to-the-raspberry-pi-pico-or-pico-w/",
+    "note": "3件装价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 35,
@@ -676,7 +954,15 @@
    "checkedAt": "",
    "note": "淘宝核价被身份验证挡住",
    "image": "assets/mg90s.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 8.88,
+    "usdHigh": 28.99,
+    "url": "https://dreamingofrobots.com/servo-guide/hobby",
+    "note": "多件装价2–10件，单件约$13.09",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 36,
@@ -695,7 +981,15 @@
    "checkedAt": "2026-12-22",
    "note": "来源不一致：京东自营16GB¥29.9/32GB¥39.9与指南¥46.9–89冲突，区间并列待淘宝核价",
    "image": "assets/microsd-card.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 10.92,
+    "usdHigh": 21.33,
+    "url": "https://www.amazon.com/samsung-32gb-micro-sd/s?k=samsung+32gb+micro+sd",
+    "note": "32GB单卡",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 37,
@@ -809,7 +1103,15 @@
    "checkedAt": "2026-12-22",
    "note": "接多路外设方便；海外零售价，国内同类可能更低",
    "image": "assets/esp32-io-shield.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 12.99,
+    "usdHigh": 15.75,
+    "url": "http://cloudspress.com/how-to-make-a-minimal-esp32-breakout-board/",
+    "note": "多件装扩展板",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 43,
@@ -866,7 +1168,15 @@
    "checkedAt": "2026-12-22",
    "note": "ESP32-CAM 常用传感器；海外经销商价偏高",
    "image": "assets/ov2640-camera.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 8.99,
+    "usdHigh": 14.79,
+    "url": "https://www.buyusbcables.com/p/B0894KKXHX",
+    "note": "单件模块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 46,
@@ -885,7 +1195,15 @@
    "checkedAt": "2026-12-22",
    "note": "带板载扩展的 M5Stack 型约¥70.2；XIAO Sense 板载此传感器",
    "image": "assets/ov3660-camera.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.99,
+    "usdHigh": 10.79,
+    "url": "https://www.buyusbcables.com/p/B0GR4XH74N",
+    "note": "单件模块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 47,
@@ -904,7 +1222,15 @@
    "checkedAt": "2026-12-22",
    "note": "高清/鱼眼进阶视觉；注意与主控接口匹配，海外价偏高",
    "image": "assets/ov5640-camera.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.99,
+    "usdHigh": 9.99,
+    "url": "https://www.buyusbcables.com/p/B0GJHXR8GJ",
+    "note": "单件模块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 48,
@@ -980,7 +1306,15 @@
    "checkedAt": "2026-12-22",
    "note": "给无蓝牙主控加无线串口；非经销商商品页价，可信度较低，下单前再核",
    "image": "assets/hc-05-bluetooth.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 9.99,
+    "usdHigh": 9.99,
+    "url": "https://www.itechguides.com/hc-05-bluetooth-module-with-arduino-via-at-command-mode/",
+    "note": "单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 52,
@@ -999,7 +1333,15 @@
    "checkedAt": "2026-12-22",
    "note": "低成本2.4G点对点/星型数传",
    "image": "assets/nrf24l01-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.89,
+    "usdHigh": 8.49,
+    "url": "https://www.itechguides.com/how-to-use-the-nrf24l01-module-with-arduino-wiring-code-and-troubleshooting/",
+    "note": "多件装，含PA+LNA版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 53,
@@ -1018,7 +1360,15 @@
    "checkedAt": "2026-12-22",
    "note": "公里级低功耗远传；Meshtastic 等项目可用（注意频段法规）",
    "image": "assets/lora-sx1278-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.3,
+    "usdHigh": 5.3,
+    "url": "https://www.itechguides.com/ra-02-lora-with-esp8266-wiring-arduino-code-setup-and-troubleshooting/",
+    "note": "Ra-02单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 54,
@@ -1037,7 +1387,15 @@
    "checkedAt": "2026-12-22",
    "note": "贴壳内内置天线",
    "image": "assets/ipex-fpc-antenna.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 9.29,
+    "usdHigh": 9.49,
+    "url": "https://androidexperto.com/unlocking-the-secrets-of-laptop-wifi-antennas-how-they-work/",
+    "note": "FPC天线含2件装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 55,
@@ -1075,7 +1433,15 @@
    "checkedAt": "2026-12-22",
    "note": "户外定位/授时/轨迹；非经销商商品页价，下单前再核",
    "image": "assets/gps-neo6m-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 8.99,
+    "usdHigh": 9.99,
+    "url": "https://www.itechguides.com/how-to-connect-a-neo-6m-gps-module-to-arduino-and-read-gps-data/",
+    "note": "单件至2件装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 57,
@@ -1151,7 +1517,15 @@
    "checkedAt": "2026-12-22",
    "note": "海外品牌包价偏高，国内散件通常明显更低",
    "image": "assets/led-kit-5mm.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.99,
+    "usdHigh": 13.99,
+    "url": "https://www.shopabunda.com/products/chanzon-100pcs-10-colors-x-10pcs-5mm-led-diode-lights-assortment-clear-transparent-lens-h-pc-59042-emitting-lighting-bulb-lamp-assorted-kit-variety-color-white-red-yellow-green-blue-orange-uv-pink?s_id=12238177",
+    "note": "60–600pcs套装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 61,
@@ -1284,7 +1658,15 @@
    "checkedAt": "2026-12-22",
    "note": "智能小车首选，效率高、压降小",
    "image": "assets/tb6612-motor-driver.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "未查到可核实Amazon.com美元价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 68,
@@ -1322,7 +1704,15 @@
    "checkedAt": "2026-12-22",
    "note": "小车动力源，配TB6612/L298N；国内通用款通常更低",
    "image": "assets/tt-geared-motor.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 8.55,
+    "usdHigh": 13.79,
+    "url": "https://androidexperto.com/ferrari-patented-an-in-wheel-motor-but-hasnt-confirmed-it-for-a-production-ev/",
+    "note": "多件装含轮套装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 70,
@@ -1379,7 +1769,15 @@
    "checkedAt": "2026-12-22",
    "note": "品牌板价明显高于通用小板，便宜档优先通用板并另核价",
    "image": "assets/bme280-sensor.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 10.89,
+    "usdHigh": 17.99,
+    "url": "https://www.itechguides.com/beginner-tutorial-how-to-connect-raspberry-pi-and-bme280/",
+    "note": "单件至2件装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 73,
@@ -1398,7 +1796,15 @@
    "checkedAt": "2026-12-22",
    "note": "芯片已停产，学习可用、新设计慎选；品牌板为上限",
    "image": "assets/mpu6050-imu.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.99,
+    "usdHigh": 6.99,
+    "url": "https://www.choicecomparer.com/top10/electronic-components/mpu6050",
+    "note": "GY-521单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 74,
@@ -1455,7 +1861,15 @@
    "checkedAt": "2026-12-22",
    "note": "带排针版约¥43；无线版Pico 2 W另计",
    "image": "assets/raspberry-pi-pico-2.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 11.99,
+    "usdHigh": 13.44,
+    "url": "https://macmyths.com/what-can-a-raspberry-pi-pico-2-actually-replace-a-guide-to-its-limits/",
+    "note": "单件，预焊排针版略高",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 77,
@@ -1474,7 +1888,15 @@
    "checkedAt": "2026-12-22",
    "note": "Pi 5满功率供电解锁USB 1.6A",
    "image": "assets/pi-27w-power-supply.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 19.99,
+    "usdHigh": 25.49,
+    "url": "https://specpicks.com/product/B0CQV29QSX",
+    "note": "官方27W单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 78,
@@ -1493,7 +1915,15 @@
    "checkedAt": "2026-12-22",
    "note": "list价与零售差距大，预算按零售区间估",
    "image": "assets/pi5-active-cooler.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 9.49,
+    "usdHigh": 10.95,
+    "url": "https://computingforgeeks.com/raspberry-pi-5-retro-gaming-kit/",
+    "note": "官方Active Cooler单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 79,
@@ -1512,7 +1942,15 @@
    "checkedAt": "2026-12-22",
    "note": "防护兼主动散热",
    "image": "assets/pi5-official-case.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 15,
+    "usdHigh": 19,
+    "url": "https://raspberry.tips/en/raspberrypi-zubehoer/raspberry-pi-5-case-comparison",
+    "note": "官方机箱",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 80,
@@ -1531,7 +1969,15 @@
    "checkedAt": "2026-12-22",
    "note": "贵档暂缓；原AI Kit已停产，勿买错停产型号；26TOPS版为Hailo-8 $110",
    "image": "assets/ai-hat-hailo8l.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 109.99,
+    "usdHigh": 125.99,
+    "url": "https://specpicks.com/product/B0DM956761",
+    "note": "Hailo-8L 13TOPS，Amazon溢价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 81,
@@ -1550,7 +1996,15 @@
    "checkedAt": "2026-12-22",
    "note": "微型PIR 3–5m",
    "image": "assets/am312-pir.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 8.69,
+    "usdHigh": 9.99,
+    "url": "https://www.guru-picks.com/showroom/hiletgo/produits-services/3pcs-am312-mini-pyroelectric-pir-human-sensor-module-pir-infrared-ir-sensor-body-manual-motion-infrared-ir-detector",
+    "note": "多件装价3–5件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 82,
@@ -1569,7 +2023,15 @@
    "checkedAt": "2026-12-22",
    "note": "小尺寸裸板批发¥5–26（1–5W），品牌ETFE 1.2W约¥106/5W约¥252；国内零售待核实，标瓦数勿混",
    "image": "assets/solar-panel.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 15.99,
+    "usdHigh": 20.99,
+    "url": "https://reereviews.com/best-solar-panels-for-little-sunlight/",
+    "note": "小型5V/6V板多件装含",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 83,
@@ -1588,7 +2050,15 @@
    "checkedAt": "2026-12-22",
    "note": "MPPT单节锂电，分6/9/12V版须按板电压选",
    "image": "assets/solar-charge-controller.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 24.99,
+    "usdHigh": 36.99,
+    "url": "https://www.amazon.com/dp/B0DGP8YMGD",
+    "note": "小型10A MPPT控制器",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 84,
@@ -1607,7 +2077,15 @@
    "checkedAt": "2026-12-22",
    "note": "最低¥0.25/克，50–150g材料费估算，非正式报价",
    "image": "assets/3d-printed-parts.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "无标准品",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 85,
@@ -1683,7 +2161,15 @@
    "checkedAt": "2026-12-22",
    "note": "含LCD双麦扬声器Pmod扩展",
    "image": "assets/esp32-s3-box-3.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com缺货未核到在售价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 89,
@@ -1702,7 +2188,15 @@
    "checkedAt": "2026-12-22",
    "note": "整机含麦克风阵列扬声器旋钮",
    "image": "assets/voice-pe-hardware.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon listing不可用",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 90,
@@ -1721,7 +2215,15 @@
    "checkedAt": "2026-12-22",
    "note": "ESP32-S3+Himax NPU整机",
    "image": "assets/sensecap-watcher.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 99.19,
+    "usdHigh": 99.99,
+    "url": "https://www.itechguides.com/conversations-with-sensecap-watcher-openai-esp32-build-architecture-and-limitations/",
+    "note": "Watcher W1单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 91,
@@ -1740,7 +2242,15 @@
    "checkedAt": "2026-12-22",
    "note": "套件含PCB屏电池壳表带需组装；$60与$69两说冲突待核实",
    "image": "assets/watchy-board.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com美元价未核到",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 92,
@@ -1759,7 +2269,15 @@
    "checkedAt": "2026-12-22",
    "note": "国内二手几块到十几块量级闲鱼价待核实；须认准支持型号，项目CC BY-NC-SA非商用",
    "image": "assets/epaper-price-tag.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com单件价未核到",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 93,
@@ -1816,7 +2334,15 @@
    "checkedAt": "2026-12-22",
    "note": "7寸HDMI 1024×600 IPS电容触摸；立创带壳版更高",
    "image": "assets/touch-display-7inch.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 38.99,
+    "usdHigh": 110.08,
+    "url": "https://eztoolset.com/esp32-p4-vs-raspberry-pi-for-a-diy-smart-home-display/",
+    "note": "通用7寸至官方Touch Display 2",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 96,
@@ -1892,7 +2418,15 @@
    "checkedAt": "2026-12-22",
    "note": "RP2350 Wi-Fi+BLE",
    "image": "assets/raspberry-pi-pico-2w.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 16.31,
+    "usdHigh": 18.95,
+    "url": "https://www.cloudspress.com/raspberry-pi-pico-2-w-review-rp2350-goes-wireless/",
+    "note": "预焊排针版单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 100,
@@ -1911,7 +2445,15 @@
    "checkedAt": "2026-12-22",
    "note": "带排针WH版约¥50",
    "image": "assets/raspberry-pi-pico-w.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 12.0,
+    "usdHigh": 14.99,
+    "url": "https://pokemonautomation.github.io/SetupGuide/Controllers/Controller-PicoW-USB.html",
+    "note": "单件至预焊套装版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 101,
@@ -1930,7 +2472,15 @@
    "checkedAt": "2026-12-22",
    "note": "微雪黑白200×200 SPI局部刷新；彩色版价格不同勿混用",
    "image": "assets/epaper-154.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 17.99,
+    "usdHigh": 22.8,
+    "url": "https://www.cloudspress.com/esp32-s3-e-paper-displays-compared-waveshare-1-54-inch-models-and-module-alternatives/",
+    "note": "1.54寸模块单件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 102,
@@ -1968,7 +2518,15 @@
    "checkedAt": "2026-12-22",
    "note": "ASK收发一对；国内零售价待核实，Seeed套件海外偏高",
    "image": "assets/rf-433mhz-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.99,
+    "usdHigh": 9.99,
+    "url": "https://www.amazon.com/arduino-433mhz/s?k=arduino+433mhz",
+    "note": "多套收发套装价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 104,
@@ -1987,7 +2545,15 @@
    "checkedAt": "2026-12-22",
    "note": "38kHz接收+发射一对",
    "image": "assets/ir-transceiver-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.98,
+    "usdHigh": 7.99,
+    "url": "https://deal.ai/p/digital-38khz-infrared-ir-sensor-transmitter-receiver-kit-for-arduino-pi-6af2359d79ec29bf6bce5dcc",
+    "note": "1对至4对套装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 105,
@@ -2006,7 +2572,15 @@
    "checkedAt": "2026-12-22",
    "note": "IMX500传感器内推理",
    "image": "assets/pi-ai-camera-imx500.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 95.69,
+    "usdHigh": 113.44,
+    "url": "https://computingforgeeks.com/best-raspberry-pi-camera/",
+    "note": "第三方卖家价，官方定价$70",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 106,
@@ -2025,7 +2599,15 @@
    "checkedAt": "2026-12-22",
    "note": "生命周期风险库存近乎为零溢价明显，新项目不建议默认依赖",
    "image": "assets/coral-usb-tpu.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 112.95,
+    "usdHigh": 199.99,
+    "url": "https://specpicks.com/product/B0DQPG9PFK",
+    "note": "Coral USB Accelerator卖家区间",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 107,
@@ -2063,7 +2645,15 @@
    "checkedAt": "2026-12-22",
    "note": "双麦阵列带3.5mm输出",
    "image": "assets/respeaker-2mic-hat.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 9.99,
+    "usdHigh": 19.9,
+    "url": "https://www.amazon.com/microphone-raspberry-pi/s?k=microphone+for+raspberry+pi",
+    "note": "兼容版至Seeed版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 109,
@@ -2120,7 +2710,15 @@
    "checkedAt": "2026-12-22",
    "note": "不锈钢探头1m IP67 ±0.5℃ 1-Wire",
    "image": "assets/ds18b20-probe.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.99,
+    "usdHigh": 10.99,
+    "url": "https://www.itechguides.com/multiple-ds18b20-temperature-sensors-interfacing-with-a-raspberry-pi/",
+    "note": "2–5支装价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 112,
@@ -2158,7 +2756,15 @@
    "checkedAt": "2026-12-22",
    "note": "疑似停产当前可买价待核实，风雨传感另购",
    "image": "assets/weather-hat.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com美元价未核到，已停售",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 114,
@@ -2177,7 +2783,15 @@
    "checkedAt": "2026-12-22",
    "note": "风速风向雨量套件RJ11",
    "image": "assets/wind-rain-sensor-kit.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 79.95,
+    "usdHigh": 79.95,
+    "url": "https://macmyths.com/arduino-asp-net-core-project-weather-station/",
+    "note": "Weather Meter Kit单套",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 115,
@@ -2234,7 +2848,15 @@
    "checkedAt": "2026-12-22",
    "note": "16路12位PWM I2C；Adafruit版约¥108海外偏高",
    "image": "assets/pca9685-servo-driver.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 6.59,
+    "usdHigh": 6.99,
+    "url": "https://specpicks.com/product/B07RMTN4NZ",
+    "note": "单块",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 118,
@@ -2253,7 +2875,15 @@
    "checkedAt": "2026-12-22",
    "note": "双路H桥1.2A/路",
    "image": "assets/drv8833-motor-driver.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.99,
+    "usdHigh": 8.99,
+    "url": "https://www.cloudspress.com/dual-dc-motor-control-with-esp32-c3-and-drv8833-driver/",
+    "note": "多件装价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 119,
@@ -2272,7 +2902,15 @@
    "checkedAt": "2026-12-22",
    "note": "单只价，小车2只约¥99–107",
    "image": "assets/encoder-tt-motor.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 12,
+    "usdHigh": 12,
+    "url": "https://robotheca.org/robots/marpy",
+    "note": "2只合计",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 120,
@@ -2291,7 +2929,15 @@
    "checkedAt": "2026-12-22",
    "note": "1/16 RC整车口径，在售替代车型价待核实",
    "image": "assets/rc-car-chassis.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 13.99,
+    "usdHigh": 37.99,
+    "url": "https://androidexperto.com/phonebot-vs-dedicated-home-robots-what-can-an-old-phone-actually-do/",
+    "note": "2WD至4WD套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 121,
@@ -2329,7 +2975,15 @@
    "checkedAt": "2026-12-22",
    "note": "官方标价与库存价严重背离，当前可买价待核实",
    "image": "assets/nvme-hat-ssd.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 65,
+    "usdHigh": 67.87,
+    "url": "https://raspberry.tips/en/raspberrypi-tutorials/nvme-ssd-raspberry-pi-5-buying-guide",
+    "note": "256GB组合价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 123,
@@ -2367,7 +3021,15 @@
    "checkedAt": "2026-12-22",
    "note": "Zero窄口15转22pin，检索时缺货",
    "image": "assets/csi-camera-cable.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com单根价未核到",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 125,
@@ -2386,7 +3048,15 @@
    "checkedAt": "2026-12-22",
    "note": "来源较弱渠道参考价",
    "image": "assets/hdmi-cable.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 5.21,
+    "usdHigh": 9.99,
+    "url": "https://www.amazon.com/hdmi-cable/s?k=hdmi+cable",
+    "note": "单根",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 126,
@@ -2424,7 +3094,15 @@
    "checkedAt": "2026-12-22",
    "note": "普通OTG不等于PiKVM电源分离器",
    "image": "assets/otg-cable.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 2.99,
+    "usdHigh": 8.99,
+    "url": "http://itechguides.com/identifying-your-usb-cable-is-it-otg/",
+    "note": "多为2只装转接头",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 128,
@@ -2443,7 +3121,15 @@
    "checkedAt": "2026-12-22",
    "note": "USB采集1080p30档¥142–165、60档¥184–238；CSI转接板另列",
    "image": "assets/hdmi-capture.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 9.69,
+    "usdHigh": 21.99,
+    "url": "https://saneprice.com/product/953822/vixlw-4k-hdmi-video-capture-card-cam-link-card-hdmi-to-usb-2-0-game-audio-adapte",
+    "note": "USB采集卡",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 129,
@@ -2462,7 +3148,15 @@
    "checkedAt": "2026-12-22",
    "note": "8BitDo Pro2代表价，促销价不作常规区间",
    "image": "assets/bluetooth-gamepad.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 29.99,
+    "usdHigh": 34.99,
+    "url": "https://www.choicecomparer.com/top10/videogames/8bitdo",
+    "note": "8BitDo类",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 130,
@@ -2481,7 +3175,15 @@
    "checkedAt": "2026-12-22",
    "note": "ZBDongle-E ¥149–179，ZBT-2约¥348–353",
    "image": "assets/zigbee-thread-coordinator.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 24.9,
+    "usdHigh": 39.99,
+    "url": "https://datacenterdisk.com/zigbee",
+    "note": "SONOFF ZBDongle-E/P",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 131,
@@ -2500,7 +3202,15 @@
    "checkedAt": "2026-12-22",
    "note": "亚克力¥142–288、玻璃¥284–576，国内定制价待核实",
    "image": "assets/two-way-mirror.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 26.99,
+    "usdHigh": 26.99,
+    "url": "https://www.amazon.com/magic-mirrors/s?k=magic+mirrors",
+    "note": "12x12in亚克力3件装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 132,
@@ -2519,7 +3229,15 @@
    "checkedAt": "2026-12-22",
    "note": "Reolink RLC-520A代表，需PoE供电不含",
    "image": "assets/rtsp-ip-camera.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 99.99,
+    "usdHigh": 99.99,
+    "url": "https://localsmarthomeguide.com/products/amcrest-ip8m-2496e/",
+    "note": "Amcrest 4K PoE RTSP",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 133,
@@ -2538,7 +3256,15 @@
    "checkedAt": "2026-12-22",
    "note": "2230 SSD 256GB约¥213至1TB约¥504，当前库存价待核实",
    "image": "assets/large-storage-drive.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 110.99,
+    "usdHigh": 159.99,
+    "url": "https://perterabyte.com/prime-big-deal-days/1tb-ssd",
+    "note": "1TB SSD区间",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 134,
@@ -2557,7 +3283,15 @@
    "checkedAt": "2026-12-22",
    "note": "PiKVM专用线公开零售价未查到",
    "image": "assets/atx-control-cable.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com未查到单品价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 135,
@@ -3678,7 +4412,15 @@
    "checkedAt": "2026-12-22",
    "note": "多轮涨价旧价勿用，4GB约¥710–720",
    "image": "assets/raspberry-pi-4.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 99.99,
+    "usdHigh": 119.99,
+    "url": "https://specpicks.com/product/B09TTNF8BT",
+    "note": "2GB至4GB",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 194,
@@ -3754,7 +4496,15 @@
    "checkedAt": "2026-12-22",
    "note": "FeatherFeed用",
    "image": "assets/arducam-imx519.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 24.99,
+    "usdHigh": 29.99,
+    "url": "https://computingforgeeks.com/best-raspberry-pi-camera/",
+    "note": "单模块至带外壳版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 198,
@@ -3773,7 +4523,15 @@
    "checkedAt": "2026-12-22",
    "note": "低功耗信息牌",
    "image": "assets/inky-phat.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": null,
+    "usdHigh": null,
+    "url": null,
+    "note": "Amazon.com未查到USD公开价",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 199,
@@ -3811,7 +4569,15 @@
    "checkedAt": "2026-12-22",
    "note": "必须认准TC358743，PiKVM首选",
    "image": "assets/csi-hdmi-adapter-tc358743.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 29.99,
+    "usdHigh": 33,
+    "url": "https://mcuatlas.com/projects/pikvm-open-source-ip-kvm-on-raspberry-pi/",
+    "note": "TC358743桥接板",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 201,
@@ -3868,7 +4634,15 @@
    "checkedAt": "2026-12-22",
    "note": "Meshtastic主力板，选频段须合国内法规，天线电池另购",
    "image": "assets/heltec-wifi-lora32-v3.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 24.98,
+    "usdHigh": 35.99,
+    "url": "https://www.cloudspress.com/heltec-wifi-lora-32-v2-specs-pinout-setup-v2-1-differences-and-2026-buying-advice/",
+    "note": "单板至套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 204,
@@ -3887,7 +4661,15 @@
    "checkedAt": "2026-12-22",
    "note": "认准SX1262版，频段法规，天线电池另购",
    "image": "assets/lilygo-t-beam.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 37,
+    "usdHigh": 46,
+    "url": "http://itechguides.com/the-ttgo-t-beam-an-esp32-lora-board-variants-pinout-setup-and-buying-guide/",
+    "note": "经典T-Beam",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 205,
@@ -3906,7 +4688,15 @@
    "checkedAt": "2026-12-22",
    "note": "裸模块约¥42，成品约¥156–158分口径",
    "image": "assets/lora-sx1262-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 11.63,
+    "usdHigh": 11.99,
+    "url": "https://www.accio.com/biz-cheap/cheapest-lora",
+    "note": "E22模块至开发套装",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 206,
@@ -3925,7 +4715,15 @@
    "checkedAt": "2026-12-22",
    "note": "通用套件更低，价差大分口径",
    "image": "assets/pn532-nfc-module.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 7.99,
+    "usdHigh": 8.99,
+    "url": "https://www.amazon.com/nfc-reader/s?k=nfc+reader",
+    "note": "单件V3套件",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 207,
@@ -4020,7 +4818,15 @@
    "checkedAt": "2026-12-22",
    "note": "塑料约¥36，雪松¥99–216 区间含批发单件至零售成品两档，预估请按零售档取高位。",
    "image": "assets/bird-feeder-shell.jpg",
-   "currency": "CNY"
+   "currency": "CNY",
+   "amazon": {
+    "usdLow": 39.99,
+    "usdHigh": 39.99,
+    "url": "https://www.amazon.com/dp/B0CYPP847V",
+    "note": "金属悬挂喂鸟器无摄像头版",
+    "checkedAt": "2026-12-23",
+    "core": true
+   }
   },
   {
    "id": 212,
