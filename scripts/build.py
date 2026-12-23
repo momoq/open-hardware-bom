@@ -64,6 +64,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>造物工坊 · IdeaForge</title>
 <meta name="description" content="AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
+<meta property="og:title" content="造物工坊 · IdeaForge">
+<meta property="og:description" content="Forge ideas with AI, software & hardware. AI + 软件 + 硬件，实现想法。">
+<meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
 (function(){try{var p=localStorage.getItem("ohb-theme")||"system";
