@@ -505,3 +505,7 @@ copyright belongs to their respective owners. Rights holders may request removal
 ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC BY-SA/Apache-2.0）；
 26 项照片贴图兜底模型的板面纹理源自上表对应产品图，版权归各自权利人、不在 MIT 范围内。
 全部模型为重建示意、非官方渲染，商标归各自权利人所有。
+
+## 3D 模型纹理
+
+`assets/models/*.glb` 中照片贴图纹理取自上表各零件产品图（`assets/*.jpg`），来源与授权同上表逐项记录；模型几何为本项目程序化重建（`scripts/build_models.py`、`scripts/build_models_all.py`），非官方渲染。
