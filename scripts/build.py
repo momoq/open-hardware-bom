@@ -3695,45 +3695,71 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
         esc(h.name)+(h.side==="back"?"（背面）":"")+"</button>";
     }).join("");
     modal.innerHTML='<div class="m3d-box"><div class="m3d-head"><b>'+esc(name)+
-      ' · 3D</b><span class="bv-tag">'+(m.route==="ref"?"参考设计尺寸":"照片贴图兜底")+" · "+
+      ' · 3D</b><span class="bv-tag">'+(m.board?esc(m.board)+" · ":"")+
+      (m.grade?"分级 "+esc(m.grade):(m.route==="ref"?"参考设计尺寸":"照片贴图兜底"))+" · "+
       m.dimsMm[1]+"×"+m.dimsMm[0]+"mm · "+Math.round(m.bytes/1024)+' KB</span>'+
-      '<span class="bv-tools"><button type="button" data-m3d-act="flip">翻转背面</button>'+
+      '<span class="bv-tools"><button type="button" data-m3d-act="front">正面</button>'+
+      '<button type="button" data-m3d-act="back">背面</button>'+
+      '<button type="button" data-m3d-act="prev" aria-label="上一个组件">← 组件</button>'+
+      '<button type="button" data-m3d-act="next" aria-label="下一个组件">组件 →</button>'+
+      '<button type="button" data-m3d-act="hots" aria-pressed="true">热点</button>'+
       '<button type="button" data-m3d-act="spin" aria-pressed="false">自动旋转</button>'+
+      '<button type="button" data-m3d-act="reset">总览</button>'+
       '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
       '<div class="bv-stage m3d-stage"><model-viewer class="bv-mv" data-m3d-mv src="'+esc(modelUrl(m.file))+
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
-      'min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto" shadow-intensity="0.7" '+
-      'environment-image="neutral" loading="lazy">'+hots+
+      'min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto" shadow-intensity="1" '+
+      'shadow-softness="0.85" exposure="1.12" environment-image="neutral" loading="lazy">'+hots+
       '<div class="bv-loading" slot="poster"><div class="bv-skel" aria-hidden="true"></div><span>正在加载 3D 模型…</span></div></model-viewer><span class="drag-hint">拖动旋转 · 滚轮 / 双指缩放</span></div>'+
       '<div class="bv-body"><div class="bv-index"><h5>组件索引</h5>'+index+'</div>'+
       '<div class="bv-detail" data-m3d-detail></div></div>'+
-      '<div class="bv-note">3D 重建示意、非官方渲染。数据来源：'+esc(m.source)+
-      "。参数以官方文档 / BOM 为准。</div></div>";
+      '<div class="bv-note">3D 重建演示，非官方渲染。'+
+      (m.board?"板型："+esc(m.board)+"。":"")+(m.grade?"来源分级："+esc(m.grade)+"。":"")+
+      "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。</div></div>";
     document.body.appendChild(modal); document.body.style.overflow="hidden";
     var mv=modal.querySelector("[data-m3d-mv]"),detail=modal.querySelector("[data-m3d-detail]");
-    var flipped=false,theta=-35,phi=62;
+    var flipped=false,theta=-35,phi=62,curId=null,hotsOn=true;
     function select(id){
       var h=(m.hotspots||[]).filter(function(x){return x.id===id;})[0]; if(!h) return;
+      curId=id;
       modal.querySelectorAll("[data-m3d-hot]").forEach(function(el){
         el.classList.toggle("sel",el.dataset.m3dHot===id);});
       detail.innerHTML="<h4>"+h.no+" · "+esc(h.name)+"</h4><p>"+esc(h.desc||"")+"</p>";
       if((h.side==="back")!==flipped) flip();
+      if(mv&&h.posMm){ mv.cameraTarget=(h.posMm[0]/1000)+"m "+(h.posMm[1]/1000)+"m "+(h.posMm[2]/1000)+"m";
+        var r=Math.max(0.055,Math.max(m.dimsMm[0],m.dimsMm[1])*1.15/1000);
+        mv.cameraOrbit=theta+"deg "+phi+"deg "+r+"m"; }
     }
     function flip(){ flipped=!flipped; phi=flipped?118:62; theta+=180;
       if(mv) mv.cameraOrbit=theta+"deg "+phi+"deg auto"; }
+    function setFace(back){ if(back!==flipped) flip(); }
+    function step(dir){ var hs=m.hotspots||[]; if(!hs.length) return;
+      var i=hs.map(function(x){return x.id;}).indexOf(curId);
+      select(hs[(i+dir+hs.length)%hs.length].id); }
     modal.querySelectorAll("[data-m3d-hot]").forEach(function(el){
       el.addEventListener("click",function(e){e.stopPropagation();select(el.dataset.m3dHot);});});
     modal.querySelectorAll("[data-m3d-act]").forEach(function(btn){
       btn.addEventListener("click",function(){
         var a=btn.dataset.m3dAct;
         if(a==="close") close();
-        else if(a==="flip") flip();
+        else if(a==="front") setFace(false);
+        else if(a==="back") setFace(true);
+        else if(a==="prev") step(-1);
+        else if(a==="next") step(1);
+        else if(a==="hots"){ hotsOn=!hotsOn; btn.setAttribute("aria-pressed",String(hotsOn));
+          modal.querySelectorAll(".mv-hot").forEach(function(el){el.style.display=hotsOn?"":"none";}); }
+        else if(a==="reset"&&mv){ mv.cameraTarget="auto auto auto";
+          mv.cameraOrbit=theta+"deg "+phi+"deg auto"; }
         else if(a==="spin"&&mv){mv.autoRotate=!mv.autoRotate;
           btn.setAttribute("aria-pressed",String(mv.autoRotate));}
       });});
     modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
     document.addEventListener("keydown",function escKey(e){
-      if(e.key==="Escape"){close();document.removeEventListener("keydown",escKey);}});
+      if(!modal){document.removeEventListener("keydown",escKey);return;}
+      if(e.key==="Escape"){close();document.removeEventListener("keydown",escKey);}
+      else if(e.key==="f"||e.key==="F") flip();
+      else if(e.key==="ArrowRight") step(1);
+      else if(e.key==="ArrowLeft") step(-1);});
     loadMV(function(ok){
       if(!ok&&mv) mv.outerHTML='<div class="bv-loading">3D 组件加载失败（网络），先看实拍图：'+
         (img?'<br><img src="'+esc(img)+'" alt="'+esc(name)+' 实拍图" style="max-width:100%;max-height:260px">':"")+"</div>";

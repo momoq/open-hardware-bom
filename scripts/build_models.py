@@ -21,7 +21,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 # slug: (Wmm, Lmm, form, color, route, source-note)
 # form: devkit|sbc|xiao|pico|hat|round|box|stick|module|display
 B = {
- "esp32-s3": (25.4,62.7,"devkit","black","ref","Espressif ESP32-S3-DevKitC-1 PCB V1.1 layout PDF (62.74x25.40mm)"),
+ "esp32-s3": (27.94,57.15,"devkit","black","ref","datasheet rebuild：N16R8 双 USB-C 裸板样板，见 scripts/build_esp32_s3_n16r8.py（勿用 DevKitC-1 参考板冒充）"),
  "esp32-cam": (27,40.5,"module","black","ref","Ai-Thinker ESP32-CAM spec 40.5x27mm"),
  "raspberry-pi-5": (56,85,"sbc","green","ref","Raspberry Pi 5 official mechanical drawing 85x56mm"),
  "pi-zero-2w": (30,65,"sbc","green","ref","Raspberry Pi Zero 2 W official 65x30mm"),
@@ -353,14 +353,10 @@ def main():
     for p in sel:
         slug=p["slug"]; W,L,form,color,route,src=B[slug]
         if slug=="esp32-s3":
-            data=(ROOT.parent/"your_files/hardware-ai-bom/3d-refdesign/esp32-s3-devkitc1-ref.glb").read_bytes()
-            (OUT/f"{slug}.glb").write_bytes(data); size=len(data)
-            hot=json.load(open(ROOT.parent/"your_files/hardware-ai-bom/3d-refdesign/hotspots.json"))
-            raw=hot if isinstance(hot,list) else hot.get("hotspots",[])
-            hotspots=[{"id":h["id"],"no":i+1,"side":h.get("side","front"),"name":h["name"],
-                       "desc":h.get("desc",""),
-                       "posMm":[round(h["pos_mm"][0]-12.7,1),h["pos_mm"][1],round(h["pos_mm"][2]-31.37,1)]}
-                      for i,h in enumerate(raw)]
+            # 样板件：由 build_esp32_s3_n16r8.py 逐件重建（N16R8 双 USB-C 裸板），
+            # 本脚本只保留清单口径，不覆盖其 GLB/热点/分级。
+            prev=json.load(open(ROOT/"data/models.json"))["models"]["esp32-s3"]
+            size=prev["bytes"]; hotspots=prev["hotspots"]
         else:
             g,hotspots=build_board(p)
             size=g.write(OUT/f"{slug}.glb",{"slug":slug,"route":route,"source":src,
