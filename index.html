@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
+<meta name="description" content="把想法，做成真的。做硬件之前先算账：598 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、51 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
-<meta property="og:description" content="Forge ideas with AI, software & hardware. AI + 软件 + 硬件，实现想法。">
+<meta property="og:description" content="把想法，做成真的。Ideas, made real. 598 项零件价格，待核实不编价，仿真过了再买。">
 <meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -49,7 +49,7 @@ button,input,select{font:inherit;color:inherit}
 .brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand i{color:var(--accent);font-style:normal}
 .topnav{display:flex;gap:4px;margin-right:auto}
-.topnav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 7px;white-space:nowrap;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
 .topnav a:hover{background:var(--surface2);color:var(--ink)}
 .topbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:10px;
   border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
@@ -697,7 +697,7 @@ main{min-width:0}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:70ms}.reveal.d2{transition-delay:140ms}.reveal.d3{transition-delay:210ms}
 .en-note{display:none}
-html[lang="en"] .en-note{display:block}
+html[lang="en"] .en-note,html[lang="ja"] .en-note,html[lang="ko"] .en-note{display:block}
 /* 双 Tab 药丸指示器 */
 .maintabs{position:sticky}
 .maintabs-pill{position:absolute;top:10px;bottom:8px;left:0;width:0;border-radius:14px;background:var(--accent);
@@ -796,10 +796,20 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   .topbtn{padding:8px;min-height:40px;font-size:13px}
   .seg button{padding:5px 8px;font-size:12px;min-height:40px}
   #ohbLangBtn{min-height:40px;padding:8px 9px}
+  select#ohbLangBtn{max-width:84px;padding:8px 4px;font-size:13px}
+  .topbar-in{gap:5px}.brand{font-size:14px}.topbtn{padding:8px 6px}
+  .seg button{padding:5px 5px;font-size:11px}
+  .toolbar{flex-wrap:wrap}.toolbar .search{flex:1 1 150px}
+  .narrative .stat span{overflow-wrap:anywhere}
+  html[lang="ja"] select#ohbLangBtn{max-width:76px}
+  html[lang="ja"] .seg button{padding:5px 4px;font-size:10.5px}html[lang="ja"] .brand{font-size:13px}
   .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   /* 叙事紧凑：一屏内见 Tab */
   .narrative{padding:20px 12px 16px;margin-top:10px}
   .narrative h1{font-size:clamp(30px,10.2vw,40px);margin-top:6px;white-space:nowrap}
+  html[lang="en"] .narrative h1,html[lang="ja"] .narrative h1,html[lang="ko"] .narrative h1{font-size:clamp(28px,8.8vw,37px);white-space:normal;text-wrap:balance}
+  html[lang="en"] .narrative.collapsed h1,html[lang="ja"] .narrative.collapsed h1,html[lang="ko"] .narrative.collapsed h1{font-size:19px;padding-right:86px}
+  html[lang="en"] .narrative .eyebrow,html[lang="ja"] .narrative .eyebrow,html[lang="ko"] .narrative .eyebrow{font-size:11.5px;letter-spacing:.08em;padding:0 72px 0 0}
   .narrative .slogan{font-size:14.5px;margin-top:8px;line-height:1.55}
   .narrative .stats{margin-top:14px;gap:8px}
   .narrative .stat{padding:10px 6px}
@@ -871,15 +881,15 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <header class="narrative" id="narrative">
   <button type="button" class="narrative-toggle" id="narrativeToggle" aria-expanded="true" aria-controls="narrativeBody">收起</button>
   <p class="eyebrow reveal">造物工坊 · IdeaForge</p>
-  <h1 class="reveal d1">想法，<span class="grad">落地成硬件</span></h1>
+  <h1 class="reveal d1">把想法，<span class="grad">做成真的。</span></h1>
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <div class="stats reveal d2" id="stats"></div>
     <p class="narrative-note reveal d3" id="narrativeNote"></p>
     <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
     <div class="narrative-cta reveal d3">
-      <button type="button" class="cta-btn" data-cta-tab="bom">进 BOM 价格册</button>
-      <button type="button" class="cta-btn ghost" data-cta-tab="pipeline">进创意流水线</button>
+      <button type="button" class="cta-btn" data-cta-tab="bom">先算钱，再下单</button>
+      <button type="button" class="cta-btn ghost" data-cta-tab="pipeline">拆一个想法看看 →</button>
     </div>
   </div>
 </header>
@@ -1058,15 +1068,15 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
-$("sub").innerHTML =
-  `<b>Forge ideas with AI, software &amp; hardware.</b> AI + 软件 + 硬件，实现想法——描述想法，拆解方案，算清 BOM，仿真验证，做出成品。造硬件和造软件一样容易。`;
+$("sub").textContent =
+  `AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。`;
 $("stats").innerHTML = [
-  [parts.length, "项零件 · 带图带 3D"], [priced.length, "项有价 · 不编价"],
-  [`${ideas.length}+${external.length}`, "个点子与外部项目"], ["5 段", "创意→仿真→采购→组装→成品"]
+  [parts.length, "项零件，都有图和 3D"], [priced.length, "项，价格我查到了"],
+  [`${ideas.length}+${external.length}`, "我攒的点子 + 别人的项目"], ["5 段", "从想法到做完"]
 ].map(([n,t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
 $("narrativeNote").textContent =
-  `另有 ${parts.filter(p=>p.priceLow==null).length} 项价格待核实（明示不编价）；核心 100 项带 Amazon 美元价（89 项核到）。` +
-  `拆解三模式：一句话快捷 / 7 步引导向导 / 粘贴链接做同款；开源版可填自己的 API Key 直连 AI（BYOK，Key 只存本机浏览器）。MIT 开源。`;
+  `${parts.filter(p=>p.priceLow==null).length} 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。` +
+  `桌面 AI 助手整机预估 ¥74.38 起。拆想法：一句话、7 步问答、粘链接。想用 AI 拆，填自己的 Key，只存在你浏览器里。整套开源，MIT。`;
 
 /* ---------- 主题切换 ---------- */
 const themeBtns = document.querySelectorAll("[data-theme-btn]");
@@ -3680,6 +3690,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
 <style>
 #ohbLangBtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:8px 12px;border:1px solid var(--line,#d9e1dc);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#16211c);cursor:pointer;font-size:14px;font-weight:700}
 #ohbLangBtn:hover{background:var(--surface2,#eef2f0)}
+select#ohbLangBtn{max-width:104px;font-family:inherit}
 </style>
 <script>
 (function(){
@@ -3687,27 +3698,31 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
 var KEY="ohb-lang";
 var lang="zh";
 try{lang=localStorage.getItem(KEY)||"zh";}catch(e){}
-if(lang!=="en")lang="zh";
+if(["zh","en","ja","ko"].indexOf(lang)<0)lang="zh";
 /* 精确整句字典（UI 文案） */
 var EXACT={
 "造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
-"想法，":"Ideas,",
-"落地成硬件":"built into hardware",
+"把想法，":"Ideas,",
+"做成真的。":"made real.",
 "收起":"Collapse",
 "展开":"Expand",
-"进 BOM 价格册":"Open BOM Price Book",
-"进创意流水线":"Open Idea Pipeline",
-"项零件 · 带图带 3D":"parts · photos & 3D",
-"项有价 · 不编价":"priced · no invented prices",
-"个点子与外部项目":"ideas + external projects",
+"先算钱，再下单":"Price it before you order",
+"拆一个想法看看 →":"Break down an idea →",
+"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI + software + hardware — that's how an idea gets built. Price it before you order; simulate first, spend after it passes.",
+"598 项零件带图带价 · 整机 BOM · 零件 3D":"598 parts with photos & prices · full-build BOMs · part 3D",
+"创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
+"主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
+"项零件，都有图和 3D":"parts, all with photos & 3D",
+"项，价格我查到了":"prices I tracked down",
+"我攒的点子 + 别人的项目":"my ideas + other people's projects",
 "5 段":"5 stages",
-"创意→仿真→采购→组装→成品":"Idea→Simulate→Buy→Assemble→Finished",
+"从想法到做完":"from idea to finished",
 "清除搜索":"Clear search",
 "重置筛选":"Reset filters",
 "回到顶部":"Back to top",
 "拖动旋转 · 滚轮 / 双指缩放":"Drag to rotate · scroll / pinch to zoom",
 "造物工坊":"IdeaForge",
-"AI + 软件 + 硬件，实现想法":"Forge ideas with AI, software & hardware",
+"把想法，做成真的":"Ideas, made real.",
 "BOM 价格册":"BOM Price Book",
 "AI 硬件创意流水线":"AI Hardware Pipeline",
 "创意流水线":"Idea Pipeline",
@@ -3797,7 +3812,7 @@ var EXACT={
 "主题":"Theme",
 "浅色":"Light",
 "深色":"Dark",
-"跟随系统":"System",
+"跟随系统":"Auto",
 "3D 查看":"3D view",
 "3D 预览":"3D preview",
 "拖动旋转 · 滚轮缩放":"Drag to rotate · scroll to zoom",
@@ -4013,11 +4028,93 @@ function convertPrices(s){
     return m+" (≈"+usd+")";
   });
 }
+
+/* 日/韩：叙事 Hero + UI 骨架（顶栏/双Tab/工具栏/五段）；零件备注等数据文本保留中文，页面有标注 */
+var JA={
+"造物工坊 · IdeaForge":"IdeaForge · メーカーワークショップ","造物工坊":"IdeaForge",
+"把想法，":"アイデアを、","做成真的。":"本物にする。","收起":"閉じる","展开":"開く",
+"先算钱，再下单":"まず計算、それから注文","拆一个想法看看 →":"アイデアを分解してみる →",
+"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI＋ソフトウェア＋ハードウェアで、アイデアを作り上げる。まず計算、それから注文。シミュレーションが通ってから買う。",
+"项零件，都有图和 3D":"点の部品、全部写真＆3D","项，价格我查到了":"点、価格を調べた",
+"我攒的点子 + 别人的项目":"私のアイデア＋他人のプロジェクト","5 段":"5段階",
+"从想法到做完":"アイデアから完成まで",
+"598 项零件带图带价 · 整机 BOM · 零件 3D":"部品598点（写真・価格）· 本体BOM · 部品3D",
+"创意 → 仿真 → 采购 → 组装 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主视图切换":"メイン表示切替",
+"BOM 价格册":"BOM価格表","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
+"价格册":"価格表","创意库":"アイデア集","外部项目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
+"整机 BOM":"本体BOM","DIY 项目":"DIYプロジェクト","买前验证":"購入前検証","一键部署 ▾":"ワンクリック配備 ▾",
+"主题切换":"テーマ切替","页面导航":"ページナビ","浅色":"ライト","深色":"ダーク","跟随系统":"自動",
+"阶段 1 · 创意":"段階1 · アイデア","阶段 2 · 仿真验证":"段階2 · 検証","阶段 3 · 采购":"段階3 · 購入",
+"阶段 4 · 组装":"段階4 · 組立","阶段 5 · 成品":"段階5 · 完成","五段工作流":"5段階ワークフロー",
+"创意":"アイデア","仿真验证":"検証","采购":"購入","组装":"組立","成品":"完成",
+"点子 + 方案与 BOM 草案":"アイデア＋計画とBOM案","iterx 产物与接线图 · 采购闸门":"iterx成果物と配線図 · 購入ゲート",
+"价格册核价 + BOM 合计":"価格確認＋BOM合計","步骤 + 配图 + 焊接注意":"手順＋写真＋はんだ注意","点亮验收记录":"通電検収記録",
+"描述想法，拆出实现方案":"アイデアを語れば、実現計画に分解","你的想法":"あなたのアイデア",
+"本地规则（默认）":"ローカルルール（既定）","我的 API Key":"自分のAPIキー","网站 AI（预留）":"サイトAI（予約）",
+"拆解方式":"分解方式","示例：":"例：","阳台自动认鸟":"バルコニー鳥認識","桌面语音助手":"卓上音声アシスタント",
+"温湿度监测提醒":"温湿度アラート","零件筛选":"部品フィルター","价格区间":"価格帯","分组":"グループ",
+"价格状态":"価格状態","只看淘宝实核":"淘宝実核のみ","只看有价":"価格ありのみ","清除全部筛选":"フィルター全解除",
+"搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…":"部品検索：ESP32 / マイク / サーボ / ジャンパ線…","搜索零件":"部品検索",
+"清除搜索":"検索クリア","排序方式":"並び順","默认排序":"既定順","价格低 → 高":"価格 安→高","价格高 → 低":"価格 高→安",
+"按名称":"名前順","视图切换":"表示切替","网格":"グリッド","列表":"リスト",
+"整机项目示例（BOM 合计）":"本体プロジェクト例（BOM合計）","回到顶部":"トップへ戻る","关闭":"閉じる",
+"重置筛选":"フィルターをリセット","筛选":"フィルター","一键拆解":"ワンクリック分解","下一步":"次へ","上一步":"戻る",
+"完成":"完了","跳过":"スキップ","保存到本机":"ローカル保存","清除":"クリア","模型名":"モデル名","AI 厂商":"AIプロバイダ"
+};
+var KO={
+"造物工坊 · IdeaForge":"IdeaForge · 메이커 워크숍","造物工坊":"IdeaForge",
+"把想法，":"아이디어를,","做成真的。":"진짜로 만들다.","收起":"접기","展开":"펼치기",
+"先算钱，再下单":"먼저 계산, 그다음 주문","拆一个想法看看 →":"아이디어 하나 분해해 보기 →",
+"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI + 소프트웨어 + 하드웨어로 아이디어를 만들어낸다. 먼저 계산하고, 그다음 주문. 시뮬레이션이 통과한 뒤에 산다.",
+"项零件，都有图和 3D":"개 부품, 모두 사진＆3D","项，价格我查到了":"개, 가격을 찾아냈다",
+"我攒的点子 + 别人的项目":"내 아이디어＋남의 프로젝트","5 段":"5단계",
+"从想法到做完":"아이디어부터 완성까지",
+"598 项零件带图带价 · 整机 BOM · 零件 3D":"부품 598개(사진·가격) · 본체 BOM · 부품 3D",
+"创意 → 仿真 → 采购 → 组装 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主视图切换":"메인 화면 전환",
+"BOM 价格册":"BOM 가격표","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
+"价格册":"가격표","创意库":"아이디어 모음","外部项目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",
+"整机 BOM":"본체 BOM","DIY 项目":"DIY 프로젝트","买前验证":"구매 전 검증","一键部署 ▾":"원클릭 배포 ▾",
+"主题切换":"테마 전환","页面导航":"페이지 탐색","浅色":"라이트","深色":"다크","跟随系统":"자동",
+"阶段 1 · 创意":"단계 1 · 아이디어","阶段 2 · 仿真验证":"단계 2 · 검증","阶段 3 · 采购":"단계 3 · 구매",
+"阶段 4 · 组装":"단계 4 · 조립","阶段 5 · 成品":"단계 5 · 완성","五段工作流":"5단계 워크플로",
+"创意":"아이디어","仿真验证":"검증","采购":"구매","组装":"조립","成品":"완성",
+"点子 + 方案与 BOM 草案":"아이디어＋계획과 BOM 초안","iterx 产物与接线图 · 采购闸门":"iterx 산출물과 배선도 · 구매 게이트",
+"价格册核价 + BOM 合计":"가격 확인＋BOM 합계","步骤 + 配图 + 焊接注意":"단계＋사진＋납땜 주의","点亮验收记录":"전원 검수 기록",
+"描述想法，拆出实现方案":"아이디어를 말하면 실현 계획으로 분해","你的想法":"당신의 아이디어",
+"本地规则（默认）":"로컬 규칙(기본)","我的 API Key":"내 API 키","网站 AI（预留）":"사이트 AI(예약)",
+"拆解方式":"분해 방식","示例：":"예:","阳台自动认鸟":"발코니 새 인식","桌面语音助手":"탁상 음성 비서",
+"温湿度监测提醒":"온습도 알림","零件筛选":"부품 필터","价格区间":"가격대","分组":"그룹",
+"价格状态":"가격 상태","只看淘宝实核":"타오바오 실측만","只看有价":"가격 있는 것만","清除全部筛选":"필터 모두 지우기",
+"搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…":"부품 검색: ESP32 / 마이크 / 서보 / 점퍼선…","搜索零件":"부품 검색",
+"清除搜索":"검색 지우기","排序方式":"정렬 방식","默认排序":"기본 정렬","价格低 → 高":"가격 낮→높","价格高 → 低":"가격 높→낮",
+"按名称":"이름순","视图切换":"보기 전환","网格":"그리드","列表":"목록",
+"整机项目示例（BOM 合计）":"본체 프로젝트 예시(BOM 합계)","回到顶部":"맨 위로","关闭":"닫기",
+"重置筛选":"필터 초기화","筛选":"필터","一键拆解":"원클릭 분해","下一步":"다음","上一步":"이전",
+"完成":"완료","跳过":"건너뛰기","保存到本机":"로컬 저장","清除":"지우기","模型名":"모델명","AI 厂商":"AI 제공자"
+};
+var TOGGLE={zh:["收起","展开"],en:["Collapse","Expand"],ja:["閉じる","開く"],ko:["접기","펼치기"]};
+var LANGNOTE={en:"EN: UI is translated; some part notes remain in Chinese (not fully translated yet).",
+ja:"日本語：UI骨格とヒーローは翻訳済み。部品メモ等のデータ本文は中国語のままです（未翻訳）。",
+ko:"한국어: UI 골격과 히어로는 번역됨. 부품 메모 등 데이터 본문은 중국어로 남아 있습니다(미번역)."};
 function translate(s){
   if(!s||!/[\u4e00-\u9fff]/.test(s))return s;
   var t=s.trim();
+  if(lang==="ja"||lang==="ko"){
+    var D=lang==="ja"?JA:KO;
+    if(D[t])return s.replace(t,D[t]);
+    return s.replace(/(\d+)\s*项没查到，标了待核实，没编。核心\s*(\d+)\s*项又查了亚马逊美元价，查到\s*(\d+)\s*项。/,
+      lang==="ja"?"$1点は見つからず「未確認」と明記、捏造なし。中核$2点のうち$3点はAmazon米ドル価格も調べた。"
+                 :"$1개는 못 찾아 '미확인'으로 표시, 지어내지 않았다. 핵심 $2개 중 $3개는 Amazon 달러 가격도 확인했다.")
+      .replace("桌面 AI 助手整机预估 ¥74.38 起。拆想法：一句话、7 步问答、粘链接。想用 AI 拆，填自己的 Key，只存在你浏览器里。整套开源，MIT。",
+      lang==="ja"?"卓上AIアシスタントの本体見積は¥74.38から。分解は3通り：一文、7ステップの質問、リンク貼付け。AIに任せたいなら自分のキーを、ブラウザ内だけに残る。全部オープンソース、MIT。"
+                 :"탁상 AI 비서 본체 견적은 ¥74.38부터. 분해는 세 가지: 한 문장, 7단계 질문, 링크 붙여넣기. AI로 하고 싶으면 내 키를, 브라우저에만 남는다. 전부 오픈소스, MIT.");
+  }
   if(EXACT[t])return s.replace(t,EXACT[t]);
   var out=s;
+  out=out.replace(/(\d+)\s*项没查到，标了待核实，没编。核心\s*(\d+)\s*项又查了亚马逊美元价，查到\s*(\d+)\s*项。/,
+    "$1 prices I couldn't find are marked unverified — not invented. Of the core $2 parts, $3 also have Amazon USD prices. ")
+    .replace("桌面 AI 助手整机预估 ¥74.38 起。拆想法：一句话、7 步问答、粘链接。想用 AI 拆，填自己的 Key，只存在你浏览器里。整套开源，MIT。",
+    "The desktop AI assistant build estimates from ¥74.38. Break down an idea three ways: one sentence, a 7-step Q&A, or paste a link. Want AI to do it? Bring your own key — it stays in your browser. Fully open source, MIT.");
   for(var i=0;i<SUB.length;i++){out=out.split(SUB[i][0]).join(SUB[i][1]);}
   out=convertPrices(out);
   return out;
@@ -4027,12 +4124,13 @@ function applyNode(root){
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
     var tag=p.nodeName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA")return NodeFilter.FILTER_REJECT;
+    if((tag==="OPTION"||tag==="SELECT")&&p.closest&&p.closest("#ohbLangBtn"))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT;}});
   var nodes=[],n;while(n=walker.nextNode())nodes.push(n);
   nodes.forEach(function(node){
     if(!origText.has(node))origText.set(node,node.nodeValue);
     var o=origText.get(node);
-    var v=lang==="en"?translate(o):o;
+    var v=lang!=="zh"?translate(o):o;
     if(node.nodeValue!==v)node.nodeValue=v;
   });
   var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label],[alt]"):[];
@@ -4041,7 +4139,7 @@ function applyNode(root){
       if(!el.hasAttribute(a))return;
       var store=origAttr.get(el);if(!store){store={};origAttr.set(el,store);}
       if(!(a in store))store[a]=el.getAttribute(a);
-      var v=lang==="en"?translate(store[a]):store[a];
+      var v=lang!=="zh"?translate(store[a]):store[a];
       if(el.getAttribute(a)!==v)el.setAttribute(a,v);
     });
   });
@@ -4050,16 +4148,19 @@ var applying=false;
 function applyAll(){
   if(applying)return;applying=true;
   try{
-    document.documentElement.lang=lang==="en"?"en":"zh-CN";
+    document.documentElement.lang=lang==="zh"?"zh-CN":lang;
     if(!document.__ohbTitle)document.__ohbTitle=document.title;
-    document.title=lang==="en"?translate(document.__ohbTitle):document.__ohbTitle;
+    document.title=lang!=="zh"?translate(document.__ohbTitle):document.__ohbTitle;
     applyNode(document.body);
+    var nt=document.getElementById("narrativeToggle"),nv=document.getElementById("narrative");
+    if(nt&&nv)nt.textContent=TOGGLE[lang][nv.classList.contains("collapsed")?1:0];
+    var ln=document.querySelector(".en-note");if(ln&&LANGNOTE[lang])ln.textContent=LANGNOTE[lang];
     var btn=document.getElementById("ohbLangBtn");
-    if(btn)btn.textContent=lang==="en"?"中文":"EN";
+    if(btn)btn.value=lang;
   }finally{applying=false;}
 }
 function setLang(l){
-  lang=l==="en"?"en":"zh";
+  lang=["zh","en","ja","ko"].indexOf(l)>=0?l:"zh";
   try{localStorage.setItem(KEY,lang);}catch(e){}
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(rm){applyAll();}
@@ -4073,15 +4174,17 @@ function setLang(l){
 }
 function init(){
   var bar=document.querySelector(".topbar-in")||document.querySelector("header")||document.body;
-  var btn=document.createElement("button");
-  btn.id="ohbLangBtn";btn.type="button";
-  btn.setAttribute("aria-label","Switch language / 切换语言");
-  btn.textContent=lang==="en"?"中文":"EN";
-  btn.addEventListener("click",function(){setLang(lang==="en"?"zh":"en");});
+  var btn=document.createElement("select");
+  btn.id="ohbLangBtn";
+  btn.setAttribute("aria-label","Switch language / 切换语言 / 言語切替 / 언어 전환");
+  [["zh","中文"],["en","English"],["ja","日本語"],["ko","한국어"]].forEach(function(o){
+    var op=document.createElement("option");op.value=o[0];op.textContent=o[1];btn.appendChild(op);});
+  btn.value=lang;
+  btn.addEventListener("change",function(){setLang(btn.value);});
   bar.appendChild(btn);
   applyAll();
   var mo=new MutationObserver(function(muts){
-    if(lang!=="en"||applying)return;
+    if(lang==="zh"||applying)return;
     applying=true;
     try{muts.forEach(function(m){
       m.addedNodes&&m.addedNodes.forEach(function(node){
@@ -4131,7 +4234,7 @@ try{
   sessionStorage.setItem("ifload-seen","1");
   var parts=[["ESP32-S3",16,16],["OLED",168,16],["INMP441",16,84],["DHT22",168,84],["MAX98357",92,150]];
   var sp=document.createElement("div");sp.className="ifload-splash";sp.setAttribute("aria-hidden","true");
-  sp.innerHTML='<div class="ifload-box"><div class="ifload-stage">'+parts.map(function(p){return '<span class="ifload-part" style="left:'+p[1]+'px;top:'+p[2]+'px">'+p[0]+'</span>';}).join("")+'</div><div class="ifload-pct">0%</div><div class="ifload-brand">造物工坊 · IdeaForge</div><div class="ifload-slogan">Forge ideas with AI, software &amp; hardware</div></div>';
+  sp.innerHTML='<div class="ifload-box"><div class="ifload-stage">'+parts.map(function(p){return '<span class="ifload-part" style="left:'+p[1]+'px;top:'+p[2]+'px">'+p[0]+'</span>';}).join("")+'</div><div class="ifload-pct">0%</div><div class="ifload-brand">造物工坊 · IdeaForge</div><div class="ifload-slogan">把想法，做成真的 · Ideas, made real.</div></div>';
   document.body.appendChild(sp);
   var els=sp.querySelectorAll(".ifload-part"),pct=sp.querySelector(".ifload-pct");
   els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");pct.textContent=Math.round((i+1)/els.length*100)+"%";},70*i+40);});
@@ -4210,7 +4313,7 @@ function setCollapsed(on){
   if(!narrative||!nt) return;
   narrative.classList.toggle("collapsed",on);
   nt.setAttribute("aria-expanded",String(!on));
-  nt.textContent=on?"展开":"收起";
+  var tg={zh:["收起","展开"],en:["Collapse","Expand"],ja:["閉じる","開く"],ko:["접기","펼치기"]}[document.documentElement.lang]||["收起","展开"];nt.textContent=tg[on?1:0];
   try{localStorage.setItem("ohb-narrative",on?"collapsed":"open");}catch(e){}
 }
 try{if(localStorage.getItem("ohb-narrative")==="collapsed")setCollapsed(true);}catch(e){}

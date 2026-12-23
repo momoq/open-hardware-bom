@@ -6,13 +6,13 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> **想法，落地成硬件。** AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件带图带 3D、585 项有价（13 项待核实明示不编价）、25 个点子 + 51 个外部项目、创意→仿真→采购→组装→成品五段全流程开源。
+> **把想法，做成真的。** AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。598 项零件，都有图和 3D；585 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 51 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club 版](https://tangoai.club/tools/hardware.html)
 
-页面首屏为叙事入口（大字主张 + 四大数字 + 双 CTA，可收起并记忆），下方双 Tab 药丸滑动切换：**BOM 价格册**默认打开、**AI 硬件创意流水线**次之；支持方向键切 Tab、卡片键盘聚焦与 Enter/Space 打开、搜索清除与结果播报、抽屉 Esc/回焦、回顶与统一 toast，动效遵循 `prefers-reduced-motion`。EN 切换已译 UI，零件备注仍有中文残留（未全译，页内有标注）。
+页面首屏为叙事入口（大字主张 + 四大数字 + 双 CTA，可收起并记忆），下方双 Tab 药丸滑动切换：**BOM 价格册**默认打开、**AI 硬件创意流水线**次之；支持方向键切 Tab、卡片键盘聚焦与 Enter/Space 打开、搜索清除与结果播报、抽屉 Esc/回焦、回顶与统一 toast，动效遵循 `prefers-reduced-motion`。四语切换（中文 / English / 日本語 / 한국어，默认中文、选择会记住）：EN 译 UI，日/韩译叙事 Hero 与顶栏/双 Tab 等骨架；零件备注等数据文本仍为中文，页内有标注，不假装全译。
 
 ## 一键部署
 
@@ -191,13 +191,13 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#造物工坊--ideaforge) · **English**
 
-> **Ideas, built into hardware.** Forge ideas with AI, software & hardware. Describe an idea, decompose the plan, price the BOM, simulate to verify, build the product. One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598 parts with photos & 3D, 585 priced (13 unverified, never invented), 25 ideas + 51 external projects, five-stage workflow (idea → simulate → buy → assemble → finished), fully open source.
+> **Ideas, made real.** AI + software + hardware — that's how an idea gets built. Price it before you order; simulate first, spend after it passes. 598 parts, all with photos & 3D; 585 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 51 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 
 **Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club version](https://tangoai.club/tools/hardware.html)
 
-The page opens with a narrative hero (headline, four key numbers, dual CTAs; collapsible and remembered), then pill-style dual tabs: **BOM Price Book** by default, **AI Hardware Pipeline** second. Arrow-key tab switching, keyboard-focusable cards (Enter/Space to open), search clear + live result count, drawer Esc/focus-return, back-to-top and unified toasts; motion respects `prefers-reduced-motion`. EN translates the UI; some part notes remain in Chinese (not fully translated, noted on-page).
+The page opens with a narrative hero (headline, four key numbers, dual CTAs; collapsible and remembered), then pill-style dual tabs: **BOM Price Book** by default, **AI Hardware Pipeline** second. Arrow-key tab switching, keyboard-focusable cards (Enter/Space to open), search clear + live result count, drawer Esc/focus-return, back-to-top and unified toasts; motion respects `prefers-reduced-motion`. Four languages (中文 / English / 日本語 / 한국어; Chinese by default, choice remembered): EN translates the UI, JA/KO cover the narrative hero and the top-bar/dual-tab skeleton; part notes and other data text remain in Chinese, noted on-page — not pretending to be fully translated.
 
 ## What is this
 
