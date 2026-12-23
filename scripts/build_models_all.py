@@ -14,6 +14,7 @@ from build_models import GLB, photo_texture, pcb_texture, ROOT, OUT
 
 # ---------- classification ----------
 def classify(p):
+    if p["slug"] == "m5stack-chain-captain": return "box"  # 整机控制器，官方 56x40x17mm，照片贴图示意
     n, c = p["name"], p["category"]
     def has(*ks): return any(k in n for k in ks)
     if has("机械臂", "myCobot", "SO-101", "SO-ARM"): return "arm"
@@ -65,6 +66,7 @@ CAT_DIMS = {"贵档计算": (90, 110, 30), "贵档视觉定位": (55, 90, 35),
             "农业户外": (35, 70, 30), "家居执行": (40, 60, 35)}
 
 def dims(p, form):
+    if p["slug"] == "m5stack-chain-captain": return (56, 40, 17)  # 官方外形尺寸，3D 为重建示意
     n = p["name"]
     m = re.search(r"(\d+(?:\.\d+)?)\s*寸", n)
     if form == "display" and m:
@@ -328,7 +330,9 @@ def main():
                         "hotspots": hot})
         models[p["slug"]] = {
             "file": f"assets/models/{p['slug']}.glb", "bytes": size, "route": "photo",
-            "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+            "source": ("照片贴图+盒体模板重建示意：官方外形 56x40x17mm，产品图见 CREDITS.md，非官方渲染"
+                       if p["slug"] == "m5stack-chain-captain" else
+                       "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算"),
             "dimsMm": [W, L], "form": form, "hotspots": hot}
         forms[form] += 1
     doc["meta"] = {"note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计，photo=照片贴图+形状模板；参数以官方文档/BOM为准",

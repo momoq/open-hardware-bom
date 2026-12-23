@@ -623,3 +623,4 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - W5500 以太网模块（SPI 硬件 TCP/IP）（w5500-ethernet-module.jpg）：https://electropeak.com/w5500-tcp-ip-ethernet-module-compatible-with-wiz820io 产品图，权利归原厂商/商家，仅作选型参考。
 - 微雪 5G DONGLE 转接板（M.2 Key B 转 USB）（waveshare-5g-dongle-adapter.jpg）：https://geekobot.in/in/products/waveshare-5g-dongle-module-w-quad-antennas-usb3-1-and-m-2-key-b-interface 产品图，权利归原厂商/商家，仅作选型参考。
 - 移远 EG25-G LTE Cat.4 Mini PCIe 模组（quectel-eg25-g-minipcie.jpg）：https://www.524wifi.com/priceslider/slider/view/?dir=asc&id=197&limit=15&max=600&min=0&mode=list&order=name&p=1 产品图，权利归原厂商/商家，仅作选型参考。
+- M5Stack Chain Captain（ESP32-S3 整机控制器）（m5stack-chain-captain.jpg）：https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1295/C160_Chain_Captain_main-pictures_02.jpg 官方产品图（来源页面 https://shop.m5stack.com/products/chain-captain-dev-kit-esp32-s3 ），权利归 M5Stack，仅作选型参考。

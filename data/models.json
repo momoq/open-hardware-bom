@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计，photo=照片贴图+形状模板；参数以官方文档/BOM为准",
-  "count": 599
+  "count": 600
  },
  "models": {
   "esp32-s3": {
@@ -29533,6 +29533,55 @@
      "posMm": [
       0,
       -4,
+      0
+     ]
+    }
+   ]
+  },
+  "m5stack-chain-captain": {
+   "file": "assets/models/m5stack-chain-captain.glb",
+   "bytes": 38352,
+   "route": "photo",
+   "source": "照片贴图+盒体模板重建示意：官方外形 56x40x17mm，产品图见 CREDITS.md，非官方渲染",
+   "dimsMm": [
+    56,
+    40
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "ESP32-S3R8 240MHz，16MB Flash + 8MB PSRAM，2.4GHz Wi-Fi；1.54\" 240×240 LCD（JD9853A）；ES8311 + MEMS 麦克风 + AW8737A + 1W/8Ω 喇叭；",
+     "posMm": [
+      0,
+      14.5,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      24.0,
+      11.5,
+      12.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -12.5,
       0
      ]
     }

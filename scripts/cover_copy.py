@@ -17,7 +17,7 @@ COPY = {
     'zh': dict(
         title=('把想法，', '做成真的。'),
         subtitle='做硬件应该像做软件一样简单',
-        badges=[('598', '项元器件 · 全部 3D'), ('89', '项 Amazon 美元价已核'), ('五段', '创意到成品流水线')],
+        badges=[('599', '项元器件 · 全部 3D'), ('89', '项 Amazon 美元价已核'), ('五段', '创意到成品流水线')],
         stages=['创意', '仿真', '采购', '组装', '成品'],
         bottom='一句话拆解创意 → 方案 + BOM 预估单',
         frame_title='桌面 AI 助手 · 组装完成 ✓',
@@ -26,7 +26,7 @@ COPY = {
     'en': dict(
         title=('Ideas,', 'made real.'),
         subtitle='Building hardware should be as easy as building software',
-        badges=[('598', 'parts · all in 3D'), ('89', 'Amazon prices checked'), ('5 steps', 'idea to finished product')],
+        badges=[('599', 'parts · all in 3D'), ('89', 'Amazon prices checked'), ('5 steps', 'idea to finished product')],
         stages=['Idea', 'Simulate', 'Buy', 'Build', 'Done'],
         bottom='Describe it in one line → plan + BOM estimate',
         frame_title='Desktop AI assistant · assembled ✓',
@@ -35,7 +35,7 @@ COPY = {
     'ja': dict(
         title=('アイデアを、', '本物に。'),
         subtitle='ハードウェア作りは、ソフトウェア作りと同じくらい簡単に',
-        badges=[('598', '部品 · すべて3D'), ('89', 'Amazon価格を確認済み'), ('5段階', 'アイデアから完成品まで')],
+        badges=[('599', '部品 · すべて3D'), ('89', 'Amazon価格を確認済み'), ('5段階', 'アイデアから完成品まで')],
         stages=['アイデア', '検証', '購入', '組立', '完成'],
         bottom='一文で伝える → 方案 + BOM見積もり',
         frame_title='デスクトップAIアシスタント · 組立完了 ✓',
@@ -44,7 +44,7 @@ COPY = {
     'ko': dict(
         title=('아이디어를', '진짜로。'),
         subtitle='하드웨어 만들기는 소프트웨어 만들기만큼 쉬워야 합니다',
-        badges=[('598', '부품 · 전부 3D'), ('89', 'Amazon 가격 확인 완료'), ('5단계', '아이디어에서 완성품까지')],
+        badges=[('599', '부품 · 전부 3D'), ('89', 'Amazon 가격 확인 완료'), ('5단계', '아이디어에서 완성품까지')],
         stages=['아이디어', '검증', '구매', '조립', '완성'],
         bottom='한 문장으로 설명 → 계획 + BOM 견적',
         frame_title='데스크톱 AI 어시스턴트 · 조립 완료 ✓',

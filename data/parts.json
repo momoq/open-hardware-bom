@@ -6,10 +6,10 @@
   "currency": "CNY",
   "pricePolicy": "verified=true 为 2026-12-22 淘宝登录实核价（8 项）；其余为公开参考价并标注来源；priceLow=null 为待核实，不编价。价格会变动，以购买时为准。",
   "counts": {
-   "parts": 598,
+   "parts": 599,
    "verified": 8,
    "unverified": 13,
-   "withImage": 598
+   "withImage": 599
   },
   "amazonCore": {
    "count": 100,
@@ -12179,6 +12179,25 @@
    "checkedAt": "2026-12-23",
    "note": "带 SIM 槽版 USD64；注意 Mini PCIe 为 USB 信号非 PCIe",
    "image": "assets/quectel-eg25-g-minipcie.jpg",
+   "currency": "CNY"
+  },
+  {
+   "id": 599,
+   "name": "M5Stack Chain Captain（ESP32-S3 整机控制器）",
+   "slug": "m5stack-chain-captain",
+   "category": "开发板",
+   "group": "主控板",
+   "spec": "ESP32-S3R8 240MHz，16MB Flash + 8MB PSRAM，2.4GHz Wi-Fi；1.54\" 240×240 LCD（JD9853A）；ES8311 + MEMS 麦克风 + AW8737A + 1W/8Ω 喇叭；BMI270 六轴 IMU、RX8130CE RTC、红外收发（6m）；800mAh 电池，56×40×17mm，43.9g；Chain / Grove / Ext.Port / USB-C，待机 14.39µA；SKU C160",
+   "priceLow": 239,
+   "priceHigh": 250,
+   "priceKind": "public_ref",
+   "verified": false,
+   "kindLabel": "公开参考价",
+   "sourceLabel": "M5Stack 官方店 $35.00 InStock（按 7.15 折≈¥250）+ 淘宝官方企业店 ¥239 第三方线索未实核，2026-12-23",
+   "sourceUrl": "https://shop.m5stack.com/products/chain-captain-dev-kit-esp32-s3",
+   "checkedAt": "2026-12-23",
+   "note": "拆解对比：整机 ¥239–250 vs 自拼桌面助手 ¥74.38 起（差 ¥164.6–175.6，约 3.2–3.4 倍）vs 会说话温度计核心 ¥22.1–37.3（差约 ¥202–228）；差价买的是 1.54\" 屏 / 800mAh 电池 / 整机外壳 / BMI270 IMU / 红外收发 / RTC / Chain 总线与免焊接集成，适合不想焊接、要便携整机或离线 TTS 载体；只做固定桌面语音/测温，自拼更划算。国内 ¥239 为第三方文章线索、未登录实核，下单前复核。",
+   "image": "assets/m5stack-chain-captain.jpg",
    "currency": "CNY"
   }
  ]

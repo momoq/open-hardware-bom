@@ -63,9 +63,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="把想法，做成真的。做硬件之前先算账：598 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、52 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
+<meta name="description" content="把想法，做成真的。做硬件之前先算账：599 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、52 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
-<meta property="og:description" content="把想法，做成真的。Ideas, made real. 598 项零件价格，待核实不编价，仿真过了再买。">
+<meta property="og:description" content="把想法，做成真的。Ideas, made real. 599 项零件价格，待核实不编价，仿真过了再买。">
 <meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -999,7 +999,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
 <p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
 <p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
-<div class="ohbcv-cards"><div class="ohbcv-card"><b>598</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
+<div class="ohbcv-cards"><div class="ohbcv-card"><b>599</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
 <div class="ohbcv-stages"><ol><li>创意</li><li>仿真</li><li>采购</li><li>组装</li><li>成品</li></ol></div>
 <p class="ohbcv-bottom">一句话拆解创意 → 方案 + BOM 预估单</p>
 <div class="ohbcv-links"><span>tangoai.club/tools/hardware.html</span><span>github.com/momoq/open-hardware-bom</span></div>
@@ -1017,7 +1017,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 </header>
 
 <div class="maintabs" role="tablist" aria-label="主视图切换"><span class="maintabs-pill" aria-hidden="true"></span>
-  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>598 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>599 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
   <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false" tabindex="-1">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
 </div>
 <section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
@@ -2755,7 +2755,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
           '" class="' + (i === 0 ? "sel" : "") + '">' + (i + 1) + " " + esc(r.name) + "</button>";
       }).join("") + "</div>" +
       '<p class="muted" data-ext3d-meta></p>' +
-      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 598 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
+      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 599 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
   }
   function initExtViewer(root, x, bom) {
     var box = root.querySelector("[data-ext-bv]"); if (!box) return;
@@ -3844,7 +3844,7 @@ var EXACT={
 "先算钱，再下单":"Price it before you order",
 "拆一个想法看看 →":"Break down an idea →",
 "我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。":"We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product.","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"Building hardware used to mean pricing parts, picking chips and laying out boards — one wrong step and the money was wasted, so most ideas stayed ideas. Now AI can break the idea down, pick parts, add up the cost and simulate it before you buy. What's left is assembling it with your hands.",
-"598 项零件带图带价 · 整机 BOM · 零件 3D":"598 parts with photos & prices · full-build BOMs · part 3D",
+"599 项零件带图带价 · 整机 BOM · 零件 3D":"599 parts with photos & prices · full-build BOMs · part 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
 "主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
 "项零件，都有图和 3D":"parts, all with photos & 3D",
@@ -4187,7 +4187,7 @@ var JA={
 "项零件，都有图和 3D":"点の部品、全部写真＆3D","项，价格我查到了":"点、価格を調べた",
 "我攒的点子 + 别人的项目":"私のアイデア＋他人のプロジェクト","5 段":"5段階",
 "从想法到做完":"アイデアから完成まで",
-"598 项零件带图带价 · 整机 BOM · 零件 3D":"部品598点（写真・価格）· 本体BOM · 部品3D",
+"599 项零件带图带价 · 整机 BOM · 零件 3D":"部品599点（写真・価格）· 本体BOM · 部品3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主视图切换":"メイン表示切替",
 "BOM 价格册":"BOM価格表","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
 "价格册":"価格表","创意库":"アイデア集","外部项目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
@@ -4232,7 +4232,7 @@ var KO={
 "项零件，都有图和 3D":"개 부품, 모두 사진＆3D","项，价格我查到了":"개, 가격을 찾아냈다",
 "我攒的点子 + 别人的项目":"내 아이디어＋남의 프로젝트","5 段":"5단계",
 "从想法到做完":"아이디어부터 완성까지",
-"598 项零件带图带价 · 整机 BOM · 零件 3D":"부품 598개(사진·가격) · 본체 BOM · 부품 3D",
+"599 项零件带图带价 · 整机 BOM · 零件 3D":"부품 599개(사진·가격) · 본체 BOM · 부품 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主视图切换":"메인 화면 전환",
 "BOM 价格册":"BOM 가격표","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
 "价格册":"가격표","创意库":"아이디어 모음","外部项目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",
