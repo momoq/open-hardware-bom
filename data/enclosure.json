@@ -32,12 +32,12 @@
         "tolCorrection": 0.0,
         "effGap": 1.0,
         "fitClearance": 0.3,
-        "outerL": 88.74,
-        "outerW": 61.4,
+        "outerL": 83.15,
+        "outerW": 63.94,
         "totalH": 28.0,
         "bottomH": 26.0,
-        "cavityL": 84.74,
-        "cavityW": 57.4
+        "cavityL": 79.15,
+        "cavityW": 59.94
       },
       "features": [
         "底板 2.0mm",
