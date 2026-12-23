@@ -4560,6 +4560,312 @@ document.addEventListener("keydown",function(e){
 """
 
 
+# --- SEO 长尾词补丁（2026-12-23）---
+# -*- coding: utf-8 -*-
+"""造物工坊 IdeaForge SEO 补丁（2026-12-23 长尾词落地，幂等）。
+apply_seo(html, page) page in {home, hardware, open}
+- 静态 head 为中文版；JS 按 ?lang= / <html lang> 切换四语 title/meta/og/twitter/canonical/FAQ/alt。
+- hreflang 四语 + x-default（?lang= 机制，zh 为裸 URL）。
+- FAQ 8 问可见段 + FAQPage JSON-LD（中文，与可见内容一致）。
+- 标记区 SEO:HEAD / SEO:FAQ，重复运行只替换标记区。
+数字口径：598 项带图带 3D、585 有价、13 待核实、核心 100 亚马逊价核到 89。
+"""
+import json as _json
+import re as _re
+
+_SEO_PAGES = {
+    "home": {
+        "base": "https://tangoai.club/",
+        "image": "https://tangoai.club/tools/assets/ideaforge-cover.png",
+        "site": "TangoAI · 造物工坊 IdeaForge",
+        "title": {
+            "zh": "一句话想法拆零件清单｜造物工坊 IdeaForge - TangoAI",
+            "en": "Turn a hardware idea into a parts list with AI | IdeaForge - TangoAI",
+            "ja": "アイデアを部品表に AI が分解｜造物工坊 IdeaForge - TangoAI",
+            "ko": "아이디어를 부품 목록으로 AI 분해｜造物工坊 IdeaForge - TangoAI",
+        },
+        "desc": {
+            "zh": "用 AI 做硬件，把想法变成品：598 项零件带图带 3D、585 项有参考价、13 项待核实不编价；BOM 预估、买前仿真、参数化外壳，创意到成品五段走完。",
+            "en": "Build hardware with AI and turn an idea into a product: 598 parts with photos and 3D, 585 priced, 13 marked unverified. BOM estimate, simulate before buying, parametric enclosure.",
+            "ja": "AIでハードウェアを自作し、アイデアを製品に。598点の部品に写真と3D、585点に参考価格、13点は未確認と明示。BOM見積もり、買う前のシミュレーション、ケース生成。",
+            "ko": "AI로 하드웨어를 만들어 아이디어를 제품으로. 부품 598개 사진·3D, 585개 참고 가격, 13개 미확인 표시. BOM 견적, 사기 전 시뮬레이션, 케이스 생성.",
+        },
+    },
+    "hardware": {
+        "base": "https://tangoai.club/tools/hardware.html",
+        "image": "https://tangoai.club/tools/assets/ideaforge-cover.png",
+        "site": "TangoAI · 造物工坊 IdeaForge",
+        "title": {
+            "zh": "598 项零件价格册与整机 BOM 成本｜造物工坊 IdeaForge",
+            "en": "Hardware parts price list with 3D models and BOM cost estimator | IdeaForge",
+            "ja": "部品表と価格 598点・BOM見積もり｜造物工坊 IdeaForge",
+            "ko": "부품 가격 목록 598개·BOM 비용 계산｜造物工坊 IdeaForge",
+        },
+        "desc": {
+            "zh": "AI 硬件 BOM 成本怎么算：598 项零件价格册带图带 3D，585 项有参考价、13 项待核实不编价，核心 100 项亚马逊价核到 89；ESP32-S3 N16R8 等规格选型与整机 BOM 预估。",
+            "en": "BOM cost estimator for a single prototype: 598 parts with photos, 3D models and prices — 585 priced, 13 unverified, 89 of the core 100 checked on Amazon. ESP32-S3 N16R8 selection included.",
+            "ja": "BOM部品表の作り方と単価：598点の部品に写真と3D、585点に参考価格、13点は未確認。コア100点中89点はAmazon価格を確認済み。ESP32-S3 N16R8の選び方も。",
+            "ko": "BOM 부품표 비용 계산: 부품 598개 사진·3D·가격, 585개 가격 확인, 13개 미확인. 핵심 100개 중 89개 아마존 가격 확인. ESP32-S3 N16R8 고르는 법 포함.",
+        },
+    },
+    "open": {
+        "base": "https://momoq.github.io/open-hardware-bom/",
+        "image": "https://momoq.github.io/open-hardware-bom/assets/cover.png",
+        "site": "造物工坊 · IdeaForge",
+        "title": {
+            "zh": "开源硬件零件价格库 MIT｜造物工坊 IdeaForge",
+            "en": "Open source hardware parts list with prices | IdeaForge",
+            "ja": "オープンソース ハードウェア 部品表 価格｜造物工坊 IdeaForge",
+            "ko": "오픈소스 하드웨어 부품 가격 목록｜造物工坊 IdeaForge",
+        },
+        "desc": {
+            "zh": "MIT 开源硬件零件库：598 项零件带图带 3D、585 项有参考价、13 项待核实不编价，核心 100 项亚马逊价核到 89；BYOK 需求拆解、BOM 预估、参数化外壳。",
+            "en": "Open-source hardware BOM (MIT): 598 parts with photos and 3D, 585 priced, 13 unverified, 89 of core 100 checked on Amazon. BYOK idea breakdown, BOM estimate, enclosure generator.",
+            "ja": "MITのオープンソース部品表：598点に写真と3D、585点に参考価格、13点は未確認、コア100点中89点はAmazon価格確認済み。BYOK分解とBOM見積もり付き。",
+            "ko": "MIT 오픈소스 하드웨어 부품표: 598개 사진·3D, 585개 가격 확인, 13개 미확인, 핵심 100개 중 89개 아마존 가격 확인. BYOK 분해와 BOM 견적 포함.",
+        },
+    },
+}
+
+_SEO_FAQ = {
+    "zh": [
+        ("做一个 AI 硬件要多少钱？小智 AI 桌面助手自己做要多少钱？", "看整机 BOM，不看单个芯片。我们把 25 个点子和 51 个外部项目都拆成了零件清单并给出 BOM 预估区间；便宜档点子整机控制在 ¥100 内验证，贵档也收录但会明示总价。预估只算零件，运费、工具和打样费另计。"),
+        ("零件价格准吗？为什么有的没价格？", "598 项零件里 585 项有参考价，13 项暂时核不到可靠价格，标为「待核实」——我们不编价。价格是公开渠道参考价、会漂移，下单前请以商家页面为准；核心 100 项另核了亚马逊美元价，核到 89 项。"),
+        ("我完全不懂硬件，能用吗？", "能，这正是定位。需求拆解有三种模式：一句话快捷、7 步引导向导、粘贴链接做同款；拆完直接给零件清单和 BOM 预估，再按创意→仿真→采购→组装→成品五段往下走。"),
+        ("ESP32 和树莓派，零基础做硬件入门先选哪个？", "先看需求：要 Wi-Fi/蓝牙、低功耗、便宜，先 ESP32（S3 是语音类默认选择）；要跑 Linux、摄像头重活、完整系统，再上树莓派。拆解结果会按你的想法推荐，不用先站队。"),
+        ("买零件前先仿真验证 ESP32，仿真能代替真机吗？", "不能代替，但能挡住最贵的错误：接线、引脚、程序逻辑先在仿真里跑通，再下单买零件。电源噪声、射频、传感器真实读数这些，仍要上真机验——所以流程是仿真在前、采购在后，不是二选一。"),
+        ("ESP32 外壳生成器导出 STL 3D 打印，怎么用？", "有参数化外壳生成：调尺寸参数、预览 3D、导出 STL/3MF 去打印。598 项零件本身也都带图带 3D，先看清长什么样、占多大，再决定买不买。"),
+        ("开源吗？能商用吗？", "开源库（github.com/momoq/open-hardware-bom）为 MIT，代码与数据可复用；第三方零件图片除外、按原署名使用。网站与开源库同步更新，公开面只读。"),
+        ("需要填自己的 API Key 吗？", "看在哪用：网站版拆解走固定本地规则，不用填 Key；开源版是 BYOK（自带 Key，只存你自己的浏览器）。先在网站把想法拆成清单和预估单，够用就不必折腾 Key。"),
+    ],
+    "en": [
+        ("How much does it cost to build an AI hardware device?", "Price the whole BOM, not the chip. Our 25 ideas and 51 external projects each carry a parts list with an estimated BOM range; entry builds target under ¥100 for a first check, pricier ones are listed with their totals shown. Estimates cover parts only — shipping, tools and prototyping are extra."),
+        ("Are the part prices accurate? Why are some missing?", "Of 598 parts, 585 carry a reference price; 13 could not be verified yet and are marked as such — we do not invent prices. Prices are public-channel references and drift, so confirm on the seller's page before ordering. For the core 100 parts we also checked Amazon USD prices and verified 89."),
+        ("I know nothing about electronics. Can I still use this?", "Yes — that is the point. Requirement breakdown comes in three modes: one-sentence quick start, a 7-step guided wizard, and paste-a-link to build the same thing. You get a parts list and BOM estimate, then follow five stages: idea → simulation → sourcing → assembly → finished product."),
+        ("ESP32 vs Raspberry Pi for beginners: which first project board?", "It depends on the job: Wi-Fi/BLE, low power and low cost point to ESP32 (the S3 is the default for voice); Linux, heavier vision or a full OS point to Raspberry Pi. The breakdown recommends based on your idea, so you do not have to pick a camp first."),
+        ("Simulate ESP32 before buying parts — does simulation replace real hardware?", "No, but it catches the expensive mistakes first: wiring, pins and firmware logic run in simulation before you order parts. Power noise, RF behaviour and real sensor readings still need physical hardware — hence simulation before sourcing, not instead of it."),
+        ("ESP32 enclosure generator: how do I export STL for 3D printing?", "Use the parametric enclosure generator: adjust dimensions, preview in 3D, export STL/3MF for printing. All 598 parts also carry photos and 3D models, so you can see size and shape before buying."),
+        ("Is it open source? Can I use it commercially?", "The open repository (github.com/momoq/open-hardware-bom) is MIT-licensed; code and data are reusable, except third-party part images, which keep their original attribution. The site and the repo stay in sync; public surfaces are read-only."),
+        ("Do I need my own API key?", "Depends where you run it: the website breakdown uses built-in local rules, no key needed; the open-source version is BYOK (your key stays in your browser). Start on the website to get a parts list and estimate — add a key only if you need more."),
+    ],
+    "ja": [
+        ("AI ハードウェア 自作 いくらかかる？部品表で総額は？", "チップ単体ではなく全体のBOMで計算します。25のアイデアと51の外部プロジェクトすべてに部品表とBOM見積もり範囲があり、入門クラスは¥100以内で検証、高価格帯も総額を明示します。見積もりは部品のみで、送料・工具・試作費は別です。"),
+        ("部品価格は正確ですか？価格がないものがあるのはなぜ？", "598点中585点に参考価格があり、13点は信頼できる価格を確認できず「未確認」と明示しています。価格は作りません。公開チャネルの参考価格で変動するため、注文前に販売ページで確認してください。コア100点はAmazonドル価格も確認し、89点を確認済みです。"),
+        ("電子工作がまったく分からなくても使えますか？", "はい、それが狙いです。分解は3モード：一文クイック、7ステップガイド、リンクを貼って同じものを作る。部品表とBOM見積もりが出て、アイデア→シミュレーション→調達→組み立て→完成の5段階で進めます。"),
+        ("電子工作 初心者 最初のマイコンは ESP32 と Raspberry Pi どちら？", "用途次第です。Wi-Fi/Bluetooth・低消費電力・低価格ならESP32（音声系はS3が標準）、Linuxや重い画像処理・フルOSならRaspberry Pi。分解結果がアイデアに合わせて推薦するので、先に決める必要はありません。"),
+        ("部品を買う前にシミュレーション ESP32 は実機の代わりになりますか？", "代わりにはなりませんが、高くつくミスを先に防げます。配線・ピン・プログラムロジックをシミュレーションで通してから注文します。電源ノイズ、RF、センサーの実測値は実機確認が必要です。だから調達の前にシミュレーションです。"),
+        ("ESP32 ケース 3Dプリント STL 生成はどう使いますか？", "パラメトリックなケース生成があります：寸法を調整し、3Dプレビューして、STL/3MFを書き出して印刷します。598点の部品すべてに写真と3Dがあるので、買う前に大きさと形を確認できます。"),
+        ("オープンソースですか？商用利用できますか？", "オープンリポジトリ（github.com/momoq/open-hardware-bom）はMITライセンスで、コードとデータは再利用できます。第三者の部品画像は除き、元の帰属表示に従います。サイトとリポジトリは同期し、公開面は読み取り専用です。"),
+        ("自分のAPIキーが必要ですか？", "使う場所次第です。ウェブサイト版の分解は組み込みローカルルールでキー不要、オープンソース版はBYOK（キーは自分のブラウザにのみ保存）。まずウェブサイトで部品表と見積もりを作れば十分なことが多いです。"),
+    ],
+    "ko": [
+        ("AI 하드웨어 직접 만들면 얼마인가요? 부품표 총비용은?", "칩 하나가 아니라 전체 BOM으로 계산합니다. 아이디어 25개와 외부 프로젝트 51개 모두 부품 목록과 BOM 견적 범위가 있고, 입문급은 ¥100 이내로 검증하며 비싼 것도 총액을 명시합니다. 견적은 부품만 포함하고 배송·도구·시제품 비용은 별도입니다."),
+        ("부품 가격은 정확한가요? 가격이 없는 것은 왜인가요?", "부품 598개 중 585개에 참고 가격이 있고, 13개는 신뢰할 가격을 확인하지 못해 '미확인'으로 표시합니다. 가격을 지어내지 않습니다. 공개 채널 참고 가격이라 변동하므로 주문 전 판매 페이지에서 확인하세요. 핵심 100개는 아마존 달러 가격도 확인해 89개를 확인했습니다."),
+        ("전자공학을 전혀 몰라도 쓸 수 있나요?", "네, 그게 목적입니다. 분해는 세 가지 모드: 한 문장 빠른 시작, 7단계 가이드, 링크 붙여넣어 같은 것 만들기. 부품 목록과 BOM 견적이 나오고 아이디어→시뮬레이션→구매→조립→완성 다섯 단계로 진행합니다."),
+        ("전자공학 초보 첫 마이크로컨트롤러, ESP32와 라즈베리파이 중 무엇?", "용도에 따라 다릅니다. Wi-Fi/블루투스·저전력·저렴함이면 ESP32(음성용은 S3가 기본), Linux·무거운 영상 처리·풀 OS면 라즈베리파이. 분해 결과가 아이디어에 맞춰 추천하므로 먼저 정할 필요가 없습니다."),
+        ("부품 사기 전에 시뮬레이션 ESP32, 실물을 대체하나요?", "대체하지는 못하지만 비싼 실수를 먼저 막습니다. 배선·핀·펌웨어 로직을 시뮬레이션으로 통과시킨 뒤 주문합니다. 전원 노이즈, RF, 센서 실측값은 실물 확인이 필요합니다. 그래서 구매 전에 시뮬레이션입니다."),
+        ("ESP32 케이스 3D프린팅 STL 생성은 어떻게 쓰나요?", "파라메트릭 케이스 생성이 있습니다: 치수를 조정하고 3D 미리보기 후 STL/3MF를 내보내 인쇄합니다. 부품 598개 모두 사진과 3D가 있어 사기 전에 크기와 모양을 확인할 수 있습니다."),
+        ("오픈소스인가요? 상업적으로 쓸 수 있나요?", "오픈 저장소(github.com/momoq/open-hardware-bom)는 MIT 라이선스로 코드와 데이터를 재사용할 수 있습니다. 제3자 부품 이미지는 제외되며 원래 출처 표기를 따릅니다. 사이트와 저장소는 동기화되고 공개 면은 읽기 전용입니다."),
+        ("제 API 키가 필요한가요?", "어디서 쓰느냐에 따라 다릅니다. 웹사이트 분해는 내장 로컬 규칙이라 키가 필요 없고, 오픈소스 버전은 BYOK(키는 본인 브라우저에만 저장)입니다. 먼저 웹사이트에서 부품 목록과 견적을 만들면 충분한 경우가 많습니다."),
+    ],
+}
+
+_SEO_UI = {
+    "zh": {"h": "常见问题：AI 硬件 BOM 成本、零件价格与入门选型", "intro": "100 元以内做一个 AI 硬件、ESP32-S3 开发板多少钱 N16R8 怎么选、LD2410 人体存在传感器价格接线——先在这里算清账，再进价格册查每一项。", "home": "一句话想法拆零件清单：造物工坊 IdeaForge 首页", "hw": "598 项零件价格册与整机 BOM 预估", "gh": "开源硬件零件价格库 MIT（GitHub）", "alt": "造物工坊 IdeaForge 宣传图：AI 做硬件，598 项零件带图带 3D 与 BOM 价格册"},
+    "en": {"h": "FAQ: AI hardware cost, part prices and first-board choice", "intro": "Build an AI voice assistant with ESP32-S3 BOM, ESP32-S3 dev board price N16R8 vs N8R2, hardware parts with 3D models and prices — check the numbers here first.", "home": "Turn a hardware idea into a parts list with AI — IdeaForge home", "hw": "Hardware parts price list with 3D models and BOM estimate", "gh": "Open source hardware parts list with prices (GitHub, MIT)", "alt": "IdeaForge cover: build hardware with AI, 598 parts with photos, 3D models and BOM prices"},
+    "ja": {"h": "よくある質問：AIハードウェアの費用・部品価格・最初のマイコン", "intro": "ESP32-S3 開発ボード 価格 N16R8 選び方、人感センサー LD2410 価格 使い方、BOM 部品表 作り方 単価 小計——まずここで総額を確認してください。", "home": "アイデアを部品表に AI が分解｜造物工坊 IdeaForge ホーム", "hw": "部品表と価格 598点・BOM見積もり", "gh": "オープンソース ハードウェア 部品表 価格（GitHub、MIT）", "alt": "造物工坊 IdeaForge カバー：AIでハードウェア自作、598点の部品写真・3D・BOM価格"},
+    "ko": {"h": "자주 묻는 질문: AI 하드웨어 비용·부품 가격·첫 보드 선택", "intro": "ESP32-S3 개발보드 가격 N16R8 고르는 법, 재실 감지 센서 LD2410 가격 사용법, BOM 부품표 비용 계산 방법 — 먼저 여기서 총액을 확인하세요.", "home": "아이디어를 부품 목록으로 AI 분해｜造物工坊 IdeaForge 홈", "hw": "부품 가격 목록 598개·BOM 비용 계산", "gh": "오픈소스 하드웨어 부품 가격 목록 (GitHub, MIT)", "alt": "造物工坊 IdeaForge 커버: AI로 하드웨어 만들기, 부품 598개 사진·3D·BOM 가격"},
+}
+
+_SEO_LOCALE = {"zh": "zh_CN", "en": "en_US", "ja": "ja_JP", "ko": "ko_KR"}
+_SEO_HREFLANG = {"zh": "zh-CN", "en": "en", "ja": "ja", "ko": "ko"}
+
+
+def _seo_url(base, lang):
+    return base if lang == "zh" else base + "?lang=" + lang
+
+
+def _seo_head(page):
+    cfg = _SEO_PAGES[page]
+    base, img = cfg["base"], cfg["image"]
+    t, d = cfg["title"]["zh"], cfg["desc"]["zh"]
+    alt = _SEO_UI["zh"]["alt"]
+    lines = [
+        "<!-- SEO:HEAD:START -->",
+        '<meta name="robots" content="index,follow,max-image-preview:large">',
+        '<link rel="canonical" href="%s">' % base,
+    ]
+    for lang in ("zh", "en", "ja", "ko"):
+        lines.append('<link rel="alternate" hreflang="%s" href="%s">' % (_SEO_HREFLANG[lang], _seo_url(base, lang)))
+    lines.append('<link rel="alternate" hreflang="x-default" href="%s">' % base)
+    lines += [
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="%s">' % cfg["site"],
+        '<meta property="og:title" content="%s">' % t,
+        '<meta property="og:description" content="%s">' % d,
+        '<meta property="og:url" content="%s">' % base,
+        '<meta property="og:image" content="%s">' % img,
+        '<meta property="og:image:width" content="1600">',
+        '<meta property="og:image:height" content="900">',
+        '<meta property="og:image:alt" content="%s">' % alt,
+        '<meta property="og:locale" content="zh_CN">',
+        '<meta property="og:locale:alternate" content="en_US">',
+        '<meta property="og:locale:alternate" content="ja_JP">',
+        '<meta property="og:locale:alternate" content="ko_KR">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % t,
+        '<meta name="twitter:description" content="%s">' % d,
+        '<meta name="twitter:image" content="%s">' % img,
+        '<meta name="twitter:image:alt" content="%s">' % alt,
+    ]
+    faq_ld = {
+        "@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-CN",
+        "mainEntity": [{"@type": "Question", "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a}}
+                       for q, a in _SEO_FAQ["zh"]],
+    }
+    lines.append('<script type="application/ld+json">' +
+                 _json.dumps(faq_ld, ensure_ascii=False) + "</script>")
+    if page == "home":
+        app = {"@context": "https://schema.org", "@type": "SoftwareApplication",
+               "name": "造物工坊 · IdeaForge", "applicationCategory": "DesignApplication",
+               "operatingSystem": "Web", "url": "https://tangoai.club/tools/hardware.html",
+               "description": d, "inLanguage": ["zh-CN", "en", "ja", "ko"],
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}
+        lines.append('<script type="application/ld+json">' +
+                     _json.dumps(app, ensure_ascii=False) + "</script>")
+    elif page == "open":
+        code = {"@context": "https://schema.org", "@type": "SoftwareSourceCode",
+                "name": "造物工坊 · IdeaForge — open-hardware-bom",
+                "codeRepository": "https://github.com/momoq/open-hardware-bom",
+                "programmingLanguage": "Python", "license": "https://opensource.org/licenses/MIT",
+                "url": base, "description": d, "inLanguage": ["zh-CN", "en", "ja", "ko"]}
+        lines.append('<script type="application/ld+json">' +
+                     _json.dumps(code, ensure_ascii=False) + "</script>")
+    else:
+        app = {"@context": "https://schema.org", "@type": "WebApplication",
+               "name": "造物工坊 · IdeaForge", "applicationCategory": "DesignApplication",
+               "operatingSystem": "Web", "url": base, "description": d,
+               "inLanguage": ["zh-CN", "en", "ja", "ko"],
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"}}
+        lines.append('<script type="application/ld+json">' +
+                     _json.dumps(app, ensure_ascii=False) + "</script>")
+    lines.append("<!-- SEO:HEAD:END -->")
+    return "\n".join(lines)
+
+
+def _seo_faq_block(page):
+    cfg = _SEO_PAGES[page]
+    data = {"page": page, "base": cfg["base"], "title": cfg["title"], "desc": cfg["desc"],
+            "faq": _SEO_FAQ, "ui": _SEO_UI, "locale": _SEO_LOCALE}
+    items = "\n".join(
+        '<details class="seo-faq-item"><summary data-seo-q="%d">%s</summary>'
+        '<p data-seo-a="%d">%s</p></details>' % (i, q, i, a)
+        for i, (q, a) in enumerate(_SEO_FAQ["zh"]))
+    return """<!-- SEO:FAQ:START -->
+<section id="seo-faq" aria-label="FAQ" style="max-width:960px;margin:48px auto;padding:0 18px 40px;line-height:1.7">
+<h2 data-seo-h style="font-size:1.35rem;margin:0 0 8px">%s</h2>
+<p data-seo-intro style="opacity:.85;margin:0 0 16px">%s</p>
+%s
+<nav aria-label="IdeaForge" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:14px">
+<a data-seo-link="home" href="https://tangoai.club/">%s</a>
+<a data-seo-link="hw" href="https://tangoai.club/tools/hardware.html">%s</a>
+<a data-seo-link="gh" href="https://github.com/momoq/open-hardware-bom" rel="noopener noreferrer">%s</a>
+</nav>
+<style>.seo-faq-item{border-top:1px solid rgba(128,128,128,.35);padding:10px 0}.seo-faq-item summary{cursor:pointer;font-weight:600}.seo-faq-item p{margin:8px 0 2px;opacity:.92}@media(max-width:480px){#seo-faq{margin:32px auto;padding:0 14px 32px}}</style>
+<script>
+(function(){var D=%s;
+function norm(l){l=(l||"").toLowerCase();return l.indexOf("en")===0?"en":l.indexOf("ja")===0?"ja":l.indexOf("ko")===0?"ko":"zh";}
+function set(sel,attr,val){var e=document.querySelector(sel);if(e)e.setAttribute(attr,val);}
+var cur="";
+function apply(lang){lang=norm(lang);if(lang===cur)return;cur=lang;
+ var url=lang==="zh"?D.base:D.base+"?lang="+lang;
+ document.title=D.title[lang];
+ set('meta[name="description"]',"content",D.desc[lang]);
+ set('link[rel="canonical"]',"href",url);
+ set('meta[property="og:title"]',"content",D.title[lang]);
+ set('meta[property="og:description"]',"content",D.desc[lang]);
+ set('meta[property="og:url"]',"content",url);
+ set('meta[property="og:locale"]',"content",D.locale[lang]);
+ set('meta[property="og:image:alt"]',"content",D.ui[lang].alt);
+ set('meta[name="twitter:title"]',"content",D.title[lang]);
+ set('meta[name="twitter:description"]',"content",D.desc[lang]);
+ set('meta[name="twitter:image:alt"]',"content",D.ui[lang].alt);
+ var h=document.querySelector("[data-seo-h]");if(h)h.textContent=D.ui[lang].h;
+ var intro=document.querySelector("[data-seo-intro]");if(intro)intro.textContent=D.ui[lang].intro;
+ D.faq[lang].forEach(function(qa,i){
+   var q=document.querySelector('[data-seo-q="'+i+'"]');if(q)q.textContent=qa[0];
+   var a=document.querySelector('[data-seo-a="'+i+'"]');if(a)a.textContent=qa[1];});
+ ["home","hw","gh"].forEach(function(k){
+   var a=document.querySelector('[data-seo-link="'+k+'"]');if(!a)return;
+   a.textContent=D.ui[lang][k];
+   var href=a.getAttribute("href").split("?")[0];
+   if(href.indexOf("github.com")<0)a.setAttribute("href",lang==="zh"?href:href+"?lang="+lang);});
+ document.querySelectorAll("img").forEach(function(im){
+   var s=im.getAttribute("src")||"";
+   if(/cover|narrative|hero/i.test(s))im.setAttribute("alt",D.ui[lang].alt);});
+}
+var q=new URLSearchParams(location.search).get("lang");
+function forceQ(){if(!q)return;cur="";apply(q);
+ var want=norm(q)==="zh"?"zh-CN":norm(q);
+ if(document.documentElement.lang!==want)document.documentElement.lang=want;
+ try{localStorage.setItem("ohb-lang",norm(q));localStorage.setItem("tangoai_lang",norm(q));}catch(e){}
+ if(window.__ohbSetLang)try{window.__ohbSetLang(norm(q));}catch(e){}
+ cur="";apply(q);}
+if(q){forceQ();document.addEventListener("DOMContentLoaded",forceQ);setTimeout(forceQ,400);}
+else apply(document.documentElement.lang);
+new MutationObserver(function(){apply(document.documentElement.lang);})
+ .observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+})();
+</script>
+</section>
+<!-- SEO:FAQ:END -->""" % (
+        _SEO_UI["zh"]["h"], _SEO_UI["zh"]["intro"], items,
+        _SEO_UI["zh"]["home"], _SEO_UI["zh"]["hw"], _SEO_UI["zh"]["gh"],
+        _json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def apply_seo(html, page):
+    cfg = _SEO_PAGES[page]
+    # 1) title / description 静态中文版
+    html = _re.sub(r"<title>.*?</title>",
+                   "<title>%s</title>" % cfg["title"]["zh"], html, count=1, flags=_re.S)
+    if '<meta name="description"' in html:
+        html = _re.sub(r'<meta name="description" content="[^"]*">',
+                       '<meta name="description" content="%s">' % cfg["desc"]["zh"],
+                       html, count=1)
+    else:
+        html = html.replace("</title>", '</title>\n<meta name="description" content="%s">'
+                            % cfg["desc"]["zh"], 1)
+    # 2) 清除旧的 canonical/hreflang/og/twitter/robots（标记区外），由 SEO:HEAD 统一提供
+    html = _re.sub(r"<!-- SEO:HEAD:START -->.*?<!-- SEO:HEAD:END -->\n?", "", html, flags=_re.S)
+    html = _re.sub(r'<link rel="canonical"[^>]*>\n?', "", html)
+    html = _re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>\n?', "", html)
+    html = _re.sub(r'<meta property="og:[^"]*" content="[^"]*">\n?', "", html)
+    html = _re.sub(r'<meta name="twitter:[^"]*" content="[^"]*">\n?', "", html)
+    html = _re.sub(r'<meta name="robots" content="[^"]*">\n?', "", html)
+    # favicon：开源版缺失则补（相对路径，克隆部署也可用）
+    if page == "open" and 'rel="icon"' not in html:
+        html = html.replace("</title>", '</title>\n<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', 1)
+    # 3) 插入 SEO:HEAD（description 之后）
+    html = _re.sub(r'(<meta name="description" content="[^"]*">)',
+                   r"\1\n" + _seo_head(page).replace("\\", "\\\\"), html, count=1)
+    # 4) 宣传图 alt 静态中文（JS 再按语言切换）
+    def _alt(m):
+        tag = m.group(0)
+        if _re.search(r'alt="[^"]+"', tag):
+            return _re.sub(r'alt="[^"]*"', 'alt="%s"' % _SEO_UI["zh"]["alt"], tag, count=1)
+        return tag.replace("<img", '<img alt="%s"' % _SEO_UI["zh"]["alt"], 1)
+    html = _re.sub(r'<img[^>]+(?:cover|narrative|hero)[^>]*>', _alt, html, flags=_re.I)
+    # 5) FAQ 段（</body> 前），幂等替换
+    html = _re.sub(r"<!-- SEO:FAQ:START -->.*?<!-- SEO:FAQ:END -->\n?", "", html, flags=_re.S)
+    block = _seo_faq_block(page)
+    if "</body>" in html:
+        html = html.replace("</body>", block + "\n</body>", 1)
+    else:
+        html += block
+    return html
+
 def main():
     parts_doc = load("parts.json")
     projects = load("projects.json")
@@ -4582,7 +4888,7 @@ def main():
             "external": projects["externalProjects"], "sim": sim, "ideasDoc": ideas_doc,
             "decomposeRules": decompose_rules}
     embedded = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    (ROOT / "index.html").write_text(TEMPLATE.replace("__DATA__", embedded), encoding="utf-8")
+    (ROOT / "index.html").write_text(apply_seo(TEMPLATE.replace("__DATA__", embedded), "open"), encoding="utf-8")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "
           f"{sum(p['priceLow'] is None for p in parts)} unverified, "
           f"{sum(bool(p['image']) for p in parts)} with image), "

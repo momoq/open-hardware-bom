@@ -1,4 +1,6 @@
-# 造物工坊 · IdeaForge
+# 造物工坊 · IdeaForge — 开源硬件零件价格库 MIT
+
+**open hardware BOM · open source hardware parts list with prices · BYOK 需求拆解**：598 项零件带图带 3D、585 项有参考价、13 项待核实不编价，核心 100 项亚马逊美元价核到 89 项；一句话想法拆零件清单，整机 BOM 预估、买前仿真、ESP32 外壳生成器导出 STL。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Parts](https://img.shields.io/badge/parts-598-blue.svg)](data/parts.json)
@@ -189,7 +191,9 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 ---
 
-# IdeaForge · Open Hardware Workshop (English)
+# IdeaForge · Open Hardware Workshop (English) — open source hardware parts list with prices
+
+**Open hardware BOM, MIT-licensed**: 598 parts with photos and 3D models, 585 priced, 13 marked unverified (no invented prices), 89 of the core 100 checked on Amazon. Turn a hardware idea into a parts list with AI (BYOK), BOM cost estimator for a single prototype, simulate ESP32 before buying parts, ESP32 enclosure generator with STL export.
 
 [中文](#造物工坊--ideaforge) · **English**
 
