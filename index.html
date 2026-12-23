@@ -3804,5 +3804,83 @@ window.__ohbSetLang=setLang;
 })();
 </script>
 
+<!-- IFLOAD:START loading组合 首屏A零件拼装+列表C骨架屏+长任务B流程光点 -->
+<style>
+.ifload-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(140deg,#eaf7f3,#f7fbf9 55%,#fdf3e3);transition:opacity .35s;pointer-events:none}
+.ifload-splash.out{opacity:0}
+.ifload-box{text-align:center;font-family:system-ui,sans-serif;color:#102a2e}
+.ifload-stage{position:relative;width:280px;height:210px;margin:0 auto;border:3px dashed rgba(14,159,143,.45);border-radius:28px;background:rgba(255,255,255,.55)}
+.ifload-part{position:absolute;padding:9px 13px;border-radius:12px;background:#fff;border:2px solid #d2e2de;box-shadow:0 8px 22px rgba(16,42,46,.14);font-size:13px;font-weight:700;opacity:0;transform:translateY(26px) scale(.85);transition:all .45s cubic-bezier(.2,.9,.25,1.25)}
+.ifload-part.in{opacity:1;transform:none}
+.ifload-pct{font-size:15px;font-weight:800;color:#0e786e;margin-top:14px}
+.ifload-brand{font-size:21px;font-weight:800;margin-top:4px}
+.ifload-slogan{font-size:13px;color:#5b7672;margin-top:2px}
+.ifload-skel{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:14px;background:var(--bg,#f4faf8);align-content:start;overflow:hidden}
+.ifload-sk{height:150px;border-radius:18px;background:linear-gradient(100deg,#e2edea 40%,#fff 50%,#e2edea 60%);background-size:200% 100%;animation:ifload-sh 1.2s infinite}
+@keyframes ifload-sh{to{background-position:-200% 0}}
+.ifload-flow{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9998;background:rgba(255,255,255,.94);border:1px solid #d2e2de;border-radius:20px;box-shadow:0 16px 44px rgba(16,42,46,.2);padding:16px 22px 12px;font-family:system-ui,sans-serif;color:#102a2e;min-width:min(440px,92vw)}
+.ifload-track{position:relative;height:8px;background:#cde0da;border-radius:99px;margin:14px 14px 8px}
+.ifload-fill{height:100%;width:0;background:linear-gradient(90deg,#0e9f8f,#f5a623);border-radius:99px;transition:width .5s}
+.ifload-dots{display:flex;justify-content:space-between;margin:0 2px}
+.ifload-dot{width:30px;height:30px;border-radius:50%;background:#e1ebe8;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;transition:.35s;margin-top:-19px;position:relative;z-index:1}
+.ifload-dot.on{background:#0e9f8f;box-shadow:0 0 0 6px rgba(14,159,143,.18)}
+.ifload-labs{display:flex;justify-content:space-between;font-size:12.5px;color:#5b7672;margin-top:6px}
+.ifload-msg{text-align:center;font-size:14.5px;font-weight:700;margin-top:10px;color:#0e786e}
+@media(prefers-reduced-motion:reduce){.ifload-splash,.ifload-part,.ifload-fill,.ifload-dot{transition:none!important}.ifload-sk{animation:none!important}}
+</style>
+<script>
+(function(){
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var EN=function(){return document.documentElement.lang==="en";};
+/* A 首屏零件拼装：每会话只播一次，≤1.2s，不挡交互 */
+try{
+ if(!RM&&!sessionStorage.getItem("ifload-seen")){
+  sessionStorage.setItem("ifload-seen","1");
+  var parts=[["ESP32-S3",16,16],["OLED",168,16],["INMP441",16,84],["DHT22",168,84],["MAX98357",92,150]];
+  var sp=document.createElement("div");sp.className="ifload-splash";sp.setAttribute("aria-hidden","true");
+  sp.innerHTML='<div class="ifload-box"><div class="ifload-stage">'+parts.map(function(p){return '<span class="ifload-part" style="left:'+p[1]+'px;top:'+p[2]+'px">'+p[0]+'</span>';}).join("")+'</div><div class="ifload-pct">0%</div><div class="ifload-brand">造物工坊 · IdeaForge</div><div class="ifload-slogan">Forge ideas with AI, software &amp; hardware</div></div>';
+  document.body.appendChild(sp);
+  var els=sp.querySelectorAll(".ifload-part"),pct=sp.querySelector(".ifload-pct");
+  els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");pct.textContent=Math.round((i+1)/els.length*100)+"%";},90*i+60);});
+  setTimeout(function(){sp.classList.add("out");setTimeout(function(){sp.remove();},380);},1150);
+ }
+}catch(e){}
+/* C 列表骨架屏：切 Tab 时短暂覆盖面板 */
+function skeleton(panel){
+ if(RM||!panel||panel.querySelector(".ifload-skel"))return;
+ if(getComputedStyle(panel).position==="static")panel.style.position="relative";
+ var sk=document.createElement("div");sk.className="ifload-skel";sk.setAttribute("aria-hidden","true");
+ sk.innerHTML=new Array(9).join('<div class="ifload-sk"></div>');
+ panel.appendChild(sk);setTimeout(function(){sk.remove();},420);
+}
+document.addEventListener("click",function(ev){
+ var t=ev.target.closest&&ev.target.closest("[data-main-tab]");
+ if(t){var p=document.getElementById(t.dataset.mainTab==="bom"?"panel-bom":"panel-pipeline");setTimeout(function(){skeleton(p);},30);}
+},true);
+/* B 长任务流程光点：拆解/仿真 */
+var flowEl=null,flowTimer=null;
+function flowStart(msg){
+ if(flowEl)return;
+ var stages=EN()?["Idea","Simulate","Source","Assemble","Done"]:["创意","仿真","采购","组装","成品"];
+ flowEl=document.createElement("div");flowEl.className="ifload-flow";flowEl.setAttribute("role","status");
+ flowEl.innerHTML='<div class="ifload-track"><div class="ifload-fill"></div></div><div class="ifload-dots">'+stages.map(function(s,i){return '<span class="ifload-dot">'+(i+1)+'</span>';}).join("")+'</div><div class="ifload-labs">'+stages.map(function(s){return "<span>"+s+"</span>";}).join("")+'</div><div class="ifload-msg">'+msg+'</div>';
+ document.body.appendChild(flowEl);
+ var i=0,dots=flowEl.querySelectorAll(".ifload-dot"),fill=flowEl.querySelector(".ifload-fill");
+ function step(){if(!flowEl)return;dots.forEach(function(d,j){d.classList.toggle("on",j<=i);});fill.style.width=(i/(stages.length-1)*100)+"%";if(i<stages.length-1)i++;}
+ step();flowTimer=setInterval(step,RM?4000:1400);
+ setTimeout(flowStop,20000);
+}
+function flowStop(){if(flowTimer)clearInterval(flowTimer);flowTimer=null;if(flowEl){flowEl.remove();flowEl=null;}}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest&&ev.target.closest("#genGo,[data-sim-run],.sim-run-btn");
+ if(b&&!b.disabled)flowStart(EN()?"Breaking down your idea…":"正在拆解想法，匹配零件与方案…");
+},true);
+var genOut=document.getElementById("genOut");
+if(genOut&&window.MutationObserver){new MutationObserver(function(){if(genOut.textContent.trim())setTimeout(flowStop,600);}).observe(genOut,{childList:true,subtree:true});}
+window.__ifload={skeleton:skeleton,flowStart:flowStart,flowStop:flowStop};
+})();
+</script>
+<!-- IFLOAD:END -->
+
 </body>
 </html>
