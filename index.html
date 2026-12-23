@@ -488,6 +488,21 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 .gen-panel{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
 .gen-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
 .gen-error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:14px;line-height:1.65}
+/* HW-WIZARD 步骤引导 + 链接同款 */
+.hw-panel{margin-top:12px}
+.hw-progress{height:6px;border-radius:999px;background:var(--surface-2,#e8ecef);overflow:hidden}
+.hw-progress span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.hw-q{margin:10px 0 0;font-size:16px;font-weight:800}
+.hw-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.hw-chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.hw-chip:hover{border-color:var(--accent);color:var(--accent)}
+.hw-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.hw-free{margin-top:10px}
+.hw-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hw-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;min-height:42px}
+.hw-src{display:flex;gap:12px;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.hw-src-img{width:120px;height:90px;object-fit:cover;border-radius:8px;flex:none}
+@media (max-width:560px){.hw-src{flex-direction:column}.hw-src-img{width:100%;height:140px}}
 /* ---------- 参数化外壳生成（组装子步，灵感：Claude 3D Builds 参数化思路，自写实现） ---------- */
 .enc{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);min-width:0}
 .enc h4{margin-top:0}
@@ -2718,6 +2733,187 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     });
     refreshKeyStatus();
   }
+
+    /* ---------- 步骤引导向导 + 粘贴链接做同款（HW-WIZARD） ----------
+     向导按 Skill 功能六问逐步引导，汇总成完整需求句喂现有拆解；
+     链接同款只解析公开页面元信息，自研实现、注明灵感来源。 */
+  (function () {
+    var genInputW = $("genInput"), genGoW = $("genGo");
+    if (!genInputW || !genGoW || $("hwWizard")) return;
+    var LINK_API = window.OHB_LINK_API || (/tangoai\.club$/.test(location.hostname) ? "/tools/link-meta" : "");
+    var STEPS = [
+      {key:"what", q:"第 1 步 · 想做什么？", hint:"一句话说清核心功能，或点一个接近的", multi:false, free:true,
+       opts:["自动认鸟拍照","语音助手聊天","温湿度监测提醒","植物自动浇水","手势门禁","在场感知灯光","桌面信息屏","智能小车"]},
+      {key:"where", q:"第 2 步 · 用在哪？", hint:"使用场景决定防水、供电与体积", multi:false, free:true,
+       opts:["阳台/户外","桌面","家居室内","门口","可穿戴","办公","车载"]},
+      {key:"sense", q:"第 3 步 · 要感知什么？", hint:"可多选，没有就跳过", multi:true, free:true,
+       opts:["摄像头画面","声音/语音","温湿度","人体在场","土壤湿度","光线","心率血氧","距离/手势"]},
+      {key:"act", q:"第 4 步 · 要执行/输出什么？", hint:"可多选", multi:true, free:true,
+       opts:["手机推送提醒","屏幕显示","语音播报","灯光控制","电机/舵机动作","继电器开关","数据记录报表"]},
+      {key:"power", q:"第 5 步 · 怎么供电？", hint:"户外与长续航要早定", multi:false, free:true,
+       opts:["USB 插电","锂电池","太阳能+电池","纽扣/干电池","不确定，帮我选"]},
+      {key:"net", q:"第 6 步 · 联网需求？", hint:"离线优先更稳，云端能力更强", multi:false, free:true,
+       opts:["WiFi 联网","蓝牙连手机","完全离线","蜂窝网络","不确定，帮我选"]},
+      {key:"budget", q:"第 7 步 · 预算档？", hint:"便宜档先验证核心链路", multi:false, free:true,
+       opts:["100 元内便宜档","100–300 元","300–800 元","800 元以上性能优先","先看 BOM 再定"]}
+    ];
+    var answers = {}, stepIdx = 0;
+    var host = document.createElement("div");
+    host.innerHTML =
+      '<div class="gen-modes seg" role="group" aria-label="描述方式">' +
+      '<button type="button" data-hw-mode="quick" aria-pressed="true">一句话快捷</button>' +
+      '<button type="button" data-hw-mode="wizard" aria-pressed="false">步骤引导</button>' +
+      '<button type="button" data-hw-mode="link" aria-pressed="false">粘贴链接做同款</button></div>' +
+      '<div class="gen-panel hw-panel" id="hwWizard" hidden></div>' +
+      '<div class="gen-panel hw-panel" id="hwLink" hidden>' +
+      '<label for="hwLinkUrl">产品 / 项目链接</label>' +
+      '<div class="gen-row"><input id="hwLinkUrl" type="url" placeholder="粘贴电商商品、开源项目、视频帖链接，如 https://github.com/…">' +
+      '<button type="button" class="sparkbtn" id="hwLinkGo">解析并做同款</button></div>' +
+      '<p class="gen-note">只解析公开页面标题/描述等元信息，提取功能与形态后自研实现，不复制对方设计与素材，注明灵感来源；需登录/付费页面解析不了，会请你补一句描述。</p>' +
+      '<div id="hwLinkManual" hidden><label for="hwLinkDesc">补一句：它是什么、能做什么</label>' +
+      '<div class="gen-row"><input id="hwLinkDesc" type="text" maxlength="160" placeholder="如：桌面 AI 宠物，能语音聊天、屏幕表情、舵机转头">' +
+      '<button type="button" class="sparkbtn" id="hwLinkManualGo">按描述做同款</button></div></div>' +
+      '<div id="hwLinkSrc" aria-live="polite"></div></div>';
+    var genBox = genInputW.closest(".gen") || genInputW.parentNode;
+    var examples = genBox.querySelector(".gen-examples");
+    if (examples) genBox.insertBefore(host, examples); else genBox.appendChild(host);
+    var wiz = $("hwWizard"), linkPanel = $("hwLink");
+    function setMode(m) {
+      host.querySelectorAll("[data-hw-mode]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.hwMode === m));
+      });
+      wiz.hidden = m !== "wizard";
+      linkPanel.hidden = m !== "link";
+      if (m === "wizard") renderStep();
+    }
+    host.querySelectorAll("[data-hw-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.dataset.hwMode); });
+    });
+    function summary() {
+      var a = answers, parts = [];
+      if (a.what) parts.push("想做" + a.what);
+      if (a.where) parts.push("用在" + a.where);
+      if (a.sense) parts.push("感知" + a.sense);
+      if (a.act) parts.push("输出" + a.act);
+      if (a.power && a.power.indexOf("不确定") !== 0) parts.push(a.power + "供电");
+      if (a.net && a.net.indexOf("不确定") !== 0) parts.push(a.net);
+      if (a.budget) parts.push("预算" + a.budget);
+      return parts.join("，").slice(0, 190);
+    }
+    function renderStep() {
+      if (stepIdx >= STEPS.length) {
+        var s = summary();
+        wiz.innerHTML = '<p class="hw-q">汇总需求</p><p class="gen-note">' + esc(s) + "</p>" +
+          '<div class="hw-nav"><button type="button" class="hw-btn" id="hwBack">← 改一改</button>' +
+          '<button type="button" class="sparkbtn" id="hwRun">一键拆解出方案+BOM</button></div>';
+        $("hwBack").addEventListener("click", function () { stepIdx = STEPS.length - 1; renderStep(); });
+        $("hwRun").addEventListener("click", function () {
+          genInputW.value = s; genGoW.click();
+          var out = $("genOut"); if (out) out.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        return;
+      }
+      var st = STEPS[stepIdx], cur = answers[st.key] || "";
+      var chips = st.opts.map(function (o) {
+        var on = st.multi ? cur.split("、").indexOf(o) >= 0 : cur === o;
+        return '<button type="button" class="hw-chip' + (on ? " on" : "") +
+          '" data-hw-opt="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + "</button>";
+      }).join("");
+      wiz.innerHTML =
+        '<div class="hw-progress" role="progressbar" aria-valuenow="' + (stepIdx + 1) +
+        '" aria-valuemax="' + STEPS.length + '"><span style="width:' +
+        Math.round((stepIdx + 1) / STEPS.length * 100) + '%"></span></div>' +
+        '<p class="hw-q">' + esc(st.q) + '</p><p class="gen-note">' + esc(st.hint) + "</p>" +
+        '<div class="hw-chips">' + chips + "</div>" +
+        '<div class="gen-row hw-free"><input id="hwFree" type="text" maxlength="60" placeholder="自由补充（可留空）" value="' +
+        esc(st.multi || st.opts.indexOf(cur) >= 0 ? "" : cur) + '"></div>' +
+        '<div class="hw-nav">' +
+        (stepIdx > 0 ? '<button type="button" class="hw-btn" id="hwPrev">← 上一步</button>' : "") +
+        '<button type="button" class="hw-btn" id="hwSkip">跳过</button>' +
+        '<button type="button" class="sparkbtn" id="hwNext">' +
+        (stepIdx === STEPS.length - 1 ? "看汇总" : "下一步 →") + "</button></div>" +
+        (summary() ? '<p class="gen-note">已答：' + esc(summary()) + "</p>" : "");
+      wiz.querySelectorAll("[data-hw-opt]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var o = b.dataset.hwOpt;
+          if (st.multi) {
+            var arr = (answers[st.key] || "").split("、").filter(Boolean);
+            var i = arr.indexOf(o);
+            if (i >= 0) arr.splice(i, 1); else arr.push(o);
+            answers[st.key] = arr.join("、");
+          } else answers[st.key] = o;
+          renderStep();
+        });
+      });
+      $("hwNext").addEventListener("click", function () {
+        var free = $("hwFree").value.trim();
+        if (free) answers[st.key] = st.multi
+          ? [answers[st.key], free].filter(Boolean).join("、") : free;
+        stepIdx++; renderStep();
+      });
+      $("hwSkip").addEventListener("click", function () { stepIdx++; renderStep(); });
+      var prev = $("hwPrev");
+      if (prev) prev.addEventListener("click", function () { stepIdx--; renderStep(); });
+    }
+    /* ---- 链接同款 ---- */
+    function srcCard(meta, url) {
+      var img = meta.image ? '<img class="hw-src-img" src="' + esc(meta.image) +
+        '" alt="原款页面预览图" loading="lazy" referrerpolicy="no-referrer">' : "";
+      $("hwLinkSrc").innerHTML = '<div class="hw-src">' + img + "<div><b>" +
+        esc(meta.title || url) + "</b>" +
+        (meta.description ? '<p class="gen-note">' + esc(meta.description) + "</p>" : "") +
+        '<p class="gen-note">灵感来源：<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(url) + "</a>。同款为自研实现：功能对齐、零件用价格册通用模块、外壳参数化自生成，与原款差异在拆解风险段说明。</p></div></div>";
+    }
+    function runClone(meta, url) {
+      srcCard(meta, url);
+      var desc = ("做同款：" + (meta.title || "") + "。" + (meta.description || "") +
+        " 自研实现不复制设计素材，说明与原款差异。").replace(/\s+/g, " ").slice(0, 190);
+      genInputW.value = desc; genGoW.click();
+      var out = $("genOut"); if (out) out.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    function linkFail(url, why) {
+      $("hwLinkSrc").innerHTML = '<p class="gen-error">链接解析没成功（' + esc(why) +
+        "）。可能是需登录/付费或站点拦截，补一句描述照样做同款。</p>";
+      $("hwLinkManual").hidden = false;
+      $("hwLinkDesc").focus();
+    }
+    function parseMetaHtml(html, url) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var pick = function (sel) { var el = doc.querySelector(sel); return el ? (el.content || el.textContent || "").trim() : ""; };
+      return {title: pick('meta[property="og:title"]') || pick("title"),
+        description: pick('meta[property="og:description"]') || pick('meta[name="description"]'),
+        image: pick('meta[property="og:image"]')};
+    }
+    $("hwLinkGo").addEventListener("click", function () {
+      var url = $("hwLinkUrl").value.trim();
+      if (!/^https?:\/\//i.test(url)) { linkFail(url, "链接要以 http(s):// 开头"); return; }
+      var btn = $("hwLinkGo"); btn.disabled = true; btn.textContent = "解析中…";
+      var done = function () { btn.disabled = false; btn.textContent = "解析并做同款"; };
+      var req = LINK_API
+        ? fetch(LINK_API, {method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({url: url})}).then(function (res) {
+            return res.json().then(function (d) {
+              if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+              return d;
+            });
+          })
+        : fetch(url, {headers:{"Accept":"text/html"}}).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          }).then(function (html) { return parseMetaHtml(html, url); });
+      req.then(function (meta) {
+        done();
+        if (!meta.title && !meta.description) { linkFail(url, "页面没给出标题/描述"); return; }
+        runClone(meta, url);
+      }).catch(function (e) { done(); linkFail(url, e && e.message ? e.message : "网络错误"); });
+    });
+    $("hwLinkManualGo").addEventListener("click", function () {
+      var url = $("hwLinkUrl").value.trim(), d = $("hwLinkDesc").value.trim();
+      if (!d) { $("hwLinkDesc").focus(); return; }
+      runClone({title: d, description: "用户补充描述的同款目标"}, url || "（用户未留链接）");
+    });
+  })();
 
   /* 深链：加载带 #idea-N 自动打开 */
   var m0 = location.hash.match(/^#idea-(\d+)$/);

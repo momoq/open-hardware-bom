@@ -9,7 +9,7 @@
 限流：单 IP 10 次/小时、30 次/天；全站 300 次/天；输入 ≤200 字。
 失败返回非 200 + error，前端降级本地规则并明示。
 """
-import json, os, re, time, urllib.request, urllib.error
+import html as _html, ipaddress, json, os, re, socket, time, urllib.parse, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from collections import defaultdict, deque
 
@@ -90,6 +90,68 @@ def rate_ok(ip):
     save_state()
     return ""
 
+# ---- 粘贴链接做同款：只抓公开页面元信息（标题/描述/预览图） ----
+# SSRF 防护：仅 http/https、解析后 IP 必须为公网、重定向逐跳复检、
+# 响应限 512KB / 8 秒、只接受 text/html；不带 cookie、不绕登录与反爬。
+link_hits = defaultdict(deque)
+
+def _public_host(host):
+    try:
+        infos = socket.getaddrinfo(host, None)
+    except Exception:
+        return False
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0])
+        if not ip.is_global:
+            return False
+    return bool(infos)
+
+def fetch_link_meta(url):
+    for _ in range(4):
+        u = urllib.parse.urlparse(url)
+        if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password:
+            raise ValueError("链接不合法")
+        if u.port and u.port not in (80, 443):
+            raise ValueError("只支持标准端口链接")
+        if not _public_host(u.hostname):
+            raise ValueError("该地址不可达或非公网")
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; OpenHardwareWorkshop/1.0; +https://tangoai.club/tools/hardware.html)",
+            "Accept": "text/html"})
+        opener = urllib.request.build_opener(_NoRedirect)
+        try:
+            with opener.open(req, timeout=8) as r:
+                ctype = r.headers.get("Content-Type", "")
+                if "text/html" not in ctype:
+                    raise ValueError("链接不是网页")
+                raw = r.read(512 * 1024)
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                url = urllib.parse.urljoin(url, e.headers["Location"])
+                continue
+            raise ValueError(f"页面返回 HTTP {e.code}（可能需登录或拦截）")
+        text = raw.decode("utf-8", "ignore")
+        def pick(pat):
+            m = re.search(pat, text, re.I | re.S)
+            return _html.unescape(m.group(1)).strip()[:300] if m else ""
+        meta = {
+            "title": pick(r"""<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']*)""") or pick(r"<title[^>]*>([^<]*)"),
+            "description": pick(r"""<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)""") or pick(r"""<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)"""),
+            "image": pick(r"""<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']*)"""),
+            "url": url,
+        }
+        if meta["image"]:
+            meta["image"] = urllib.parse.urljoin(url, meta["image"])
+        if not meta["title"] and not meta["description"]:
+            raise ValueError("页面没给出标题/描述")
+        return meta
+    raise ValueError("重定向次数过多")
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass  # 不记录输入与密钥
@@ -110,6 +172,8 @@ class H(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "not found"})
 
     def do_POST(self):
+        if self.path.rstrip("/") == "/link-meta":
+            return self.do_link_meta()
         if self.path.rstrip("/") not in ("/decompose", ""):
             return self.send_json(404, {"error": "not found"})
         if not KEY:
@@ -160,6 +224,31 @@ class H(BaseHTTPRequestHandler):
             return self.send_json(502, {"error": "AI 返回格式异常，已降级本地规则"})
         self.send_json(200, {"result": result, "model": MODEL,
                              "ms": int((time.time() - t0) * 1000)})
+
+    def do_link_meta(self):
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+            if n > 4096:
+                return self.send_json(413, {"error": "输入过长"})
+            data = json.loads(self.rfile.read(n) or b"{}")
+        except Exception:
+            return self.send_json(400, {"error": "请求格式不对"})
+        url = str(data.get("url") or "").strip()
+        if len(url) > 500:
+            return self.send_json(400, {"error": "链接过长"})
+        ip = (self.headers.get("X-Real-IP") or self.client_address[0]).split(",")[0].strip()
+        now = time.time(); q = link_hits[ip]
+        while q and q[0] < now - 3600:
+            q.popleft()
+        if len(q) >= 30:
+            return self.send_json(429, {"error": "链接解析太频繁，稍后再试"})
+        q.append(now)
+        try:
+            self.send_json(200, fetch_link_meta(url))
+        except ValueError as e:
+            self.send_json(422, {"error": str(e)})
+        except Exception:
+            self.send_json(502, {"error": "链接抓取失败"})
 
 if __name__ == "__main__":
     load_state()
