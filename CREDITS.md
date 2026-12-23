@@ -624,3 +624,25 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - 微雪 5G DONGLE 转接板（M.2 Key B 转 USB）（waveshare-5g-dongle-adapter.jpg）：https://geekobot.in/in/products/waveshare-5g-dongle-module-w-quad-antennas-usb3-1-and-m-2-key-b-interface 产品图，权利归原厂商/商家，仅作选型参考。
 - 移远 EG25-G LTE Cat.4 Mini PCIe 模组（quectel-eg25-g-minipcie.jpg）：https://www.524wifi.com/priceslider/slider/view/?dir=asc&id=197&limit=15&max=600&min=0&mode=list&order=name&p=1 产品图，权利归原厂商/商家，仅作选型参考。
 - M5Stack Chain Captain（ESP32-S3 整机控制器）（m5stack-chain-captain.jpg）：https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1295/C160_Chain_Captain_main-pictures_02.jpg 官方产品图（来源页面 https://shop.m5stack.com/products/chain-captain-dev-kit-esp32-s3 ），权利归 M5Stack，仅作选型参考。
+
+
+## 3D 模型来源（P0 核心件，2026-12-23）
+
+`assets/models/` 中 P0 核心件的现成 3D 来源与授权（逐项记录亦见
+`data/models.json` 的 grade/source 与 `scripts/p0_meta.py`）；均为
+3D 重建演示、非官方渲染，GLB 为转换/抽稀/补件后的派生文件：
+
+- raspberry-pi-5.glb：Raspberry Pi 官方整板 STEP With Graphics
+  （RP-010082-CA-1，MIT，https://pip.raspberrypi.com/categories/892-raspberry-pi-5 ）
+- max98357.glb：Adafruit 3006 MAX98357 STEP（MIT，
+  https://github.com/adafruit/Adafruit_CAD_Parts ）；端子/排针为补建
+- inmp441.glb：Xem Studio INMP441 整模块 STEP（CC BY 4.0，
+  https://xemstudio.com/objects/inmp441-i2s-microphone-module/ ）
+- sg90.glb：FreeCAD-library SG-90 STEP（CC-BY-3.0，
+  https://github.com/FreeCAD/FreeCAD-library ）；标签/引线为补建
+- xiao-esp32s3-sense.glb：Seeed 官方 KiCad 工程 V1.51（CC BY-SA 4.0，
+  https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/ ；工程文件
+  存 `assets/source/xiao-esp32s3-sense/`）；Sense 扩展板为参数化补建
+- pi-zero-2w / esp32-cam / oled-096 / battery-18650-tp4056 / dht22 /
+  robot-chassis：参数化自建（官方尺寸/卡片版型）。GrabCAD 社区模型
+  授权为私人/非商用公开、立创 EDA 3D 权利归立创，均未随 GLB 分发。

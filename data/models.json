@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计，photo=照片贴图+形状模板；参数以官方文档/BOM为准",
+  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 核心件分级见各条 grade/source；参数以官方文档/BOM为准",
   "count": 600
  },
  "models": {
@@ -177,215 +177,269 @@
   },
   "esp32-cam": {
    "file": "assets/models/esp32-cam.glb",
-   "bytes": 76924,
+   "bytes": 107380,
    "route": "ref",
-   "source": "Ai-Thinker ESP32-CAM spec 40.5x27mm",
+   "source": "参数化重建：Ai-Thinker 规格 40.5×27mm + 卡片实拍（模组/摄像头/microSD 背槽/2×8 排针）。立创 EDA C277946 3D 权利归立创，未核到可分发条款，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    27,
+    27.0,
     40.5
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "Ai-Thinker ESP32-CAM（OV2640）",
    "hotspots": [
     {
      "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "主控模组 / SoC",
-     "desc": "AI-Thinker，含 OV2640 摄像头",
+     "name": "ESP32-S 模组",
+     "desc": "ESP32 双核 + 4MB PSRAM，屏蔽罩下含 Flash。",
      "posMm": [
       0,
-      5.8,
-      -8.7
+      6.5,
+      -11.5
      ]
     },
     {
-     "id": "usb",
+     "id": "camera",
      "no": 2,
      "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "name": "OV2640 摄像头",
+     "desc": "200 万像素，FPC 排线连接，可拆换 OV3660 等。",
      "posMm": [
       0,
-      5.8,
-      16.6
-     ]
-    },
-    {
-     "id": "gpio",
-     "no": 3,
-     "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
-     "posMm": [
-      11.3,
-      6.8,
-      0
+      8.5,
+      2
      ]
     },
     {
      "id": "btn",
-     "no": 4,
+     "no": 3,
      "side": "front",
-     "name": "按键 / LED",
-     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "name": "复位按键",
+     "desc": "RST 按键；下载程序需 GPIO0 拉低后复位。",
      "posMm": [
-      -7.6,
-      4.8,
-      12.2
+      -8.5,
+      4.5,
+      12
      ]
     },
     {
-     "id": "back",
+     "id": "flash",
+     "no": 4,
+     "side": "front",
+     "name": "闪光灯 LED",
+     "desc": "GPIO4 控制的高亮 LED，补光用。",
+     "posMm": [
+      8.5,
+      4.5,
+      12
+     ]
+    },
+    {
+     "id": "gpio",
      "no": 5,
      "side": "back",
-     "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "name": "2×8 排针",
+     "desc": "引出 GPIO/5V/3V3/GND/U0TXD/U0RXD，针脚定义见官方图。",
+     "posMm": [
+      11.4,
+      -6,
+      6
+     ]
+    },
+    {
+     "id": "sd",
+     "no": 6,
+     "side": "back",
+     "name": "microSD 卡槽（背面）",
+     "desc": "背面 TF 卡槽，与摄像头共用部分 GPIO。",
      "posMm": [
       0,
-      -4,
-      0
+      -5,
+      -6
      ]
     }
    ]
   },
   "raspberry-pi-5": {
    "file": "assets/models/raspberry-pi-5.glb",
-   "bytes": 73792,
+   "bytes": 3999300,
    "route": "ref",
-   "source": "Raspberry Pi 5 official mechanical drawing 85x56mm",
+   "source": "Raspberry Pi 官方整板 3D STEP With Graphics（MIT，https://pip.raspberrypi.com/categories/892-raspberry-pi-5 ，RP-010082-CA-1）转 GLB 并抽稀至可分发体积；几何为官方模型，抽稀后细节以实物为准。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    56,
-    85
+    56.0,
+    85.0
    ],
    "form": "sbc",
+   "grade": "official-step",
+   "board": "Raspberry Pi 5（官方整板 STEP 带丝印版）",
    "hotspots": [
     {
      "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "SoC / 主芯片",
-     "desc": "4GB 版",
+     "name": "BCM2712 SoC",
+     "desc": "四核 Cortex-A76 2.4GHz，带金属散热盖。",
      "posMm": [
-      -4.5,
-      6.8,
-      -6.8
+      -2,
+      12,
+      -8
      ]
     },
     {
      "id": "gpio",
      "no": 2,
      "side": "front",
-     "name": "GPIO 排针",
-     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "name": "40 针 GPIO 排针",
+     "desc": "沿长边 2×20 排针，针脚定义以官方文档为准。",
      "posMm": [
-      24.0,
-      10.8,
-      -4.2
+      24,
+      14,
+      -6
      ]
     },
     {
      "id": "ports",
      "no": 3,
      "side": "front",
-     "name": "USB / 网口 / 显示接口",
-     "desc": "板边接口示意布局，具体型号见规格。",
+     "name": "USB / 千兆网口",
+     "desc": "2×USB3 + 2×USB2 + 千兆以太网，板端一字排开。",
      "posMm": [
       0,
-      8.8,
-      35.5
+      16,
+      40
      ]
     },
     {
      "id": "pwr",
      "no": 4,
      "side": "front",
-     "name": "供电接口",
-     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "name": "USB-C 供电",
+     "desc": "5V/5A USB-C PD 供电口，与双 micro-HDMI 同侧。",
      "posMm": [
-      -23.0,
-      5.8,
-      15.3
+      -24,
+      10,
+      -27
      ]
     },
     {
      "id": "back",
      "no": 5,
      "side": "back",
-     "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "name": "背面 microSD / PCIe",
+     "desc": "背面 microSD 卡槽，正面 PCIe FPC 接口。",
      "posMm": [
       0,
-      -4,
-      0
+      -5,
+      10
      ]
     }
    ]
   },
   "pi-zero-2w": {
    "file": "assets/models/pi-zero-2w.glb",
-   "bytes": 79108,
+   "bytes": 177732,
    "route": "ref",
-   "source": "Raspberry Pi Zero 2 W official 65x30mm",
+   "source": "参数化重建：官方机械尺寸 65×30mm + 卡片实拍布局。GrabCAD 社区 STEP （https://grabcad.com/library/raspberry-pi-zero-2-w-1 ）授权为私人/非商用公开，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    30,
-    65
+    30.0,
+    65.0
    ],
    "form": "sbc",
+   "grade": "parametric-rebuild",
+   "board": "Raspberry Pi Zero 2 W（官方尺寸 65×30mm）",
    "hotspots": [
     {
      "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "SoC / 主芯片",
-     "desc": "带 Wi-Fi/蓝牙",
+     "name": "RP3A0 SiP（BCM2710A1+512MB）",
+     "desc": "四核 Cortex-A53 1GHz，512MB LPDDR2 封装内集成。官方尺寸 65×30mm 重建。",
      "posMm": [
-      -2.4,
-      6.8,
-      -5.2
+      -1.5,
+      4.5,
+      -6
+     ]
+    },
+    {
+     "id": "wifi",
+     "no": 2,
+     "side": "front",
+     "name": "Wi-Fi/蓝牙屏蔽罩",
+     "desc": "2.4GHz Wi-Fi + BLE 4.2，天线区在板端净空。",
+     "posMm": [
+      3.5,
+      4.5,
+      8
      ]
     },
     {
      "id": "gpio",
-     "no": 2,
+     "no": 3,
      "side": "front",
-     "name": "GPIO 排针",
-     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "name": "40 针 GPIO 孔（未焊排针）",
+     "desc": "2×20 孔距 2.54mm，出厂未焊排针，HAT 需自焊。",
      "posMm": [
-      11.0,
-      10.8,
-      -3.2
+      -11.4,
+      4.0,
+      0
      ]
     },
     {
-     "id": "ports",
-     "no": 3,
+     "id": "sd",
+     "no": 4,
      "side": "front",
-     "name": "USB / 网口 / 显示接口",
-     "desc": "板边接口示意布局，具体型号见规格。",
+     "name": "microSD 卡槽",
+     "desc": "系统卡槽，卡片从板边插入。",
      "posMm": [
-      0,
-      8.8,
-      25.5
+      12.2,
+      5.0,
+      24
      ]
     },
     {
      "id": "pwr",
-     "no": 4,
+     "no": 5,
      "side": "front",
-     "name": "供电接口",
-     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "name": "PWR / USB micro-B ×2",
+     "desc": "靠外为 PWR 供电口，内侧 USB OTG；5V/2.5A 供电。",
      "posMm": [
-      -10.0,
-      5.8,
-      11.7
+      13.2,
+      5.5,
+      9
+     ]
+    },
+    {
+     "id": "hdmi",
+     "no": 6,
+     "side": "front",
+     "name": "mini HDMI",
+     "desc": "1080p60 输出，需 mini HDMI 转接线。",
+     "posMm": [
+      13.0,
+      5.5,
+      -12
+     ]
+    },
+    {
+     "id": "csi",
+     "no": 7,
+     "side": "front",
+     "name": "CSI 摄像头接口",
+     "desc": "22 针 0.5mm FPC，接树莓派摄像头（需 Zero 专用排线）。",
+     "posMm": [
+      0,
+      4.5,
+      -30.2
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 8,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为焊点与测试点，无大器件。",
      "posMm": [
       0,
       -4,
@@ -664,73 +718,123 @@
   },
   "xiao-esp32s3-sense": {
    "file": "assets/models/xiao-esp32s3-sense.glb",
-   "bytes": 63112,
+   "bytes": 242720,
    "route": "ref",
-   "source": "Seeed XIAO form factor 21x17.5mm",
+   "source": "Seeed 官方 KiCad 工程 XIAO ESP32S3 Sense V1.51（CC BY-SA 4.0，https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/ ）：板框/焊盘/丝印/封装位置按官方 PCB 解析重建，器件本体按封装类近似；Sense 扩展板（摄像头/麦克风/microSD）为参数化补建。摄像头 OV3660（OV2640 已停产、新批次或 OV5640）。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    17.5,
-    21
+    17.8,
+    21.1
    ],
    "form": "xiao",
+   "grade": "official-kicad-rebuild",
+   "board": "Seeed XIAO ESP32S3 Sense（底板 V1.51 + Sense 扩展板，摄像头 OV3660）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "ufl",
      "no": 1,
      "side": "front",
-     "name": "主控模组 / SoC",
-     "desc": "带摄像头+麦克风的拇指大小开发板",
+     "name": "U.FL 天线座",
+     "desc": "外接 2.4GHz 天线座，板载陶瓷天线在板端。",
      "posMm": [
-      0,
-      5.8,
-      -3.1
+      -4.9,
+      4.0,
+      8.8
      ]
     },
     {
      "id": "usb",
      "no": 2,
      "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "name": "USB-C 接口",
+     "desc": "供电+烧录+USB OTG，板端居中。",
      "posMm": [
-      0,
-      5.8,
-      6.9
+      0.0,
+      6.5,
+      -4.7
+     ]
+    },
+    {
+     "id": "soc",
+     "no": 3,
+     "side": "front",
+     "name": "ESP32-S3R8 主控",
+     "desc": "双核 LX7 240MHz，8MB Flash + 8MB PSRAM。",
+     "posMm": [
+      1.5,
+      4.0,
+      1.6
      ]
     },
     {
      "id": "gpio",
-     "no": 3,
+     "no": 4,
      "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "name": "两侧城堡孔 GPIO",
+     "desc": "14 个 2.54mm 城堡孔，可贴片焊接或焊排针。",
      "posMm": [
-      6.5,
-      6.8,
+      8.3,
+      3.5,
       0
      ]
     },
     {
      "id": "btn",
-     "no": 4,
+     "no": 5,
      "side": "front",
-     "name": "按键 / LED",
-     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "name": "BOOT / RST 按键",
+     "desc": "USB 两侧小按键：BOOT（GPIO0）与 RST。",
      "posMm": [
-      -4.9,
-      4.8,
-      6.3
+      -5.8,
+      4.0,
+      -8.6
+     ]
+    },
+    {
+     "id": "camera",
+     "no": 6,
+     "side": "front",
+     "name": "摄像头（OV3660）",
+     "desc": "Sense 扩展板摄像头；OV2640 已停产，新批次或为 OV5640，以实物为准。",
+     "posMm": [
+      0,
+      12.4,
+      0.6
+     ]
+    },
+    {
+     "id": "mic",
+     "no": 7,
+     "side": "front",
+     "name": "PDM 数字麦克风",
+     "desc": "扩展板载 MSM261D3526H1CPM 类 PDM 麦克风。",
+     "posMm": [
+      6.2,
+      7.9,
+      7.4
+     ]
+    },
+    {
+     "id": "sd",
+     "no": 8,
+     "side": "front",
+     "name": "microSD 卡槽",
+     "desc": "扩展板卡槽，存照片/录音。",
+     "posMm": [
+      -4.5,
+      6.4,
+      9.3
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 9,
      "side": "back",
-     "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "name": "背面电池焊盘",
+     "desc": "背面 BAT+/BAT− 焊盘接 3.7V 锂电池，板载充电。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      2
      ]
     }
    ]
@@ -810,69 +914,59 @@
   },
   "max98357": {
    "file": "assets/models/max98357.glb",
-   "bytes": 58292,
-   "route": "photo",
-   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 214440,
+   "route": "ref",
+   "source": "Adafruit 官方 STEP 3006 MAX98357（MIT，https://github.com/adafruit/Adafruit_CAD_Parts ）转 GLB；源文件无端子/排针，绿色螺丝端子与 7 针排针按卡片 A 版补建，板色按卡片克隆版紫色。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    18,
-    19
+    17.8,
+    19.1
    ],
    "form": "module",
+   "grade": "official-step",
+   "board": "MAX98357A 功放模块 A 版（紫板+绿色螺丝端子）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "terminal",
      "no": 1,
      "side": "front",
-     "name": "主控模组 / SoC",
-     "desc": "I2S 数字功放",
+     "name": "绿色螺丝端子（喇叭输出）",
+     "desc": "A 版标志：2P 螺丝端子接喇叭 +/−（B 版为 PH2.0，不可互换）。STEP 源文件无端子，端子为按卡片补建。",
      "posMm": [
       0,
-      5.8,
-      -2.5
-     ]
-    },
-    {
-     "id": "usb",
-     "no": 2,
-     "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电；避开保留脚，见项目接线图。",
-     "posMm": [
-      0,
-      5.8,
-      5.9
+      12.5,
+      5.6
      ]
     },
     {
      "id": "gpio",
-     "no": 3,
+     "no": 2,
      "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "name": "7 针排针 LRC/BCLK/DIN/GAIN/SD/GND/VIN",
+     "desc": "I2S 输入侧排针，针序以板面丝印为准。",
      "posMm": [
-      6.8,
-      6.8,
-      0
+      0,
+      3.5,
+      -8.2
      ]
     },
     {
-     "id": "btn",
-     "no": 4,
+     "id": "soc",
+     "no": 3,
      "side": "front",
-     "name": "按键 / LED",
-     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "name": "MAX98357A 芯片",
+     "desc": "I2S 数字功放，3.2W@4Ω/5V，免耦合电容。",
      "posMm": [
-      -5.0,
-      4.8,
-      5.7
+      0,
+      3.5,
+      -1.5
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为排针座与走线。",
      "posMm": [
       0,
       -4,
@@ -4041,37 +4135,39 @@
   },
   "inmp441": {
    "file": "assets/models/inmp441.glb",
-   "bytes": 60416,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 68884,
+   "route": "ref",
+   "source": "Xem Studio 整模块 STEP（CC BY 4.0，https://xemstudio.com/objects/inmp441-i2s-microphone-module/ ）转 GLB 并按卡片上色（黑板/银色麦克风/金色焊盘环），黄色散件排针补建。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    14.0,
+    14.0
    ],
    "form": "module",
+   "grade": "official-step",
+   "board": "INMP441 麦克风模块（圆形 Ø14mm 黑板）",
    "hotspots": [
     {
      "id": "main",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "I2S 数字麦克风",
+     "name": "INMP441 MEMS 麦克风",
+     "desc": "I2S 数字麦克风，圆形 Ø14mm 模块版（与卡片一致）。",
      "posMm": [
       0,
-      7,
-      -3.4
+      4.5,
+      0
      ]
     },
     {
      "id": "iface",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "6 孔焊盘 + 散件排针",
+     "desc": "VDD/GND/SCK/WS/SD/L/R 六孔，黄色排针为散件未焊（卡片同款）。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      11.5,
+      4.0,
+      0
      ]
     },
     {
@@ -4079,10 +4175,10 @@
      "no": 3,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为焊盘与走线，拾音孔在正面芯片上。",
      "posMm": [
       0,
-      -4,
+      -3.5,
       0
      ]
     }
@@ -4090,37 +4186,39 @@
   },
   "oled-096": {
    "file": "assets/models/oled-096.glb",
-   "bytes": 41104,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 83568,
+   "route": "ref",
+   "source": "参数化重建：卡片版型 27.3×27.8mm、针序 GND/VCC/SCL/SDA。GrabCAD STP 授权为私人/非商用公开，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    15,
-    23
+    27.3,
+    27.8
    ],
    "form": "display",
+   "grade": "parametric-rebuild",
+   "board": "0.96寸 OLED 模块（蓝板 4 针 GND/VCC/SCL/SDA）",
    "hotspots": [
     {
      "id": "screen",
      "no": 1,
      "side": "front",
-     "name": "显示面",
-     "desc": "SSD1306，I2C 接口",
+     "name": "0.96寸 OLED 玻璃",
+     "desc": "128×64 SSD1306，I2C 地址多为 0x3C。",
      "posMm": [
       0,
-      7,
-      0
+      5.5,
+      0.4
      ]
     },
     {
      "id": "iface",
      "no": 2,
      "side": "front",
-     "name": "接口排针",
-     "desc": "SPI/I2C/HDMI 等接口以规格为准。",
+     "name": "4 针接口 GND/VCC/SCL/SDA",
+     "desc": "针序按卡片丝印 GND·VCC·SCL·SDA（批次间有 VCC/GND 互换版，接线前核对）。",
      "posMm": [
       0,
-      4,
-      8.5
+      4.0,
+      -11.6
      ]
     },
     {
@@ -4128,11 +4226,11 @@
      "no": 3,
      "side": "back",
      "name": "驱动板背面",
-     "desc": "驱动芯片与排线示意。",
+     "desc": "背面为排针座与走线，无大器件。",
      "posMm": [
       0,
-      -6,
-      0
+      -5,
+      4
      ]
     }
    ]
@@ -4274,25 +4372,27 @@
   },
   "sg90": {
    "file": "assets/models/sg90.glb",
-   "bytes": 56580,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 178724,
+   "route": "ref",
+   "source": "FreeCAD-library SG-90 STEP（CC-BY-3.0，https://github.com/FreeCAD/FreeCAD-library ，NASJI 镜像 https://nasji.com/engineering-library/models/freecad-electrical-parts-servos-sg-90-servo-sg90-42f12d34 ）转 GLB，标签与三线引线按卡片补建。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    23,
-    32
+    11.8,
+    32.4
    ],
    "form": "servo",
+   "grade": "official-step",
+   "board": "SG90 9g 微型舵机（蓝色）",
    "hotspots": [
     {
      "id": "horn",
      "no": 1,
      "side": "front",
-     "name": "舵盘 / 输出轴",
-     "desc": "9g 微型舵机",
+     "name": "输出轴（花键）",
+     "desc": "9g 微型舵机输出轴，配舵盘/舵臂（散件）。",
      "posMm": [
       0,
-      28.0,
-      -6.4
+      33,
+      5.5
      ]
     },
     {
@@ -4300,60 +4400,98 @@
      "no": 2,
      "side": "front",
      "name": "舵机本体",
-     "desc": "三线：电源/地/信号，电压以规格为准。",
+     "desc": "SG90 塑料齿轮，4.8–6V，扭矩约 1.8kg·cm@4.8V。",
      "posMm": [
-      8.5,
-      18.0,
-      6.4
+      7.5,
+      16,
+      4
      ]
     },
     {
-     "id": "back",
+     "id": "cable",
      "no": 3,
-     "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "side": "front",
+     "name": "三线引线",
+     "desc": "橙=信号、红=电源、棕=地，JR/Futaba 插头。",
      "posMm": [
-      0,
-      -18.0,
-      0
+      13,
+      6,
+      -30
      ]
     }
    ]
   },
   "robot-chassis": {
    "file": "assets/models/robot-chassis.glb",
-   "bytes": 109308,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 186112,
+   "route": "ref",
+   "source": "参数化重建：卡片 2WD 版型（底盘板/TT 减速电机/万向轮）；无可靠现成 STEP。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    160,
-    220
+    140.0,
+    200.0
    ],
    "form": "chassis",
+   "grade": "parametric-rebuild",
+   "board": "2WD 智能小车底盘（亚克力板+TT 电机+65mm 轮）",
    "hotspots": [
     {
      "id": "deck",
      "no": 1,
      "side": "front",
-     "name": "底盘板",
-     "desc": "2WD 带减速电机",
+     "name": "亚克力底盘板",
+     "desc": "2WD 底盘板，预留电机/电池/主控安装孔位。",
      "posMm": [
       0,
-      24,
-      55.0
+      33,
+      -60
      ]
     },
     {
      "id": "wheel",
      "no": 2,
      "side": "front",
-     "name": "驱动轮",
-     "desc": "电机与轮径以规格为准。",
+     "name": "驱动轮 + TT 减速电机",
+     "desc": "65mm 橡胶轮 + 黄色 TT 减速电机（3–6V），差速转向。",
      "posMm": [
-      88.0,
-      16,
-      74.8
+      74,
+      62,
+      28
+     ]
+    },
+    {
+     "id": "motor",
+     "no": 3,
+     "side": "front",
+     "name": "TT 电机",
+     "desc": "左右电机独立驱动，需电机驱动板（如 L298N/TB6612）。",
+     "posMm": [
+      -52,
+      40,
+      10
+     ]
+    },
+    {
+     "id": "caster",
+     "no": 4,
+     "side": "front",
+     "name": "万向轮",
+     "desc": "尾部万向轮支撑，2WD 差速底盘。",
+     "posMm": [
+      0,
+      26,
+      -78
+     ]
+    },
+    {
+     "id": "battery",
+     "no": 5,
+     "side": "front",
+     "name": "电池仓位（示意）",
+     "desc": "底盘中部放电池盒/18650 组，注意重心。",
+     "posMm": [
+      0,
+      44,
+      -38
      ]
     }
    ]
@@ -23968,74 +24106,90 @@
   },
   "dht22": {
    "file": "assets/models/dht22.glb",
-   "bytes": 46380,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 56872,
+   "route": "ref",
+   "source": "参数化重建：传感器本体 15.1×25mm 公开规格 + 卡片模块版布局；无可靠现成整模块 STEP。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    30,
-    45
+    15.1,
+    32.0
    ],
    "form": "smallbox",
+   "grade": "parametric-rebuild",
+   "board": "DHT22/AM2302 模块版（白壳+黑小板+3 针）",
    "hotspots": [
     {
      "id": "body",
      "no": 1,
      "side": "front",
-     "name": "本体",
-     "desc": "数字温湿度",
+     "name": "DHT22/AM2302 本体",
+     "desc": "电容式湿度+热敏电阻温度，单总线数字输出。",
      "posMm": [
       0,
-      15.0,
-      0
+      26,
+      2
+     ]
+    },
+    {
+     "id": "pcb",
+     "no": 2,
+     "side": "front",
+     "name": "模块小板（上拉电阻）",
+     "desc": "模块版已带 4.7kΩ 上拉，DATA 直连 GPIO。",
+     "posMm": [
+      0,
+      5,
+      9
      ]
     },
     {
      "id": "iface",
-     "no": 2,
+     "no": 3,
      "side": "front",
-     "name": "接口 / 按键",
-     "desc": "接口位置示意，以实物为准。",
+     "name": "3 针接口 +/OUT/−",
+     "desc": "VCC 3.3–5V、DATA、GND，针序以丝印为准。",
      "posMm": [
-      11.0,
-      12.0,
-      13.5
+      0,
+      4,
+      16.5
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 4,
      "side": "back",
-     "name": "背面 / 底座",
-     "desc": "底座与铭牌示意。",
+     "name": "背面",
+     "desc": "传感器背面为封闭壳体，勿堵正面气孔。",
      "posMm": [
       0,
-      -13.0,
-      0
+      14,
+      -5
      ]
     }
    ]
   },
   "battery-18650-tp4056": {
    "file": "assets/models/battery-18650-tp4056.glb",
-   "bytes": 19696,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 70632,
+   "route": "ref",
+   "source": "参数化重建：卡片一体式红板（Micro-USB、带 DW01/FS8205 保护）。KiCad 官方电池座 STEP 为 PCB 焊接式座、与卡片一体版型不符，未冒充。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    18,
-    65
+    21.0,
+    92.0
    ],
    "form": "battery",
+   "grade": "parametric-rebuild",
+   "board": "18650 一体电池座+TP4056（Micro-USB，带保护）",
    "hotspots": [
     {
-     "id": "cell",
+     "id": "holder",
      "no": 1,
      "side": "front",
-     "name": "电芯本体",
-     "desc": "电芯+电池盒+带保护充电板",
+     "name": "18650 电池座（空仓）",
+     "desc": "一体式电池座+充电板，电芯另购；装入注意正负极方向。",
      "posMm": [
       0,
-      14.0,
-      0
+      17,
+      -8
      ]
     },
     {
@@ -24043,22 +24197,46 @@
      "no": 2,
      "side": "front",
      "name": "正极端",
-     "desc": "注意极性与保护板，勿短路。",
+     "desc": "靠充电板一端多为正极，以座内 +/− 标记为准。",
      "posMm": [
-      32.5,
-      13.0,
-      0
+      0,
+      15,
+      27.6
+     ]
+    },
+    {
+     "id": "tp4056",
+     "no": 3,
+     "side": "front",
+     "name": "TP4056 充电 + 保护",
+     "desc": "1A 线性充电，带 DW01/FS8205 过充过放保护；红灯充电、蓝/绿灯充满（随批次）。",
+     "posMm": [
+      -4.5,
+      5,
+      36
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 4,
+     "side": "front",
+     "name": "Micro-USB 充电口",
+     "desc": "卡片版为 Micro-USB（另有 Type-C 版，勿混）。",
+     "posMm": [
+      2.5,
+      6.5,
+      43.6
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 5,
      "side": "back",
-     "name": "负极 / 标签",
-     "desc": "容量与规格以标签为准。",
+     "name": "背面",
+     "desc": "背面为红板焊点与走线。",
      "posMm": [
-      -16.2,
-      -13.0,
+      0,
+      -3.5,
       0
      ]
     }
