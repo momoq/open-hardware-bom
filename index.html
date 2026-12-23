@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
 <meta name="description" content="AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
 <meta property="og:title" content="造物工坊 · IdeaForge">
@@ -774,6 +774,68 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   .seg button{min-height:36px;padding-top:8px;padding-bottom:8px}
   .drawer-nav button,.gen-examples button,.hw-chip{min-height:42px}
   .btn3d{min-height:40px;padding:9px 14px}
+}
+
+/* ===== 移动端适配批（360/390/430 验收） ===== */
+.topbar-in{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.backtop{bottom:calc(22px + env(safe-area-inset-bottom));right:calc(18px + env(safe-area-inset-right))}
+.ohb-toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+.narrative-toggle{min-height:40px}
+.drawer-close{width:42px;height:42px}
+.search-clear{width:40px;height:40px;right:2px}
+@media (max-width:720px){
+  /* 抽屉全宽 + 安全区 */
+  .drawer{width:100vw;border-radius:0}
+  .drawer-head{padding-top:calc(22px + env(safe-area-inset-top))}
+  .drawer-body{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  /* 顶栏一屏放下：隐藏一键部署（页脚/GitHub 仍可达），不再横滚 */
+  .topbar-in{flex-wrap:nowrap;overflow:visible;gap:5px;
+    padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .deploy{display:none}
+  .brand{font-size:15px}
+  .topbtn{padding:8px;min-height:40px;font-size:13px}
+  .seg button{padding:5px 8px;font-size:12px;min-height:40px}
+  #ohbLangBtn{min-height:40px;padding:8px 9px}
+  .wrap{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  /* 叙事紧凑：一屏内见 Tab */
+  .narrative{padding:20px 12px 16px;margin-top:10px}
+  .narrative h1{font-size:clamp(30px,10.2vw,40px);margin-top:6px;white-space:nowrap}
+  .narrative .slogan{font-size:14.5px;margin-top:8px;line-height:1.55}
+  .narrative .stats{margin-top:14px;gap:8px}
+  .narrative .stat{padding:10px 6px}
+  .narrative .stat b{font-size:25px}
+  .narrative .stat span{font-size:11.5px;line-height:1.4}
+  .narrative-note{font-size:12px;margin-top:10px}
+  .narrative-cta{margin-top:14px;gap:10px}
+  .cta-btn{min-height:46px;padding:10px 12px;font-size:14.5px;white-space:nowrap}
+  .maintabs button{min-height:46px}
+  /* 热区 ≥40 */
+  .chip,.fbtn,.drawer-nav button,.gen-examples button,.btn3d,.hw-btn{min-height:40px}
+  .hw-chip{min-height:42px}
+  .search input,.toolbar select{min-height:44px}
+  .toolbar{gap:6px;overflow:visible}
+  .search{min-width:100px}
+  .search input{font-size:14px;padding-left:34px}
+  .toolbar select{max-width:86px;padding:8px 4px;font-size:13px}
+  .filter-toggle{padding:8px}
+  /* vcard meta 不溢出、图片不裁关键内容 */
+  .vcard-meta{flex-wrap:wrap}
+  .vcard-tag{max-width:42%}
+  .vcard-media img{object-fit:contain;background:var(--imgbg)}
+  /* BYOK 面板移动可用 */
+  .gen-panel .gen-row input,.gen-panel .gen-row select{flex:1 1 100%!important;min-width:0;min-height:44px}
+  .gen-row select{min-height:44px}
+  .gen-modes{max-width:100%}
+  /* 流程条不挤爆 */
+  .flow-step{padding:6px 4px;gap:4px}
+  .flow-step .fcount{display:none}
+  .flow-step .fno{display:none}
+  .flow-step{justify-content:center}
+  .flow-step .fname{font-size:12.5px;text-align:center}
+  /* 五段进度表横向滚动容器兜底，页面零溢出 */
+  .simtable{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .simtable th,.simtable td{min-width:104px}
+  .simtable th:first-child,.simtable td:first-child{min-width:148px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none}
@@ -4154,6 +4216,10 @@ function setCollapsed(on){
 try{if(localStorage.getItem("ohb-narrative")==="collapsed")setCollapsed(true);}catch(e){}
 if(nt)nt.addEventListener("click",function(){
   setCollapsed(!narrative.classList.contains("collapsed"));});
+/* 移动端搜索短 placeholder */
+var qInput=document.getElementById("q");
+if(qInput&&window.matchMedia&&matchMedia("(max-width: 720px)").matches)
+  qInput.placeholder="搜索零件…";
 /* CTA 进 Tab */
 document.querySelectorAll("[data-cta-tab]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -4187,7 +4253,9 @@ document.addEventListener("click",function(e){
     .getPropertyValue("--topbar-h"))||61;
   var mtH=parseInt(getComputedStyle(document.documentElement)
     .getPropertyValue("--maintabs-h"))||72;
-  var dest=Math.max(0,target.getBoundingClientRect().top+window.scrollY-topbarH-mtH-14);
+  var fb=document.querySelector(".flowbar");
+  var fbH=(fb&&fb.offsetParent!==null)?fb.offsetHeight:0;
+  var dest=Math.max(0,target.getBoundingClientRect().top+window.scrollY-topbarH-mtH-fbH-14);
   try{history.pushState(null,"",h);}catch(err){}
   if(RM){window.scrollTo(0,dest);return;}
   var start=window.scrollY,dist=dest-start;
