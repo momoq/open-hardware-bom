@@ -63,7 +63,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
+<meta name="description" content="AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
 (function(){try{var p=localStorage.getItem("ohb-theme")||"system";
@@ -893,7 +893,7 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
 $("sub").title = $("sub").textContent =
-  `AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
+  `AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
   `${parts.length} 项零件价格库、${ideas.length} 个点子、五段全流程开源。`;
 $("stats").innerHTML = [
   [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
@@ -3477,7 +3477,7 @@ if(lang!=="en")lang="zh";
 var EXACT={
 "造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
 "造物工坊":"IdeaForge",
-"AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品":"AI + Software + Hardware: describe an idea, decompose the plan, price the BOM, simulate, then build it",
+"AI + 软件 + 硬件，实现想法":"Forge ideas with AI, software & hardware",
 "BOM 价格册":"BOM Price Book",
 "AI 硬件创意流水线":"AI Hardware Pipeline",
 "创意流水线":"Idea Pipeline",

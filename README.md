@@ -6,7 +6,7 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。
+> AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 
@@ -189,7 +189,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#造物工坊--ideaforge) · **English**
 
-> AI + software + hardware: describe an idea, decompose the plan, price the BOM, simulate to verify, build the product. One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598-part price library, 25 ideas, five-stage workflow, fully open source.
+> Forge ideas with AI, software & hardware. Describe an idea, decompose the plan, price the BOM, simulate to verify, build the product. One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598-part price library, 25 ideas, five-stage workflow, fully open source.
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 
