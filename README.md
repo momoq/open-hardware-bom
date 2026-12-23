@@ -78,7 +78,23 @@
 把一句话硬件想法拆成可落地的点子，有两层：
 
 - **Skill（方法沉淀）**：[`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md)——功能需求拆解六问、平台选型规则（ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / 树莓派 Zero 2 W / 树莓派 5 / Jetson / RK3588 / micro:bit / M5Stack 的适用场景与算力/摄像头/音频/功耗/价格取舍）、对接 486 项价格册组 BOM 预估单（核心件/辅料/可选件三组分列，整机总价=核心+辅料已计价项、可选另计，查不到标待核实、不编价，可复制清单）、五段实现步骤模板（创意→iterx `check/build/sim` 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案。输出字段与 `data/ideas.json` 点子对齐（title/pitch/platform/scene/aiCapability/hardware/aiApproach/mvpSteps/risks/bom/评分），可一键存点子。
-- **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站默认走**本地规则拆解**（2026-12-23 起，Grok AI 拆解先停）；Grok 服务器中转与服务器 Key 配置保留、前端开关 `OHB_DECOMPOSE_AI` 预留，充值后改开关即可切回网站 AI（Key 只在服务器端、前端不接触，限流防刷），中转脚本见 [`scripts/decompose_relay.py`](scripts/decompose_relay.py)（自部署需在服务器环境文件自配 `GROK_API_KEY`/`GROK_BASE_URL`/`GROK_MODEL`，仓库不含任何密钥）；开源库默认本地规则，用户也可主动配置自己的 Grok Key 直连 AI 拆解（Key 只存本机浏览器 localStorage，不上传服务器）：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
+- **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站默认走**本地规则拆解**（2026-12-23 起，Grok AI 拆解先停）；Grok 服务器中转与服务器 Key 配置保留、前端开关 `OHB_DECOMPOSE_AI` 预留，充值后改开关即可切回网站 AI（Key 只在服务器端、前端不接触，限流防刷），中转脚本见 [`scripts/decompose_relay.py`](scripts/decompose_relay.py)（自部署需在服务器环境文件自配 `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL`，兼容旧名 `GROK_*`，仓库不含任何密钥）；开源库默认本地规则，用户也可主动配置自己的 API Key 直连 AI 拆解（见下「BYOK 多厂商接入」，Key 只存本机浏览器 localStorage，不上传服务器）：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
+
+### BYOK 多厂商接入（开源版自配 API Key）
+
+部署后打开页面「AI 硬件创意流水线 → 需求拆解 → 我的 API Key」，选厂商、填 Key 即可用自己的模型拆解（prompt 沿用 Skill 方法，零件价格仍由本地价格册匹配组 BOM 预估单，不编价）。Key 只存你本机浏览器 localStorage、由浏览器直连厂商 API，不上传任何服务器；点「清除」立即删除。未配置时默认本地规则；AI 调用失败自动降级本地规则并明示原因。
+
+| 厂商 | base_url（预设，可改） | 默认模型 | 浏览器直连 |
+|---|---|---|---|
+| Grok（xAI） | `https://api.x.ai/v1` | `grok-4.1-fast` | ✅ 可直连 |
+| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` | ⚠️ 多被 CORS 拦截，走中转 |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | ✅ 可直连 |
+| 通义千问（阿里云百炼） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | ⚠️ 多被 CORS 拦截，走中转 |
+| 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` | ⚠️ 多被 CORS 拦截，走中转 |
+| 月之暗面 Kimi | `https://api.moonshot.cn/v1` | `moonshot-v1-8k` | ⚠️ 多被 CORS 拦截，走中转 |
+| 自定义 | 自填任意 OpenAI 兼容端点 | 自填 | 需端点允许 CORS，否则走中转 |
+
+CORS 不通的厂商自部署中转：运行 [`scripts/decompose_relay.py`](scripts/decompose_relay.py)，服务器环境变量设 `AI_API_KEY`（你的 Key）、`AI_BASE_URL`（上表地址）、`AI_MODEL`（模型名），再把页面「接口地址」改成你的中转地址（如 `https://your-host/tools/decompose-api` 的同源反代，或中转服务地址）。中转含限流，Key 只在服务器环境文件（建议 root 600），仓库与前端不含任何密钥。模型名都可在页面改（如换 `deepseek-reasoner`、`qwen-max`、`glm-4-plus`、Kimi 新模型）。
 
 ## 淘宝实核价（口径说明）
 
@@ -193,7 +209,23 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 Turn a one-line hardware idea into a buildable project, in two layers:
 
 - **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM estimate against the 486-part price database (core/accessories/optional grouped, total = priced core+accessories, optional counted separately, unverifiable prices labeled TBD, never invented, copyable list), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)
-- **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The website defaults to **local rule-based decomposition** (since 2026-12-23; Grok AI decomposition paused); the Grok server relay and server-side key config are retained with a front-end `OHB_DECOMPOSE_AI` switch to re-enable website AI after topping up (the key lives only on the server, never reaches the browser, rate-limited), relay script in [`scripts/decompose_relay.py`](scripts/decompose_relay.py) (self-hosting requires your own `GROK_API_KEY`/`GROK_BASE_URL`/`GROK_MODEL` in a server env file; this repo contains no keys); the open-source edition defaults to local rules and optionally lets users supply their own Grok key for AI decomposition (stored only in the browser localStorage, never uploaded): keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
+- **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The website defaults to **local rule-based decomposition** (since 2026-12-23; Grok AI decomposition paused); the Grok server relay and server-side key config are retained with a front-end `OHB_DECOMPOSE_AI` switch to re-enable website AI after topping up (the key lives only on the server, never reaches the browser, rate-limited), relay script in [`scripts/decompose_relay.py`](scripts/decompose_relay.py) (self-hosting requires your own `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL` in a server env file, legacy `GROK_*` names still work; this repo contains no keys); the open-source edition defaults to local rules and optionally lets users supply their own API key for AI decomposition (see "BYOK multi-provider" below; stored only in the browser localStorage, never uploaded): keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
+
+### BYOK multi-provider (bring your own API key)
+
+After deploying, open "AI hardware pipeline → decomposition → My API Key", pick a provider and paste your key to decompose with your own model (same Skill prompt; part prices still come from the local price book for the BOM estimate, never invented). The key lives only in your browser localStorage and the browser calls the provider API directly — nothing is uploaded to any server; "Clear" deletes it instantly. Unconfigured = local rules by default; AI failures fall back to local rules with the reason shown.
+
+| Provider | base_url (preset, editable) | Default model | Browser direct |
+|---|---|---|---|
+| Grok (xAI) | `https://api.x.ai/v1` | `grok-4.1-fast` | ✅ direct |
+| DeepSeek | `https://api.deepseek.com/v1` | `deepseek-chat` | ⚠️ usually CORS-blocked, use relay |
+| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` | ✅ direct |
+| Qwen (Alibaba Bailian) | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | ⚠️ usually CORS-blocked, use relay |
+| Zhipu GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-4-flash` | ⚠️ usually CORS-blocked, use relay |
+| Moonshot Kimi | `https://api.moonshot.cn/v1` | `moonshot-v1-8k` | ⚠️ usually CORS-blocked, use relay |
+| Custom | any OpenAI-compatible endpoint | your choice | needs CORS, else relay |
+
+For CORS-blocked providers, self-host the relay: run [`scripts/decompose_relay.py`](scripts/decompose_relay.py) with server env `AI_API_KEY` (your key), `AI_BASE_URL` (table above), `AI_MODEL`, then point the page's endpoint field at your relay. The relay is rate-limited; keep the key in a server env file (root 600 recommended) — no keys in repo or front-end. Model names are editable on the page.
 
 ## Taobao-verified prices (8 parts)
 

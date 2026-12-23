@@ -592,7 +592,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 </div></nav>
 
 <h2 id="gen-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>描述想法，拆出实现方案</h2>
-<p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 Grok Key 直连 AI，或等网站 AI 档启用。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
+<p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 API Key 直连 AI（Grok / DeepSeek / OpenAI / 通义千问 / 智谱 / Kimi / 自定义 OpenAI 兼容端点，Key 只存本机浏览器）。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
 <div class="gen" id="ideaGen">
   <label for="genInput">你的想法</label>
   <div class="gen-row">
@@ -601,22 +601,36 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   </div>
   <div class="gen-modes seg" role="group" aria-label="拆解方式">
     <button type="button" data-gen-mode="local" aria-pressed="true">本地规则（默认）</button>
-    <button type="button" data-gen-mode="byok" aria-pressed="false">我的 Grok Key</button>
+    <button type="button" data-gen-mode="byok" aria-pressed="false">我的 API Key</button>
     <button type="button" data-gen-mode="server" aria-pressed="false">网站 AI（预留）</button>
   </div>
   <div class="gen-panel" id="genPanelByok" hidden>
-    <label for="genKey">Grok API Key（xAI）</label>
+    <label for="genProvider">AI 厂商（主流 OpenAI 兼容接口都可接入）</label>
     <div class="gen-row">
-      <input id="genKey" type="password" autocomplete="off" placeholder="xai-…（只存本机浏览器）">
-      <input id="genModel" type="text" value="grok-4" aria-label="模型名" style="flex:0 1 150px;min-width:120px">
+      <select id="genProvider" aria-label="AI 厂商" style="flex:0 1 190px;min-width:150px">
+        <option value="xai">Grok（xAI）</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI</option>
+        <option value="qwen">通义千问（阿里云百炼）</option>
+        <option value="zhipu">智谱 GLM</option>
+        <option value="kimi">月之暗面 Kimi</option>
+        <option value="custom">自定义 OpenAI 兼容端点</option>
+      </select>
+      <input id="genBaseUrl" type="url" aria-label="接口地址 base_url" placeholder="https://api.example.com/v1" style="flex:1 1 220px;min-width:180px">
+      <input id="genModel" type="text" aria-label="模型名" placeholder="模型名" style="flex:0 1 170px;min-width:120px">
+    </div>
+    <label for="genKey">API Key</label>
+    <div class="gen-row">
+      <input id="genKey" type="password" autocomplete="off" placeholder="粘贴你的 API Key（只存本机浏览器）">
       <button type="button" class="sparkbtn ghost" id="genKeySave">保存到本机</button>
       <button type="button" class="sparkbtn ghost" id="genKeyClear">清除</button>
     </div>
     <p class="gen-note" id="genKeyStatus"></p>
-    <p class="gen-note">安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连 xAI API（api.x.ai），不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。</p>
+    <p class="gen-note" id="genProviderNote"></p>
+    <p class="gen-note">安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连所选厂商 API，不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。未配置 Key 时默认本地规则拆解；AI 调用失败会自动降级本地规则并明示。</p>
   </div>
   <div class="gen-panel" id="genPanelServer" hidden>
-    <p class="gen-note" id="genServerStatus">网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则或自己的 Grok Key。</p>
+    <p class="gen-note" id="genServerStatus">网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则，或切到「我的 API Key」填自己的 Key。</p>
   </div>
   <p class="gen-error" id="genError" role="alert" hidden></p>
   <div class="gen-examples">示例：
@@ -2583,8 +2597,18 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTemp(); }
     });
   }
-  /* 三档拆解：1 本地规则（默认） 2 BYOK Grok（key 只存本机 localStorage，浏览器直连 xAI）
+  /* 三档拆解：1 本地规则（默认） 2 BYOK 多厂商（key 只存本机 localStorage，浏览器直连厂商
+     OpenAI 兼容接口；CORS 不通的厂商走自部署中转 scripts/decompose_relay.py）
      3 网站服务器中转（预留：window.OHB_DECOMPOSE_API 或 meta[name=ohb-decompose-api]，默认空=不启用，前端无 key） */
+  var BYOK_PROVIDERS = {
+    xai:      {label: "Grok（xAI）", base: "https://api.x.ai/v1", model: "grok-4.1-fast", cors: "direct"},
+    deepseek: {label: "DeepSeek", base: "https://api.deepseek.com/v1", model: "deepseek-chat", cors: "relay"},
+    openai:   {label: "OpenAI", base: "https://api.openai.com/v1", model: "gpt-4o-mini", cors: "direct"},
+    qwen:     {label: "通义千问", base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus", cors: "relay"},
+    zhipu:    {label: "智谱 GLM", base: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4-flash", cors: "relay"},
+    kimi:     {label: "月之暗面 Kimi", base: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k", cors: "relay"},
+    custom:   {label: "自定义端点", base: "", model: "", cors: "unknown"}
+  };
   var genInput = $("genInput"), genGo = $("genGo");
   if (genInput && genGo) {
     var genMode = "local";
@@ -2595,17 +2619,46 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     };
     var serverApi = (window.OHB_DECOMPOSE_API || "") ||
       ((document.querySelector('meta[name="ohb-decompose-api"]') || {}).content || "");
-    var keyInput = $("genKey"), modelInput = $("genModel"), keyStatus = $("genKeyStatus");
-    var storedKey = function () { try { return localStorage.getItem("ohb-grok-key") || ""; } catch (e) { return ""; } };
-    var refreshKeyStatus = function () {
-      if (!keyStatus) return;
-      keyStatus.textContent = storedKey()
-        ? "已保存 Key 到本机浏览器（不显示明文），可直接拆解；点「清除」立即删除。"
-        : "尚未保存 Key：填入后点「保存到本机」，或只填不保存直接拆解（刷新即忘）。";
-      if (modelInput) {
-        try { modelInput.value = localStorage.getItem("ohb-grok-model") || modelInput.value || "grok-4"; } catch (e) {}
-      }
+    var keyInput = $("genKey"), modelInput = $("genModel"), keyStatus = $("genKeyStatus"),
+        providerSel = $("genProvider"), baseInput = $("genBaseUrl"), providerNote = $("genProviderNote");
+    var lsGet = function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+    /* 兼容旧版 Grok 单厂商存储 */
+    var storedKey = function () { return lsGet("ohb-byok-key") || lsGet("ohb-grok-key"); };
+    var curProvider = function () {
+      var id = (providerSel && providerSel.value) || lsGet("ohb-byok-provider") || "xai";
+      return BYOK_PROVIDERS[id] ? id : "xai";
     };
+    var applyProvider = function (id, keepCustom) {
+      var p = BYOK_PROVIDERS[id] || BYOK_PROVIDERS.xai;
+      if (providerSel) providerSel.value = id;
+      if (baseInput && !(keepCustom && baseInput.value.trim())) baseInput.value = p.base;
+      if (modelInput && !(keepCustom && modelInput.value.trim())) modelInput.value = p.model;
+      if (providerNote) providerNote.textContent = p.cors === "direct"
+        ? p.label + "：浏览器可直连（接口允许跨域），填 Key 即可拆解。模型名可改。"
+        : p.cors === "relay"
+        ? p.label + "：官方接口通常不允许浏览器跨域直连，页面直连大概率被 CORS 拦截。" +
+          "请自部署中转脚本 scripts/decompose_relay.py（Key 放服务器环境变量 AI_API_KEY、" +
+          "AI_BASE_URL=" + p.base + "、AI_MODEL=" + p.model + "），再把上方接口地址改成你的中转地址；" +
+          "或先直连试一次，失败会自动降级本地规则。"
+        : "自定义 OpenAI 兼容端点：填 base_url（如 https://api.example.com/v1）、模型名与 Key。" +
+          "端点需允许浏览器跨域（CORS），否则请自部署 scripts/decompose_relay.py 中转后填中转地址。";
+    };
+    var refreshKeyStatus = function () {
+      if (keyStatus) keyStatus.textContent = storedKey()
+        ? "已保存 Key 到本机浏览器（不显示明文），可直接拆解；点「清除」立即删除 Key 与配置。"
+        : "尚未保存 Key：选厂商、填 Key 后点「保存到本机」，或只填不保存直接拆解（刷新即忘）。未配置时默认本地规则。";
+    };
+    /* 初始化：恢复已存配置（无则 Grok 预设） */
+    (function () {
+      var savedId = lsGet("ohb-byok-provider") || "xai";
+      applyProvider(BYOK_PROVIDERS[savedId] ? savedId : "xai", false);
+      if (baseInput && lsGet("ohb-byok-base")) baseInput.value = lsGet("ohb-byok-base");
+      if (modelInput && (lsGet("ohb-byok-model") || lsGet("ohb-grok-model")))
+        modelInput.value = lsGet("ohb-byok-model") || lsGet("ohb-grok-model");
+      if (providerSel) providerSel.addEventListener("change", function () {
+        applyProvider(providerSel.value, false); showGenError(""); refreshKeyStatus();
+      });
+    })();
     document.querySelectorAll("[data-gen-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         genMode = btn.dataset.genMode;
@@ -2620,17 +2673,28 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       });
     });
     if ($("genKeySave")) $("genKeySave").addEventListener("click", function () {
-      var k = keyInput.value.trim();
-      if (!k) { showGenError("先填入你的 Grok API Key 再保存。"); keyInput.focus(); return; }
+      var k = keyInput.value.trim() || storedKey();
+      if (!k) { showGenError("先填入你的 API Key 再保存。"); keyInput.focus(); return; }
+      if (baseInput && !/^https:\/\//.test(baseInput.value.trim())) {
+        showGenError("接口地址需以 https:// 开头（如 https://api.deepseek.com/v1）。"); baseInput.focus(); return;
+      }
+      if (modelInput && !modelInput.value.trim()) {
+        showGenError("先填模型名（如 deepseek-chat / gpt-4o-mini）。"); modelInput.focus(); return;
+      }
       try {
-        localStorage.setItem("ohb-grok-key", k);
-        localStorage.setItem("ohb-grok-model", (modelInput.value || "grok-4").trim());
+        localStorage.setItem("ohb-byok-key", k);
+        localStorage.setItem("ohb-byok-provider", curProvider());
+        localStorage.setItem("ohb-byok-base", (baseInput && baseInput.value.trim()) || "");
+        localStorage.setItem("ohb-byok-model", (modelInput && modelInput.value.trim()) || "");
+        localStorage.removeItem("ohb-grok-key"); localStorage.removeItem("ohb-grok-model");
       } catch (e) { showGenError("浏览器拒绝保存（隐私模式？），可只填不保存直接拆解。"); return; }
       keyInput.value = ""; showGenError(""); refreshKeyStatus();
     });
     if ($("genKeyClear")) $("genKeyClear").addEventListener("click", function () {
-      try { localStorage.removeItem("ohb-grok-key"); } catch (e) {}
+      try { ["ohb-byok-key","ohb-byok-provider","ohb-byok-base","ohb-byok-model",
+             "ohb-grok-key","ohb-grok-model"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       if (keyInput) keyInput.value = "";
+      applyProvider("xai", false);
       showGenError(""); refreshKeyStatus();
     });
     var GEN_PROMPT = "你是硬件点子拆解助手（hardware-idea-decompose）。把用户的一句话想法拆成结构化点子草稿，" +
@@ -2681,23 +2745,29 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       showGenError("");
       if (genMode === "local") { genRender(genAnalyze(v)); return; }
       if (genMode === "server" && !serverApi) {
-        showGenError("网站 AI 档尚未启用（预留接口未配置）。请先用本地规则，或切到「我的 Grok Key」用自己的 Key 拆解。");
+        showGenError("网站 AI 档尚未启用（预留接口未配置）。请先用本地规则，或切到「我的 API Key」填自己的 Key 拆解。");
         return;
       }
       var key = genMode === "byok" ? ((keyInput && keyInput.value.trim()) || storedKey()) : "";
+      var byokBase = ((baseInput && baseInput.value.trim()) || BYOK_PROVIDERS[curProvider()].base).replace(/\/+$/, "");
+      var byokModel = (modelInput && modelInput.value.trim()) || BYOK_PROVIDERS[curProvider()].model;
       if (genMode === "byok" && !key) {
-        showGenError("还没有 Grok API Key：填入自己的 Key（只存本机浏览器）再拆解，或切回本地规则（无 Key 可用）。");
+        showGenError("还没有 API Key：选厂商填入自己的 Key（只存本机浏览器）再拆解，或切回本地规则（无 Key 可用）。");
         if (keyInput) keyInput.focus();
+        return;
+      }
+      if (genMode === "byok" && (!/^https:\/\//.test(byokBase) || !byokModel)) {
+        showGenError("接口地址或模型名没填好：base_url 需 https:// 开头，模型名不能为空。");
         return;
       }
       if (typeof fetch !== "function") { showGenError("当前浏览器不支持 fetch，无法直连 AI 接口，请用本地规则。"); return; }
       genGo.disabled = true; var oldText = genGo.textContent; genGo.textContent = "拆解中…";
       var done = function () { genGo.disabled = false; genGo.textContent = oldText; };
       var req = genMode === "byok"
-        ? fetch("https://api.x.ai/v1/chat/completions", {
+        ? fetch(byokBase + "/chat/completions", {
             method: "POST",
             headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key},
-            body: JSON.stringify({model: (modelInput && modelInput.value.trim()) || "grok-4",
+            body: JSON.stringify({model: byokModel,
               temperature: 0.4,
               messages: [{role: "system", content: GEN_PROMPT}, {role: "user", content: v}]})
           })
@@ -2706,7 +2776,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       req.then(function (res) {
         if (!res.ok) throw new Error("接口返回 HTTP " + res.status +
           (res.status === 401 || res.status === 403 ? "：Key 无效或无权限，检查 Key 是否填对、账户是否开通。" :
-           res.status === 404 ? "：模型名可能不对，检查模型配置（默认 grok-4）。" :
+           res.status === 404 ? "：接口地址或模型名可能不对，检查 base_url 与模型配置。" :
            res.status === 429 ? "：请求太频繁或额度不足，稍后再试。" : "，稍后再试或切回本地规则。"));
         return res.json();
       }).then(function (data) {
@@ -2714,14 +2784,17 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
         if (genMode === "byok") {
           var content = data && data.choices && data.choices[0] && data.choices[0].message
             ? data.choices[0].message.content : "";
-          renderAiResult(parseAiJson(content), "Grok AI 拆解（BYOK）", v);
+          renderAiResult(parseAiJson(content), BYOK_PROVIDERS[curProvider()].label + " AI 拆解（BYOK）", v);
         } else {
           renderAiResult(data.result || data, "网站 AI 拆解", v);
         }
       }).catch(function (e) {
         done();
-        showGenError("AI 拆解没成功：" + (e && e.message ? e.message : "网络错误") +
-          " 本地规则档不受影响，可切回继续用。");
+        var why = e && e.message ? e.message : "网络错误";
+        if (genMode === "byok" && /failed to fetch|networkerror|load failed/i.test(why))
+          why += "（多为该厂商接口不允许浏览器跨域 CORS：请自部署 scripts/decompose_relay.py 中转后把接口地址改成中转地址）";
+        showGenError("AI 拆解没成功：" + why + " 已自动降级本地规则拆解（结果见下）。");
+        genRender(genAnalyze(v));
       });
     };
     genGo.addEventListener("click", runGen);

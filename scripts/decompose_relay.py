@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""AI 硬件工坊需求拆解服务器中转（Grok）。
+"""AI 硬件工坊需求拆解服务器中转（任意 OpenAI 兼容厂商：Grok/DeepSeek/OpenAI/通义/智谱/Kimi/自定义）。
 
 前端只调本站 /tools/decompose-api，Key 只在服务器环境文件里，不下发浏览器。
 配置（环境变量，systemd EnvironmentFile 指向 root 600 文件）：
-  GROK_API_KEY   必填，服务端密钥
-  GROK_BASE_URL  默认 https://api.x.ai/v1（OpenAI 兼容中转可改此项）
-  GROK_MODEL     默认 grok-4.1-fast
+  AI_API_KEY    必填，服务端密钥（兼容旧名 GROK_API_KEY）
+  AI_BASE_URL   默认 https://api.x.ai/v1（兼容旧名 GROK_BASE_URL；DeepSeek 填
+                https://api.deepseek.com/v1，通义填 https://dashscope.aliyuncs.com/compatible-mode/v1，
+                智谱填 https://open.bigmodel.cn/api/paas/v4，Kimi 填 https://api.moonshot.cn/v1，
+                OpenAI 填 https://api.openai.com/v1）
+  AI_MODEL      默认 grok-4.1-fast（兼容旧名 GROK_MODEL）
+用途：浏览器直连被 CORS 拦截的厂商，经本中转转发；前端接口地址填中转地址即可。
 限流：单 IP 10 次/小时、30 次/天；全站 300 次/天；输入 ≤200 字。
 失败返回非 200 + error，前端降级本地规则并明示。
 """
@@ -13,9 +17,10 @@ import html as _html, ipaddress, json, os, re, socket, time, urllib.parse, urlli
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from collections import defaultdict, deque
 
-KEY = os.environ.get("GROK_API_KEY", "")
-BASE = os.environ.get("GROK_BASE_URL", "https://api.x.ai/v1").rstrip("/")
-MODEL = os.environ.get("GROK_MODEL", "grok-4.1-fast")
+KEY = os.environ.get("AI_API_KEY") or os.environ.get("GROK_API_KEY", "")
+BASE = (os.environ.get("AI_BASE_URL") or os.environ.get("GROK_BASE_URL")
+        or "https://api.x.ai/v1").rstrip("/")
+MODEL = os.environ.get("AI_MODEL") or os.environ.get("GROK_MODEL") or "grok-4.1-fast"
 PORT = int(os.environ.get("DECOMPOSE_PORT", "8791"))
 STATE = os.environ.get("DECOMPOSE_STATE", "/root/hw-decompose-state.json")
 
