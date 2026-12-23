@@ -406,7 +406,13 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   max-height:calc(100dvh - var(--topbar-h) - var(--flowbar-h) - 23px)}
 .idea-filters{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 2px}
 .idea-filters .chip .n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
-.proj[data-open-idea],.proj[data-open-example]{cursor:pointer}
+.proj[data-open-idea],.proj[data-open-example],.ext[data-open-external]{cursor:pointer}
+.ext3d-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ext3d-chips button{border:1px solid #1e3448;background:#101d2b;color:#dbe7f3;border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;min-height:34px}
+.ext3d-chips button.sel{border-color:#2dd4bf;color:#2dd4bf}
+.ext-src-btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:10px;padding:10px 18px;font-weight:800;text-decoration:none}
+.tag.lic-bad{color:#b3261e;background:#fdecea}
+.ext .ext-hint{color:var(--accent);font-weight:700;font-size:12.5px;margin-top:8px}
 .proj[data-open-idea]:active,.proj[data-open-example]:active{transform:translateY(0) scale(.995);border-color:var(--accent)}
 .next-line{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:8px 0 0;
   font-size:12px;color:var(--muted);line-height:1.5}
@@ -1021,8 +1027,8 @@ const cats = [...new Set(external.map(x => x.category))];
 $("external").innerHTML = cats.map(c => `
   <h3 class="cat">${esc(c)} · ${external.filter(x=>x.category===c).length} 个</h3>
   <div class="pgrid">${external.filter(x => x.category === c).map(x => `
-    <article class="ext">
-      <a class="title" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)} ↗</a>
+    <article class="ext" data-open-external="${external.indexOf(x)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(x.name)}" title="点击查看 BOM 拆解与 3D 拆解">
+      <span class="title">${esc(x.name)}</span>
       <div class="tags" style="margin:8px 0">
         <span class="lic ${licClass(x.license)}">${esc(x.license)}</span>
         <span class="stars" role="img" aria-label="难度 ${x.difficulty} / 5">${"★".repeat(x.difficulty)}${"☆".repeat(5-x.difficulty)}</span>
@@ -1030,10 +1036,11 @@ $("external").innerHTML = cats.map(c => `
       <div class="note" style="-webkit-line-clamp:3" title="${esc(x.note)}">${esc(x.note)}</div>
       <div class="meta" style="margin-top:8px">预算：${esc(x.budget)}</div>
       <div class="meta">所用零件：${x.parts.map(s => esc(partBySlug[s]?.name ?? s)).join("、")}</div>
+      <div class="ext-hint">查看详情 · BOM 拆解 + 3D 拆解 →</div>
     </article>`).join("")}
   </div>`).join("");
 
-window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, examples: examples,
+window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, examples: examples, external: external,
   simStatuses: sim.statuses || [], decomposeRules: DATA.decomposeRules || {}, models: DATA.models || {}, asset: "repo"};
 /* ---------- 五段工作流：流程条 / 段位筛选 / 项目详情抽屉（两处模板共用） ---------- */
 (function () {
@@ -2216,6 +2223,116 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     dBody.scrollTop = 0;
   }
 
+
+  /* ---------- 外部项目详情：先进内部抽屉（BOM 拆解 + 3D 拆解），原项目链接在详情内 ---------- */
+  var externalProjects = CFG.external || [];
+  function extBom(x) {
+    var bySlug = {};
+    parts.forEach(function (p) { bySlug[p.slug] = p; });
+    return (x.parts || []).map(function (slug) {
+      var p = bySlug[slug];
+      if (!p) return {name: slug, qty: 1, priceLow: null, priceHigh: null,
+                      note: "价格册未匹配，价格待核实"};
+      return {name: p.name, slug: slug, qty: 1, priceLow: p.priceLow, priceHigh: p.priceHigh,
+              sourceLabel: p.sourceLabel, checkedAt: p.checkedAt, sourceUrl: p.sourceUrl};
+    });
+  }
+  function extViewerHtml(x, bom) {
+    var models = CFG.models || {};
+    var items = bom.filter(function (r) { return r.slug && models[r.slug]; });
+    if (!items.length) return '<p class="muted">核心零件 3D 模型待补。</p>';
+    var first = items[0], m = models[first.slug];
+    return '<h4>3D 拆解 · 核心零件（点零件切换模型）</h4><div class="bv" data-ext-bv>' +
+      '<div class="bv-head"><b data-ext3d-title>' + esc(first.name) + '</b>' +
+      '<span class="bv-tag">真 GLB 模型 · 拖动旋转 · 双指缩放</span></div>' +
+      '<div class="bv-stage"><model-viewer class="bv-mv" data-ext-mv src="' + esc(modelUrl(m.file)) +
+      '" alt="' + esc(first.name) + ' 3D 重建模型" camera-controls touch-action="pan-y" ' +
+      'camera-orbit="-35deg 62deg auto" shadow-intensity="0.7" environment-image="neutral" ' +
+      'loading="lazy" reveal="auto"><div class="bv-loading" slot="poster">正在加载 3D 模型…</div></model-viewer></div>' +
+      '<div class="ext3d-chips">' + items.map(function (r, i) {
+        return '<button type="button" data-ext3d="' + esc(r.slug) + '" data-ext3d-name="' + esc(r.name) +
+          '" class="' + (i === 0 ? "sel" : "") + '">' + (i + 1) + " " + esc(r.name) + "</button>";
+      }).join("") + "</div>" +
+      '<p class="muted" data-ext3d-meta></p>' +
+      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 486 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
+  }
+  function initExtViewer(root, x, bom) {
+    var box = root.querySelector("[data-ext-bv]"); if (!box) return;
+    var mv = box.querySelector("[data-ext-mv]"), title = box.querySelector("[data-ext3d-title]"),
+        meta = box.querySelector("[data-ext3d-meta]"), models = CFG.models || {};
+    var bySlug = {}; bom.forEach(function (r) { bySlug[r.slug] = r; });
+    function show(slug, name) {
+      var m = models[slug], r = bySlug[slug]; if (!m || !mv) return;
+      mv.src = modelUrl(m.file); mv.alt = name + " 3D 重建模型";
+      title.textContent = name;
+      meta.textContent = "价格册：" + range(r.priceLow, r.priceHigh) +
+        (m.dimsMm ? " · 尺寸约 " + m.dimsMm.join("×") + "mm" : "") +
+        " · 模型 " + Math.round((m.bytes || 0) / 1024) + " KB · " + (m.source || "重建示意");
+      box.querySelectorAll("[data-ext3d]").forEach(function (b) {
+        b.classList.toggle("sel", b.dataset.ext3d === slug);
+      });
+      root.querySelectorAll(".bom-table tbody tr.bom-row").forEach(function (tr) {
+        tr.classList.toggle("bv-row-hot", tr.textContent.indexOf(name) !== -1);
+      });
+    }
+    loadModelViewer(function (ok) {
+      if (!ok && mv) mv.outerHTML = '<div class="bv-loading">3D 组件加载失败（网络），可看下方 BOM 拆解表。</div>';
+    });
+    box.querySelectorAll("[data-ext3d]").forEach(function (b) {
+      b.addEventListener("click", function () { show(b.dataset.ext3d, b.dataset.ext3dName); });
+    });
+    var first = box.querySelector("[data-ext3d]");
+    if (first) show(first.dataset.ext3d, first.dataset.ext3dName);
+  }
+  function renderExternal(x) {
+    var bom = extBom(x), t = bomTotals(bom);
+    var licBad = /noncommercial|非商用|CC BY-NC/i.test(x.license || "");
+    dTitle.textContent = x.name;
+    dPitch.textContent = x.note || "";
+    dChips.innerHTML = '<span class="tag cat">' + esc(x.category) + '</span>' +
+      '<span class="tag' + (licBad ? " lic-bad" : "") + '">' + esc(x.license) + "</span>" +
+      '<span class="tag">难度 ' + "★".repeat(x.difficulty) + "☆".repeat(5 - x.difficulty) + "</span>" +
+      '<span class="drawer-total">' + (t.priced ? range(t.low, t.high) : "价格待核实") +
+      (t.unpriced ? " +" + t.unpriced + "项待核实" : "") + "</span>";
+    var sts = [
+      {state: "done", chip: "✓ 已收录", next: ""},
+      {state: "current", chip: "当前关卡 · 仿真未验证", next: "照原项目方案在工作台建 iterx 项目跑仿真；未通过前不进采购。"},
+      {state: "locked", chip: "🔒 待解锁 · 未仿真通过不进采购", next: "解锁条件：仿真段通过。下方 BOM 先作预算草案算账。"},
+      {state: "locked", chip: "🔒 待解锁 · 组装指导见原项目文档", next: "采购到货后按原项目文档装配，焊接注意见原项目说明。"},
+      {state: "locked", chip: "未开始", next: "组装完成后点亮验收，记录实物指标。"}];
+    dNav.innerHTML = STAGE_NAMES.map(function (n, i) {
+      return '<button type="button" data-dsec="' + STAGE_KEYS[i] + '" class="' +
+        (sts[i].state === "current" ? "cur" : sts[i].state === "done" ? "done" : "") + '">' +
+        (sts[i].state === "done" ? "✓ " : (i + 1) + " ") + n + "</button>";
+    }).join("");
+    var srcBtn = '<p style="margin:14px 0 0"><a class="ext-src-btn" href="' + esc(x.url) +
+      '" target="_blank" rel="noopener">查看原项目 ↗</a></p>' +
+      '<p class="muted">来源：外部开源项目索引，介绍/许可证以原项目为准' +
+      (licBad ? "；该项目标注非商用，只能自用/学习，商用须自研替代或另行授权" : "") + "。</p>";
+    var creative = "<h4>项目介绍</h4><p class=\"pre\">" + esc(x.note || "—") + "</p>" +
+      '<p class="muted">分类：' + esc(x.category) + " · 许可证：" + esc(x.license) +
+      " · 难度 " + x.difficulty + "/5<br>原项目预算口径：" + esc(x.budget || "—") + "</p>" + srcBtn;
+    var sim = '<p style="margin:12px 0 0"><span class="sim-badge">仿真未验证</span></p>' +
+      extViewerHtml(x, bom) +
+      '<p class="muted">先看核心零件 3D 拆解核对形态与尺寸，再决定是否照原项目方案跑仿真验证接线与固件。</p>';
+    var procure = '<p class="lock-note">🔒 采购闸门：仿真未通过，不进采购清单。以下为按价格册实价拆的 BOM 预估单，先算账、后下单。</p>' +
+      bomTable(bom);
+    var assembly = '<p class="muted">组装步骤、接线图与焊接注意以原项目文档为准；采购到货后对照 BOM 逐项装配。</p>' + srcBtn;
+    var finished = '<p class="muted">暂无成品记录。照原项目做完后点亮验收，记录实物指标。</p>' + srcBtn;
+    dBody.innerHTML =
+      sectionHtml(0, sts[0], creative) + sectionHtml(1, sts[1], sim) +
+      sectionHtml(2, sts[2], procure) + sectionHtml(3, sts[3], assembly) +
+      sectionHtml(4, sts[4], finished);
+    initExtViewer(dBody, x, bom);
+    dBody.scrollTop = 0;
+  }
+  function openExternal(idx, fromEl) {
+    var x = externalProjects[idx]; if (!x) return false;
+    currentIdeaId = null;
+    openDrawer(function () { renderExternal(x); }, "#ext-" + idx, fromEl);
+    return true;
+  }
+
   function openDrawer(render, hash, fromEl) {
     if (!isOpen) {
       opener = fromEl || document.activeElement;
@@ -2325,25 +2442,31 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       var id = parseInt(link.getAttribute("href").slice(6), 10);
       if (openIdea(id, link)) { e.preventDefault(); return; }
     }
-    var card = e.target.closest("[data-open-idea],[data-open-example]");
+    var card = e.target.closest("[data-open-idea],[data-open-example],[data-open-external]");
     if (!card || drawer.contains(e.target)) return;
     if (e.target.closest("a,button,input,select,textarea,label,summary")) return;
     if (card.dataset.openIdea) openIdea(parseInt(card.dataset.openIdea, 10), card);
+    else if (card.dataset.openExternal != null) openExternal(parseInt(card.dataset.openExternal, 10), card);
     else openExample(parseInt(card.dataset.openExample, 10), card);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
-    var card = e.target.closest ? e.target.closest("[data-open-idea],[data-open-example]") : null;
+    var card = e.target.closest ? e.target.closest("[data-open-idea],[data-open-example],[data-open-external]") : null;
     if (!card || e.target !== card) return;
     e.preventDefault();
     if (card.dataset.openIdea) openIdea(parseInt(card.dataset.openIdea, 10), card);
+    else if (card.dataset.openExternal != null) openExternal(parseInt(card.dataset.openExternal, 10), card);
     else openExample(parseInt(card.dataset.openExample, 10), card);
   });
   window.addEventListener("hashchange", function () {
     var m = location.hash.match(/^#idea-(\d+)$/);
+    var mx = location.hash.match(/^#ext-(\d+)$/);
     if (m) { if (parseInt(m[1], 10) !== currentIdeaId) openIdea(parseInt(m[1], 10), null); }
+    else if (mx) { if (!isOpen) openExternal(parseInt(mx[1], 10), null); }
     else if (isOpen) closeDrawer({keepHash: true});
   });
+  var mx0 = location.hash.match(/^#ext-(\d+)$/);
+  if (mx0) openExternal(parseInt(mx0[1], 10), null);
 
   /* ---------- 卡片下一步行 + 段位筛选 ---------- */
   ideas.forEach(function (idea) {
