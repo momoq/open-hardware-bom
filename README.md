@@ -1,4 +1,4 @@
-# AI 硬件工坊 · Open Hardware Workshop
+# 造物工坊 · IdeaForge
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Parts](https://img.shields.io/badge/parts-598-blue.svg)](data/parts.json)
@@ -6,9 +6,9 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> 一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。
+> AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。
 
-![AI 硬件工坊 · Open Hardware Workshop](assets/cover.png)
+![造物工坊 · IdeaForge](assets/cover.png)
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club 版](https://tangoai.club/tools/hardware.html)
 
@@ -185,13 +185,13 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 ---
 
-# Open Hardware Workshop (English)
+# IdeaForge · Open Hardware Workshop (English)
 
-[中文](#ai-硬件工坊--open-hardware-workshop) · **English**
+[中文](#造物工坊--ideaforge) · **English**
 
-> One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598-part price library, 25 ideas, five-stage workflow, fully open source.
+> AI + software + hardware: describe an idea, decompose the plan, price the BOM, simulate to verify, build the product. One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598-part price library, 25 ideas, five-stage workflow, fully open source.
 
-![AI 硬件工坊 · Open Hardware Workshop](assets/cover.png)
+![造物工坊 · IdeaForge](assets/cover.png)
 
 **Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club version](https://tangoai.club/tools/hardware.html)
 

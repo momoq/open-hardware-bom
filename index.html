@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 硬件工坊 · Open Hardware Workshop</title>
-<meta name="description" content="一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
+<title>造物工坊 · IdeaForge</title>
+<meta name="description" content="AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
 (function(){try{var p=localStorage.getItem("ohb-theme")||"system";
@@ -632,7 +632,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
-  <a class="brand" href="#">AI 硬件工坊 <i>Open Hardware Workshop</i></a>
+  <a class="brand" href="#">造物工坊 <i>IdeaForge · Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
     <a href="#parts-sec-title">BOM 价格册</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">创意库</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
@@ -655,7 +655,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 
 <div class="wrap">
 <header class="hero">
-  <h1>AI 硬件工坊</h1>
+  <h1>造物工坊 · IdeaForge</h1>
   <p class="sub" id="sub"></p>
   <div class="stats" id="stats"></div>
 </header>
@@ -834,7 +834,7 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
 $("sub").title = $("sub").textContent =
-  `一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
+  `AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
   `${parts.length} 项零件价格库、${ideas.length} 个点子、五段全流程开源。`;
 $("stats").innerHTML = [
   [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
@@ -3402,5 +3402,403 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   fromHash();
 })();
 </script>
+<!-- ohb-i18n: 中英双语切换（轻量字典，默认中文，localStorage 记忆） -->
+<style>
+#ohbLangBtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:8px 12px;border:1px solid var(--line,#d9e1dc);border-radius:999px;background:var(--surface,#fff);color:var(--ink,#16211c);cursor:pointer;font-size:14px;font-weight:700}
+#ohbLangBtn:hover{background:var(--surface2,#eef2f0)}
+</style>
+<script>
+(function(){
+"use strict";
+var KEY="ohb-lang";
+var lang="zh";
+try{lang=localStorage.getItem(KEY)||"zh";}catch(e){}
+if(lang!=="en")lang="zh";
+/* 精确整句字典（UI 文案） */
+var EXACT={
+"造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
+"造物工坊":"IdeaForge",
+"AI + 软件 + 硬件：描述想法，拆解方案，算清 BOM，仿真验证，做出成品":"AI + Software + Hardware: describe an idea, decompose the plan, price the BOM, simulate, then build it",
+"BOM 价格册":"BOM Price Book",
+"AI 硬件创意流水线":"AI Hardware Pipeline",
+"创意流水线":"Idea Pipeline",
+"价格册":"Price Book",
+"创意库":"Idea Library",
+"外部项目":"External Projects",
+"需求拆解":"Idea Breakdown",
+"拆解需求":"Break Down",
+"一句话快捷":"One-liner",
+"步骤引导":"Guided Steps",
+"粘贴链接做同款":"Clone from Link",
+"我的 API Key":"My API Key",
+"本地规则（默认）":"Local rules (default)",
+"本地规则拆解":"Local-rule breakdown",
+"网站 AI（预留）":"Site AI (reserved)",
+"你的想法":"Your idea",
+"示例：":"Examples:",
+"阳台自动认鸟":"Balcony bird ID",
+"桌面语音助手":"Desktop voice assistant",
+"温湿度监测提醒":"Temp/humidity alerts",
+"保存到本机":"Save locally",
+"清除":"Clear",
+"模型名":"Model name",
+"AI 厂商":"AI provider",
+"拆解方式":"Breakdown mode",
+"五段工作流":"Five-stage workflow",
+"创意":"Idea",
+"仿真验证":"Simulate",
+"仿真":"Simulation",
+"采购":"Buy",
+"组装":"Assemble",
+"成品":"Finished",
+"点子 + 方案与 BOM 草案":"Ideas + plan & BOM draft",
+"iterx 产物与接线图 · 采购闸门":"iterx artifacts & wiring · buying gate",
+"价格册核价 + BOM 合计":"Price check + BOM total",
+"步骤 + 配图 + 焊接注意":"Steps + photos + soldering notes",
+"点亮验收记录":"Power-on acceptance log",
+"描述想法，拆出实现方案":"Describe an idea, get a build plan",
+"阶段 1 · 创意":"Stage 1 · Idea",
+"阶段 2 · 仿真验证":"Stage 2 · Simulate",
+"阶段 3 · 采购":"Stage 3 · Buy",
+"阶段 4 · 组装":"Stage 4 · Assemble",
+"阶段 5 · 成品":"Stage 5 · Finished",
+"整机项目示例（BOM 合计）":"Full builds (BOM totals)",
+"没有符合的零件，试试清除筛选或换个关键词。":"No matching parts. Clear filters or try another keyword.",
+"全部分组":"All groups",
+"全部价格":"All prices",
+"价格区间":"Price range",
+"待核实":"Unverified",
+"价格待核实":"Price unverified",
+"公开参考价":"Public reference price",
+"淘宝实核价":"Taobao verified price",
+"亚马逊价":"Amazon price",
+"亚马逊价待补":"Amazon price TBD",
+"查看详情":"Details",
+"详情":"Details",
+"下一步":"Next",
+"未开始":"Not started",
+"未验证":"Unverified",
+"已完成":"Done",
+"进行中":"In progress",
+"查看原项目":"View original project",
+"来源":"Source",
+"许可证":"License",
+"非商用":"Non-commercial",
+"难度":"Difficulty",
+"预算":"Budget",
+"所用零件":"Parts used",
+"BOM 拆解":"BOM breakdown",
+"BOM 预估单":"BOM estimate",
+"整机预估总价":"Estimated total",
+"核心":"Core",
+"辅料":"Supplies",
+"可选":"Optional",
+"复制 BOM 清单":"Copy BOM list",
+"复制清单":"Copy list",
+"已复制":"Copied",
+"搜索零件":"Search parts",
+"搜索":"Search",
+"清除筛选":"Clear filters",
+"排序":"Sort",
+"价格从低到高":"Price: low to high",
+"价格从高到低":"Price: high to low",
+"默认排序":"Default sort",
+"网格":"Grid",
+"紧凑":"Compact",
+"主题":"Theme",
+"浅色":"Light",
+"深色":"Dark",
+"跟随系统":"System",
+"3D 查看":"3D view",
+"3D 预览":"3D preview",
+"拖动旋转 · 滚轮缩放":"Drag to rotate · scroll to zoom",
+"翻面":"Flip",
+"重置视角":"Reset view",
+"关闭":"Close",
+"返回":"Back",
+"上一步":"Back",
+"跳过":"Skip",
+"完成":"Done",
+"汇总确认":"Review",
+"一键拆解":"Break it down",
+"想做什么":"What to build",
+"用在哪":"Where it runs",
+"感知什么":"What it senses",
+"执行/输出什么":"What it does/outputs",
+"供电":"Power",
+"联网":"Connectivity",
+"预算档":"Budget tier",
+"自由补充":"Add details",
+"粘贴产品/项目链接":"Paste a product/project link",
+"解析链接":"Parse link",
+"做同款":"Clone this",
+"与原款差异":"Differences from original",
+"推荐平台":"Recommended platform",
+"关键零件":"Key parts",
+"功能需求":"Functional requirements",
+"风险与替代":"Risks & alternatives",
+"参数化外壳":"Parametric enclosure",
+"外壳生成器":"Enclosure generator",
+"导出 STL":"Export STL",
+"导出 3MF":"Export 3MF",
+"壁厚":"Wall thickness",
+"间隙":"Clearance",
+"内高":"Inner height",
+"公差":"Tolerance",
+"火花碰撞器":"Spark collider",
+"随机碰撞":"Random spark",
+"存为点子":"Save as idea",
+"跑仿真":"Run simulation",
+"仿真状态":"Simulation status",
+"接线图":"Wiring diagram",
+"串口日志":"Serial log",
+"组装步骤":"Assembly steps",
+"焊接注意":"Soldering notes",
+"验收":"Acceptance",
+"综合分":"Score",
+"便宜档":"Budget tier",
+"贵档":"Premium tier",
+"整机":"Full build",
+"零件":"Parts",
+"项目":"Projects",
+"点子":"Ideas",
+"合计":"Total",
+"小计":"Subtotal",
+"数量":"Qty",
+"单价":"Unit price",
+"名称":"Name",
+"分组":"Group",
+"规格":"Specs",
+"备注":"Notes",
+"更新于":"Updated",
+"核价日期":"Price checked",
+"包邮":"Free shipping",
+"多数包邮":"Mostly free shipping",
+"部分包邮":"Some free shipping",
+"折算":"converted",
+"约":"approx. ",
+"起":"from ",
+"元":"CNY",
+"以内":"or less",
+"以上":"and up",
+"全部":"All",
+"其他":"Other",
+"工具耗材":"Tools & consumables",
+"制作耗材":"Making supplies",
+"主控板":"Controller boards",
+"传感器与摄像头":"Sensors & cameras",
+"传感与树莓派配件":"Sensors & Pi accessories",
+"视觉与音频":"Vision & audio",
+"无线与电源":"Wireless & power",
+"基础元件与驱动":"Components & drivers",
+"线材与结构":"Cables & structure",
+"家居与环境":"Home & environment",
+"驱动执行":"Actuators",
+"机械结构":"Mechanical",
+"汽车电子":"Automotive",
+"可穿戴":"Wearables",
+"智能家居成品（参照）":"Smart-home products (reference)",
+"开发板":"Dev board",
+"传感器":"Sensor",
+"摄像头":"Camera",
+"显示屏":"Display",
+"电机":"Motor",
+"舵机":"Servo",
+"电池":"Battery",
+"电源":"Power",
+"无线":"Wireless",
+"音频":"Audio",
+"显示":"Display",
+"传感":"Sensing",
+"主控":"Controller",
+"模块":"Module",
+"模组":"Module",
+"镜头":"Lens",
+"桌面":"Desktop",
+"阳台/户外":"Balcony / outdoor",
+"家居":"Home",
+"农业户外":"Agri / outdoor",
+"可穿戴健康":"Wearable health",
+"语音助手":"Voice assistant",
+"视觉识别":"Vision",
+"大模型对话":"LLM chat",
+"本地大模型":"On-device LLM",
+"智能家居":"Smart home",
+"机器人":"Robotics",
+"内容拍摄":"Content capture",
+"多模态理解":"Multimodal",
+"感知节点":"Sensing node",
+"灯光":"Lighting",
+"温湿度传感器":"Temp/humidity sensor",
+"麦克风模块":"Microphone module",
+"功放模块":"Amp module",
+"智能小车底盘套件":"Robot car chassis kit",
+"小喇叭":"Small speaker",
+"防水外壳/项目盒":"Waterproof enclosure / project box",
+"杜邦线":"Dupont wires",
+"面包板":"Breadboard",
+"树莓派":"Raspberry Pi",
+"树莓派配件":"Pi accessories",
+"开发套件":"Dev kit",
+"主芯片":"Main chip",
+"接口":"Interface",
+"排针":"Pin header",
+"本体":"Body",
+"背面":"Back",
+"正面":"Front",
+"底座":"Base",
+"探头":"Probe",
+"线缆本体":"Cable",
+"输出轴":"Output shaft",
+"电机本体":"Motor body",
+"机身":"Body",
+"显示面":"Display face",
+"主器件 / 模块本体":"Main device / module",
+"接口 / 排针":"Interface / pins",
+"接口 / 按键":"Interface / buttons",
+"背面 / 底座":"Back / base",
+"排针 / GPIO":"Pins / GPIO",
+"尺寸为典型值估算":"Dimensions are typical-value estimates",
+"3D 重建示意、非官方渲染":"3D reconstruction for illustration, not an official render",
+"接口与针脚定义以官方文档/接线图为准。":"Pin definitions per official docs/wiring diagram.",
+"背面焊点与丝印示意。":"Back solder joints & silkscreen illustration.",
+"接口位置示意，以实物为准。":"Interface positions illustrative; check the real unit.",
+"底座与铭牌示意。":"Base & label illustration.",
+"合计只算已计价项，待核实项单独标注，不编价。":"Totals count priced items only; unverified items are marked, never invented.",
+"未仿真通过不进采购":"No buying before simulation passes",
+"采购闸门":"Buying gate",
+"立项与拆解":"Scope & breakdown",
+"组装焊接":"Assembly & soldering",
+"成品验收":"Final acceptance",
+"已知件":"Known parts",
+"通义千问（阿里云百炼）":"Qwen (Alibaba Cloud)",
+"智谱 GLM":"Zhipu GLM",
+"月之暗面 Kimi":"Moonshot Kimi",
+"自定义 OpenAI 兼容端点":"Custom OpenAI-compatible endpoint",
+"AI 厂商（主流 OpenAI 兼容接口都可接入）":"AI provider (mainstream OpenAI-compatible APIs)",
+"粘贴你的 API Key（只存本机浏览器）":"Paste your API Key (stored only in this browser)",
+"如：想做个阳台自动认鸟的 / 桌面语音助手 / 温湿度监测提醒":"e.g. balcony bird ID / desktop voice assistant / humidity alerts",
+"安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连所选厂商 API，不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。未配置 Key 时默认本地规则拆解；AI 调用失败会自动降级本地规则并明示。":"Security: your Key lives only in this browser's localStorage and calls the provider directly; it is never uploaded. Don't save on shared computers; clear after use. Without a Key, local rules are used; AI failures fall back to local rules with a notice.",
+"网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则，或切到「我的 API Key」填自己的 Key。":"Site AI is reserved and off by default. Use local rules, or switch to My API Key and add your own."
+};
+/* 子串字典（零件名/标签/长句中的词组，长词优先） */
+var SUB=[
+["造物工坊","IdeaForge"],["价格册","price book"],["创意库","idea library"],["外部项目","external projects"],
+["公开参考价","public reference price"],["淘宝实核价","Taobao verified"],["淘宝参考价","Taobao reference"],
+["亚马逊","Amazon"],["待核实","unverified"],["未计入","excluded"],["不编价","no invented prices"],
+["整机","full build"],["开发板","dev board"],["传感器","sensor"],["摄像头","camera"],["显示屏","display"],
+["温湿度","temp/humidity"],["麦克风","microphone"],["功放","amplifier"],["喇叭","speaker"],["舵机","servo"],
+["电机","motor"],["电池","battery"],["充电","charging"],["电源","power"],["无线","wireless"],["蓝牙","Bluetooth"],
+["天线","antenna"],["模块","module"],["模组","module"],["主控","controller"],["芯片","chip"],["镜头","lens"],
+["外壳","enclosure"],["线材","cables"],["结构","structure"],["家居","home"],["环境","environment"],
+["视觉","vision"],["音频","audio"],["显示","display"],["传感","sensing"],["驱动","driver"],["执行","actuation"],
+["机械","mechanical"],["汽车","automotive"],["可穿戴","wearable"],["机器人","robot"],["智能","smart"],
+["语音","voice"],["识别","recognition"],["监测","monitoring"],["提醒","alerts"],["桌面","desktop"],
+["阳台","balcony"],["户外","outdoor"],["农业","agri"],["健康","health"],["灯光","lighting"],["灯带","LED strip"],
+["继电器","relay"],["开关","switch"],["按键","button"],["接口","interface"],["排针","pins"],["背面","back"],
+["正面","front"],["本体","body"],["底座","base"],["探头","probe"],["线缆","cable"],["杜邦线","Dupont wires"],
+["面包板","breadboard"],["树莓派","Raspberry Pi"],["套件","kit"],["配件","accessories"],["工具","tools"],
+["耗材","consumables"],["基础元件","components"],["贵档","premium"],["便宜","budget"],["仿真","simulation"],
+["采购","buying"],["组装","assembly"],["焊接","soldering"],["成品","finished"],["创意","idea"],["拆解","breakdown"],
+["方案","plan"],["零件","parts"],["项目","project"],["点子","idea"],["价格","price"],["合计","total"],
+["小计","subtotal"],["数量","qty"],["单价","unit price"],["来源","source"],["许可证","license"],
+["非商用","non-commercial"],["难度","difficulty"],["预算","budget"],["详情","details"],["下一步","next"],
+["未开始","not started"],["未验证","unverified"],["已完成","done"],["进行中","in progress"],["查看","view"],
+["搜索","search"],["筛选","filter"],["排序","sort"],["分组","group"],["全部","all"],["其他","other"],
+["包邮","free shipping"],["折算","converted"],["尺寸","dimensions"],["估算","estimate"],["示意","illustration"],
+["官方","official"],["文档","docs"],["接线图","wiring diagram"],["规格","specs"],["为准","prevails"],
+["核心","core"],["辅料","supplies"],["可选","optional"],["复制","copy"],["清单","list"],["关闭","close"],
+["返回","back"],["跳过","skip"],["完成","done"],["清除","clear"],["保存","save"],["本地","local"],
+["规则","rules"],["默认","default"],["自定义","custom"],["厂商","provider"],["模型","model"],
+["阶段","stage"],["流程","workflow"],["验证","validation"],["闸门","gate"],["验收","acceptance"],
+["立项","scoping"],["已知件","known parts"],["寸","-inch "],["约","approx. "],["起","from "],
+["检索",""],["价待补"," price TBD"],["汇率","FX rate"],["当前","current"],["零售","retail"],["批发","wholesale"],["两档","two tiers"],["区间","range"],["预估","estimate"],["高位","high end"],["带日期","dated"],["五段","five-stage"],["待建","to build"],["微雪","Waveshare"],["参照价","reference price"],["四核","quad-core"],["合规","compliance"],["离线","offline"],["墨水屏","e-ink"],["眼镜","glasses"],["相机","camera"],["计价","priced"],["另有","plus"],["常见","common"],["通用","general"],["供电","power supply"],["连接","connectivity"],["定位","positioning"],["仪器","instruments"],["通信","comms"],["内存","memory"],["涨价","price hike"],["旧价","old price"],["过期","expired"],["口径","basis"],["单买","single-unit"],["含","incl. "],["请按","use"],["至","to"],["后","after"],["前","before"],["与"," & "],["及"," & "],["或"," or "],["的",""],["了",""],["是"," is "],["在"," in "],["为"," as "],["可","can "],["能","can "],["用","use "],["做","build "],["看","view "],["听","listen "],["说","speak "],["大","large"],["小","small"],["新","new"],["高","high"],["低","low"],["长","long"],["短","short"],["全","full"],["双","dual"],["单","single"],["多","multi"],["微","micro"],["超","ultra"],["带","with "],["无","no "],["有","with "],["型"," type"],["版"," edition"],["款"," model"],["类"," class"],["系"," series"],["级","-grade"],["核","-core"],["路","-channel"],["口"," port"],["针","-pin"],["线"," cable"],["板"," board"],["屏"," display"],["灯"," light"],["声"," audio"],["图"," image"],["文"," text"],["字"," character"],["手"," hand"],["脚"," foot"],["头"," head"],["身"," body"],["水"," water"],["气"," air"],["电"," electric"],["热"," thermal"],["光"," light"],["磁"," magnetic"],["力"," force"],["速"," speed"],["重"," weight"],["温"," temp"],["湿"," humidity"],["压"," pressure"],["流"," current"],["阻"," resistance"],["容"," capacitance"],["感"," sensing"],["测"," measure"],["检"," detect"],["控"," control"],["调"," adjust"],["转"," rotate"],["移"," move"],["开"," open"],["关"," close"],["启"," start"],["停"," stop"],["进"," enter"],["出"," out"],["入"," in"],["上"," up"],["下"," down"],["左"," left"],["右"," right"],["中"," mid"],["外",""],["内",""],["间"," between"],["时"," time"],["日"," day"],["月"," month"],["年"," year"],["分"," min"],["秒"," sec"],["次"," times"],["每"," per "],["各"," each "],["此"," this "],["该"," the "],["其"," its "],["它"," it "],["我"," I "],["你"," you "],["他"," he "],["们",""],["这"," this "],["那"," that "],["哪"," which "],["什么"," what "],["怎么"," how "],["为什么"," why "],["可以","can "],["需要","needs "],["应该","should "],["已经","already "],["正在",""],["将","will "],["会","will "],["要","want "],["想","want "],["让","let "],["给","give "],["把",""],["被",""],["从"," from "],["到"," to "],["对"," for "],["于"," at "],["以"," by "],["而"," and "],["但"," but "],["如果"," if "],["因为"," because "],["所以"," so "],["然后"," then "],["再"," again "],["也"," also "],["都"," all "],["只"," only "],["就"," "],["还"," still "],["更"," more "],["最"," most "],["很"," very "],["太"," too "],["真"," real "],["假"," fake "],["好"," good"],["坏"," bad"],["快"," fast"],["慢"," slow"],["早"," early"],["晚"," late"],["先"," first "],["最后"," finally "],["开始","start"],["结束","end"],["继续","continue"],["完成","complete"],["成功","success"],["失败","fail"],["错误","error"],["问题","issue"],["注意","note"],["提示","tip"],["说明","notes"],["介绍","intro"],["使用","use"],["安装","install"],["配置","config"],["设置","settings"],["管理","manage"],["支持","supports"],["兼容","compatible"],["适用","for"],["适合","fits"],["推荐","recommended"],["选择","choose"],["点击","click"],["打开","open"],["关闭","close"],["查看","view"],["显示","show"],["隐藏","hide"],["添加","add"],["删除","delete"],["修改","edit"],["更新","update"],["下载","download"],["上传","upload"],["发送","send"],["接收","receive"],["读取","read"],["写入","write"],["保存","save"],["加载","load"],["运行","run"],["测试","test"],["验证","verify"],["检查","check"],["确认","confirm"],["取消","cancel"],["确定","OK"],["返回","back"],["前进","forward"],["刷新","refresh"],["重试","retry"],["硬件","hardware"],["平台","platform"],["参考","reference"],["国产","domestic"],["保护","protection"],["乐鑫","Espressif"],["认鸟","bird ID"],["立创","LCSC"],["香橙派","Orange Pi"],["云端","cloud"],["第三方","third-party"],["模拟","analog"],["主机","host"],["触摸","touch"],["套装","set"],["品牌","brand"],["计算","compute"],["形态","form factor"],["诊断","diagnostics"],["巢箱","nest box"],["录音","recording"],["自动","auto"],["千兆","gigabit"],["表情","emoji"],["宠物","pet"],["土壤","soil"],["淘宝","Taobao"],["替代","alternative"],["指导","guide"],["仅供学习","for learning only"],["非医疗器械","not a medical device"],["金属齿","metal gear"],["档取",""],["制动","braking"],["转向","steering"],["营运车","commercial vehicle"],["部标","ministry-standard"],["私改","modify"],["电路","circuit"],["只读","read-only"],["优先","preferred"],["影响","affect"],["元"," CNY"],["以内"," or less"],["以上"," and up"],["个",""],["项"," items"],["条",""],["种"," types"]
+];
+SUB.sort(function(a,b){return b[0].length-a[0].length;});
+var RATE=7.2;
+function convertPrices(s){
+  return s.replace(/¥\s*([\d,]+(?:\.\d+)?)(?:\s*[–—-]\s*([\d,]+(?:\.\d+)?))?/g,function(m,a,b){
+    var fa=parseFloat(a.replace(/,/g,"")),fb=b?parseFloat(b.replace(/,/g,"")):null;
+    if(!isFinite(fa))return m;
+    var usd=fb?("$"+(fa/RATE).toFixed(fa/RATE<10?2:0)+"–$"+(fb/RATE).toFixed(fb/RATE<10?2:0)):("$"+(fa/RATE).toFixed(fa/RATE<10?2:0));
+    return m+" (≈"+usd+")";
+  });
+}
+function translate(s){
+  if(!s||!/[\u4e00-\u9fff]/.test(s))return s;
+  var t=s.trim();
+  if(EXACT[t])return s.replace(t,EXACT[t]);
+  var out=s;
+  for(var i=0;i<SUB.length;i++){out=out.split(SUB[i][0]).join(SUB[i][1]);}
+  out=convertPrices(out);
+  return out;
+}
+var origText=new WeakMap(),origAttr=new WeakMap();
+function applyNode(root){
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;if(!p)return NodeFilter.FILTER_REJECT;
+    var tag=p.nodeName;if(tag==="SCRIPT"||tag==="STYLE"||tag==="TEXTAREA")return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[],n;while(n=walker.nextNode())nodes.push(n);
+  nodes.forEach(function(node){
+    if(!origText.has(node))origText.set(node,node.nodeValue);
+    var o=origText.get(node);
+    var v=lang==="en"?translate(o):o;
+    if(node.nodeValue!==v)node.nodeValue=v;
+  });
+  var els=root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label],[alt]"):[];
+  els.forEach(function(el){
+    ["placeholder","title","aria-label","alt"].forEach(function(a){
+      if(!el.hasAttribute(a))return;
+      var store=origAttr.get(el);if(!store){store={};origAttr.set(el,store);}
+      if(!(a in store))store[a]=el.getAttribute(a);
+      var v=lang==="en"?translate(store[a]):store[a];
+      if(el.getAttribute(a)!==v)el.setAttribute(a,v);
+    });
+  });
+}
+var applying=false;
+function applyAll(){
+  if(applying)return;applying=true;
+  try{
+    document.documentElement.lang=lang==="en"?"en":"zh-CN";
+    if(!document.__ohbTitle)document.__ohbTitle=document.title;
+    document.title=lang==="en"?translate(document.__ohbTitle):document.__ohbTitle;
+    applyNode(document.body);
+    var btn=document.getElementById("ohbLangBtn");
+    if(btn)btn.textContent=lang==="en"?"中文":"EN";
+  }finally{applying=false;}
+}
+function setLang(l){
+  lang=l==="en"?"en":"zh";
+  try{localStorage.setItem(KEY,lang);}catch(e){}
+  applyAll();
+}
+function init(){
+  var bar=document.querySelector(".topbar-in")||document.querySelector("header")||document.body;
+  var btn=document.createElement("button");
+  btn.id="ohbLangBtn";btn.type="button";
+  btn.setAttribute("aria-label","Switch language / 切换语言");
+  btn.textContent=lang==="en"?"中文":"EN";
+  btn.addEventListener("click",function(){setLang(lang==="en"?"zh":"en");});
+  bar.appendChild(btn);
+  applyAll();
+  var mo=new MutationObserver(function(muts){
+    if(lang!=="en"||applying)return;
+    applying=true;
+    try{muts.forEach(function(m){
+      m.addedNodes&&m.addedNodes.forEach(function(node){
+        if(node.nodeType===1)applyNode(node);
+        else if(node.nodeType===3&&node.parentNode)applyNode(node.parentNode);
+      });
+    });}finally{applying=false;}
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.__ohbSetLang=setLang;
+})();
+</script>
+
 </body>
 </html>
