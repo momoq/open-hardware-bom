@@ -689,6 +689,9 @@ main{min-width:0}
   border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);
   backdrop-filter:saturate(180%) blur(16px);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
 .narrative-body{transition:opacity var(--dur-panel) var(--ease)}
+.narrative-cover{margin:20px auto 0;max-width:760px}
+.narrative-cover img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+@media(max-width:720px){.narrative-cover{margin-top:14px}.narrative-cover img{border-radius:14px}}
 .narrative.collapsed{padding:14px 12px 12px;text-align:left}
 .narrative.collapsed h1{font-size:22px;margin-top:2px}
 .narrative.collapsed .narrative-body{display:none}
@@ -885,6 +888,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
+    <figure class="narrative-cover reveal d2"><img id="ohbCoverImg" src="assets/cover-zh.png" alt="造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手" loading="eager" decoding="async"></figure>
     <div class="stats reveal d2" id="stats"></div>
     <p class="narrative-note reveal d3" id="narrativeNote"></p>
     <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
@@ -4153,6 +4157,10 @@ function applyAll(){
     if(!document.__ohbTitle)document.__ohbTitle=document.title;
     document.title=lang!=="zh"?translate(document.__ohbTitle):document.__ohbTitle;
     applyNode(document.body);
+  var cov=document.getElementById("ohbCoverImg");
+  if(cov){var cs="assets/cover-"+lang+".png";
+    if(cov.getAttribute("src")!==cs){cov.onerror=function(){this.onerror=null;this.src="assets/cover.png";};cov.src=cs;}
+    cov.alt={zh:"造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手",en:"IdeaForge parts assembling into a desktop AI assistant: dev board, display, microphone and sensors",ja:"造物工坊 IdeaForgeの部品がデスクトップAIアシスタントに組み上がるイメージ：開発ボード、画面、マイク、センサー",ko:"IdeaForge 부품들이 데스크톱 AI 비서로 조립되는 이미지: 개발보드, 화면, 마이크, 센서"}[lang];}
     var nt=document.getElementById("narrativeToggle"),nv=document.getElementById("narrative");
     if(nt&&nv)nt.textContent=TOGGLE[lang][nv.classList.contains("collapsed")?1:0];
     var ln=document.querySelector(".en-note");if(ln&&LANGNOTE[lang])ln.textContent=LANGNOTE[lang];
