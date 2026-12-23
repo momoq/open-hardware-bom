@@ -6,15 +6,15 @@
  "models": {
   "esp32-s3": {
    "file": "assets/models/esp32-s3.glb",
-   "bytes": 828292,
+   "bytes": 828404,
    "route": "ref",
-   "source": "datasheet rebuild：卡片实拍（双 USB-C N16R8 裸板）+ WROOM-1 模组官方尺寸 18.0x25.5mm + 同版式克隆板公开规格 PCB 57.15x27.94mm/排针 2x22·2.54mm；非官方 STEP、非实测，厂商/批次未标注，细节以实物为准",
+   "source": "照片与同版式公开规格重建（尺寸未经实测验证）：卡片实拍（双 USB-C N16R8 裸板）+ WROOM-1 模组官方尺寸 18.0x25.5mm + 同版式克隆板公开规格 PCB 57.15x27.94mm/排针 2x22·2.54mm；非官方 STEP、非实测，厂商/批次未标注，细节以实物为准",
    "dimsMm": [
     27.94,
     57.15
    ],
    "form": "devkit",
-   "grade": "datasheet-rebuild",
+   "grade": "photo-datasheet-rebuild",
    "board": "ESP32-S3 N16R8 双 USB-C 裸板（2×22，排针未焊）",
    "hotspots": [
     {

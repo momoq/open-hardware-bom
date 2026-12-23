@@ -10,7 +10,7 @@
 - 外形尺寸：同版式克隆板（YD-ESP32-S3 类）公开规格 PCB 57.15x27.94mm、
   排针 2x22 / 间距 2.54mm / 行距 25.40mm；模组 ESP32-S3-WROOM-1
   官方尺寸 18.0x25.5mm，天线端悬出板边。卡片未标注具体厂商/批次，
-  串口芯片封装与丝印细节随批次有别——按诚实分级标 datasheet rebuild，
+  串口芯片封装与丝印细节随批次有别——按诚实分级标 photo-datasheet-rebuild（照片与同版式公开规格重建），
   不标 official STEP / measured。
 - 几何：PCB 圆角板框+安装孔、模组/屏蔽罩/天线/IPEX、双 USB-C 舌片与
   开口、按键、LDO、钽电容、串口芯片、RGB/指示 LED、阻容、散件排针
@@ -549,7 +549,7 @@ def write_glb(mesh, textures, path):
         ia = add_acc(add_view(idx.tobytes(), 34963), 5125, len(idx), 'SCALAR')
         prims.append({'attributes': {'POSITION': pa, 'NORMAL': na, 'TEXCOORD_0': ua},
                       'indices': ia, 'material': mat_index[name]})
-    source = ('datasheet rebuild：卡片实拍（双 USB-C N16R8 裸板）+ '
+    source = ('照片与同版式公开规格重建（尺寸未经实测验证）：卡片实拍（双 USB-C N16R8 裸板）+ '
               'WROOM-1 模组官方尺寸 18.0x25.5mm + 同版式克隆板公开规格 '
               'PCB 57.15x27.94mm/排针 2x22·2.54mm；非官方 STEP、非实测，'
               '厂商/批次未标注，细节以实物为准')
@@ -557,7 +557,7 @@ def write_glb(mesh, textures, path):
         'asset': {'version': '2.0',
                   'generator': 'IdeaForge procedural rebuild (esp32-s3-n16r8 sample)',
                   'extras': {'board': 'ESP32-S3 N16R8 双 USB-C 裸板（2x22，排针未焊）',
-                             'source_grade': 'datasheet-rebuild',
+                             'source_grade': 'photo-datasheet-rebuild',
                              'source': source,
                              'note': '3D 重建演示，非官方渲染',
                              'dims_mm': [W, L, T]}},
@@ -572,7 +572,7 @@ def write_glb(mesh, textures, path):
         'bufferViews': views, 'accessors': accessors,
         'buffers': [{'byteLength': len(buf)}],
         'extras': {'hotspots': HOTSPOTS, 'board_mm': [W, L, T],
-                   'source_grade': 'datasheet-rebuild', 'source': source},
+                   'source_grade': 'photo-datasheet-rebuild', 'source': source},
     }
     js = json.dumps(gltf, ensure_ascii=False).encode()
     while len(js) % 4: js += b' '
@@ -598,7 +598,7 @@ def main():
     doc['models']['esp32-s3'] = {
         'file': 'assets/models/esp32-s3.glb', 'bytes': size, 'route': 'ref',
         'source': source, 'dimsMm': [W, L], 'form': 'devkit',
-        'grade': 'datasheet-rebuild',
+        'grade': 'photo-datasheet-rebuild',
         'board': 'ESP32-S3 N16R8 双 USB-C 裸板（2×22，排针未焊）',
         'hotspots': HOTSPOTS}
     (ROOT / 'data' / 'models.json').write_text(
