@@ -1,0 +1,3931 @@
+{
+ "meta": {
+  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计，photo=照片贴图兜底；参数以官方文档/BOM为准",
+  "count": 56
+ },
+ "models": {
+  "esp32-s3": {
+   "file": "assets/models/esp32-s3.glb",
+   "bytes": 557912,
+   "route": "ref",
+   "source": "Espressif ESP32-S3-DevKitC-1 PCB V1.1 layout PDF (62.74x25.40mm)",
+   "dimsMm": [
+    25.4,
+    62.7
+   ],
+   "form": "devkit",
+   "hotspots": [
+    {
+     "id": "u4",
+     "no": 1,
+     "side": "front",
+     "name": "ESP32-S3-WROOM-1 模组",
+     "desc": "N16R8：16MB Flash + 8MB Octal PSRAM，PCB 天线悬出板边",
+     "posMm": [
+      0.1,
+      4.2,
+      -21.0
+     ]
+    },
+    {
+     "id": "u2",
+     "no": 2,
+     "side": "front",
+     "name": "U2 5V→3.3V LDO",
+     "desc": "USB 5V 稳压到 3.3V 给模组与外设供电",
+     "posMm": [
+      0.8,
+      3.0,
+      -4.2
+     ]
+    },
+    {
+     "id": "d6",
+     "no": 3,
+     "side": "front",
+     "name": "D6 RGB LED",
+     "desc": "可寻址 RGB LED，v1.1 由 GPIO38 驱动",
+     "posMm": [
+      -5.2,
+      3.0,
+      2.8
+     ]
+    },
+    {
+     "id": "q1",
+     "no": 4,
+     "side": "front",
+     "name": "Q1/Q2 自动下载电路",
+     "desc": "USB-to-UART 的 DTR/RTS 自动复位进下载模式",
+     "posMm": [
+      2.8,
+      2.8,
+      7.1
+     ]
+    },
+    {
+     "id": "u1",
+     "no": 5,
+     "side": "front",
+     "name": "CP2102N USB-to-UART",
+     "desc": "UART 口串口桥，最高 3Mbps",
+     "posMm": [
+      0.0,
+      2.8,
+      12.6
+     ]
+    },
+    {
+     "id": "sw1",
+     "no": 6,
+     "side": "front",
+     "name": "BOOT 按键",
+     "desc": "按住 BOOT 再按 RESET 进入固件下载模式",
+     "posMm": [
+      -5.1,
+      3.6,
+      19.4
+     ]
+    },
+    {
+     "id": "sw2",
+     "no": 7,
+     "side": "front",
+     "name": "RESET 按键",
+     "desc": "复位芯片",
+     "posMm": [
+      5.1,
+      3.6,
+      19.4
+     ]
+    },
+    {
+     "id": "j2",
+     "no": 8,
+     "side": "front",
+     "name": "J2 USB-to-UART 口",
+     "desc": "Micro-USB；经 CP2102N 串口下载与日志",
+     "posMm": [
+      -6.7,
+      4.4,
+      28.1
+     ]
+    },
+    {
+     "id": "j4",
+     "no": 9,
+     "side": "front",
+     "name": "J4 ESP32-S3 原生 USB 口",
+     "desc": "Micro-USB；原生口支持 USB OTG 与 JTAG 调试",
+     "posMm": [
+      6.7,
+      4.4,
+      28.1
+     ]
+    },
+    {
+     "id": "d1",
+     "no": 10,
+     "side": "front",
+     "name": "D1 电源 LED",
+     "desc": "3.3V 电源指示",
+     "posMm": [
+      -1.3,
+      2.4,
+      23.7
+     ]
+    },
+    {
+     "id": "j1",
+     "no": 11,
+     "side": "front",
+     "name": "J1/J3 排针 2×22",
+     "desc": "间距 2.54mm、行距 22.86mm，引出全部可用 GPIO",
+     "posMm": [
+      -11.4,
+      4.0,
+      -3.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 12,
+     "side": "back",
+     "name": "背面",
+     "desc": "无器件，整面地平面走线；排针焊点在背面",
+     "posMm": [
+      0.0,
+      -2.0,
+      -0.4
+     ]
+    }
+   ]
+  },
+  "esp32-cam": {
+   "file": "assets/models/esp32-cam.glb",
+   "bytes": 76924,
+   "route": "ref",
+   "source": "Ai-Thinker ESP32-CAM spec 40.5x27mm",
+   "dimsMm": [
+    27,
+    40.5
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "AI-Thinker，含 OV2640 摄像头",
+     "posMm": [
+      0,
+      5.8,
+      -8.7
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      16.6
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      11.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -7.6,
+      4.8,
+      12.2
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-5": {
+   "file": "assets/models/raspberry-pi-5.glb",
+   "bytes": 73792,
+   "route": "ref",
+   "source": "Raspberry Pi 5 official mechanical drawing 85x56mm",
+   "dimsMm": [
+    56,
+    85
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "4GB 版",
+     "posMm": [
+      -4.5,
+      6.8,
+      -6.8
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -4.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      35.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      15.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "pi-zero-2w": {
+   "file": "assets/models/pi-zero-2w.glb",
+   "bytes": 79108,
+   "route": "ref",
+   "source": "Raspberry Pi Zero 2 W official 65x30mm",
+   "dimsMm": [
+    30,
+    65
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "带 Wi-Fi/蓝牙",
+     "posMm": [
+      -2.4,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      11.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -10.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "arduino-uno-r4": {
+   "file": "assets/models/arduino-uno-r4.glb",
+   "bytes": 72712,
+   "route": "ref",
+   "source": "Arduino Uno R4 WiFi official 68.6x53.4mm",
+   "dimsMm": [
+    53.4,
+    68.6
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "原装",
+     "posMm": [
+      -4.3,
+      6.8,
+      -5.5
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      22.7,
+      10.8,
+      -3.4
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      27.3
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -21.7,
+      5.8,
+      12.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "jetson-orin-nano": {
+   "file": "assets/models/jetson-orin-nano.glb",
+   "bytes": 78012,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    103
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "4GB/8GB 套件",
+     "posMm": [
+      -7.2,
+      6.8,
+      -8.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      41.0,
+      10.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      44.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -40.0,
+      5.8,
+      18.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "orange-pi-5": {
+   "file": "assets/models/orange-pi-5.glb",
+   "bytes": 73960,
+   "route": "ref",
+   "source": "Orange Pi 5 official 100x62mm",
+   "dimsMm": [
+    62,
+    100
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "RK3588S，8GB 版",
+     "posMm": [
+      -5.0,
+      6.8,
+      -8.0
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      27.0,
+      10.8,
+      -5.0
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      43.0
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -26.0,
+      5.8,
+      18.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "m5stack-cores3": {
+   "file": "assets/models/m5stack-cores3.glb",
+   "bytes": 34916,
+   "route": "ref",
+   "source": "M5Stack CoreS3 official 54x54x15.5mm",
+   "dimsMm": [
+    54,
+    54
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "ESP32-S3，带屏/摄像头/麦克风",
+     "posMm": [
+      0,
+      8.0,
+      -4.3
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      25.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      24.0,
+      7.0,
+      16.2
+     ]
+    }
+   ]
+  },
+  "xiao-esp32s3-sense": {
+   "file": "assets/models/xiao-esp32s3-sense.glb",
+   "bytes": 63112,
+   "route": "ref",
+   "source": "Seeed XIAO form factor 21x17.5mm",
+   "dimsMm": [
+    17.5,
+    21
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "带摄像头+麦克风的拇指大小开发板",
+     "posMm": [
+      0,
+      5.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      6.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -4.9,
+      4.8,
+      6.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "microbit-v2": {
+   "file": "assets/models/microbit-v2.glb",
+   "bytes": 68576,
+   "route": "ref",
+   "source": "micro:bit V2 official 52x42mm",
+   "dimsMm": [
+    42,
+    52
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "官方版",
+     "posMm": [
+      -3.4,
+      6.8,
+      -4.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      17.0,
+      10.8,
+      -2.6
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      19.0
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -16.0,
+      5.8,
+      9.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "max98357": {
+   "file": "assets/models/max98357.glb",
+   "bytes": 58292,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    18,
+    19
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "I2S 数字功放",
+     "posMm": [
+      0,
+      5.8,
+      -2.5
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      5.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -5.0,
+      4.8,
+      5.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "relay-module": {
+   "file": "assets/models/relay-module.glb",
+   "bytes": 72700,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    26,
+    50
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "单路光耦隔离",
+     "posMm": [
+      0,
+      5.8,
+      -11.5
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      21.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      10.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -7.3,
+      4.8,
+      15.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-pico-2": {
+   "file": "assets/models/raspberry-pi-pico-2.glb",
+   "bytes": 86180,
+   "route": "ref",
+   "source": "Raspberry Pi Pico 2 official 51x21mm",
+   "dimsMm": [
+    21,
+    51
+   ],
+   "form": "pico",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "RP2350双核M33/RISC-V 520KB SRAM 4MB Flash 无无线",
+     "posMm": [
+      0,
+      4.8,
+      -2.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      22.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      8.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -6.3,
+      3.8,
+      14.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "pi-27w-power-supply": {
+   "file": "assets/models/pi-27w-power-supply.glb",
+   "bytes": 33340,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    45,
+    45
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "USB-C PD 5.1V/5A为主档 最高27W 1.2m线",
+     "posMm": [
+      0,
+      8.0,
+      -3.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      20.5
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      19.5,
+      7.0,
+      13.5
+     ]
+    }
+   ]
+  },
+  "pi5-active-cooler": {
+   "file": "assets/models/pi5-active-cooler.glb",
+   "bytes": 71560,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    56,
+    65
+   ],
+   "form": "hat",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "铝散热片+温控鼓风扇 PWM最高8000RPM",
+     "posMm": [
+      -4.5,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "pi5-official-case": {
+   "file": "assets/models/pi5-official-case.glb",
+   "bytes": 44044,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    70,
+    98
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "四件套ABS外壳内置温控风扇+散热片",
+     "posMm": [
+      0,
+      8.0,
+      -7.8
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      47.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      32.0,
+      7.0,
+      29.4
+     ]
+    }
+   ]
+  },
+  "ai-hat-hailo8l": {
+   "file": "assets/models/ai-hat-hailo8l.glb",
+   "bytes": 70624,
+   "route": "ref",
+   "source": "Raspberry Pi AI HAT+ HAT form factor 65x56mm",
+   "dimsMm": [
+    56,
+    65
+   ],
+   "form": "hat",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "Hailo-8L 13TOPS INT8 PCIe接Pi 5（原AI Kit后继）",
+     "posMm": [
+      -4.5,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-s3-box-3": {
+   "file": "assets/models/esp32-s3-box-3.glb",
+   "bytes": 39596,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    42,
+    105
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "乐鑫 ESP32-S3-BOX-3 含屏/麦克风阵列",
+     "posMm": [
+      0,
+      8.0,
+      -8.4
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      50.5
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      18.0,
+      7.0,
+      31.5
+     ]
+    }
+   ]
+  },
+  "voice-pe-hardware": {
+   "file": "assets/models/voice-pe-hardware.glb",
+   "bytes": 43176,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    84,
+    84
+   ],
+   "form": "round",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示/传感面",
+     "desc": "Voice PE 专用语音卫星硬件",
+     "posMm": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "soc",
+     "no": 2,
+     "side": "back",
+     "name": "主控（背面）",
+     "desc": "主控与供电在背面，参数见规格。",
+     "posMm": [
+      0,
+      -5,
+      0
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "烧录与供电接口位置示意。",
+     "posMm": [
+      0,
+      2,
+      39.0
+     ]
+    }
+   ]
+  },
+  "sensecap-watcher": {
+   "file": "assets/models/sensecap-watcher.glb",
+   "bytes": 52300,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    45,
+    60
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "Seeed SenseCAP Watcher ESP32-S3+Himax AI",
+     "posMm": [
+      0,
+      8.0,
+      -4.8
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      28.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      19.5,
+      7.0,
+      18.0
+     ]
+    }
+   ]
+  },
+  "watchy-board": {
+   "file": "assets/models/watchy-board.glb",
+   "bytes": 49868,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    45
+   ],
+   "form": "display",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示屏",
+     "desc": "ESP32+1.54寸墨水屏手表板",
+     "posMm": [
+      0,
+      4.8,
+      -2.7
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      19.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      16.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -11.4,
+      3.8,
+      12.6
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-c6-board": {
+   "file": "assets/models/esp32-c6-board.glb",
+   "bytes": 93652,
+   "route": "ref",
+   "source": "Espressif ESP32-C6-DevKitC-1 62.74x25.40mm class",
+   "dimsMm": [
+    25.4,
+    62.7
+   ],
+   "form": "devkit",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP32-C6 Wi-Fi6/Thread/Zigbee 开发板",
+     "posMm": [
+      0,
+      5.8,
+      -15.4
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      27.8
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      10.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -7.1,
+      4.8,
+      18.8
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-p4-board": {
+   "file": "assets/models/esp32-p4-board.glb",
+   "bytes": 77284,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    70,
+    100
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "ESP32-P4 高性能开发板",
+     "posMm": [
+      -5.6,
+      6.8,
+      -8.0
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      31.0,
+      10.8,
+      -5.0
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      43.0
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -30.0,
+      5.8,
+      18.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-pico-2w": {
+   "file": "assets/models/raspberry-pi-pico-2w.glb",
+   "bytes": 86892,
+   "route": "ref",
+   "source": "Raspberry Pi Pico 2 W official 51x21mm",
+   "dimsMm": [
+    21,
+    51
+   ],
+   "form": "pico",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "RP2350+Wi-Fi/蓝牙",
+     "posMm": [
+      0,
+      4.8,
+      -2.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      22.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      8.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -6.3,
+      3.8,
+      14.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-pico-w": {
+   "file": "assets/models/raspberry-pi-pico-w.glb",
+   "bytes": 85944,
+   "route": "ref",
+   "source": "Raspberry Pi Pico W official 51x21mm",
+   "dimsMm": [
+    21,
+    51
+   ],
+   "form": "pico",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "RP2040+Wi-Fi",
+     "posMm": [
+      0,
+      4.8,
+      -2.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      22.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      8.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -6.3,
+      3.8,
+      14.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "coral-usb-tpu": {
+   "file": "assets/models/coral-usb-tpu.glb",
+   "bytes": 33556,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    30,
+    65
+   ],
+   "form": "stick",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "Coral USB Edge TPU 加速器",
+     "posMm": [
+      0,
+      4.8,
+      -7.8
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "数据与供电接口。",
+     "posMm": [
+      0,
+      4.8,
+      28.5
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "本体",
+     "desc": "外形重建示意。",
+     "posMm": [
+      13.0,
+      2.8,
+      -22.8
+     ]
+    }
+   ]
+  },
+  "sense-hat": {
+   "file": "assets/models/sense-hat.glb",
+   "bytes": 69736,
+   "route": "ref",
+   "source": "Raspberry Pi Sense HAT 65x56mm HAT form factor",
+   "dimsMm": [
+    56,
+    65
+   ],
+   "form": "hat",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "树莓派 Sense HAT 传感扩展板",
+     "posMm": [
+      -4.5,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "weather-hat": {
+   "file": "assets/models/weather-hat.glb",
+   "bytes": 60044,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    56,
+    65
+   ],
+   "form": "hat",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "Pimoroni Weather HAT BME280+LTR-559",
+     "posMm": [
+      -4.5,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "pi-zero-case": {
+   "file": "assets/models/pi-zero-case.glb",
+   "bytes": 37656,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    35,
+    70
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "Zero/Zero 2 W 机箱",
+     "posMm": [
+      0,
+      8.0,
+      -5.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      33.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      14.5,
+      7.0,
+      21.0
+     ]
+    }
+   ]
+  },
+  "nvme-hat-ssd": {
+   "file": "assets/models/nvme-hat-ssd.glb",
+   "bytes": 79364,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    56,
+    65
+   ],
+   "form": "hat",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "Pi 5 NVMe HAT 与 SSD 存储",
+     "posMm": [
+      -4.5,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "large-storage-drive": {
+   "file": "assets/models/large-storage-drive.glb",
+   "bytes": 30204,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    22,
+    80
+   ],
+   "form": "stick",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "SSD/硬盘大容量存储",
+     "posMm": [
+      0,
+      4.8,
+      -9.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "数据与供电接口。",
+     "posMm": [
+      0,
+      4.8,
+      36.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "本体",
+     "desc": "外形重建示意。",
+     "posMm": [
+      9.0,
+      2.8,
+      -28.0
+     ]
+    }
+   ]
+  },
+  "esp32-c3-supermini": {
+   "file": "assets/models/esp32-c3-supermini.glb",
+   "bytes": 72320,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    18,
+    22.5
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP32-C3 RISC-V Wi-Fi4+BLE5 4MB USB-C",
+     "posMm": [
+      0,
+      5.8,
+      -3.5
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      7.7
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -5.0,
+      4.8,
+      6.8
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "xiao-esp32c6": {
+   "file": "assets/models/xiao-esp32c6.glb",
+   "bytes": 62584,
+   "route": "ref",
+   "source": "Seeed XIAO form factor 21x17.5mm",
+   "dimsMm": [
+    17.5,
+    21
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP32-C6 Wi-Fi6+BLE5+Zigbee/Thread 4MB",
+     "posMm": [
+      0,
+      5.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      6.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -4.9,
+      4.8,
+      6.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-esp32-p4": {
+   "file": "assets/models/waveshare-esp32-p4.glb",
+   "bytes": 77472,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    60,
+    90
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "ESP32-P4双核400MHz 32MB PSRAM带Wi-Fi6 MIPI",
+     "posMm": [
+      -4.8,
+      6.8,
+      -7.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      26.0,
+      10.8,
+      -4.5
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      38.0
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -25.0,
+      5.8,
+      16.2
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp8266-nodemcu": {
+   "file": "assets/models/esp8266-nodemcu.glb",
+   "bytes": 89036,
+   "route": "ref",
+   "source": "NodeMCU ESP-12E typical 58x31mm",
+   "dimsMm": [
+    31,
+    58
+   ],
+   "form": "devkit",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP8266 Wi-Fi4 4MB micro-USB安信可12F版",
+     "posMm": [
+      0,
+      5.8,
+      -13.8
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      25.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      13.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -8.7,
+      4.8,
+      17.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "arduino-nano-every": {
+   "file": "assets/models/arduino-nano-every.glb",
+   "bytes": 80804,
+   "route": "ref",
+   "source": "Arduino Nano Every official 45x18mm",
+   "dimsMm": [
+    18,
+    45
+   ],
+   "form": "pico",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "ATmega4809 5V无无线原装",
+     "posMm": [
+      0,
+      4.8,
+      -2.2
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      19.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      6.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -5.4,
+      3.8,
+      12.6
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "stm32-blue-pill": {
+   "file": "assets/models/stm32-blue-pill.glb",
+   "bytes": 89524,
+   "route": "ref",
+   "source": "STM32 Blue Pill typical 53x22mm",
+   "dimsMm": [
+    22,
+    53
+   ],
+   "form": "pico",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主芯片",
+     "desc": "STM32F103C8T6 M3 72MHz需ST-Link",
+     "posMm": [
+      0,
+      4.8,
+      -2.7
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      23.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      8.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -6.6,
+      3.8,
+      14.8
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "rp2040-zero": {
+   "file": "assets/models/rp2040-zero.glb",
+   "bytes": 75444,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    18,
+    23.5
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "RP2040双核2MB USB-C板载WS2812",
+     "posMm": [
+      0,
+      5.8,
+      -3.8
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      8.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -5.0,
+      4.8,
+      7.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "xiao-rp2040": {
+   "file": "assets/models/xiao-rp2040.glb",
+   "bytes": 63104,
+   "route": "ref",
+   "source": "Seeed XIAO form factor 21x17.5mm",
+   "dimsMm": [
+    17.5,
+    21
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "RP2040双核2MB 264KB SRAM",
+     "posMm": [
+      0,
+      5.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      6.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -4.9,
+      4.8,
+      6.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "xiao-nrf52840-sense": {
+   "file": "assets/models/xiao-nrf52840-sense.glb",
+   "bytes": 64200,
+   "route": "ref",
+   "source": "Seeed XIAO form factor 21x17.5mm",
+   "dimsMm": [
+    17.5,
+    21
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "nRF52840 BLE5+NFC Sense版带IMU+PDM麦克风",
+     "posMm": [
+      0,
+      5.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      6.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -4.9,
+      4.8,
+      6.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "m5stickc-plus2": {
+   "file": "assets/models/m5stickc-plus2.glb",
+   "bytes": 80888,
+   "route": "ref",
+   "source": "M5StickC Plus2 official 48x24mm class",
+   "dimsMm": [
+    24,
+    48
+   ],
+   "form": "display",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示屏",
+     "desc": "ESP32-PICO 1.14寸TFT IMU麦克风200mAh",
+     "posMm": [
+      0,
+      4.8,
+      -2.9
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      20.6
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      9.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -7.2,
+      3.8,
+      13.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "m5atoms3": {
+   "file": "assets/models/m5atoms3.glb",
+   "bytes": 34604,
+   "route": "ref",
+   "source": "M5AtomS3 official 24x24mm class",
+   "dimsMm": [
+    24,
+    24
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "屏幕 / 主面板",
+     "desc": "ESP32-S3 0.85寸屏方块形态",
+     "posMm": [
+      0,
+      8.0,
+      -1.9
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "充电、烧录与数据接口示意。",
+     "posMm": [
+      0,
+      7.0,
+      10.0
+     ]
+    },
+    {
+     "id": "body",
+     "no": 3,
+     "side": "front",
+     "name": "机身",
+     "desc": "整机外壳重建示意，尺寸见标注。",
+     "posMm": [
+      9.0,
+      7.0,
+      7.2
+     ]
+    }
+   ]
+  },
+  "lilygo-t-display-s3": {
+   "file": "assets/models/lilygo-t-display-s3.glb",
+   "bytes": 116568,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    25,
+    68
+   ],
+   "form": "display",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示屏",
+     "desc": "ESP32-S3R8 1.9寸ST7789 16MB/8MB",
+     "posMm": [
+      0,
+      4.8,
+      -4.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      30.6
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      10.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -7.5,
+      3.8,
+      19.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-esp32s3-touch-128": {
+   "file": "assets/models/waveshare-esp32s3-touch-128.glb",
+   "bytes": 54120,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "round",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示/传感面",
+     "desc": "ESP32-S3 1.28寸圆形电容触摸IMU充电",
+     "posMm": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "soc",
+     "no": 2,
+     "side": "back",
+     "name": "主控（背面）",
+     "desc": "主控与供电在背面，参数见规格。",
+     "posMm": [
+      0,
+      -5,
+      0
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "烧录与供电接口位置示意。",
+     "posMm": [
+      0,
+      2,
+      16.0
+     ]
+    }
+   ]
+  },
+  "orange-pi-zero-3": {
+   "file": "assets/models/orange-pi-zero-3.glb",
+   "bytes": 73508,
+   "route": "ref",
+   "source": "Orange Pi Zero 3 official 55x35mm",
+   "dimsMm": [
+    35,
+    55
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "全志H618四核1–4GB Wi-Fi5千兆micro-HDMI",
+     "posMm": [
+      -2.8,
+      6.8,
+      -4.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      13.5,
+      10.8,
+      -2.8
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      20.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -12.5,
+      5.8,
+      9.9
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "radxa-zero-3w": {
+   "file": "assets/models/radxa-zero-3w.glb",
+   "bytes": 77072,
+   "route": "ref",
+   "source": "Radxa Zero 3W official 65x30mm",
+   "dimsMm": [
+    30,
+    65
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "RK3566四核1–8GB Wi-Fi6 USB3 MIPI CSI",
+     "posMm": [
+      -2.4,
+      6.8,
+      -5.2
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      11.0,
+      10.8,
+      -3.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      25.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -10.0,
+      5.8,
+      11.7
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "banana-pi-bpi-m5": {
+   "file": "assets/models/banana-pi-bpi-m5.glb",
+   "bytes": 73828,
+   "route": "ref",
+   "source": "Banana Pi BPI-M5 official 92x60mm",
+   "dimsMm": [
+    60,
+    92
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "S905X3四核4GB 16GB eMMC千兆无无线",
+     "posMm": [
+      -4.8,
+      6.8,
+      -7.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      26.0,
+      10.8,
+      -4.6
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      39.0
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -25.0,
+      5.8,
+      16.6
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "hezhou-esp32c3": {
+   "file": "assets/models/hezhou-esp32c3.glb",
+   "bytes": 78664,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    20,
+    30
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "合宙经典款/简约款CORE",
+     "posMm": [
+      0,
+      5.8,
+      -5.7
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      11.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      7.8,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -5.6,
+      4.8,
+      9.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ttgo-t-display": {
+   "file": "assets/models/ttgo-t-display.glb",
+   "bytes": 98048,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    25,
+    51
+   ],
+   "form": "display",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示屏",
+     "desc": "ESP32+1.14寸ST7789彩屏双按键",
+     "posMm": [
+      0,
+      4.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      22.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      10.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -7.5,
+      3.8,
+      14.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "lilygo-t-embed": {
+   "file": "assets/models/lilygo-t-embed.glb",
+   "bytes": 91996,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    33,
+    75
+   ],
+   "form": "display",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示屏",
+     "desc": "ESP32-S3 1.9寸屏编码器RGB环麦克风带壳",
+     "posMm": [
+      0,
+      4.8,
+      -4.5
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电。",
+     "posMm": [
+      0,
+      5.8,
+      34.1
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "posMm": [
+      14.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键",
+     "desc": "启动/复位按键示意。",
+     "posMm": [
+      -9.9,
+      3.8,
+      21.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-esp32s3-round": {
+   "file": "assets/models/waveshare-esp32s3-round.glb",
+   "bytes": 94292,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "round",
+   "hotspots": [
+    {
+     "id": "screen",
+     "no": 1,
+     "side": "front",
+     "name": "显示/传感面",
+     "desc": "ESP32-S3 1.28寸GC9A01圆屏触摸版带IMU",
+     "posMm": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "soc",
+     "no": 2,
+     "side": "back",
+     "name": "主控（背面）",
+     "desc": "主控与供电在背面，参数见规格。",
+     "posMm": [
+      0,
+      -5,
+      0
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 供电",
+     "desc": "烧录与供电接口位置示意。",
+     "posMm": [
+      0,
+      2,
+      16.0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-4": {
+   "file": "assets/models/raspberry-pi-4.glb",
+   "bytes": 73748,
+   "route": "ref",
+   "source": "Raspberry Pi 4 official mechanical drawing 85x56mm",
+   "dimsMm": [
+    56,
+    85
+   ],
+   "form": "sbc",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "SoC / 主芯片",
+     "desc": "Model B 1–8GB LPDDR4",
+     "posMm": [
+      -4.5,
+      6.8,
+      -6.8
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 2,
+     "side": "front",
+     "name": "GPIO 排针",
+     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "posMm": [
+      24.0,
+      10.8,
+      -4.2
+     ]
+    },
+    {
+     "id": "ports",
+     "no": 3,
+     "side": "front",
+     "name": "USB / 网口 / 显示接口",
+     "desc": "板边接口示意布局，具体型号见规格。",
+     "posMm": [
+      0,
+      8.8,
+      35.5
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 4,
+     "side": "front",
+     "name": "供电接口",
+     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "posMm": [
+      -23.0,
+      5.8,
+      15.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "xiao-esp32c3": {
+   "file": "assets/models/xiao-esp32c3.glb",
+   "bytes": 61740,
+   "route": "ref",
+   "source": "Seeed XIAO form factor 21x17.5mm",
+   "dimsMm": [
+    17.5,
+    21
+   ],
+   "form": "xiao",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "拇指大小Wi-Fi+BLE锂电充电U.FL天线",
+     "posMm": [
+      0,
+      5.8,
+      -3.1
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      6.9
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      6.5,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -4.9,
+      4.8,
+      6.3
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "heltec-wifi-lora32-v3": {
+   "file": "assets/models/heltec-wifi-lora32-v3.glb",
+   "bytes": 86396,
+   "route": "ref",
+   "source": "Heltec WiFi LoRa 32 V3 official 50.2x25.5mm",
+   "dimsMm": [
+    25.5,
+    50.2
+   ],
+   "form": "devkit",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP32-S3+SX1262+0.96寸OLED",
+     "posMm": [
+      0,
+      5.8,
+      -11.6
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      21.5
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      10.6,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -7.1,
+      4.8,
+      15.1
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "lilygo-t-beam": {
+   "file": "assets/models/lilygo-t-beam.glb",
+   "bytes": 119584,
+   "route": "photo",
+   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    35,
+    100
+   ],
+   "form": "devkit",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "主控模组 / SoC",
+     "desc": "ESP32/S3+SX1262+GPS+18650座",
+     "posMm": [
+      0,
+      5.8,
+      -34.0
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 2,
+     "side": "front",
+     "name": "USB 接口",
+     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "posMm": [
+      0,
+      5.8,
+      46.4
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "排针 / GPIO",
+     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "posMm": [
+      15.3,
+      6.8,
+      0
+     ]
+    },
+    {
+     "id": "btn",
+     "no": 4,
+     "side": "front",
+     "name": "按键 / LED",
+     "desc": "复位/启动按键与状态 LED 示意位置。",
+     "posMm": [
+      -9.8,
+      4.8,
+      30.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "xiaozhi-assembly": {
+   "file": "assets/models/xiaozhi-assembly.glb",
+   "bytes": 243316,
+   "route": "ref",
+   "source": "核心件按接线坐标拼装，喇叭/18650 为形状示意件",
+   "dimsMm": [
+    120,
+    84
+   ],
+   "form": "assembly",
+   "hotspots": [
+    {
+     "id": "mcu",
+     "no": 1,
+     "side": "front",
+     "name": "ESP32-S3 开发板",
+     "posMm": [
+      -38,
+      8,
+      -18
+     ]
+    },
+    {
+     "id": "oled",
+     "no": 2,
+     "side": "front",
+     "name": "0.96寸 OLED",
+     "posMm": [
+      2,
+      6,
+      -26
+     ]
+    },
+    {
+     "id": "mic",
+     "no": 3,
+     "side": "front",
+     "name": "INMP441 麦克风",
+     "posMm": [
+      34,
+      7,
+      -28
+     ]
+    },
+    {
+     "id": "amp",
+     "no": 4,
+     "side": "front",
+     "name": "MAX98357A 功放",
+     "posMm": [
+      34,
+      6,
+      -4
+     ]
+    },
+    {
+     "id": "dht",
+     "no": 5,
+     "side": "front",
+     "name": "DHT22 温湿度",
+     "posMm": [
+      2,
+      19,
+      6
+     ]
+    },
+    {
+     "id": "spk",
+     "no": 6,
+     "side": "front",
+     "name": "小喇叭",
+     "posMm": [
+      36,
+      11,
+      22
+     ]
+    },
+    {
+     "id": "pwr",
+     "no": 7,
+     "side": "back",
+     "name": "18650 + TP4056",
+     "posMm": [
+      -2,
+      10,
+      34
+     ]
+    },
+    {
+     "id": "solder",
+     "no": 8,
+     "side": "back",
+     "name": "排针焊点",
+     "posMm": [
+      -38,
+      -4,
+      10
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 9,
+     "side": "back",
+     "name": "USB-C 接口",
+     "posMm": [
+      -38,
+      8,
+      27
+     ]
+    }
+   ]
+  }
+ }
+}

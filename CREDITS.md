@@ -497,3 +497,11 @@ copyright belongs to their respective owners. Rights holders may request removal
 | assets/音频-24.jpg | 音频-24（均衡器 / 前级模块） | https://ae01.alicdn.com/kf/HLB1jO.pb2c3T1VjSZPfq6AWHXXaG.jpg_.webp | https://jevalu.ru/p/33014498301 |
 
 共 486 张。第三方产品图仅作零件识别示意，不在 MIT 许可范围内，版权归各自权利人所有；权利人可通过 issue 要求移除。
+
+## 3D 模型（assets/models/）
+
+55 项板类 GLB + 小智整机拼装模型为本项目程序化重建（scripts/build_models.py，MIT）：
+29 项板框尺寸来自各厂商官方公开尺寸/参考设计（逐项来源见 data/models.json 的 source 字段，
+ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC BY-SA/Apache-2.0）；
+26 项照片贴图兜底模型的板面纹理源自上表对应产品图，版权归各自权利人、不在 MIT 范围内。
+全部模型为重建示意、非官方渲染，商标归各自权利人所有。

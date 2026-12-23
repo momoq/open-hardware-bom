@@ -1,7 +1,8 @@
 {
  "meta": {
-  "note": "3D/热点板卡查看器数据：CSS 3D 重建示意、非官方渲染，参数以接线图/BOM为准；交互形式灵感来自浏览器内硬件说明书式查看器，自写实现。",
-  "inspiration": "@NebulaInscribe ESP32-S31 browser 3D viewer (interaction form only)"
+  "note": "整机 3D/热点查看器：真 GLB 模型（assets/models/xiaozhi-assembly.glb）+ 编号热点，3D 重建示意、非官方渲染，参数以接线图/BOM为准；交互形式灵感来自浏览器内硬件说明书式查看器，自写实现。",
+  "inspiration": "@NebulaInscribe ESP32-S31 browser 3D viewer (interaction form only)",
+  "model": "assets/models/xiaozhi-assembly.glb"
  },
  "viewers": {
   "22": {
