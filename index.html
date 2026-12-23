@@ -535,7 +535,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">AI 硬件工坊 <i>Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
+    <a href="#parts-sec-title">BOM 价格册</a><a href="#examples-sec">整机 BOM</a><a href="#gen-sec">需求拆解</a><a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -568,6 +568,49 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   <a class="flow-step" href="#asm-sec"><span class="fno">4</span><span class="ftxt"><span class="fname">组装</span><span class="fout">步骤 + 配图 + 焊接注意</span></span><span class="fcount">0</span></a><span class="flow-arrow">→</span>
   <a class="flow-step" href="#finished-sec"><span class="fno">5</span><span class="ftxt"><span class="fname">成品</span><span class="fout">点亮验收记录</span></span><span class="fcount">0</span></a>
 </div></nav>
+
+<h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
+<div class="layout" id="parts-sec">
+  <aside class="filters" id="filters" aria-label="零件筛选">
+    <h3>价格区间</h3>
+    <div class="chips" id="priceChips"></div>
+    <h3>分组</h3>
+    <div id="groupList"></div>
+    <h3>价格状态</h3>
+    <div class="chips">
+      <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
+      <button type="button" class="chip" id="pricedOnly" aria-pressed="false">只看有价</button>
+    </div>
+    <button type="button" class="clearbtn" id="clearFilters">清除全部筛选</button>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button type="button" class="topbtn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选</button>
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
+      </div>
+      <select id="sort" aria-label="排序方式">
+        <option value="default">默认排序</option>
+        <option value="low">价格低 → 高</option>
+        <option value="high">价格高 → 低</option>
+        <option value="name">按名称</option>
+      </select>
+      <div class="seg" role="group" aria-label="视图切换">
+        <button type="button" data-view-btn="grid" aria-pressed="true">网格</button>
+        <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
+      </div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="parts"></div>
+    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
+  </main>
+</div>
+
+<h2 id="examples-sec"><span class="stage-eyebrow">阶段 3 · 采购</span>整机项目示例（BOM 合计）</h2>
+<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
+<div class="pgrid" id="examples" style="margin-top:16px"></div>
 
 <h2 id="gen-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>描述想法，拆出实现方案</h2>
 <p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 Grok Key 直连 AI，或等网站 AI 档启用。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
@@ -627,49 +670,6 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <div class="idea-filters" id="ideaFilters" role="group" aria-label="按段位筛选点子"></div>
 <div class="pgrid" id="ideas" style="margin-top:12px"></div>
 <p class="empty" id="ideaFilterEmpty" hidden></p>
-
-<h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
-<div class="layout" id="parts-sec">
-  <aside class="filters" id="filters" aria-label="零件筛选">
-    <h3>价格区间</h3>
-    <div class="chips" id="priceChips"></div>
-    <h3>分组</h3>
-    <div id="groupList"></div>
-    <h3>价格状态</h3>
-    <div class="chips">
-      <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
-      <button type="button" class="chip" id="pricedOnly" aria-pressed="false">只看有价</button>
-    </div>
-    <button type="button" class="clearbtn" id="clearFilters">清除全部筛选</button>
-  </aside>
-
-  <main>
-    <div class="toolbar">
-      <button type="button" class="topbtn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选</button>
-      <div class="search">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
-      </div>
-      <select id="sort" aria-label="排序方式">
-        <option value="default">默认排序</option>
-        <option value="low">价格低 → 高</option>
-        <option value="high">价格高 → 低</option>
-        <option value="name">按名称</option>
-      </select>
-      <div class="seg" role="group" aria-label="视图切换">
-        <button type="button" data-view-btn="grid" aria-pressed="true">网格</button>
-        <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
-      </div>
-    </div>
-    <p class="count" id="count" role="status"></p>
-    <div class="grid" id="parts"></div>
-    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
-  </main>
-</div>
-
-<h2 id="examples-sec"><span class="stage-eyebrow">阶段 3 · 采购</span>整机项目示例（BOM 合计）</h2>
-<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
-<div class="pgrid" id="examples" style="margin-top:16px"></div>
 
 <h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
