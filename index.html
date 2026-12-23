@@ -632,6 +632,154 @@ aside.filters{top:calc(var(--topbar-h) + var(--maintabs-h) + 11px);
   max-height:calc(100dvh - var(--topbar-h) - var(--maintabs-h) - 23px)}
 h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(--flowbar-h) + 14px)}
 @media (max-width:720px){:root{--maintabs-h:62px}}
+
+/* ===== 2026-12-23 叙事入口 + 交互升级（与网站同 token） ===== */
+:root{--dur-micro:140ms;--dur-ui:240ms;--dur-panel:320ms;
+  --ease:cubic-bezier(.32,.72,0,1);--ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --glass:rgba(251,251,253,.72);--glass-line:rgba(20,40,32,.08)}
+html[data-theme="dark"]{--glass:rgba(14,19,22,.72);--glass-line:rgba(255,255,255,.09)}
+.topbar,.maintabs,.toolbar,.flowbar{background:var(--glass);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.topbar{border-bottom-color:var(--glass-line)}
+.topbar-in{transition:padding var(--dur-ui) var(--ease)}
+.brand{transition:font-size var(--dur-ui) var(--ease)}
+body.scrolled .topbar-in{padding-top:2px;padding-bottom:2px}
+body.scrolled .brand{font-size:15px}
+.maintabs{transition:padding var(--dur-ui) var(--ease)}
+body.scrolled .maintabs{padding-top:6px;padding-bottom:5px}
+/* 按压反馈 */
+button,.chip,.fbtn,.topbtn,.flow-step,.drawer-nav button,.hw-chip,.gen-examples button{
+  transition:transform 120ms var(--ease-out),background-color var(--dur-micro) var(--ease),
+  border-color var(--dur-micro) var(--ease),color var(--dur-micro) var(--ease),box-shadow var(--dur-micro) var(--ease)}
+button:active,.chip:active,.fbtn:active,.topbtn:active,.flow-step:active,
+.drawer-nav button:active,.hw-chip:active,.gen-examples button:active{transform:scale(.985)}
+.card,.proj,.ext{transition:transform var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out),border-color var(--dur-micro) var(--ease)}
+.card:active,.proj[data-open-idea]:active,.proj[data-open-example]:active,.ext[data-open-external]:active{
+  transform:translateY(0) scale(.985);border-color:var(--accent)}
+.card:focus-visible,.proj:focus-visible,.ext:focus-visible{
+  transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--accent)}
+.card,.proj.vcard,.ext.vcard,.dsec{content-visibility:auto;contain-intrinsic-size:auto 240px}
+.layout>*{min-width:0}
+main{min-width:0}
+/* 叙事入口 */
+.narrative{position:relative;text-align:center;padding:34px 12px 22px;border-radius:22px;margin-top:14px;
+  background:radial-gradient(760px 340px at 50% -90px,rgba(14,159,143,.16),transparent 65%),
+  radial-gradient(560px 300px at 88% 0,rgba(232,137,12,.10),transparent 60%),var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.narrative .eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--accent);margin:0}
+.narrative h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:10px auto 0}
+.narrative h1 .grad{background:linear-gradient(92deg,#0e9f8f,#0b5e54 55%,#d98a1f);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.narrative .slogan{margin:12px auto 0;font-size:clamp(15px,2vw,18px);color:var(--muted);font-weight:600;max-width:760px}
+.narrative .slogan b{color:var(--ink)}
+.narrative .stats{justify-content:center;gap:10px;flex-wrap:wrap;overflow:visible;margin:20px auto 0;max-width:880px}
+.narrative .stat{flex:1 1 160px;flex-direction:column;align-items:center;gap:2px;padding:14px 10px;border-radius:16px}
+.narrative .stat{white-space:normal;min-width:0}
+.narrative .stat span{text-align:center}
+.narrative .stat b{font-size:clamp(26px,3.4vw,36px);line-height:1.1}
+.narrative .stat span{font-size:12.5px}
+.narrative-note{margin:12px auto 0;font-size:12.5px;color:var(--muted);max-width:820px;line-height:1.65}
+.narrative-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.cta-btn{min-height:46px;padding:11px 24px;border-radius:980px;border:1px solid var(--accent);
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;cursor:pointer}
+.cta-btn.ghost{background:transparent;color:var(--accent)}
+.cta-btn:hover{box-shadow:var(--shadow-hover)}
+.narrative-toggle{position:absolute;top:10px;right:10px;min-height:36px;padding:6px 12px;border-radius:980px;
+  border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
+.narrative-body{transition:opacity var(--dur-panel) var(--ease)}
+.narrative.collapsed{padding:14px 12px 12px;text-align:left}
+.narrative.collapsed h1{font-size:22px;margin-top:2px}
+.narrative.collapsed .narrative-body{display:none}
+.reveal{opacity:0;transform:translateY(26px);
+  transition:opacity 640ms var(--ease-out),transform 640ms var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:70ms}.reveal.d2{transition-delay:140ms}.reveal.d3{transition-delay:210ms}
+.en-note{display:none}
+html[lang="en"] .en-note{display:block}
+/* 双 Tab 药丸指示器 */
+.maintabs{position:sticky}
+.maintabs-pill{position:absolute;top:10px;bottom:8px;left:0;width:0;border-radius:14px;background:var(--accent);
+  transition:left var(--dur-panel) var(--ease-spring),width var(--dur-panel) var(--ease-spring),
+  top var(--dur-ui) var(--ease),bottom var(--dur-ui) var(--ease);pointer-events:none}
+body.scrolled .maintabs-pill{top:6px;bottom:5px}
+.maintabs button{position:relative;z-index:1;background:transparent;border-color:transparent;
+  transition:color var(--dur-ui) var(--ease),transform 120ms var(--ease-out)}
+.maintabs button[aria-selected="true"]{background:transparent}
+.maintabs button[aria-selected="false"]:hover{color:var(--ink)}
+/* 搜索清除钮 / 空状态 */
+.search input{padding-right:42px}
+.search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;
+  border:0;border-radius:50%;background:var(--surface2);color:var(--muted);cursor:pointer;font-size:15px;line-height:1}
+.search-clear:hover{color:var(--ink)}
+.search-clear:active{transform:translateY(-50%) scale(.94)}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--surface);
+  padding:34px 18px;margin-top:12px}
+.empty .empty-reset{margin-top:12px;min-height:42px;padding:9px 20px;border-radius:980px;
+  border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;cursor:pointer}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card-in{animation:cardIn var(--dur-panel) var(--ease-out) both}
+/* 3D 查看器浅色毛玻璃头 + 拖动提示 + 骨架 */
+.bv-head,.m3d-head{background:rgba(251,251,253,.72);color:#16211c;border-bottom:1px solid rgba(20,40,32,.1);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.bv-head b,.m3d-head b{color:#16211c}
+.bv-head .bv-tag,.m3d-head .bv-tag{color:#0b7a6e;border-color:rgba(11,122,110,.4)}
+.bv-tools button{background:rgba(255,255,255,.65);border-color:rgba(20,40,32,.18);color:#33463c}
+.bv-tools button:hover,.bv-tools button[aria-pressed="true"]{border-color:#0b7a6e;color:#0b7a6e}
+.m3d-stage{position:relative}
+.drag-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;pointer-events:none;
+  background:rgba(251,251,253,.72);color:#33463c;font-size:12px;font-weight:700;padding:6px 14px;border-radius:980px;
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  border:1px solid rgba(20,40,32,.1);white-space:nowrap}
+.bv-loading{flex-direction:column;gap:14px}
+.bv-skel{width:min(430px,86%);aspect-ratio:1.55;border-radius:14px;
+  background:linear-gradient(100deg,rgba(255,255,255,.08) 40%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.08) 60%);
+  background-size:200% 100%;animation:ifload-sh 1.4s infinite}
+/* 向导方向动画 */
+@keyframes hwNext{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes hwPrev{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.hw-anim-next{animation:hwNext var(--dur-panel) var(--ease-out)}
+.hw-anim-prev{animation:hwPrev var(--dur-panel) var(--ease-out)}
+/* toast + 回顶 */
+.ohb-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:400;opacity:0;
+  background:rgba(22,33,28,.88);color:#fff;font-size:14px;font-weight:700;padding:11px 20px;border-radius:980px;
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  box-shadow:0 12px 32px rgba(0,0,0,.28);transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out);
+  pointer-events:none;max-width:92vw;text-align:center}
+.ohb-toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{position:fixed;right:18px;bottom:22px;z-index:390;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--glass-line);background:var(--glass);color:var(--accent);font-size:19px;font-weight:800;
+  cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);
+  box-shadow:var(--shadow-hover);transition:opacity var(--dur-ui) var(--ease-out),transform var(--dur-ui) var(--ease-out)}
+.backtop.show{opacity:1;pointer-events:auto;transform:none}
+/* 抽屉 backdrop blur + 移动右抽屉 grabber */
+.drawer-overlay{background:rgba(10,20,16,.42);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:opacity var(--dur-panel) var(--ease)}
+.drawer{transition:transform var(--dur-panel) var(--ease)}
+@media (max-width:720px){
+  .drawer{width:min(92vw,640px);border-radius:18px 0 0 18px}
+  .drawer::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+    width:44px;height:5px;border-radius:99px;background:var(--line);z-index:2}
+  .drawer-head{padding-top:22px}
+  .narrative{padding:26px 12px 18px}
+  .narrative h1{font-size:40px}
+  .narrative .stat{flex-basis:calc(50% - 6px)}
+  .cta-btn{flex:1 1 140px}
+}
+@media (pointer:coarse){
+  .chip,.fbtn{min-height:40px;padding-top:9px;padding-bottom:9px}
+  .seg button{min-height:36px;padding-top:8px;padding-bottom:8px}
+  .drawer-nav button,.gen-examples button,.hw-chip{min-height:42px}
+  .btn3d{min-height:40px;padding:9px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+  .card-in,.hw-anim-next,.hw-anim-prev,.bv-skel{animation:none}
+  .maintabs-pill,.ohb-toast,.backtop{transition:none}
+}
 </style>
 </head>
 <body>
@@ -658,15 +806,25 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 </div></div>
 
 <div class="wrap">
-<header class="hero">
-  <h1>造物工坊 · IdeaForge</h1>
-  <p class="sub" id="sub"></p>
-  <div class="stats" id="stats"></div>
+<header class="narrative" id="narrative">
+  <button type="button" class="narrative-toggle" id="narrativeToggle" aria-expanded="true" aria-controls="narrativeBody">收起</button>
+  <p class="eyebrow reveal">造物工坊 · IdeaForge</p>
+  <h1 class="reveal d1">想法，<span class="grad">落地成硬件</span></h1>
+  <div class="narrative-body" id="narrativeBody">
+    <p class="slogan reveal d2" id="sub"></p>
+    <div class="stats reveal d2" id="stats"></div>
+    <p class="narrative-note reveal d3" id="narrativeNote"></p>
+    <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
+    <div class="narrative-cta reveal d3">
+      <button type="button" class="cta-btn" data-cta-tab="bom">进 BOM 价格册</button>
+      <button type="button" class="cta-btn ghost" data-cta-tab="pipeline">进创意流水线</button>
+    </div>
+  </div>
 </header>
 
-<div class="maintabs" role="tablist" aria-label="主视图切换">
+<div class="maintabs" role="tablist" aria-label="主视图切换"><span class="maintabs-pill" aria-hidden="true"></span>
   <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>598 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
-  <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
+  <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false" tabindex="-1">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
 </div>
 <section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
 <h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
@@ -690,6 +848,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
       <div class="search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
+        <button type="button" class="search-clear" id="qClear" aria-label="清除搜索" hidden>✕</button>
       </div>
       <select id="sort" aria-label="排序方式">
         <option value="default">默认排序</option>
@@ -702,9 +861,9 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
         <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
       </div>
     </div>
-    <p class="count" id="count" role="status"></p>
+    <p class="count" id="count" role="status" aria-live="polite"></p>
     <div class="grid" id="parts"></div>
-    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
+    <div class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。<br><button type="button" class="empty-reset" id="emptyReset">重置筛选</button></div>
   </main>
 </div>
 
@@ -837,13 +996,15 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
-$("sub").title = $("sub").textContent =
-  `AI + 软件 + 硬件，实现想法。Forge ideas with AI, software & hardware. 描述想法，拆解方案，算清 BOM，仿真验证，做出成品。一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。` +
-  `${parts.length} 项零件价格库、${ideas.length} 个点子、五段全流程开源。`;
+$("sub").innerHTML =
+  `<b>Forge ideas with AI, software &amp; hardware.</b> AI + 软件 + 硬件，实现想法——描述想法，拆解方案，算清 BOM，仿真验证，做出成品。造硬件和造软件一样容易。`;
 $("stats").innerHTML = [
-  [parts.length, "项零件"], [priced.length, "项有价格"], [parts.filter(p=>p.priceLow==null).length, "项待核实"],
-  [ideas.length, "个创意点子"], [examples.length, "个整机 BOM"], [external.length, "个外部 DIY 项目"]
+  [parts.length, "项零件 · 带图带 3D"], [priced.length, "项有价 · 不编价"],
+  [`${ideas.length}+${external.length}`, "个点子与外部项目"], ["5 段", "创意→仿真→采购→组装→成品"]
 ].map(([n,t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join("");
+$("narrativeNote").textContent =
+  `另有 ${parts.filter(p=>p.priceLow==null).length} 项价格待核实（明示不编价）；核心 100 项带 Amazon 美元价（89 项核到）。` +
+  `拆解三模式：一句话快捷 / 7 步引导向导 / 粘贴链接做同款；开源版可填自己的 API Key 直连 AI（BYOK，Key 只存本机浏览器）。MIT 开源。`;
 
 /* ---------- 主题切换 ---------- */
 const themeBtns = document.querySelectorAll("[data-theme-btn]");
@@ -907,8 +1068,8 @@ function amzLine(p){
   const inner = `Amazon <b>${usd}</b>（约 ${cny}，汇率 ${AMZ_RATE}）`;
   return `<div class="amz" title="${esc(a.note||"")} · 核价 ${esc(a.checkedAt||"")}">${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener nofollow">${inner} ↗</a>` : inner}</div>`;
 }
-function card(p) {
-  return `<article class="card">
+function card(p, i) {
+  return `<article class="card${i < 24 ? " card-in" : ""}"${i < 24 ? ` style="animation-delay:${i * 24}ms"` : ""} tabindex="0" aria-label="${esc(p.name)}">
     <div class="thumb">${p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.name)} 产品图" loading="lazy">`
       : `<div class="noimg">暂无图片</div>`}</div>
@@ -940,12 +1101,22 @@ function renderParts() {
   else if (state.sort === "name") list.sort((a,b) => a.name.localeCompare(b.name, "zh"));
   else list.sort((a,b) => groupLabel(a.group).localeCompare(groupLabel(b.group), "zh") || byPrice(a,b));
   $("parts").innerHTML = list.map(card).join("");
+  $("qClear").hidden = !$("q").value;
   $("empty").hidden = list.length > 0;
   const active = [state.q, state.group, state.range, state.verOnly, state.pricedOnly].filter(Boolean).length;
   $("count").innerHTML = `显示 <b>${list.length}</b> / ${parts.length} 项` +
     (active ? ` · 已启用 ${active} 个筛选条件` : "");
 }
-$("q").addEventListener("input", e => { state.q = e.target.value.trim(); renderParts(); });
+let qTimer = null;
+$("q").addEventListener("input", e => {
+  $("qClear").hidden = !e.target.value;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = e.target.value.trim(); renderParts(); }, 140);
+});
+$("qClear").addEventListener("click", () => {
+  $("q").value = ""; state.q = ""; renderParts(); $("q").focus();
+});
+$("emptyReset").addEventListener("click", () => $("clearFilters").click());
 $("sort").addEventListener("change", e => { state.sort = e.target.value; renderParts(); });
 $("groupList").addEventListener("click", e => {
   const btn = e.target.closest("[data-group]"); if (!btn) return;
@@ -979,6 +1150,7 @@ $("clearFilters").addEventListener("click", () => {
   $("verOnly").setAttribute("aria-pressed", "false");
   $("pricedOnly").setAttribute("aria-pressed", "false");
   renderParts();
+  if (window.ohbToast) window.ohbToast("已清除全部筛选");
 });
 $("filterToggle").addEventListener("click", () => {
   const open = $("filters").classList.toggle("open");
@@ -1458,6 +1630,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     var done = function (ok) {
       if (status) status.textContent = ok ? "已复制 BOM 清单到剪贴板。"
         : "复制失败：请选中下方清单文字手动复制。";
+      if (window.ohbToast) window.ohbToast(ok ? "已复制 BOM 清单 ✓" : "复制失败，请手动复制");
       if (btn) {
         var old = btn.dataset.label || btn.textContent;
         btn.dataset.label = old;
@@ -3117,7 +3290,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       {key:"budget", q:"第 7 步 · 预算档？", hint:"便宜档先验证核心链路", multi:false, free:true,
        opts:["100 元内便宜档","100–300 元","300–800 元","800 元以上性能优先","先看 BOM 再定"]}
     ];
-    var answers = {}, stepIdx = 0;
+    var answers = {}, stepIdx = 0, lastStepIdx = 0;
     var host = document.createElement("div");
     host.innerHTML =
       '<div class="gen-modes seg" role="group" aria-label="描述方式">' +
@@ -3161,6 +3334,10 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       return parts.join("，").slice(0, 190);
     }
     function renderStep() {
+      var dir = stepIdx > lastStepIdx ? " hw-anim-next" : stepIdx < lastStepIdx ? " hw-anim-prev" : "";
+      lastStepIdx = stepIdx;
+      wiz.classList.remove("hw-anim-next", "hw-anim-prev");
+      if (dir) { void wiz.offsetWidth; wiz.classList.add(dir.trim()); }
       if (stepIdx >= STEPS.length) {
         var s = summary();
         wiz.innerHTML = '<p class="hw-q">汇总需求</p><p class="gen-note">' + esc(s) + "</p>" +
@@ -3333,7 +3510,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
       'min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto" shadow-intensity="0.7" '+
       'environment-image="neutral" loading="lazy">'+hots+
-      '<div class="bv-loading" slot="poster">正在加载 3D 模型…</div></model-viewer></div>'+
+      '<div class="bv-loading" slot="poster"><div class="bv-skel" aria-hidden="true"></div><span>正在加载 3D 模型…</span></div></model-viewer><span class="drag-hint">拖动旋转 · 滚轮 / 双指缩放</span></div>'+
       '<div class="bv-body"><div class="bv-index"><h5>组件索引</h5>'+index+'</div>'+
       '<div class="bv-detail" data-m3d-detail></div></div>'+
       '<div class="bv-note">3D 重建示意、非官方渲染。数据来源：'+esc(m.source)+
@@ -3382,14 +3559,45 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   var tabs=document.querySelectorAll("[data-main-tab]");
   var panels={bom:document.getElementById("panel-bom"),pipeline:document.getElementById("panel-pipeline")};
   if(!tabs.length||!panels.bom||!panels.pipeline) return;
+  var pill=document.querySelector(".maintabs-pill");
+  function movePill(){
+    var cur=document.querySelector('[data-main-tab][aria-selected="true"]');
+    if(!pill||!cur) return;
+    pill.style.left=cur.offsetLeft+"px"; pill.style.width=cur.offsetWidth+"px";
+  }
   function show(name,scroll){
     if(!panels[name]) name="bom";
-    tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.mainTab===name));});
+    tabs.forEach(function(b){
+      var on=b.dataset.mainTab===name;
+      b.setAttribute("aria-selected",String(on));
+      b.tabIndex=on?0:-1;
+    });
     panels.bom.hidden=name!=="bom";
     panels.pipeline.hidden=name!=="pipeline";
-    if(scroll) window.scrollTo({top:0});
+    movePill();
+    if(scroll){
+      var mt=document.querySelector(".maintabs");
+      if(mt) window.scrollTo({top:mt.getBoundingClientRect().top+window.scrollY-
+        (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--topbar-h"))||61)-4,
+        behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
   }
+  window.__ohbShowTab=show; window.__ohbMovePill=movePill;
   tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.mainTab,true);});});
+  var tablist=document.querySelector(".maintabs");
+  if(tablist) tablist.addEventListener("keydown",function(e){
+    var list=Array.prototype.slice.call(tabs);
+    var i=list.indexOf(document.activeElement); if(i<0) return;
+    var j=null;
+    if(e.key==="ArrowRight") j=(i+1)%list.length;
+    else if(e.key==="ArrowLeft") j=(i-1+list.length)%list.length;
+    else if(e.key==="Home") j=0;
+    else if(e.key==="End") j=list.length-1;
+    if(j==null) return;
+    e.preventDefault(); list[j].focus(); show(list[j].dataset.mainTab,false);
+  });
+  window.addEventListener("resize",movePill);
+  requestAnimationFrame(movePill); setTimeout(movePill,350);
   var PIPELINE_HASH=/^#(idea-[0-9]+|ext-[0-9]+|gen-sec|spark-sec|ideas-sec|external-sec|sim-sec|asm-sec|finished-sec)$/;
   function fromHash(){
     var h=location.hash||"";
@@ -3421,6 +3629,21 @@ if(lang!=="en")lang="zh";
 /* 精确整句字典（UI 文案） */
 var EXACT={
 "造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
+"想法，":"Ideas,",
+"落地成硬件":"built into hardware",
+"收起":"Collapse",
+"展开":"Expand",
+"进 BOM 价格册":"Open BOM Price Book",
+"进创意流水线":"Open Idea Pipeline",
+"项零件 · 带图带 3D":"parts · photos & 3D",
+"项有价 · 不编价":"priced · no invented prices",
+"个点子与外部项目":"ideas + external projects",
+"5 段":"5 stages",
+"创意→仿真→采购→组装→成品":"Idea→Simulate→Buy→Assemble→Finished",
+"清除搜索":"Clear search",
+"重置筛选":"Reset filters",
+"回到顶部":"Back to top",
+"拖动旋转 · 滚轮 / 双指缩放":"Drag to rotate · scroll / pinch to zoom",
 "造物工坊":"IdeaForge",
 "AI + 软件 + 硬件，实现想法":"Forge ideas with AI, software & hardware",
 "BOM 价格册":"BOM Price Book",
@@ -3776,7 +3999,15 @@ function applyAll(){
 function setLang(l){
   lang=l==="en"?"en":"zh";
   try{localStorage.setItem(KEY,lang);}catch(e){}
-  applyAll();
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(rm){applyAll();}
+  else{
+    document.body.style.transition="opacity 90ms ease";
+    document.body.style.opacity=".35";
+    setTimeout(function(){applyAll();document.body.style.opacity="";
+      setTimeout(function(){document.body.style.transition="";},100);},90);
+  }
+  setTimeout(function(){if(window.__ohbMovePill)window.__ohbMovePill();},220);
 }
 function init(){
   var bar=document.querySelector(".topbar-in")||document.querySelector("header")||document.body;
@@ -3806,7 +4037,7 @@ window.__ohbSetLang=setLang;
 
 <!-- IFLOAD:START loading组合 首屏A零件拼装+列表C骨架屏+长任务B流程光点 -->
 <style>
-.ifload-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(140deg,#eaf7f3,#f7fbf9 55%,#fdf3e3);transition:opacity .35s;pointer-events:none}
+.ifload-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:linear-gradient(140deg,#eaf7f3,#f7fbf9 55%,#fdf3e3);transition:opacity .12s;cursor:pointer}
 .ifload-splash.out{opacity:0}
 .ifload-box{text-align:center;font-family:system-ui,sans-serif;color:#102a2e}
 .ifload-stage{position:relative;width:280px;height:210px;margin:0 auto;border:3px dashed rgba(14,159,143,.45);border-radius:28px;background:rgba(255,255,255,.55)}
@@ -3841,8 +4072,11 @@ try{
   sp.innerHTML='<div class="ifload-box"><div class="ifload-stage">'+parts.map(function(p){return '<span class="ifload-part" style="left:'+p[1]+'px;top:'+p[2]+'px">'+p[0]+'</span>';}).join("")+'</div><div class="ifload-pct">0%</div><div class="ifload-brand">造物工坊 · IdeaForge</div><div class="ifload-slogan">Forge ideas with AI, software &amp; hardware</div></div>';
   document.body.appendChild(sp);
   var els=sp.querySelectorAll(".ifload-part"),pct=sp.querySelector(".ifload-pct");
-  els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");pct.textContent=Math.round((i+1)/els.length*100)+"%";},90*i+60);});
-  setTimeout(function(){sp.classList.add("out");setTimeout(function(){sp.remove();},380);},1150);
+  els.forEach(function(e,i){setTimeout(function(){e.classList.add("in");pct.textContent=Math.round((i+1)/els.length*100)+"%";},70*i+40);});
+  var dismissed=false;
+  function dismiss(){if(dismissed)return;dismissed=true;sp.classList.add("out");setTimeout(function(){sp.remove();},130);}
+  sp.addEventListener("click",dismiss);
+  setTimeout(dismiss,760);
  }
 }catch(e){}
 /* C 列表骨架屏：切 Tab 时短暂覆盖面板 */
@@ -3882,5 +4116,107 @@ window.__ifload={skeleton:skeleton,flowStart:flowStart,flowStop:flowStop};
 </script>
 <!-- IFLOAD:END -->
 
+
+<script>
+/* 2026-12-23 交互升级：叙事揭示/收起、CTA、toast、回顶、粘性收缩、锚点时长、卡片键盘补齐 */
+(function(){
+"use strict";
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* toast（统一） */
+var toastEl=null,toastTimer=null;
+window.ohbToast=function(msg){
+  if(!toastEl){toastEl=document.createElement("div");toastEl.className="ohb-toast";
+    toastEl.setAttribute("role","status");toastEl.setAttribute("aria-live","polite");
+    document.body.appendChild(toastEl);}
+  toastEl.textContent=msg;
+  requestAnimationFrame(function(){toastEl.classList.add("show");});
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2400);
+};
+/* 滚动揭示 */
+var revealEls=document.querySelectorAll(".reveal");
+if(RM||!window.IntersectionObserver){revealEls.forEach(function(el){el.classList.add("in");});}
+else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},
+    {threshold:.18});
+  revealEls.forEach(function(el){io.observe(el);});
+}
+/* 叙事收起/展开（记忆） */
+var narrative=document.getElementById("narrative"),nt=document.getElementById("narrativeToggle");
+function setCollapsed(on){
+  if(!narrative||!nt) return;
+  narrative.classList.toggle("collapsed",on);
+  nt.setAttribute("aria-expanded",String(!on));
+  nt.textContent=on?"展开":"收起";
+  try{localStorage.setItem("ohb-narrative",on?"collapsed":"open");}catch(e){}
+}
+try{if(localStorage.getItem("ohb-narrative")==="collapsed")setCollapsed(true);}catch(e){}
+if(nt)nt.addEventListener("click",function(){
+  setCollapsed(!narrative.classList.contains("collapsed"));});
+/* CTA 进 Tab */
+document.querySelectorAll("[data-cta-tab]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(window.__ohbShowTab)window.__ohbShowTab(b.dataset.ctaTab,true);
+  });
+});
+/* 粘性层滚动收缩 + 回顶钮 */
+var backtop=document.createElement("button");
+backtop.type="button";backtop.className="backtop";backtop.textContent="↑";
+backtop.setAttribute("aria-label","回到顶部");
+backtop.addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:RM?"auto":"smooth"});});
+document.body.appendChild(backtop);
+var ticking=false;
+function onScroll(){
+  document.body.classList.toggle("scrolled",window.scrollY>24);
+  backtop.classList.toggle("show",window.scrollY>600);
+  ticking=false;
+}
+window.addEventListener("scroll",function(){
+  if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+/* 锚点平滑时长（距离自适应 240–640ms；深链 #idea-/#ext- 交给抽屉逻辑） */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var h=a.getAttribute("href");
+  if(!h||h==="#"||/^#(idea|ext)-\d+$/.test(h))return;
+  var target=document.getElementById(h.slice(1));if(!target)return;
+  e.preventDefault();
+  var topbarH=parseInt(getComputedStyle(document.documentElement)
+    .getPropertyValue("--topbar-h"))||61;
+  var mtH=parseInt(getComputedStyle(document.documentElement)
+    .getPropertyValue("--maintabs-h"))||72;
+  var dest=Math.max(0,target.getBoundingClientRect().top+window.scrollY-topbarH-mtH-14);
+  try{history.pushState(null,"",h);}catch(err){}
+  if(RM){window.scrollTo(0,dest);return;}
+  var start=window.scrollY,dist=dest-start;
+  var dur=Math.min(640,Math.max(240,Math.abs(dist)*0.35));
+  var t0=null;
+  function frame(t){
+    if(!t0)t0=t;
+    var k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);
+    window.scrollTo(0,start+dist*ease);
+    if(k<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+});
+/* 卡片内链接不触发整卡打开；零件卡 Enter/Space 打开 3D（无 3D 则打开价格来源） */
+document.addEventListener("click",function(e){
+  var link=e.target.closest&&e.target.closest(
+    "[data-open-idea] a,[data-open-example] a,[data-open-external] a");
+  if(link)e.stopPropagation();
+},true);
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  var card=e.target.closest&&e.target.closest("#parts .card");
+  if(!card||e.target!==card)return;
+  var btn=card.querySelector("[data-model3d]");
+  var link=card.querySelector(".src a");
+  if(btn){e.preventDefault();btn.click();}
+  else if(link&&e.key==="Enter"){e.preventDefault();link.click();}
+});
+})();
+</script>
 </body>
 </html>
