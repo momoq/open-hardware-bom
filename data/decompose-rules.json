@@ -1,13 +1,14 @@
 {
  "meta": {
   "name": "hardware-idea-decompose-rules",
-  "version": "1.0.0",
-  "generatedAt": "2026-12-22",
+  "version": "1.1.0",
+  "generatedAt": "2026-12-23",
   "currency": "CNY",
   "purpose": "网站/开源库本地规则拆解：用户输入自然语言想法，本地引擎按 keywords 匹配规则，生成结构化点子草稿；不调用模型、不编价。",
   "pricePolicy": "parts 价格直接引自 data/parts.json（486 项价格册，2026-12-22）；priceLow=null 标待核实，合计只算已计价非可选件。",
   "matching": {
-   "method": "小写化输入后做子串匹配，按命中关键词数与关键词长度计分，取最高分规则；同分取 keywords 更具体的规则；无命中返回通用拆解骨架（见 Skill）。",
+   "method": "小写化输入后做子串匹配，按命中关键词数与关键词长度计分，取最高分规则；同分按 priority 裁决（数值越大越优先），不靠遍历顺序；无命中返回通用拆解骨架（见 Skill）。",
+   "priority": "复合场景按安全/失效模式优先：access-security（门禁/安防）最高，其次 wearable-health（贴身电池/健康）、watering-agri（水电同场）从严，再 presence-light（灯带大电流/市电改装）、robot-car（移动执行）、vision-recognition/bird-camera（隐私采集）、local-llm-hub（电源散热），其余纯传感/语音/桌面/音频靠后。同分取 priority 大者；门禁与视觉同分时选 access-security 为主框架，视觉作输入子系统（双主控分工见 Skill）。",
    "outputFields": [
     "title",
     "pitch",
@@ -44,6 +45,7 @@
  "rules": [
   {
    "id": "bird-camera",
+   "priority": 55,
    "titleTemplate": "阳台 AI 认鸟相机",
    "pitchTemplate": "守在喂鸟器/阳台旁，拍到鸟就识别种类并推送记录。",
    "keywords": [
@@ -220,6 +222,7 @@
   },
   {
    "id": "vision-recognition",
+   "priority": 60,
    "titleTemplate": "摄像头 AI 识别终端",
    "pitchTemplate": "摄像头盯住目标，识别人/手势/物体后触发动作或推送。",
    "keywords": [
@@ -369,6 +372,7 @@
   },
   {
    "id": "voice-assistant",
+   "priority": 30,
    "titleTemplate": "桌面 AI 语音助手",
    "pitchTemplate": "会听会说的桌面搭子：唤醒、对话、表情显示。",
    "keywords": [
@@ -560,6 +564,7 @@
   },
   {
    "id": "env-monitor",
+   "priority": 40,
    "titleTemplate": "温湿度环境监测节点",
    "pitchTemplate": "低功耗采集温湿度并上报、显示或告警。",
    "keywords": [
@@ -723,6 +728,7 @@
   },
   {
    "id": "presence-light",
+   "priority": 80,
    "titleTemplate": "在场感知智能灯光",
    "pitchTemplate": "有人自动亮、没人自动灭，亮度随环境光调节。",
    "keywords": [
@@ -914,6 +920,7 @@
   },
   {
    "id": "robot-car",
+   "priority": 70,
    "titleTemplate": "AI 机器人小车",
    "pitchTemplate": "能避障、跟随或巡逻的移动小车。",
    "keywords": [
@@ -1104,6 +1111,7 @@
   },
   {
    "id": "wearable-health",
+   "priority": 90,
    "titleTemplate": "穿戴健康监测",
    "pitchTemplate": "手腕/胸针形态测心率血氧、动作与跌倒提醒。",
    "keywords": [
@@ -1267,6 +1275,7 @@
   },
   {
    "id": "watering-agri",
+   "priority": 85,
    "titleTemplate": "自动浇花/农业节点",
    "pitchTemplate": "测土壤湿度自动浇水，缺水告警。",
    "keywords": [
@@ -1458,6 +1467,7 @@
   },
   {
    "id": "access-security",
+   "priority": 100,
    "titleTemplate": "门禁/安防终端",
    "pitchTemplate": "指纹/刷卡/人脸开门，异常推送告警。",
    "keywords": [
@@ -1650,6 +1660,7 @@
   },
   {
    "id": "desktop-pet",
+   "priority": 20,
    "titleTemplate": "桌面摆件/表情宠物",
    "pitchTemplate": "会眨眼、动耳朵、随声音/触摸反应的桌面小家伙。",
    "keywords": [
@@ -1813,6 +1824,7 @@
   },
   {
    "id": "audio-player",
+   "priority": 10,
    "titleTemplate": "音频播放终端",
    "pitchTemplate": "播音乐/故事/鸟叫/提示音的联网或离线播放器。",
    "keywords": [
@@ -2004,6 +2016,7 @@
   },
   {
    "id": "local-llm-hub",
+   "priority": 50,
    "titleTemplate": "本地大模型家庭中枢",
    "pitchTemplate": "本地跑小模型做家庭问答/摘要/设备控制，不依赖云端。",
    "keywords": [

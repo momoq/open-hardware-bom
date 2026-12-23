@@ -473,6 +473,13 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 .bom-table td.num,.bom-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bom-table tfoot td{font-weight:800;border-bottom:0;color:var(--accent)}
 .bom-table .src-note{display:block;font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.bom-table tr.bom-group td{background:var(--surface2);font-weight:800;color:var(--ink);font-size:12px;letter-spacing:.02em}
+.bom-table tr.bom-subtotal td{font-weight:700;background:var(--bg)}
+.bom-table tfoot tr.bom-opt-total td{color:var(--muted)}
+.bom-copy-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
+.bom-copy-btn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.bom-copy-btn:hover{filter:brightness(1.05)}
+.bom-copy-status{font-size:12px;color:var(--muted)}
 .part-link{border:0;background:none;padding:0;color:var(--accent);font-weight:600;cursor:pointer;text-align:left;font-size:13px}
 .part-link:hover{text-decoration:underline}
 .sim-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -912,7 +919,8 @@ renderParts();
 const STATUS_LABEL = {idea:"灵感",evaluating:"评估中",want:"想做",building:"在做",done:"已完成",dropped:"已放弃"};
 const SIM_LABEL = {unverified:"仿真未验证",project_created:"已建 iterx 项目",build_passed:"编译通过",sim_passed:"仿真通过"};
 const PROCURE_LABEL = {not_started:"未开始",pricing:"待淘宝核价",ordered:"已下单",arrived:"已到货"};
-function bomTotals(bom){let low=0,high=0,priced=0,unpriced=0;for(const r of bom||[]){if(r.priceLow==null||r.priceHigh==null)unpriced++;else{priced++;low+=r.priceLow*r.qty;high+=r.priceHigh*r.qty;}}return{low,high,priced,unpriced};}
+/* 卡片总价/costScore 口径与 BOM 预估单一致：整机价排除可选件（optional 或 kind=optional） */
+function bomTotals(bom){let low=0,high=0,priced=0,unpriced=0,optional=0;for(const r of bom||[]){if(r.optional||r.kind==="optional"){optional++;continue;}if(r.priceLow==null||r.priceHigh==null)unpriced++;else{priced++;low+=r.priceLow*(r.qty||1);high+=r.priceHigh*(r.qty||1);}}return{low,high,priced,unpriced,optional};}
 function costScore(bom){const{low,high,priced}=bomTotals(bom);if(!priced)return null;const mid=(low+high)/2;return mid<=100?5:mid<=300?4:mid<=800?3:mid<=2000?2:1;}
 function ideaStages(idea){
   const simDone=idea.simStatus==="sim_passed", procureDone=idea.procureStatus==="arrived", finished=!!idea.finishedAt;
@@ -1046,14 +1054,41 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
   var STAGE_OUTPUT = ["点子卡 + 方案与 BOM 草案","iterx check/build/sim 产物与接线图",
     "BOM 清单与合计（价格册核价）","组装步骤 + 配图 + 焊接注意","点亮验收记录"];
 
+  /* BOM 预估单分组口径（三处拆解共用）：核心件/辅料/可选件。
+     optional=true 或 kind=optional → 可选件（另计，不进整机价）；
+     kind=aux，或名称含辅料词，或 role/note 含「辅料/接线」→ 辅料；其余核心件。
+     存量 BOM 无 kind/optional 时按名称推断辅料、无可选件则不显示空组。 */
+  var BOM_AUX_WORDS = ["面包板", "杜邦线", "螺丝", "扎带", "热缩管", "焊锡", "胶带", "排针", "跳线"];
+  var BOM_GROUPS = [["core", "核心件"], ["aux", "辅料"], ["optional", "可选件"]];
+  function bomKind(r) {
+    if (!r) return "core";
+    if (r.optional || r.kind === "optional") return "optional";
+    if (r.kind === "aux" || r.kind === "core") return r.kind;
+    var name = String(r.name || "");
+    for (var i = 0; i < BOM_AUX_WORDS.length; i++)
+      if (name.indexOf(BOM_AUX_WORDS[i]) !== -1) return "aux";
+    var roleNote = String(r.role || "") + " " + String(r.note || "");
+    if (roleNote.indexOf("辅料") !== -1 || roleNote.indexOf("接线") !== -1) return "aux";
+    return "core";
+  }
+  /* 整机价 = 核心件 + 辅料的已计价项；可选件另计（optLow/optHigh），待核实项不计入、不编价。
+     卡片总价 / costScore / 抽屉合计 / 预估单共用此口径。 */
   function bomTotals(bom) {
-    var low = 0, high = 0, priced = 0, unpriced = 0, optional = 0;
-    (bom || []).forEach(function (r) {
-      if (r.optional) { optional++; return; }
-      if (r.priceLow == null || r.priceHigh == null) unpriced++;
-      else { priced++; low += r.priceLow * r.qty; high += r.priceHigh * r.qty; }
+    var groups = {};
+    BOM_GROUPS.forEach(function (pair) {
+      groups[pair[0]] = {low: 0, high: 0, priced: 0, unpriced: 0, count: 0};
     });
-    return {low: low, high: high, priced: priced, unpriced: unpriced, optional: optional};
+    (bom || []).forEach(function (r) {
+      var g = groups[bomKind(r)], q = r.qty || 1;
+      g.count++;
+      if (r.priceLow == null || r.priceHigh == null) g.unpriced++;
+      else { g.priced++; g.low += r.priceLow * q; g.high += r.priceHigh * q; }
+    });
+    var core = groups.core, aux = groups.aux, opt = groups.optional;
+    return {low: core.low + aux.low, high: core.high + aux.high,
+            priced: core.priced + aux.priced, unpriced: core.unpriced + aux.unpriced,
+            optional: opt.count, optLow: opt.low, optHigh: opt.high,
+            optPriced: opt.priced, optUnpriced: opt.unpriced, groups: groups};
   }
   function costScore(bom) {
     var t = bomTotals(bom); if (!t.priced) return null;
@@ -1123,28 +1158,57 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
   var norm = function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g, ""); };
   var tokens = function (s) { return String(s || "").toLowerCase().match(/[a-z]+\d+[a-z0-9]*/g) || []; };
   var matchCache = {};
+  function editDist(a, b) {
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++)
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+                          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[b.length];
+  }
+  /* 价格册匹配：norm 全等 > norm 包含（短中文名如「门磁/继电器」靠包含命中，
+     同含时取 norm 更短者）> 编辑距离近者 > 型号 token 全等 > 复合名分片包含。
+     包含权重远高于 token 前缀，避免 ESP32-S3开发板 被 esp32s3 token 抢去配 XIAO；
+     无包含/token/近距证据（如「不存在的量子传感器XYZ」）保持未匹配，不硬凑。 */
   function matchPart(name) {
     if (name in matchCache) return matchCache[name];
     var found = partByName[name] || null;
-    if (!found) {
-      var rn = norm(name), rt = tokens(name), best = null, bestScore = 0;
+    var rn = norm(name);
+    if (!found && rn) {
+      for (var i = 0; i < parts.length; i++)
+        if (norm(parts[i].name) === rn) { found = parts[i]; break; }
+    }
+    if (!found && rn) {
+      var rt = tokens(name);
+      var chunks = String(name).split(/[/+＋、，,]/).map(norm).filter(Boolean);
+      var best = null, bestScore = 0;
       parts.forEach(function (p) {
         var pn = norm(p.name), score = 0;
-        if (pn.length >= 4 && rn.indexOf(pn) !== -1) score = pn.length * 2;
-        else if (rn.length >= 4 && pn.indexOf(rn) !== -1) score = rn.length * 2;
+        if (rn.length >= 2 && (pn.indexOf(rn) !== -1 || rn.indexOf(pn) !== -1))
+          score += 500 + Math.min(rn.length, pn.length) * 20 - Math.abs(rn.length - pn.length) * 5;
+        else if (rn.length >= 4 && pn.length >= 4) {
+          var d = editDist(rn, pn);
+          if (d <= 2 && 1 - d / Math.max(rn.length, pn.length) >= 0.75) score += 420 - d * 60;
+        }
         tokens(p.name).forEach(function (pt) {
-          if (pt.length < 4) return;
           rt.forEach(function (t) {
-            if (t.indexOf(pt) === 0 || pt.indexOf(t) === 0) score = Math.max(score, pt.length * 3);
+            if (pt === t) score += 140 + pt.length * 10;
+            else if (pt.length >= 4 && t.length >= 4 &&
+                     (pt.indexOf(t) === 0 || t.indexOf(pt) === 0)) score += 35;
           });
         });
-        String(name).split(/[/+＋]/).forEach(function (chunk) {
-          var cn = norm(chunk);
-          if (cn.length >= 3 && pn.indexOf(cn) !== -1) score = Math.max(score, cn.length * 2);
+        chunks.forEach(function (cn) {
+          if (cn === rn || cn.length < 2) return;
+          if (pn.indexOf(cn) !== -1)
+            score += 60 + cn.length * 15 - Math.max(0, pn.length - cn.length) * 2;
         });
         if (score > bestScore) { bestScore = score; best = p; }
       });
-      if (bestScore >= 8) found = best;
+      if (bestScore >= 70) found = best;
     }
     matchCache[name] = found;
     return found;
@@ -1158,32 +1222,121 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     return CFG.asset === "site" ? "assets/hardware/" + String(path).split("/").pop() : path;
   }
 
+  /* BOM 预估单：核心件/辅料/可选件三组分列，组小计 + 整机预估总价（核心+辅料已计价项），
+     可选件另计小计，待核实项标注未计入不编价，价格册未匹配明示、近似匹配保留标注。
+     详情抽屉与拆解结果共用；无可选件/辅料时不显示空组。 */
   function bomTable(bom) {
     var t = bomTotals(bom);
-    var rows = (bom || []).map(function (r) {
-      var p = matchPart(r.name);
+    function rowHtml(r) {
+      var p = matchPart(r.name), q = r.qty || 1;
       var nameHtml = p
         ? '<button type="button" class="part-link" data-part-search="' + esc(p.name) +
           '" title="在价格册中查看：' + esc(p.name) + '">' + esc(r.name) + "</button>"
         : esc(r.name);
       var srcUrl = r.sourceUrl || (p && p.sourceUrl) || "";
       var srcNote = [r.sourceLabel, r.checkedAt].filter(Boolean).join(" · ");
-      return "<tr><td>" + nameHtml + (p && p.name !== r.name
+      var unpriced = r.priceLow == null || r.priceHigh == null;
+      return '<tr class="bom-row"><td>' + nameHtml + (p && p.name !== r.name
           ? '<span class="src-note">价格册近似：' + esc(p.name) + "</span>" : "") +
+        (!p ? '<span class="src-note">价格册未匹配' +
+              (unpriced ? "，价格待核实" : "（清单自带价，未经价格册核对）") + "</span>" : "") +
         (srcNote ? '<span class="src-note">' + esc(srcNote) + "</span>" : "") +
         (r.note ? '<span class="src-note">' + esc(r.note) + "</span>" : "") + "</td>" +
-        '<td class="num">×' + r.qty + "</td>" +
+        '<td class="num">×' + q + "</td>" +
         '<td class="num">' + range(r.priceLow, r.priceHigh) + "</td>" +
-        '<td class="num">' + (r.priceLow == null ? "待核实" : range(r.priceLow * r.qty, r.priceHigh * r.qty)) + "</td>" +
+        '<td class="num">' + (unpriced ? "待核实" : range(r.priceLow * q, r.priceHigh * q)) + "</td>" +
         "<td>" + (srcUrl ? '<a href="' + esc(srcUrl) + '" target="_blank" rel="noopener">来源 ↗</a>' : "—") + "</td></tr>";
-    }).join("");
+    }
+    var body = "";
+    BOM_GROUPS.forEach(function (pair) {
+      var key = pair[0], label = pair[1];
+      var items = (bom || []).filter(function (r) { return bomKind(r) === key; });
+      if (!items.length) return;
+      var g = t.groups[key];
+      body += '<tr class="bom-group"><td colspan="5">' + label +
+        (key === "optional" ? "（另计，不进整机预估）" : "") + " · " + items.length + " 项</td></tr>" +
+        items.map(rowHtml).join("") +
+        '<tr class="bom-subtotal"><td>' + label + "小计（已计价 " + g.priced + " 项" +
+        (g.unpriced ? "，另 " + g.unpriced + " 项待核实未计入" : "") + '）</td><td></td><td></td>' +
+        '<td class="num">' + (g.priced ? range(g.low, g.high) : "待核实") + "</td><td></td></tr>";
+    });
+    if (!body) body = '<tr class="bom-row"><td colspan="5">暂无零件清单。</td></tr>';
     return '<div class="bom-wrap"><table class="bom-table"><thead><tr><th>零件</th><th class="num">数量</th>' +
-      '<th class="num">单价区间</th><th class="num">小计</th><th>来源</th></tr></thead><tbody>' + rows +
-      "</tbody><tfoot><tr><td>合计（已计价 " + t.priced + " 项" +
+      '<th class="num">单价区间</th><th class="num">小计</th><th>来源</th></tr></thead><tbody>' + body +
+      "</tbody><tfoot><tr><td>整机预估总价（核心件+辅料已计价 " + t.priced + " 项" +
       (t.unpriced ? "，另 " + t.unpriced + " 项待核实未计入" : "，已全部计价") +
-      (t.optional ? "，可选 " + t.optional + " 项另计" : "") + '）</td><td></td><td></td>' +
-      '<td class="num">' + (t.priced ? range(t.low, t.high) : "待核实") + "</td><td></td></tr></tfoot></table></div>" +
-      '<p class="muted">零件名可点：跳到价格册并预填搜索。合计只算已计价项，待核实项不编价。</p>';
+      '）</td><td></td><td></td>' +
+      '<td class="num">' + (t.priced ? range(t.low, t.high) : "待核实") + "</td><td></td></tr>" +
+      (t.optional ? '<tr class="bom-opt-total"><td>可选件另计小计（已计价 ' + t.optPriced + " 项" +
+        (t.optUnpriced ? "，另 " + t.optUnpriced + " 项待核实未计入" : "") +
+        '，不进整机预估）</td><td></td><td></td>' +
+        '<td class="num">' + (t.optPriced ? range(t.optLow, t.optHigh) : "待核实") + "</td><td></td></tr>" : "") +
+      "</tfoot></table></div>" +
+      '<p class="muted">零件名可点：跳到价格册并预填搜索。合计口径：整机预估 = 核心件 + 辅料已计价项，' +
+      "可选件另计不进整机价，待核实项未计入、不编价。</p>";
+  }
+  /* 纯文本 BOM 清单（复制用）：标题/三组逐项/总价/待核实/价格来源日期/仿真闸门提醒 */
+  function bomCopyText(title, bom, input) {
+    var t = bomTotals(bom), dates = {};
+    var lines = [(title || "硬件点子") + " BOM 预估单"];
+    if (input) lines.push("需求：" + input);
+    BOM_GROUPS.forEach(function (pair) {
+      var key = pair[0], label = pair[1];
+      var items = (bom || []).filter(function (r) { return bomKind(r) === key; });
+      if (!items.length) return;
+      lines.push("", "【" + label + (key === "optional" ? "（另计，不进整机预估）" : "") + "】");
+      items.forEach(function (r) {
+        var p = matchPart(r.name), q = r.qty || 1;
+        var d = r.checkedAt || (p && p.checkedAt) || "";
+        if (d) dates[d] = true;
+        var unpriced = r.priceLow == null || r.priceHigh == null;
+        var price = unpriced ? "单价待核实｜小计待核实"
+          : "单价 " + range(r.priceLow, r.priceHigh) + "｜小计 " + range(r.priceLow * q, r.priceHigh * q);
+        var tag = p ? (p.name !== r.name ? "｜价格册近似：" + p.name : "")
+          : "｜价格册未匹配" + (unpriced ? "，价格待核实" : "（清单自带价，未经价格册核对）");
+        lines.push("- " + r.name + " ×" + q + "｜" + price + tag + (r.note ? "｜" + r.note : ""));
+      });
+      var g = t.groups[key];
+      lines.push(label + "小计：" + (g.priced ? range(g.low, g.high) : "待核实") +
+        (g.unpriced ? "（另 " + g.unpriced + " 项待核实未计入）" : ""));
+    });
+    lines.push("", "整机预估总价（核心件+辅料，已计价 " + t.priced + " 项）：" +
+      (t.priced ? range(t.low, t.high) : "待核实"));
+    if (t.optional) lines.push("可选件小计（另计，不进整机预估）：" +
+      (t.optPriced ? range(t.optLow, t.optHigh) : "待核实"));
+    lines.push("待核实：" + (t.unpriced
+        ? t.unpriced + " 项未计入整机预估，不编价" : "无（核心件+辅料已全部计价）") +
+      (t.optUnpriced ? "；可选件另有 " + t.optUnpriced + " 项待核实未计入可选小计" : ""));
+    var ds = Object.keys(dates).sort();
+    lines.push("价格来源：本地价格册匹配（近似项已标注，未匹配项不编价）" +
+      (ds.length ? "；价格检索日期：" + ds.join("、") : "；价格检索日期：未标注"));
+    lines.push("仿真闸门提醒：先跑 iterx check/build/sim 仿真验证，通过后再采购下单；待核实项先核价。");
+    return lines.join("\n");
+  }
+  function copyBomText(text, btn, status) {
+    var done = function (ok) {
+      if (status) status.textContent = ok ? "已复制 BOM 清单到剪贴板。"
+        : "复制失败：请选中下方清单文字手动复制。";
+      if (btn) {
+        var old = btn.dataset.label || btn.textContent;
+        btn.dataset.label = old;
+        btn.textContent = ok ? "已复制 ✓" : "复制失败，请手动复制";
+        setTimeout(function () { btn.textContent = old; }, 2200);
+      }
+    };
+    var fallback = function () {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand && document.execCommand("copy");
+        ta.remove(); done(!!ok);
+      } catch (e) { done(false); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
   }
 
   /* ---------- 抽屉骨架 ---------- */
@@ -1373,7 +1526,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       highlightBom(c);
     }
     function highlightBom(c) {
-      root.querySelectorAll(".bom-table tbody tr").forEach(function (tr) {
+      root.querySelectorAll(".bom-table tbody tr.bom-row").forEach(function (tr) {
         tr.classList.toggle("bv-row-hot",
           !!c.bomKey && tr.textContent.indexOf(c.bomKey) !== -1);
       });
@@ -1406,7 +1559,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
         }
       });
     });
-    root.querySelectorAll(".bom-table tbody tr").forEach(function (tr) {
+    root.querySelectorAll(".bom-table tbody tr.bom-row").forEach(function (tr) {
       var hit = cfg.components.filter(function (c) {
         return c.bomKey && tr.textContent.indexOf(c.bomKey) !== -1;
       })[0];
@@ -2327,6 +2480,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       parts: r.parts || [], steps: steps, risks: r.risks || [],
       difficulty: score.difficulty || r.difficulty || 3,
       scores: {feasibility: score.feasibility || 3, fun: score.fun || 3, usefulness: score.usefulness || 3},
+      priority: typeof r.priority === "number" ? r.priority : 0,
       tags: r.tags || ""
     };
   }
@@ -2338,8 +2492,8 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       alternatives:[{platform:"Seeed XIAO", board:"Seeed XIAO ESP32S3 Sense", tradeoff:"小体积自带麦克风摄像头，价格高一截"},
                     {platform:"树莓派", board:"树莓派 Raspberry Pi 5", tradeoff:"本地算力强，成本功耗高"}]},
     hardware:"ESP32-S3 + OLED + 杜邦线", aiApproach:"感知输入→WiFi 联网→云端 AI→屏幕/声音反馈",
-    parts:[{name:"ESP32-S3 开发板",qty:1,role:"主控"},{name:"0.96寸 OLED 显示屏",qty:1,role:"反馈显示"},
-           {name:"杜邦线",qty:1,role:"接线辅料"}],
+    parts:[{name:"ESP32-S3 开发板",qty:1,role:"主控",kind:"core"},{name:"0.96寸 OLED 显示屏",qty:1,role:"反馈显示",kind:"core"},
+           {name:"杜邦线",qty:1,role:"接线辅料",kind:"aux"}],
     risks:["需求还不够具体：补充场景词（认鸟/语音/温湿度/摄像头…）可得到更准的拆解"],
     scoreSuggestion:{difficulty:2,feasibility:4,fun:3,usefulness:3}, tags:"通用原型"
   });
@@ -2348,9 +2502,12 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     var scored = GEN_RULES.map(function (r) {
       var hits = (r.keywords || []).filter(function (k) { return lower.indexOf(String(k).toLowerCase()) !== -1; });
       return {rule: genNormalize(r), hits: hits,
+              priority: typeof r.priority === "number" ? r.priority : 0,
               score: hits.reduce(function (a, k) { return a + String(k).length; }, 0) + hits.length};
     }).filter(function (x) { return x.score > 0; })
-      .sort(function (a, b) { return b.score - a.score; });
+      /* 复合场景裁决：同分按 priority 降序（数值越大越优先，如 access-security=100），无字段默认 0；
+         次名仍作组合需求保留（如手势门禁同分时 access-security 为主、vision-recognition 为组合）。 */
+      .sort(function (a, b) { return b.score - a.score || b.priority - a.priority; });
     var primary = scored.length ? scored[0].rule : GEN_FALLBACK;
     var secondary = scored.slice(1).filter(function (x) { return x.score >= 3; }).slice(0, 2);
     var constraints = GEN_CONSTRAINTS.filter(function (c) {
@@ -2359,18 +2516,21 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     function addPart(x, extraRole) {
       if (partMap[x.name]) return;
       partMap[x.name] = true;
-      var p = partByName[x.name];
-      partList.push({name: x.name, qty: x.qty || 1, optional: !!x.optional,
+      var p = partByName[x.name] || matchPart(x.name);
+      var isOpt = !!x.optional || x.kind === "optional";
+      partList.push({name: x.name, qty: x.qty || 1, optional: isOpt,
+        kind: x.kind || (isOpt ? "optional" : ""), role: x.role || "",
         priceLow: x.priceLow != null ? x.priceLow : (p ? p.priceLow : null),
         priceHigh: x.priceHigh != null ? x.priceHigh : (p ? p.priceHigh : null),
         sourceUrl: x.sourceUrl || (p ? p.sourceUrl : ""),
         sourceLabel: x.sourceLabel || (p ? (p.sourceLabel || "") : ""),
         checkedAt: x.checkedAt || (p ? (p.checkedAt || "") : ""),
-        note: (x.role || "") + (extraRole || "") + (x.optional ? "（可选）" : "")});
+        note: (x.role || "") + (extraRole || "") +
+          (isOpt && String(x.role || "").indexOf("可选") === -1 ? "（可选）" : "")});
     }
     primary.parts.forEach(function (x) { addPart(x, ""); });
     secondary.forEach(function (x) {
-      x.rule.parts.filter(function (p) { return !p.optional; }).slice(0, 2)
+      x.rule.parts.filter(function (p) { return !p.optional && p.kind !== "optional"; }).slice(0, 2)
         .forEach(function (p) { addPart(p, "（组合需求）"); });
     });
     constraints.forEach(function (c) { if (c.addPart) addPart(c.addPart, ""); });
@@ -2419,7 +2579,10 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
         (r.tradeoffs ? '<p class="muted">取舍总览：' + esc(r.tradeoffs) + "</p>" : "") +
         (r.alternatives.length ? '<p class="muted">备选：' + r.alternatives.map(function (a) {
           return esc(a.name) + "——" + esc(a.tradeoff); }).join("；") + "</p>" : "") + "</div>" +
-      '<div class="gen-sec wide"><h3>关键零件清单（价格册实价匹配）</h3>' + bomTable(result.bom) + "</div>" +
+      '<div class="gen-sec wide"><h3>BOM 预估单（核心件 / 辅料 / 可选件，价格册实价匹配）</h3>' +
+        '<div class="bom-copy-row"><button type="button" class="bom-copy-btn" id="genBomCopyBtn">复制 BOM 清单</button>' +
+        '<span class="bom-copy-status" id="genBomCopyStatus" aria-live="polite"></span></div>' +
+        bomTable(result.bom) + "</div>" +
       '<div class="gen-sec"><h3>实现步骤（五段工作流）</h3><ol class="gen-steps">' +
         r.steps.map(function (s, i) {
           return '<li class="' + (i === 0 ? "done" : i === 1 ? "cur" : "") + '"><span class="st">' +
@@ -2449,6 +2612,11 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       "</article>";
     var out = $("genOut");
     out.innerHTML = html;
+    var copyBtn = out.querySelector("#genBomCopyBtn"),
+        copyStatus = out.querySelector("#genBomCopyStatus");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      copyBomText(bomCopyText(r.title, result.bom, result.input), copyBtn, copyStatus);
+    });
     var card = out.querySelector(".gen-preview");
     var openTemp = function () {
       currentIdeaId = null;
@@ -2513,9 +2681,16 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       "只输出一个 JSON 对象，不要 Markdown 代码围栏，不要解释。字段：" +
       "{titleTemplate,pitchTemplate,scene,aiCapability,platform:{recommended,recommendedBoard,reason," +
       "alternatives:[{platform,board,tradeoff}],tradeoffs},hardware,aiApproach,functions:[string]," +
-      "parts:[{name,qty,role,optional}],steps:[{stage,title,detail,gate} 共5段：创意/仿真/采购/组装/成品]," +
+      "parts:[{name,qty,role,kind,optional}],steps:[{stage,title,detail,gate} 共5段：创意/仿真/采购/组装/成品]," +
       "risks:[string],scoreSuggestion:{difficulty,feasibility,fun,usefulness},tags}。" +
       "parts 用可购买的通用模块名（如 ESP32-S3 开发板、INMP441 麦克风模块），不要写价格（价格由本地价格册匹配，不编价）；" +
+      "parts.kind 只能取 core/aux/optional：核心件 core，辅料（面包板/杜邦线/螺丝/扎带/热缩管/焊锡/胶带/排针/跳线等接线与固定件）aux，" +
+      "可有可无的增强件 optional 且 optional=true（可选件另计、不进整机预估）；" +
+      "枚举词表：scene 只能取 家居/桌面/阳台/户外/机器人/可穿戴；aiCapability 只能取 视觉识别/传感分析/大模型对话/健康分析/内容生成/本地大模型；" +
+      "platform.recommended 优先取 ESP32/Seeed XIAO/M5Stack/树莓派/Jetson/RK3588/国产AI板/AI摄像头模组/语音模块/Arduino/micro:bit，确需其他平台在 reason 说明；" +
+      "便宜档优先：默认先用 ESP32/Seeed XIAO 等低成本平台验证、整机尽量压到 ¥100 内，只有本地大模型/实时视觉等硬需求才推荐树莓派/Jetson/RK3588 等贵档，" +
+      "并在 tradeoffs 说明贵在哪、便宜替代是什么；" +
+      "复合需求（一条想法含多个场景/功能）安全优先：门禁/报警/漏水/燃气/跌倒等安全相关功能作主线，其余作组合需求补零件，不为次要功能牺牲安全链路；" +
       "仿真段写 iterx check/build/sim 验证点与采购闸门；平台推荐要给理由与备选取舍。";
     var parseAiJson = function (text) {
       var m = String(text || "").match(/\{[\s\S]*\}/);
@@ -2527,13 +2702,16 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       var bom = [];
       (rule.parts || []).forEach(function (x) {
         var p = partByName[x.name] || matchPart(x.name);
-        bom.push({name: x.name, qty: x.qty || 1, optional: !!x.optional,
+        var isOpt = !!x.optional || x.kind === "optional";
+        bom.push({name: x.name, qty: x.qty || 1, optional: isOpt,
+          kind: x.kind || (isOpt ? "optional" : ""), role: x.role || "",
           priceLow: x.priceLow != null ? x.priceLow : (p ? p.priceLow : null),
           priceHigh: x.priceHigh != null ? x.priceHigh : (p ? p.priceHigh : null),
-          sourceUrl: p ? p.sourceUrl : "", sourceLabel: p ? (p.sourceLabel || "") : "",
-          checkedAt: p ? (p.checkedAt || "") : "",
-          note: (x.role || "") + (x.optional ? "（可选）" : "") +
-            (p && p.name !== x.name ? "；价格册近似：" + p.name : p ? "" : "；价格册未匹配，价格待核实")});
+          sourceUrl: x.sourceUrl || (p ? p.sourceUrl : ""),
+          sourceLabel: x.sourceLabel || (p ? (p.sourceLabel || "") : ""),
+          checkedAt: x.checkedAt || (p ? (p.checkedAt || "") : ""),
+          note: (x.role || "") +
+            (isOpt && String(x.role || "").indexOf("可选") === -1 ? "（可选）" : "")});
       });
       genRender({input: input, primary: rule, secondary: [], constraints: [],
         hits: [sourceLabel], funcs: rule.functions || [rule.pitch,

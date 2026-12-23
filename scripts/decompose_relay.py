@@ -24,11 +24,32 @@ PROMPT = (
     "只输出一个 JSON 对象，不要 Markdown 代码围栏，不要解释。字段："
     "{titleTemplate,pitchTemplate,scene,aiCapability,platform:{recommended,recommendedBoard,reason,"
     "alternatives:[{platform,board,tradeoff}],tradeoffs},hardware,aiApproach,functions:[string],"
-    "parts:[{name,qty,role,optional}],steps:[{stage,title,detail,gate} 共5段：创意/仿真/采购/组装/成品],"
+    "parts:[{name,qty,kind,role,optional}],steps:[{stage,title,detail,gate} 共5段：创意/仿真/采购/组装/成品],"
     "risks:[string],scoreSuggestion:{difficulty,feasibility,fun,usefulness},tags}。"
-    "parts 用可购买的通用模块名（如 ESP32-S3 开发板、INMP441 麦克风模块），不要写价格"
-    "（价格由本地价格册匹配，不编价）；仿真段写 iterx check/build/sim 验证点与采购闸门；"
-    "平台推荐要给理由与备选取舍；默认整机 ¥100 内验证，超了说明贵在哪。"
+    "枚举词表（只能从中选，不得自创）：platform.recommended 与 alternatives[].platform ∈ "
+    "[ESP32,树莓派,Arduino,Jetson,RK3588/国产AI板,M5Stack,Seeed XIAO,micro:bit,智能眼镜,"
+    "AI 摄像头模组,语音模块,机器人套件,可穿戴设备,其他]，具体板型写 recommendedBoard/board；"
+    "scene ∈ [桌面,家居,阳台/户外,可穿戴,机器人,教育/娱乐,办公,出行]；"
+    "aiCapability ∈ [大模型对话,视觉识别,离线语音,本地大模型,多模态理解,内容生成,传感分析,"
+    "动作识别,健康分析]。"
+    "parts 每项必须带 kind 与 role：kind ∈ [core,aux,optional]，core=核心件（主控/核心输入输出/"
+    "驱动/供电/必需结构）、aux=辅料（面包板/杜邦线/螺丝/支架等）、optional=可选件（扩容/升级/备选），"
+    "且 optional 布尔与 kind=optional 保持一致（kind=optional 时 optional=true，其余 false）；"
+    "role 写该件用途。BOM 要闭包：主控、输入、输出、驱动、供电、结构、辅料不漏。"
+    "parts 用可购买的通用模块全名（如 ESP32-S3 开发板、INMP441 麦克风模块、MAX98357 功放模块、"
+    "腔体喇叭（带音腔）、0.96寸 OLED 显示屏、18650 锂电池+TP4056 充电模块、防水外壳/项目盒、"
+    "AM312 PIR 人体感应模块、门磁开关 MC-38），不要写价格（价格由本地价格册按名匹配，"
+    "匹配不上标待核实，不编价）；不要编造冷门型号名。"
+    "预算口径：便宜档优先验证，能用便宜平台先验核心链路就不先上贵档；确需贵档在 tradeoffs "
+    "说明贵在哪（哪件占大头、为什么绕不开）与便宜替代的取舍，不设整机价格硬上限。"
+    "复合场景按安全/失效模式优先：涉及开锁/门禁/安防时以门禁为主框架（失效安全、断电断网状态、"
+    "误开防护），视觉识别只是输入子系统；穿戴贴身电池、水电同场（浇花水泵）安全从严，"
+    "优先于便宜与方便。需要双主控时（如 MaixCAM 识别+ESP32-S3 执行）在 hardware/aiApproach 写明"
+    "分工（视觉板只输出识别事件、执行主控管锁体/继电器/推送/日志）、通信接口与心跳超时不执行、"
+    "两板分别供电与共地，parts 中两块主控都列 core。"
+    "仿真段写 iterx check/build/sim 验证点与采购闸门（未仿真通过不采购；树莓派/Jetson/RK3588 "
+    "标注未仿真、等价验证）；平台推荐要给理由与备选取舍；risks 覆盖精度、供电、云端费用、"
+    "机械外壳、隐私安全。"
 )
 
 hits = defaultdict(deque)          # ip -> deque[timestamps]
@@ -123,7 +144,12 @@ class H(BaseHTTPRequestHandler):
             with urllib.request.urlopen(req, timeout=60) as r:
                 resp = json.load(r)
         except urllib.error.HTTPError as e:
-            return self.send_json(502, {"error": f"AI 服务返回 HTTP {e.code}，已降级本地规则"})
+            try:
+                detail = e.read().decode("utf-8", "ignore")[:200]
+            except Exception:
+                detail = ""
+            return self.send_json(502, {"error": f"AI 服务返回 HTTP {e.code}，已降级本地规则",
+                                        "detail": detail})
         except Exception:
             return self.send_json(502, {"error": "AI 服务连不上，已降级本地规则"})
         try:
