@@ -73,10 +73,12 @@
 
 ## 需求拆解 Skill + 本地规则拆解
 
+页面顶部双 Tab：「BOM 价格册」在前默认打开，「AI 硬件创意流水线」（五段流程+需求拆解+火花碰撞器+创意库）随后切换。
+
 把一句话硬件想法拆成可落地的点子，有两层：
 
 - **Skill（方法沉淀）**：[`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md)——功能需求拆解六问、平台选型规则（ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / 树莓派 Zero 2 W / 树莓派 5 / Jetson / RK3588 / micro:bit / M5Stack 的适用场景与算力/摄像头/音频/功耗/价格取舍）、对接 486 项价格册组 BOM（查不到标待核实、不编价）、五段实现步骤模板（创意→iterx `check/build/sim` 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案。输出字段与 `data/ideas.json` 点子对齐（title/pitch/platform/scene/aiCapability/hardware/aiApproach/mvpSteps/risks/bom/评分），可一键存点子。
-- **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站/开源库用它做**本地规则拆解**：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
+- **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站用它做**本地规则拆解**（不配置任何 Key）；开源库默认本地规则，用户也可主动配置自己的 Grok Key 直连 AI 拆解（Key 只存本机浏览器 localStorage，不上传服务器）：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
 
 ## 淘宝实核价（口径说明）
 
@@ -191,7 +193,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 Turn a one-line hardware idea into a buildable project, in two layers:
 
 - **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM building against the 486-part price database (unverifiable prices labeled TBD, never invented), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)
-- **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The site/repo uses it for **local rule-based decomposition**: keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
+- **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The website uses it for **local rule-based decomposition** (no API key configured); the open-source edition defaults to local rules and optionally lets users supply their own Grok key for AI decomposition (stored only in the browser localStorage, never uploaded): keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
 
 ## Taobao-verified prices (8 parts)
 
