@@ -2153,7 +2153,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
      灵感来自 Claude 3D Builds 的参数化建模思路（改参数即重算模型并导出打印文件），
      本实现为自写：结构盒体拼装（带开口的面板分解为长方体集合），纯前端生成
      binary STL / 3MF（store-only zip + CRC32 自写），不引入新 CDN。
-     共享规格：boardL=62.74、boardW=25.40（ESP32-S3 官方尺寸）、wall=2.0、gap=1.0、
+     共享规格：boardL=57.15、boardW=27.94（ESP32-S3 N16R8 裸板尺寸（同版式公开规格））、wall=2.0、gap=1.0、
      innerH=24；公差档 loose/normal/tight 间隙修正 +0.3/0/-0.2；
      outerL=boardL+20+2*gap+2*wall，outerW=boardW+30+2*gap+2*wall，总高=2*wall+innerH。 */
   var ENC_TOL = {loose: 0.3, normal: 0, tight: -0.2};
@@ -2172,7 +2172,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     }
     return '<div class="enc" data-enc>' +
       "<h4>子步 · 参数化外壳生成（3D 打印）</h4>" +
-      '<p class="enc-sub">按 ESP32-S3 官方板尺寸 62.74 × 25.40 mm 参数化生成底壳 + 上盖：' +
+      '<p class="enc-sub">按 ESP32-S3 N16R8 裸板尺寸（同版式公开规格） 57.15 × 27.94 mm 参数化生成底壳 + 上盖：' +
       "底板、四壁（前壁 USB 开口 12 × 6、侧壁散热槽）、上盖（OLED 窗 28 × 16、喇叭槽、拾音孔）、" +
       "4 螺丝柱与板定位筋。改参数即联动重算尺寸、耗材与打印校验，预览可拖动旋转。" +
       "参数化思路灵感来自 Claude 3D Builds，自写实现，未使用其代码或模型。</p>" +
@@ -2188,9 +2188,9 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       '<option value="tight">紧配 tight（间隙 −0.2，已校准）</option></select></div>' +
       '<div class="enc-board">' +
       '<div><label for="enc-boardL">板长 boardL（mm）</label>' +
-      '<input type="number" id="enc-boardL" data-enc-num="boardL" min="40" max="90" step="0.01" value="62.74"></div>' +
+      '<input type="number" id="enc-boardL" data-enc-num="boardL" min="40" max="90" step="0.01" value="57.15"></div>' +
       '<div><label for="enc-boardW">板宽 boardW（mm）</label>' +
-      '<input type="number" id="enc-boardW" data-enc-num="boardW" min="18" max="45" step="0.01" value="25.40"></div></div>' +
+      '<input type="number" id="enc-boardW" data-enc-num="boardW" min="18" max="45" step="0.01" value="27.94"></div></div>' +
       '<p class="enc-fine">外形公式：长 = 板长 + 20 + 2×有效间隙 + 2×壁厚；宽 = 板宽 + 30 + 2×有效间隙 + 2×壁厚；' +
       "总高 = 2×壁厚 + 内高。有效间隙 = 装配间隙 + 公差修正。导出为打印姿态：底壳开口朝上，上盖翻面平放（外表面贴床）。</p>" +
       '</div><div><div class="enc-stats" data-enc-stats></div>' +
@@ -2498,8 +2498,8 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       p.wall = Math.min(3.6, Math.max(1.2, p.wall || 2));
       p.gap = Math.min(2.5, Math.max(0.4, p.gap || 1));
       p.innerH = Math.min(40, Math.max(16, p.innerH || 24));
-      p.boardL = Math.min(90, Math.max(40, p.boardL || 62.74));
-      p.boardW = Math.min(45, Math.max(18, p.boardW || 25.4));
+      p.boardL = Math.min(90, Math.max(40, p.boardL || 57.15));
+      p.boardW = Math.min(45, Math.max(18, p.boardW || 27.94));
       p.explode = Math.min(34, Math.max(0, p.explode == null ? 18 : p.explode));
       return p;
     }

@@ -40,15 +40,15 @@ DEFAULT_OUT = ROOT / "assets" / "enclosure" / "xiaozhi"
 
 # ---- 共享规格默认值（与前端内嵌默认值一致，勿单边改） ----
 DEFAULTS = {
-    "boardL": 62.74,   # ESP32-S3 DevKitC-1 官方尺寸
-    "boardW": 25.40,
+    "boardL": 57.15,   # ESP32-S3 N16R8 裸板尺寸（同版式公开规格）
+    "boardW": 27.94,
     "wall": 2.0,
     "gap": 1.0,
     "innerH": 24.0,
     "tol": "normal",
 }
 TOL_CORRECTIONS = {"loose": 0.3, "normal": 0.0, "tight": -0.2}
-BOARD_SOURCE = "ESP32-S3 DevKitC-1 官方尺寸（Espressif PCB V1.1 layout, 62.74x25.40mm）"
+BOARD_SOURCE = "ESP32-S3 N16R8 双 USB-C 裸板（同版式克隆板公开规格 57.15x27.94mm，非官方 STEP）"
 PLA_DENSITY = 1.24          # g/cm^3
 INFILL_FACTOR = 0.9         # 粗估假设: 3 层墙 + 15% 填充, 薄壁件接近实心
 EXPLODE_MM = 18.0           # GLB/预览爆炸视图上盖抬高
