@@ -933,9 +933,10 @@ $("q").addEventListener("input", e => { state.q = e.target.value.trim(); renderP
 $("sort").addEventListener("change", e => { state.sort = e.target.value; renderParts(); });
 $("groupList").addEventListener("click", e => {
   const btn = e.target.closest("[data-group]"); if (!btn) return;
-  state.group = btn.dataset.group;
+  // 分组单选（与价格区间一致）：再点已选分组取消，回全部分组
+  state.group = (btn.dataset.group && state.group === btn.dataset.group) ? "" : btn.dataset.group;
   document.querySelectorAll("#groupList .fbtn").forEach(b =>
-    b.setAttribute("aria-pressed", String(b === btn)));
+    b.setAttribute("aria-pressed", String(b.dataset.group === state.group)));
   renderParts();
 });
 $("priceChips").addEventListener("click", e => {
