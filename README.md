@@ -6,7 +6,7 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> **把想法，做成真的。** AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。598 项零件，都有图和 3D；585 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 51 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
+> **把想法，做成真的。** 做硬件，应该像做软件一样简单。AI 已经能陪你，把创意从想法做到落地。先算钱，再下单；仿真跑通了，再掏钱买。598 项零件，都有图和 3D；585 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 51 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 
@@ -191,7 +191,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#造物工坊--ideaforge) · **English**
 
-> **Ideas, made real.** AI + software + hardware — that's how an idea gets built. Price it before you order; simulate first, spend after it passes. 598 parts, all with photos & 3D; 585 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 51 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
+> **Ideas, made real.** Building hardware should be as easy as building software. AI can now take an idea with you, all the way to a working product. Price it before you order; simulate first, spend after it passes. 598 parts, all with photos & 3D; 585 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 51 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
 ![造物工坊 · IdeaForge](assets/cover.png)
 

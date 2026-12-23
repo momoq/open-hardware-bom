@@ -884,6 +884,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <h1 class="reveal d1">把想法，<span class="grad">做成真的。</span></h1>
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
+    <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
     <div class="stats reveal d2" id="stats"></div>
     <p class="narrative-note reveal d3" id="narrativeNote"></p>
     <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
@@ -1069,7 +1070,7 @@ const groupLabel = g => GROUP_LABEL[g] || g;
 /* ---------- 头部统计（动态数字） ---------- */
 const priced = parts.filter(p => p.priceLow != null);
 $("sub").textContent =
-  `AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。`;
+  `做硬件，应该像做软件一样简单。AI 已经能陪你，把创意从想法做到落地。`;
 $("stats").innerHTML = [
   [parts.length, "项零件，都有图和 3D"], [priced.length, "项，价格我查到了"],
   [`${ideas.length}+${external.length}`, "我攒的点子 + 别人的项目"], ["5 段", "从想法到做完"]
@@ -3708,7 +3709,7 @@ var EXACT={
 "展开":"Expand",
 "先算钱，再下单":"Price it before you order",
 "拆一个想法看看 →":"Break down an idea →",
-"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI + software + hardware — that's how an idea gets built. Price it before you order; simulate first, spend after it passes.",
+"做硬件，应该像做软件一样简单。AI 已经能陪你，把创意从想法做到落地。":"Building hardware should be as easy as building software. AI can now take an idea with you, all the way to a working product.","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"Building hardware used to mean pricing parts, picking chips and laying out boards — one wrong step and the money was wasted, so most ideas stayed ideas. Now AI can break the idea down, pick parts, add up the cost and simulate it before you buy. What's left is assembling it with your hands.",
 "598 项零件带图带价 · 整机 BOM · 零件 3D":"598 parts with photos & prices · full-build BOMs · part 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
 "主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
@@ -4034,7 +4035,7 @@ var JA={
 "造物工坊 · IdeaForge":"IdeaForge · メーカーワークショップ","造物工坊":"IdeaForge",
 "把想法，":"アイデアを、","做成真的。":"本物に。","收起":"閉じる","展开":"開く",
 "先算钱，再下单":"まず計算、それから注文","拆一个想法看看 →":"アイデアを分解してみる →",
-"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI＋ソフトウェア＋ハードウェアで、アイデアを作り上げる。まず計算、それから注文。シミュレーションが通ってから買う。",
+"做硬件，应该像做软件一样简单。AI 已经能陪你，把创意从想法做到落地。":"ハードウェア作りは、ソフトウェア作りと同じくらい簡単であるべきだ。AIはもう、アイデアを形にするまで付き合える。","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"以前は部品の価格調べ、チップ選び、基板設計が必要で、一つ間違えればお金が無駄になり、アイデアの多くはそこで止まった。今はAIが要件を分解し、部品を選び、総額を計算し、買う前にシミュレーションまでできる。あとは自分の手で組み立てるだけ。",
 "项零件，都有图和 3D":"点の部品、全部写真＆3D","项，价格我查到了":"点、価格を調べた",
 "我攒的点子 + 别人的项目":"私のアイデア＋他人のプロジェクト","5 段":"5段階",
 "从想法到做完":"アイデアから完成まで",
@@ -4065,7 +4066,7 @@ var KO={
 "造物工坊 · IdeaForge":"IdeaForge · 메이커 워크숍","造物工坊":"IdeaForge",
 "把想法，":"아이디어를 ","做成真的。":"진짜로。","收起":"접기","展开":"펼치기",
 "先算钱，再下单":"먼저 계산, 그다음 주문","拆一个想法看看 →":"아이디어 하나 분해해 보기 →",
-"AI + 软件 + 硬件，把想法做出来。先算钱，再下单；仿真跑通了，再掏钱买。":"AI + 소프트웨어 + 하드웨어로 아이디어를 만들어낸다. 먼저 계산하고, 그다음 주문. 시뮬레이션이 통과한 뒤에 산다.",
+"做硬件，应该像做软件一样简单。AI 已经能陪你，把创意从想法做到落地。":"하드웨어 만들기는 소프트웨어 만들기만큼 쉬워야 합니다. AI는 이제 아이디어를 실제로 만들 때까지 함께할 수 있습니다.","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"예전에는 부품 가격을 찾고, 칩을 고르고, 보드를 설계해야 했고, 한 번 틀리면 돈이 날아갔습니다. 아이디어 대부분은 거기서 멈췄습니다. 지금은 AI가 요구사항을 나누고, 부품을 고르고, 총비용을 계산하고, 사기 전에 시뮬레이션까지 돌려 줍니다. 남은 건 직접 조립하는 일뿐입니다.",
 "项零件，都有图和 3D":"개 부품, 모두 사진＆3D","项，价格我查到了":"개, 가격을 찾아냈다",
 "我攒的点子 + 别人的项目":"내 아이디어＋남의 프로젝트","5 段":"5단계",
 "从想法到做完":"아이디어부터 완성까지",
