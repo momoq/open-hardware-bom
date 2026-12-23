@@ -8,7 +8,9 @@
 
 > **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。598 项零件，都有图和 3D；585 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 51 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
-![造物工坊 · IdeaForge](assets/cover.png)
+![造物工坊 · IdeaForge 零件拼装（无字底图）](assets/cover-base.png)
+
+*上图为无字底图：把想法，做成真的。598 项元器件全部 3D · 89 项 Amazon 美元价已核 · 五段创意到成品流水线。网页版文字是 HTML 层叠加、四语切换只换文字不换图；README 的 markdown 无法叠字，文字说明就写在这里。文案配置在 `scripts/cover_copy.py`，底图与 og 静态图由 `scripts/cover_build.py` 读配置生成。*
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club 版](https://tangoai.club/tools/hardware.html)
 
@@ -193,7 +195,9 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 > **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 598 parts, all with photos & 3D; 585 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 51 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
-![造物工坊 · IdeaForge](assets/cover.png)
+![IdeaForge parts assembling (text-free base image)](assets/cover-base.png)
+
+*Text-free base image above: Ideas, made real. 598 parts, all in 3D · 89 Amazon prices checked · 5 steps from idea to finished product. On the web page the words are an HTML layer over this image (switching language changes text only, never the image); Markdown cannot overlay text, so the caption lives here. Copy lives in `scripts/cover_copy.py`; `scripts/cover_build.py` renders the base image and the og image from it.*
 
 **Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club version](https://tangoai.club/tools/hardware.html)
 

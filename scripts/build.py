@@ -748,9 +748,57 @@ main{min-width:0}
   border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);
   backdrop-filter:saturate(180%) blur(16px);color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer}
 .narrative-body{transition:opacity var(--dur-panel) var(--ease)}
-.narrative-cover{margin:20px auto 0;max-width:760px}
-.narrative-cover img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
-@media(max-width:720px){.narrative-cover{margin-top:14px}.narrative-cover img{border-radius:14px}}
+.ohbcv{margin:20px auto 0;max-width:760px;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+/* 宣传图文字层（ohbcv）：底图无字，文字 HTML 叠加，四语共用一张底图 */
+.ohbcv{position:relative;container-type:inline-size;aspect-ratio:16/9;overflow:hidden;background:#eef7f3}
+.ohbcv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ohbcv-tx{position:absolute;inset:0;color:#0d2a2e;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.ohbcv-brand{position:absolute;left:5.25%;top:8%;display:inline-flex;align-items:center;gap:.8cqw;background:rgba(255,255,255,.9);border:1px solid #bedcd5;border-radius:999px;padding:.85cqw 1.7cqw;font-size:1.8cqw;font-weight:600;white-space:nowrap}
+.ohbcv-brand i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#0e9f8f;flex:none}
+.ohbcv-title{position:absolute;left:5.25%;top:17%;margin:0;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:4.7cqw;line-height:1.22;font-weight:800;letter-spacing:.01em}
+.ohbcv-title span{display:block}
+.ohbcv-title .ohbcv-t2{color:#0a786c}
+.ohbcv-sub{position:absolute;left:5.4%;top:42%;margin:0;max-width:46%;font-size:1.62cqw;line-height:1.45;color:#5c7072}
+.ohbcv-cards{position:absolute;left:5.25%;top:48%;width:46.25%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25cqw}
+.ohbcv-card{background:rgba(255,255,255,.88);border:1px solid #c3e0d9;border-radius:1.4cqw;padding:1cqw 1.4cqw}
+.ohbcv-card b{display:block;font-size:2.65cqw;line-height:1.15;color:#0a786c;font-weight:800}
+.ohbcv-card span{display:block;margin-top:.35cqw;font-size:1.05cqw;line-height:1.4;color:#5c7072}
+.ohbcv-stages{position:absolute;left:5.25%;top:64%;width:46.25%;background:rgba(255,255,255,.88);border:1px solid #c3e0d9;border-radius:999px;padding:1.15cqw 2.2cqw 1.7cqw}
+.ohbcv-stages ol{position:relative;display:flex;list-style:none;margin:0;padding:0}
+.ohbcv-stages ol::before{content:"";position:absolute;left:10%;right:10%;bottom:-.85cqw;height:.38cqw;border-radius:99px;background:#0e9f8f}
+.ohbcv-stages li{flex:1;text-align:center;font-size:1.4cqw;font-weight:600;position:relative}
+.ohbcv-stages li::after{content:"";position:absolute;left:50%;bottom:-1.28cqw;width:1.15cqw;height:1.15cqw;margin-left:-.58cqw;border-radius:50%;background:#0e9f8f}
+.ohbcv-stages li:last-child::after{background:#f5a623;box-shadow:0 0 0 .55cqw rgba(255,205,85,.55)}
+.ohbcv-bottom{position:absolute;left:5.4%;top:79.5%;margin:0;max-width:47%;font-size:1.52cqw;font-weight:600}
+.ohbcv-links{position:absolute;left:5.4%;top:87%;font-size:1.4cqw;line-height:1.55;color:#5c7072}
+.ohbcv-links span{display:block}
+.ohbcv-frame{position:absolute;left:58.8%;top:12.6%;max-width:27.5%;font-size:1.48cqw;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohbcv-pct{position:absolute;right:7%;top:12.2%;font-size:2.05cqw;font-weight:800;color:#0a786c}
+.ohbcv-part{position:absolute;width:13.6%;font-size:1.14cqw;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohbcv-p1{left:59.7%;top:36.6%}.ohbcv-p2{left:78.9%;top:36.6%}
+.ohbcv-p3{left:59.7%;top:58.4%}.ohbcv-p4{left:78.9%;top:58.4%}
+.ohbcv-p5{left:69.3%;top:80%}
+@media(max-width:640px){
+.ohbcv{aspect-ratio:auto;display:flex;flex-direction:column}
+.ohbcv>img{position:static;order:2;height:290px;object-position:88% 50%}
+.ohbcv-tx{position:static;order:1;padding:20px 20px 6px;background:linear-gradient(150deg,#dff3ec,#f4faf7 60%,#fdf3e0)}
+.ohbcv-brand{position:static;font-size:13px;padding:6px 13px;gap:7px}
+.ohbcv-brand i{width:9px;height:9px}
+.ohbcv-title{position:static;margin-top:14px;font-size:34px}
+.ohbcv-sub{position:static;margin-top:10px;max-width:none;font-size:14.5px}
+.ohbcv-cards{position:static;width:auto;margin-top:16px;gap:9px}
+.ohbcv-card{border-radius:13px;padding:10px 11px}
+.ohbcv-card b{font-size:21px}
+.ohbcv-card span{font-size:11px;margin-top:3px}
+.ohbcv-stages{position:static;width:auto;margin-top:12px;padding:11px 14px 17px}
+.ohbcv-stages li{font-size:13px}
+.ohbcv-stages ol::before{bottom:-8px;height:3px}
+.ohbcv-stages li::after{bottom:-12px;width:9px;height:9px;margin-left:-4.5px}
+.ohbcv-bottom{position:static;margin-top:15px;max-width:none;font-size:14px}
+.ohbcv-links{position:static;margin:8px 0 14px;font-size:12.5px;overflow-wrap:anywhere}
+.ohbcv-frame,.ohbcv-pct,.ohbcv-part{display:none}
+}
+@media(max-width:720px){.ohbcv{margin-top:14px;border-radius:14px}}
 .narrative.collapsed{padding:14px 12px 12px;text-align:left}
 .narrative.collapsed h1{font-size:22px;margin-top:2px}
 .narrative.collapsed .narrative-body{display:none}
@@ -947,7 +995,17 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
-    <figure class="narrative-cover reveal d2"><img id="ohbCoverImg" src="assets/cover-zh.png" alt="造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手" loading="eager" decoding="async"></figure>
+    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base.png" alt="造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手" loading="eager"><div class="ohbcv-tx">
+<span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
+<p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
+<p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
+<div class="ohbcv-cards"><div class="ohbcv-card"><b>598</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
+<div class="ohbcv-stages"><ol><li>创意</li><li>仿真</li><li>采购</li><li>组装</li><li>成品</li></ol></div>
+<p class="ohbcv-bottom">一句话拆解创意 → 方案 + BOM 预估单</p>
+<div class="ohbcv-links"><span>tangoai.club/tools/hardware.html</span><span>github.com/momoq/open-hardware-bom</span></div>
+<span class="ohbcv-frame">桌面 AI 助手 · 组装完成 ✓</span><span class="ohbcv-pct">100%</span>
+<span class="ohbcv-part ohbcv-p1">ESP32-S3  ¥10.4–18</span><span class="ohbcv-part ohbcv-p2">OLED 屏</span><span class="ohbcv-part ohbcv-p3">INMP441 麦克风</span><span class="ohbcv-part ohbcv-p4">DHT22 温湿度</span><span class="ohbcv-part ohbcv-p5">3W 喇叭</span>
+</div></figure>
     <div class="stats reveal d2" id="stats"></div>
     <p class="narrative-note reveal d3" id="narrativeNote"></p>
     <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
@@ -3765,6 +3823,19 @@ try{lang=localStorage.getItem(KEY)||"zh";}catch(e){}
 if(["zh","en","ja","ko"].indexOf(lang)<0)lang="zh";
 /* 精确整句字典（UI 文案） */
 var EXACT={
+/* 宣传图文字层（底图无字，文字走字典） */
+"做硬件应该像做软件一样简单":"Building hardware should be as easy as building software",
+"项元器件 · 全部 3D":"parts · all in 3D",
+"项 Amazon 美元价已核":"Amazon prices checked",
+"五段":"5 steps",
+"创意到成品流水线":"idea to finished product",
+"一句话拆解创意 → 方案 + BOM 预估单":"Describe it in one line → plan + BOM estimate",
+"桌面 AI 助手 · 组装完成 ✓":"Desktop AI assistant · assembled ✓",
+"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
+"OLED 屏":"OLED display",
+"INMP441 麦克风":"INMP441 microphone",
+"DHT22 温湿度":"DHT22 temp+humidity",
+"3W 喇叭":"3W speaker",
 "造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
 "把想法，":"Ideas,",
 "做成真的。":"made real.",
@@ -4095,6 +4166,20 @@ function convertPrices(s){
 
 /* 日/韩：叙事 Hero + UI 骨架（顶栏/双Tab/工具栏/五段）；零件备注等数据文本保留中文，页面有标注 */
 var JA={
+/* 宣传图文字层（底图无字，文字走字典） */
+"做硬件应该像做软件一样简单":"ハードウェア作りは、ソフトウェア作りと同じくらい簡単に",
+"项元器件 · 全部 3D":"部品 · すべて3D",
+"项 Amazon 美元价已核":"Amazon価格を確認済み",
+"五段":"5段階",
+"创意到成品流水线":"アイデアから完成品まで",
+"一句话拆解创意 → 方案 + BOM 预估单":"一文で伝える → 方案 + BOM見積もり",
+"桌面 AI 助手 · 组装完成 ✓":"デスクトップAIアシスタント · 組立完了 ✓",
+"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
+"OLED 屏":"OLEDディスプレイ",
+"INMP441 麦克风":"INMP441 マイク",
+"DHT22 温湿度":"DHT22 温湿度",
+"3W 喇叭":"3W スピーカー",
+"仿真":"検証",
 "造物工坊 · IdeaForge":"IdeaForge · メーカーワークショップ","造物工坊":"IdeaForge",
 "把想法，":"アイデアを、","做成真的。":"本物に。","收起":"閉じる","展开":"開く",
 "先算钱，再下单":"まず計算、それから注文","拆一个想法看看 →":"アイデアを分解してみる →",
@@ -4126,6 +4211,20 @@ var JA={
 "完成":"完了","跳过":"スキップ","保存到本机":"ローカル保存","清除":"クリア","模型名":"モデル名","AI 厂商":"AIプロバイダ"
 };
 var KO={
+/* 宣传图文字层（底图无字，文字走字典） */
+"做硬件应该像做软件一样简单":"하드웨어 만들기는 소프트웨어 만들기만큼 쉬워야 합니다",
+"项元器件 · 全部 3D":"부품 · 전부 3D",
+"项 Amazon 美元价已核":"Amazon 가격 확인 완료",
+"五段":"5단계",
+"创意到成品流水线":"아이디어에서 완성품까지",
+"一句话拆解创意 → 方案 + BOM 预估单":"한 문장으로 설명 → 계획 + BOM 견적",
+"桌面 AI 助手 · 组装完成 ✓":"데스크톱 AI 어시스턴트 · 조립 완료 ✓",
+"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
+"OLED 屏":"OLED 디스플레이",
+"INMP441 麦克风":"INMP441 마이크",
+"DHT22 温湿度":"DHT22 온습도",
+"3W 喇叭":"3W 스피커",
+"仿真":"검증",
 "造物工坊 · IdeaForge":"IdeaForge · 메이커 워크숍","造物工坊":"IdeaForge",
 "把想法，":"아이디어를 ","做成真的。":"진짜로。","收起":"접기","展开":"펼치기",
 "先算钱，再下单":"먼저 계산, 그다음 주문","拆一个想法看看 →":"아이디어 하나 분해해 보기 →",
@@ -4217,8 +4316,7 @@ function applyAll(){
     document.title=lang!=="zh"?translate(document.__ohbTitle):document.__ohbTitle;
     applyNode(document.body);
   var cov=document.getElementById("ohbCoverImg");
-  if(cov){var cs="assets/cover-"+lang+".png";
-    if(cov.getAttribute("src")!==cs){cov.onerror=function(){this.onerror=null;this.src="assets/cover.png";};cov.src=cs;}
+  if(cov){/* 宣传图底图无字、四语共用，切语言只换 HTML 文字层，不换图 */
     cov.alt={zh:"造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手",en:"IdeaForge parts assembling into a desktop AI assistant: dev board, display, microphone and sensors",ja:"造物工坊 IdeaForgeの部品がデスクトップAIアシスタントに組み上がるイメージ：開発ボード、画面、マイク、センサー",ko:"IdeaForge 부품들이 데스크톱 AI 비서로 조립되는 이미지: 개발보드, 화면, 마이크, 센서"}[lang];}
     var nt=document.getElementById("narrativeToggle"),nv=document.getElementById("narrative");
     if(nt&&nv)nt.textContent=TOGGLE[lang][nv.classList.contains("collapsed")?1:0];
