@@ -206,6 +206,8 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 ## Idea-decomposition Skill + local rule-based decomposition
 
+The page opens with dual top tabs: **BOM Price Book** first (default; 486 parts with photos/prices, whole-machine BOMs, per-part 3D viewer), **AI Hardware Pipeline** second (five-stage flow, idea decomposition with step-by-step wizard + paste-a-link clone, Spark Collider, idea library). Deep links such as `#idea-1` auto-switch to the pipeline tab.
+
 Turn a one-line hardware idea into a buildable project, in two layers:
 
 - **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM estimate against the 486-part price database (core/accessories/optional grouped, total = priced core+accessories, optional counted separately, unverifiable prices labeled TBD, never invented, copyable list), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)

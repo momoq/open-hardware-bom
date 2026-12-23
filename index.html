@@ -302,6 +302,19 @@ footer a{color:var(--accent)}
 .asm-steps li.bv-step-sel{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 @media (max-width:640px){.bv-stage{height:290px}.bv-body{grid-template-columns:1fr}
   .bv-index{border-right:0;border-bottom:1px solid #1e3448;max-height:150px}}
+/* ---------- 顶部双 Tab：BOM 价格册（默认）/ AI 硬件创意流水线（与网站版对齐） ---------- */
+:root{--maintabs-h:64px}
+.maintabs{position:sticky;top:var(--topbar-h);z-index:49;display:flex;gap:6px;padding:10px 0 8px;background:var(--bg)}
+.maintabs button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
+.maintabs button small{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.maintabs button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.maintabs button[aria-selected="true"] small{opacity:.85}
+@media (max-width:720px){:root{--maintabs-h:62px}.maintabs button{font-size:15px;min-height:44px}.maintabs button small{display:none}}
+.flowbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+.toolbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+aside.filters{top:calc(var(--topbar-h) + var(--maintabs-h) + 11px);
+  max-height:calc(100dvh - var(--topbar-h) - var(--maintabs-h) - 23px)}
+h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(--flowbar-h) + 14px)}
 @media (prefers-reduced-motion:reduce){.bv-hotspot.step-lit{animation:none}}
 
 /* 真 GLB 模型查看器 */
@@ -557,7 +570,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">AI 硬件工坊 <i>Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
+    <a href="#parts-sec-title">BOM 价格册</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">创意库</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -583,6 +596,56 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   <div class="stats" id="stats"></div>
 </header>
 
+<div class="maintabs" role="tablist" aria-label="主视图切换">
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>486 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
+</div>
+<section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
+<h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
+<div class="layout" id="parts-sec">
+  <aside class="filters" id="filters" aria-label="零件筛选">
+    <h3>价格区间</h3>
+    <div class="chips" id="priceChips"></div>
+    <h3>分组</h3>
+    <div id="groupList"></div>
+    <h3>价格状态</h3>
+    <div class="chips">
+      <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
+      <button type="button" class="chip" id="pricedOnly" aria-pressed="false">只看有价</button>
+    </div>
+    <button type="button" class="clearbtn" id="clearFilters">清除全部筛选</button>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <button type="button" class="topbtn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选</button>
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
+      </div>
+      <select id="sort" aria-label="排序方式">
+        <option value="default">默认排序</option>
+        <option value="low">价格低 → 高</option>
+        <option value="high">价格高 → 低</option>
+        <option value="name">按名称</option>
+      </select>
+      <div class="seg" role="group" aria-label="视图切换">
+        <button type="button" data-view-btn="grid" aria-pressed="true">网格</button>
+        <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
+      </div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="grid" id="parts"></div>
+    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
+  </main>
+</div>
+
+<h2 id="examples-sec"><span class="stage-eyebrow">阶段 3 · 采购</span>整机项目示例（BOM 合计）</h2>
+<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
+<div class="pgrid" id="examples" style="margin-top:16px"></div>
+
+</section>
+<section id="panel-pipeline" role="tabpanel" aria-label="AI 硬件创意流水线" hidden>
 <nav class="flowbar" aria-label="五段工作流"><div class="flowbar-in">
   <a class="flow-step" href="#ideas-sec"><span class="fno">1</span><span class="ftxt"><span class="fname">创意</span><span class="fout">点子 + 方案与 BOM 草案</span></span><span class="fcount">25</span></a><span class="flow-arrow">→</span>
   <a class="flow-step" href="#sim-sec"><span class="fno">2</span><span class="ftxt"><span class="fname">仿真验证</span><span class="fout">iterx 产物与接线图 · 采购闸门</span></span><span class="fcount">1/25</span></a><span class="flow-arrow">→</span>
@@ -664,49 +727,6 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <div class="pgrid" id="ideas" style="margin-top:12px"></div>
 <p class="empty" id="ideaFilterEmpty" hidden></p>
 
-<h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
-<div class="layout" id="parts-sec">
-  <aside class="filters" id="filters" aria-label="零件筛选">
-    <h3>价格区间</h3>
-    <div class="chips" id="priceChips"></div>
-    <h3>分组</h3>
-    <div id="groupList"></div>
-    <h3>价格状态</h3>
-    <div class="chips">
-      <button type="button" class="chip" id="verOnly" aria-pressed="false">只看淘宝实核</button>
-      <button type="button" class="chip" id="pricedOnly" aria-pressed="false">只看有价</button>
-    </div>
-    <button type="button" class="clearbtn" id="clearFilters">清除全部筛选</button>
-  </aside>
-
-  <main>
-    <div class="toolbar">
-      <button type="button" class="topbtn filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filters">筛选</button>
-      <div class="search">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="搜索零件：ESP32 / 麦克风 / 舵机 / 杜邦线…" aria-label="搜索零件">
-      </div>
-      <select id="sort" aria-label="排序方式">
-        <option value="default">默认排序</option>
-        <option value="low">价格低 → 高</option>
-        <option value="high">价格高 → 低</option>
-        <option value="name">按名称</option>
-      </select>
-      <div class="seg" role="group" aria-label="视图切换">
-        <button type="button" data-view-btn="grid" aria-pressed="true">网格</button>
-        <button type="button" data-view-btn="list" aria-pressed="false">列表</button>
-      </div>
-    </div>
-    <p class="count" id="count" role="status"></p>
-    <div class="grid" id="parts"></div>
-    <p class="empty" id="empty" hidden>没有符合的零件，试试清除筛选或换个关键词。</p>
-  </main>
-</div>
-
-<h2 id="examples-sec"><span class="stage-eyebrow">阶段 3 · 采购</span>整机项目示例（BOM 合计）</h2>
-<p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
-<div class="pgrid" id="examples" style="margin-top:16px"></div>
-
 <h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
@@ -723,6 +743,8 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <h3 id="finished-sec" class="anchor-sec" style="margin-top:26px"><span class="stage-eyebrow">阶段 5 · 成品</span>成品记录</h3>
 <div id="finishedList"></div>
 <p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。INMP441 / MAX98357 目录有件可录入，查不到的裸模块用虚拟件自定义针脚。仿真由 iterx 驱动（Apache-2.0，github.com/iterxlab/iterx-cli）。</p>
+
+</section>
 
 <footer>
   <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
@@ -3087,6 +3109,36 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
     e.preventDefault();
     open(b.dataset.model3d,b.dataset.model3dName||b.dataset.model3d,b.dataset.model3dImg||"");
   });
+})();
+</script>
+<script>
+/* 顶部双 Tab：BOM 价格册默认打开 / AI 硬件创意流水线切换（与网站版对齐） */
+(function(){
+  var tabs=document.querySelectorAll("[data-main-tab]");
+  var panels={bom:document.getElementById("panel-bom"),pipeline:document.getElementById("panel-pipeline")};
+  if(!tabs.length||!panels.bom||!panels.pipeline) return;
+  function show(name,scroll){
+    if(!panels[name]) name="bom";
+    tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.mainTab===name));});
+    panels.bom.hidden=name!=="bom";
+    panels.pipeline.hidden=name!=="pipeline";
+    if(scroll) window.scrollTo({top:0});
+  }
+  tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.mainTab,true);});});
+  var PIPELINE_HASH=/^#(idea-[0-9]+|gen-sec|spark-sec|ideas-sec|external-sec|sim-sec|asm-sec|finished-sec)$/;
+  function fromHash(){
+    var h=location.hash||"";
+    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
+  }
+  window.addEventListener("hashchange",fromHash);
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    var h=a.getAttribute("href");
+    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
+  });
+  fromHash();
 })();
 </script>
 </body>
