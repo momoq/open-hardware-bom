@@ -1552,6 +1552,22 @@
    ],
    "budget": "超¥100；HDMI采集待核实",
    "note": "浏览器远程看屏+键鼠+装系统。GPL-3.0。约10,658 star。"
+  },
+  {
+   "name": "Koyori-TTS Nano（ESP32-S3 离线日语语音合成）",
+   "category": "语音助手",
+   "url": "https://github.com/yossy79/Koyori-TTS-Nano",
+   "license": "代码 Apache-2.0 + 模型 Koyori Model License 2.0（可商用，附规约署名）",
+   "difficulty": 2,
+   "parts": [
+    "esp32-s3",
+    "max98357",
+    "speaker-3w-40mm",
+    "dht22",
+    "oled-096"
+   ],
+   "budget": "会说话温度计核心 ¥22.1–37.3；加 OLED ¥28.8–52.3；辅料待核实未计入",
+   "note": "来源 X 帖 2135656031804080550（@yossy0107）。ESP32-S3 无 PSRAM 跑日语神经 TTS，作者实测 2.583 倍实时、首声 73.7ms，模型 12.26 万参数。只吃假名、单句 ≤64 音素，音质未独立验证；MAX98357A 例程作者仅编译验证未实机。许可证分层：代码 Apache-2.0，模型 Koyori Model License 2.0 可商用可嵌入收费产品，须附规约、明示话者与语音条件。M5 AtomS3R+Echo Base 路线零件待核实，未计入 BOM。"
   }
  ]
 }

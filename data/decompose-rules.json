@@ -1,7 +1,7 @@
 {
  "meta": {
   "name": "hardware-idea-decompose-rules",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generatedAt": "2026-12-23",
   "currency": "CNY",
   "purpose": "网站/开源库本地规则拆解：用户输入自然语言想法，本地引擎按 keywords 匹配规则，生成结构化点子草稿；不调用模型、不编价。",
@@ -39,7 +39,8 @@
    "access-security",
    "desktop-pet",
    "audio-player",
-   "local-llm-hub"
+   "local-llm-hub",
+   "offline-tts"
   ]
  },
  "rules": [
@@ -2162,6 +2163,174 @@
     "note": "只合计非可选且已计价零件；待核实项不计入、不编价"
    },
    "mvpSteps": "1. iterx 不支持此类 Linux 板：改桌面端先跑通模型量化与 API，再上板验证；标注未仿真，不假装通过。\n2. 散热与电源先装；系统镜像与模型文件备份；机箱留通风。\n3. 测首字延迟、生成速度、连续 1 小时温度与断电恢复；与云端同题对比质量。"
+  },
+  {
+   "id": "offline-tts",
+   "priority": 35,
+   "titleTemplate": "离线语音播报小设备",
+   "pitchTemplate": "不联网也能开口报数：传感器读数转成短句语音播出来。",
+   "keywords": [
+    "离线语音",
+    "离线播报",
+    "语音合成",
+    "TTS",
+    "会说话的温度计",
+    "日语播报",
+    "开口说话",
+    "语音播报"
+   ],
+   "scene": "桌面/家居",
+   "aiCapability": "离线语音",
+   "platform": {
+    "recommended": "ESP32",
+    "recommendedBoard": "ESP32-S3 开发板",
+    "reason": "离线语音按语言分流：日语短句用 Koyori-TTS Nano（无 PSRAM 可跑，作者实测 2.583 倍实时）；中文短句用 LingTTS（商用需书面授权）或 SYN6288/XFS5152 串口模块（¥36–71，买来即用）；长文/多语/高音质走云端 TTS。",
+    "alternatives": [
+     {
+      "platform": "语音模块",
+      "board": "TTS 语音合成模块（SYN6288 / XFS5152）",
+      "tradeoff": "中文串口发文本就朗读，省开发；音质芯片感，贵过纯软件方案"
+     },
+     {
+      "platform": "云端",
+      "board": "ESP32-S3 + 云端 TTS",
+      "tradeoff": "音质最好多语全，但依赖网络与账号按量付费"
+     }
+    ],
+    "tradeoffs": "先定语言和联网条件再选：日语离线 Koyori，中文离线模块或 LingTTS，长文云端。Koyori 只吃假名、单句 ≤64 音素，别拿它读长文。"
+   },
+   "hardware": "ESP32-S3 + MAX98357 + 3W 喇叭 + DHT22（可选 OLED）",
+   "aiApproach": "传感器读数→拼短句模板→端侧离线 TTS 合成→I2S 功放播放；中文走模块串口或 LingTTS，日语走 Koyori。",
+   "parts": [
+    {
+     "name": "ESP32-S3 开发板",
+     "qty": 1,
+     "role": "主控+离线合成",
+     "optional": false,
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "unverified": false,
+     "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮"
+    },
+    {
+     "name": "MAX98357 功放模块",
+     "qty": 1,
+     "role": "I2S 功放",
+     "optional": false,
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref",
+     "kindLabel": "公开渠道参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "公开采购清单 ¥5–8",
+     "unverified": false,
+     "note": "品牌模块（如 DFRobot）约 ¥30；喇叭另购"
+    },
+    {
+     "name": "3W 全频喇叭",
+     "qty": 1,
+     "role": "发声",
+     "optional": false,
+     "priceLow": 3.8,
+     "priceHigh": 6,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "立创单件/工厂批发价 2026-12-22",
+     "unverified": false,
+     "note": "小音箱/语音助手发声"
+    },
+    {
+     "name": "DHT22 温湿度传感器",
+     "qty": 1,
+     "role": "读数来源",
+     "optional": false,
+     "priceLow": 2.9,
+     "priceHigh": 5.3,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝实核价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥5.3，多数包邮",
+     "unverified": false,
+     "note": "DHT22/AM2302模块典型¥4.3–6.5；代表商品¥4.62包邮"
+    },
+    {
+     "name": "0.96寸 OLED 显示屏",
+     "qty": 1,
+     "role": "可选显示",
+     "optional": true,
+     "priceLow": 6.7,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref",
+     "kindLabel": "淘宝参考价·第三方清单",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
+     "unverified": false,
+     "note": "多源区间"
+    }
+   ],
+   "mvpSteps": [
+    "先跑通离线合成例程出声",
+    "接传感器拼播报短句",
+    "按键或定时触发播报",
+    "装外壳调音量"
+   ],
+   "risks": [
+    "Koyori 只支持日语假名输入，中文不能用",
+    "音质未独立验证，先听 demo 再定",
+    "MAX98357A 例程作者仅编译验证，接线需实机核"
+   ],
+   "bomTotal": {
+    "priceLow": 22.1,
+    "priceHigh": 37.3,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "只合计非可选且已计价零件；可选 OLED 另计 ¥6.7–15，辅料待核实不计入、不编价"
+   },
+   "scoreSuggestion": {
+    "difficulty": 2,
+    "feasibility": 4,
+    "fun": 4,
+    "usefulness": 3,
+    "rationale": "链路成熟；语言限定决定适用面。"
+   },
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "先定语言与联网条件：日语 Koyori、中文模块/LingTTS、长文云端。",
+     "gate": "语言路线确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "iterx check/build/sim",
+     "detail": "验 I2S 针脚与播报状态机；音质仿真验不了，先听作者 demo。",
+     "gate": "仿真通过才进采购"
+    },
+    {
+     "stage": "采购",
+     "title": "采购闸门",
+     "detail": "喇叭阻抗功率与功放匹配；MAX98357A 例程作者仅编译验证，预留改线余地。",
+     "gate": "未仿真通过不下单"
+    },
+    {
+     "stage": "组装",
+     "title": "组装焊接",
+     "detail": "功放电源加电容稳压，喇叭线短粗，先测通断再上电。",
+     "gate": "极性确认后上电"
+    },
+    {
+     "stage": "成品",
+     "title": "成品验收",
+     "detail": "断网播报 20 句，测首声延迟、音量与误读，记录实测。",
+     "gate": "逐项验收并回填风险清单"
+    }
+   ],
+   "tags": "离线语音,TTS,ESP32-S3"
   }
  ]
 }
