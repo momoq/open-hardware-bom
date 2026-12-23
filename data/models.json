@@ -1,7 +1,7 @@
 {
  "meta": {
   "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计，photo=照片贴图+形状模板；参数以官方文档/BOM为准",
-  "count": 487
+  "count": 599
  },
  "models": {
   "esp32-s3": {
@@ -24045,6 +24045,5494 @@
      "posMm": [
       -16.2,
       -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "ch32v003-dev-board": {
+   "file": "assets/models/ch32v003-dev-board.glb",
+   "bytes": 73228,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "QingKe V2A RISC-V 48MHz，16KB Flash/2KB SRAM，CH32V003F4P6 核心板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ch32v307-dev-board": {
+   "file": "assets/models/ch32v307-dev-board.glb",
+   "bytes": 89512,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "QingKe V4F RISC-V 144MHz，USB 高速+以太网 PHY",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "gd32f103-dev-board": {
+   "file": "assets/models/gd32f103-dev-board.glb",
+   "bytes": 61556,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M3 108MHz，GD32F103C8T6，与 STM32F103 引脚兼容，Type-C 核心板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "gd32vf103-longan-nano": {
+   "file": "assets/models/gd32vf103-longan-nano.glb",
+   "bytes": 60196,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RISC-V GD32VF103CBT6，128KB Flash/32KB SRAM，带 0.96 寸 IPS 屏",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "bl616-m0s-dock": {
+   "file": "assets/models/bl616-m0s-dock.glb",
+   "bytes": 74188,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "WiFi6+BT5.2+Zigbee，4MB Flash/512KB SRAM",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "bl618-ai-m61-32s-kit": {
+   "file": "assets/models/bl618-ai-m61-32s-kit.glb",
+   "bytes": 91456,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "WiFi6+BLE5.3+Thread，Ai-Thinker Ai-M61-32S 模组开发板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "k210-maixcube": {
+   "file": "assets/models/k210-maixcube.glb",
+   "bytes": 48824,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "双核 RV64 400MHz+KPU 神经网络加速，带摄像头与屏的 AI 视觉板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-h2-devkitm-1": {
+   "file": "assets/models/esp32-h2-devkitm-1.glb",
+   "bytes": 76552,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "BLE+802.15.4（Thread/Zigbee），4MB Flash，ESP32-H2-MINI-1 模组",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-c5-dev-board": {
+   "file": "assets/models/esp32-c5-dev-board.glb",
+   "bytes": 96668,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "双频 WiFi6（2.4/5GHz）+BLE5+802.15.4，RISC-V 240MHz；带屏版 2.8 寸 IPS 触控",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "stm32h743-weact-core": {
+   "file": "assets/models/stm32h743-weact-core.glb",
+   "bytes": 69144,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M7 480MHz，2MB Flash/1MB RAM",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "stm32f411-blackpill": {
+   "file": "assets/models/stm32f411-blackpill.glb",
+   "bytes": 83520,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M4F 100MHz，512KB Flash/128KB RAM，USB-C",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "nrf54l15-dk": {
+   "file": "assets/models/nrf54l15-dk.glb",
+   "bytes": 78540,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M33，BLE/NFC/802.15.4，支持 Thread/Zigbee/Matter",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "air001-dev-board": {
+   "file": "assets/models/air001-dev-board.glb",
+   "bytes": 61908,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M0+ 48MHz，32KB Flash/4KB SRAM，TSSOP20",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "air32f103-dev-board": {
+   "file": "assets/models/air32f103-dev-board.glb",
+   "bytes": 76064,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M4 最高 216MHz，128KB Flash/32KB RAM，BluePill 板型",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "py32f030-startkit": {
+   "file": "assets/models/py32f030-startkit.glb",
+   "bytes": 70316,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Cortex-M0+ 48MHz，最高 64KB Flash/8KB SRAM，官方 Startkit",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ch32v203-qt-py": {
+   "file": "assets/models/ch32v203-qt-py.glb",
+   "bytes": 93288,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RISC-V 144MHz，32KB+224KB Flash/10KB SRAM，STEMMA QT 接口，USB-C",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "hx711-load-cell-kit": {
+   "file": "assets/models/hx711-load-cell-kit.glb",
+   "bytes": 55084,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "24 位 ADC HX711 模块+悬臂梁称重传感器（1/5/10/20kg 可选）",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "icm-20948-module": {
+   "file": "assets/models/icm-20948-module.glb",
+   "bytes": 73392,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "三轴加速度+三轴陀螺+三轴磁力计，I2C/SPI",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mpu9250-module": {
+   "file": "assets/models/mpu9250-module.glb",
+   "bytes": 76012,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "三轴加速度+三轴陀螺+三轴磁力计，GY-9250 通用模块",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "fsr-pressure-film": {
+   "file": "assets/models/fsr-pressure-film.glb",
+   "bytes": 37984,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "170mm 条形薄膜，量程 20g–10kg",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "pc817-optocoupler-pack": {
+   "file": "assets/models/pc817-optocoupler-pack.glb",
+   "bytes": 51412,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "PC817B DIP-4 光耦 100 只装",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "transistor-assortment-kit": {
+   "file": "assets/models/transistor-assortment-kit.glb",
+   "bytes": 71224,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "S8050/8550/5551/9013/C945/2222/3904 等 24 种 840 只盒装（另有 10 种 200 只小盒）",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "diode-assortment-kit": {
+   "file": "assets/models/diode-assortment-kit.glb",
+   "bytes": 76244,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "1N4148/4007/5819/5399/5408/5822/FR107/FR207 共 100 只",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mosfet-assortment-pack": {
+   "file": "assets/models/mosfet-assortment-pack.glb",
+   "bytes": 61732,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "IRF510/520/540/640/740/840 等 TO-220 10 只混装",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "tec1-12706-peltier": {
+   "file": "assets/models/tec1-12706-peltier.glb",
+   "bytes": 46640,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "40×40mm，12V/6A，帕尔贴制冷片",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "gan-pd-65w-charger": {
+   "file": "assets/models/gan-pd-65w-charger.glb",
+   "bytes": 58656,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "65W 氮化镓快充，多口（2C1A 等）PD 输出",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mgm240p-matter-module": {
+   "file": "assets/models/mgm240p-matter-module.glb",
+   "bytes": 82952,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "EFR32MG24，Matter/Thread/Zigbee/BLE，1.5MB Flash/256KB RAM",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "vl53l1x-tof-module": {
+   "file": "assets/models/vl53l1x-tof-module.glb",
+   "bytes": 61832,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "激光 ToF，量程 40–4000mm，940nm，I2C",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "scd41-co2-module": {
+   "file": "assets/models/scd41-co2-module.glb",
+   "bytes": 62456,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "光声 NDIR，CO2 400–5000ppm+温湿度，I2C",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "as5600-magnetic-encoder": {
+   "file": "assets/models/as5600-magnetic-encoder.glb",
+   "bytes": 51556,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    30,
+    45
+   ],
+   "form": "smallbox",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "12bit 绝对角度，I2C/PWM/模拟输出，需径向磁铁",
+     "posMm": [
+      0,
+      15.0,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      11.0,
+      12.0,
+      13.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "ld2450-mmwave-radar": {
+   "file": "assets/models/ld2450-mmwave-radar.glb",
+   "bytes": 50900,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "24GHz，最多 3 目标 X/Y 坐标跟踪，串口输出",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "tf-luna-lidar": {
+   "file": "assets/models/tf-luna-lidar.glb",
+   "bytes": 54260,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "单点 LiDAR，量程 0.2–8m，UART/I2C",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "sgp40-voc-module": {
+   "file": "assets/models/sgp40-voc-module.glb",
+   "bytes": 57912,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Sensirion SGP40，VOC Index 输出，I2C，Grove 接口",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ens160-air-quality-module": {
+   "file": "assets/models/ens160-air-quality-module.glb",
+   "bytes": 45132,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "ScioSense ENS160，AQI/TVOC/eCO2 输出，I2C/SPI，常与 AHT21 组合",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "qmi8658-imu-module": {
+   "file": "assets/models/qmi8658-imu-module.glb",
+   "bytes": 66644,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "三轴加速度+三轴陀螺，I2C/SPI，国产 MPU6050 替代",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "qualcomm-rb3-gen2": {
+   "file": "assets/models/qualcomm-rb3-gen2.glb",
+   "bytes": 84712,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "QCS6490 八核 Kryo 670、12 TOPS Hexagon、6GB LPDDR4x+128GB UFS、96Boards；Core/Vision 两版",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "qualcomm-rb5": {
+   "file": "assets/models/qualcomm-rb5.glb",
+   "bytes": 79880,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "QRB5165（骁龙865级）15 TOPS、8GB LPDDR5、96Boards、ROS2",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "dragonboard-410c": {
+   "file": "assets/models/dragonboard-410c.glb",
+   "bytes": 82480,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Snapdragon 410 四核 A53 1.2GHz、1GB LPDDR3+8GB eMMC、96Boards CE",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "rubik-pi-3": {
+   "file": "assets/models/rubik-pi-3.glb",
+   "bytes": 107780,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "QCS6490 12 TOPS、8GB LPDDR4x+128GB UFS、40pin GPIO、M.2 M-key",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "orange-pi-5-pro": {
+   "file": "assets/models/orange-pi-5-pro.glb",
+   "bytes": 84564,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3588S 八核 A76+A55、6 TOPS NPU、4/8/16GB LPDDR5、双 HDMI 2.1",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "radxa-rock-5a": {
+   "file": "assets/models/radxa-rock-5a.glb",
+   "bytes": 94508,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3588S、6 TOPS、4/8/16GB LPDDR4x、树莓派尺寸、40pin",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "firefly-roc-rk3588s-pc": {
+   "file": "assets/models/firefly-roc-rk3588s-pc.glb",
+   "bytes": 120664,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3588S 整板、6 TOPS、Firefly 工业向 SBC",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "orange-pi-3b": {
+   "file": "assets/models/orange-pi-3b.glb",
+   "bytes": 83084,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3566 四核 A55、1 TOPS NPU、2/4/8GB、M.2 SATA/NVMe、千兆",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "taishan-pi-rk3566": {
+   "file": "assets/models/taishan-pi-rk3566.glb",
+   "bytes": 50764,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3566、2GB+16GB 版、国产开源鸿蒙向开发板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "radxa-rock-3a": {
+   "file": "assets/models/radxa-rock-3a.glb",
+   "bytes": 69820,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3568 四核 A55 2.0GHz、0.8–1 TOPS NPU、2/4/8GB、双 M.2",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "firefly-roc-rk3308b-cc-plus": {
+   "file": "assets/models/firefly-roc-rk3308b-cc-plus.glb",
+   "bytes": 83764,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3308B 四核 A35、无屏音频/IoT 向小板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "orange-pi-4-lts": {
+   "file": "assets/models/orange-pi-4-lts.glb",
+   "bytes": 76120,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3399 双 A72+四 A53、Mali-T860、3GB LPDDR4+16GB eMMC",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "firefly-roc-rk3399-pc-pro": {
+   "file": "assets/models/firefly-roc-rk3399-pc-pro.glb",
+   "bytes": 95580,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RK3399 六核整板、4K60 解码、HDMI+DP",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "luckfox-pico-rv1106": {
+   "file": "assets/models/luckfox-pico-rv1106.glb",
+   "bytes": 76896,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "RV1106 Cortex-A7+RISC-V MCU、0.5–1 TOPS NPU、ISP、128/256MB",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "rv1126-dev-board": {
+   "file": "assets/models/rv1126-dev-board.glb",
+   "bytes": 70088,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "RV1126 四核 A7、2 TOPS NPU、4K 编码、ISP，IPC/人脸识别向",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "orange-pi-zero-2-h616": {
+   "file": "assets/models/orange-pi-zero-2-h616.glb",
+   "bytes": 60664,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "全志 H616 四核 A53、1GB、千兆、WiFi/BT、迷你板",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "banana-pi-bpi-m4-zero": {
+   "file": "assets/models/banana-pi-bpi-m4-zero.glb",
+   "bytes": 59732,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "全志 H618 四核 A53、2GB LPDDR4+8GB eMMC、Zero 尺寸",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "allwinner-t507-dev-board": {
+   "file": "assets/models/allwinner-t507-dev-board.glb",
+   "bytes": 69088,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "全志 T507 四核 A53、Android10/Linux、车规/工控、AHD/MIPI-CSI",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "allwinner-v853-dev-board": {
+   "file": "assets/models/allwinner-v853-dev-board.glb",
+   "bytes": 87628,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "全志 V853 三核异构、1 TOPS NPU、AI 视觉/IPC 向",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "khadas-vim3-a311d": {
+   "file": "assets/models/khadas-vim3-a311d.glb",
+   "bytes": 82780,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "A311D 四 A73+双 A53、5 TOPS NPU、2/4GB+16/32GB eMMC、M.2",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "odroid-c4-s905x3": {
+   "file": "assets/models/odroid-c4-s905x3.glb",
+   "bytes": 88856,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "S905X3 四核 A55 2.0GHz、4GB、千兆、HDMI2.0、40pin",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "radxa-zero-s905y2": {
+   "file": "assets/models/radxa-zero-s905y2.glb",
+   "bytes": 63944,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "S905Y2 四核 A53 1.8GHz、0.5–4GB、Zero 尺寸、WiFi/BT",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "khadas-vim3l-s905d3": {
+   "file": "assets/models/khadas-vim3l-s905d3.glb",
+   "bytes": 65292,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "S905D3 四核 A55、1.2 TOPS NPU、2GB+16GB eMMC",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mediatek-genio-510-evk": {
+   "file": "assets/models/mediatek-genio-510-evk.glb",
+   "bytes": 112808,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Genio 510 双 A78+四 A55、AI 视觉、官方评估套件含屏/配件",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mediatek-genio-700-evk": {
+   "file": "assets/models/mediatek-genio-700-evk.glb",
+   "bytes": 73768,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Genio 700 双 A78+六 A55、工业温宽版 SoC、官方 EVK",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mediatek-genio-1200-evk": {
+   "file": "assets/models/mediatek-genio-1200-evk.glb",
+   "bytes": 94524,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Genio 1200 四 A78+四 A55、4 TOPS APU、官方 EVK 含 LCD",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "radxa-nio-12l-genio1200": {
+   "file": "assets/models/radxa-nio-12l-genio1200.glb",
+   "bytes": 62492,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Genio 1200 八核、4 TOPS、8GB+64GB、双 2.5GbE、工业 SBC",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "mt7621-router-board": {
+   "file": "assets/models/mt7621-router-board.glb",
+   "bytes": 81620,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "联发科 MT7621 双核 MIPS 880MHz、千兆、OpenWrt 路由向模块",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "banana-pi-bpi-r3-mt7986": {
+   "file": "assets/models/banana-pi-bpi-r3-mt7986.glb",
+   "bytes": 78396,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "MT7986 Filogic 830 四核 A53、2GB+8GB eMMC、WiFi6、双 2.5GbE SFP",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "jetson-nano-b01": {
+   "file": "assets/models/jetson-nano-b01.glb",
+   "bytes": 98400,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Jetson Nano 4GB、128 核 Maxwell、472 GFLOPS、双 CSI",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "jetson-xavier-nx-devkit": {
+   "file": "assets/models/jetson-xavier-nx-devkit.glb",
+   "bytes": 99016,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Xavier NX 8/16GB、21 TOPS、384 核 Volta、6 核 Carmel",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "jetson-orin-nano-super": {
+   "file": "assets/models/jetson-orin-nano-super.glb",
+   "bytes": 95212,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "Orin Nano 8GB Super 模式 67 TOPS、6 核 A78AE、Ampere GPU",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "asus-nuc-14-pro": {
+   "file": "assets/models/asus-nuc-14-pro.glb",
+   "bytes": 39136,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "Core Ultra 5/7、Arc 核显+NPU、双雷电4、WiFi6E，准系统/整机",
+     "posMm": [
+      0,
+      21.0,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      41.0,
+      18.0,
+      33.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -19.0,
+      0
+     ]
+    }
+   ]
+  },
+  "intel-nuc-13-pro": {
+   "file": "assets/models/intel-nuc-13-pro.glb",
+   "bytes": 22100,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "Core i5-1340P、16GB+512GB 版、双雷电4",
+     "posMm": [
+      0,
+      21.0,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      41.0,
+      18.0,
+      33.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -19.0,
+      0
+     ]
+    }
+   ]
+  },
+  "beelink-ser5-max-ryzen": {
+   "file": "assets/models/beelink-ser5-max-ryzen.glb",
+   "bytes": 52380,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "Ryzen 7 5825U 八核、16GB+500GB、Radeon 核显",
+     "posMm": [
+      0,
+      21.0,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      41.0,
+      18.0,
+      33.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -19.0,
+      0
+     ]
+    }
+   ]
+  },
+  "rdk-ultra": {
+   "file": "assets/models/rdk-ultra.glb",
+   "bytes": 105676,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "96 TOPS BPU、八核 A55、SODIMM SOM 兼容 Jetson Orin 载板形态",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "axera-ax650n-aixinpai-pro": {
+   "file": "assets/models/axera-ax650n-aixinpai-pro.glb",
+   "bytes": 83600,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "AX650N 18 TOPS INT8/72 TOPS INT4、8K30 ISP、4GB",
+     "posMm": [
+      0,
+      7,
+      -8.8
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      43.0,
+      5,
+      27.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "cambricon-mlu220-m2": {
+   "file": "assets/models/cambricon-mlu220-m2.glb",
+   "bytes": 36524,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    90,
+    110
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "思元220、8 TOPS INT8/16 TOPS INT4、M.2 2280、8.25W，需 host",
+     "posMm": [
+      0,
+      21.0,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      41.0,
+      18.0,
+      33.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -19.0,
+      0
+     ]
+    }
+   ]
+  },
+  "sophgo-bm1684-m2": {
+   "file": "assets/models/sophgo-bm1684-m2.glb",
+   "bytes": 87924,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "BM1684、12 TOPS INT8、4GB LPDDR4、M.2 2280、10W，需 host",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "milk-v-duo-256m-sg2002": {
+   "file": "assets/models/milk-v-duo-256m-sg2002.glb",
+   "bytes": 64420,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "SG2002 RISC-V C906+ARM A53、256MB、1 TOPS TPU、百兆网口",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "milk-v-duo-s-sg2000": {
+   "file": "assets/models/milk-v-duo-s-sg2000.glb",
+   "bytes": 63412,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "SG2000、512MB+8GB eMMC、0.5 TOPS、WiFi6/BT5、双 CSI",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "starfive-visionfive-2": {
+   "file": "assets/models/starfive-visionfive-2.glb",
+   "bytes": 82652,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "JH7110 四核 U74 1.5GHz RISC-V、4/8GB、HDMI+MIPI、M.2 NVMe",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "milk-v-mars": {
+   "file": "assets/models/milk-v-mars.glb",
+   "bytes": 75372,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "JH7110 四核 RISC-V、4/8GB、树莓派形态、40pin、PoE 网口",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "sipeed-lichee-pi-4a": {
+   "file": "assets/models/sipeed-lichee-pi-4a.glb",
+   "bytes": 92624,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "玄铁 TH1520 四核 C910 RISC-V、最高 16GB、M.2/PCIe",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "quectel-ec800m-cn": {
+   "file": "assets/models/quectel-ec800m-cn.glb",
+   "bytes": 64252,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.1 bis 10/5Mbps，LGA 17.7×15.8mm，UART/USB",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "quectel-ec200u-cn": {
+   "file": "assets/models/quectel-ec200u-cn.glb",
+   "bytes": 78344,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.1 10/5Mbps，LCC，兼容 EC200x/EC2x 封装",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-sim7600g-h-hat": {
+   "file": "assets/models/waveshare-sim7600g-h-hat.glb",
+   "bytes": 54472,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.4 150/50Mbps 全球频段，GNSS，树莓派 HAT",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "simcom-a7670c-devboard": {
+   "file": "assets/models/simcom-a7670c-devboard.glb",
+   "bytes": 65456,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.1，数据/短信/通话版本可选，UART",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ml307a-gcln": {
+   "file": "assets/models/ml307a-gcln.glb",
+   "bytes": 56416,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.1 全网通，LCC+LGA 17.7×15.8mm，OpenCPU",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "air780ep-core-board": {
+   "file": "assets/models/air780ep-core-board.glb",
+   "bytes": 73816,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.1，LuatOS 二次开发，UART/DTU",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "quectel-rm500u-cn": {
+   "file": "assets/models/quectel-rm500u-cn.glb",
+   "bytes": 61736,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "5G Sub-6 n1/n41/n77/n78/n79，M.2 Key B",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "quectel-bc260y-cn": {
+   "file": "assets/models/quectel-bc260y-cn.glb",
+   "bytes": 77360,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat NB2，LCC 17.7×15.8mm，超低功耗",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ebyte-e22-900m30s": {
+   "file": "assets/models/ebyte-e22-900m30s.glb",
+   "bytes": 48912,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "SX1262，868/915MHz，30dBm，SPI，TCXO",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "efr32xg24-explorer-kit": {
+   "file": "assets/models/efr32xg24-explorer-kit.glb",
+   "bytes": 72036,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "EFR32MG24，Zigbee/Thread/Matter/BLE mesh",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "esp32-c5-devkitc-1": {
+   "file": "assets/models/esp32-c5-devkitc-1.glb",
+   "bytes": 68060,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "2.4/5GHz WiFi 6 + BLE + 802.15.4，N8R8",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "rtl8852be-wifi6-m2": {
+   "file": "assets/models/rtl8852be-wifi6-m2.glb",
+   "bytes": 77132,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "WiFi 6 双频 1201Mbps + BT5.2，M.2 2230 A/E Key，PCIe+USB",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "dwm3001cdk-uwb-kit": {
+   "file": "assets/models/dwm3001cdk-uwb-kit.glb",
+   "bytes": 52268,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "DW3110/DWM3001C，UWB 精确测距/RTLS，板载 nRF52833",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "sparkfun-neo-m9n": {
+   "file": "assets/models/sparkfun-neo-m9n.glb",
+   "bytes": 88360,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "u-blox M9，GPS/GLONASS/Galileo/北斗四系统，I2C/UART，~1.5m",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "atgm336h-5n71": {
+   "file": "assets/models/atgm336h-5n71.glb",
+   "bytes": 53876,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "北斗二/三号+GPS/QZSS/GLONASS，10.1×9.7mm SMD",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "ydlidar-x2": {
+   "file": "assets/models/ydlidar-x2.glb",
+   "bytes": 39636,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "360° 三角测距，0.12–8m，3kHz，5–8Hz，ROS",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "rplidar-s2": {
+   "file": "assets/models/rplidar-s2.glb",
+   "bytes": 37080,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "360° DTOF，30m（黑目标10m），32k 点/秒，IP65",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "unitree-lidar-l2": {
+   "file": "assets/models/unitree-lidar-l2.glb",
+   "bytes": 61872,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    55,
+    90
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "360°×96° 3D，64k 有效点/秒，30m，以太网",
+     "posMm": [
+      0,
+      7,
+      -7.2
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      25.5,
+      5,
+      22.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "arducam-imx477-ircut": {
+   "file": "assets/models/arducam-imx477-ircut.glb",
+   "bytes": 45628,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "IMX477 4056×3040，CS 6mm 镜头，自动 IR-CUT 日夜切换，CSI",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-imx219-160": {
+   "file": "assets/models/waveshare-imx219-160.glb",
+   "bytes": 58760,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "IMX219 8MP，160° FOV，CSI，Jetson/Pi",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "arducam-64mp-ov64a40": {
+   "file": "assets/models/arducam-64mp-ov64a40.glb",
+   "bytes": 50564,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "OV64A40 9248×6944，自动对焦，1/1.32 英寸，CSI",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "realsense-d455": {
+   "file": "assets/models/realsense-d455.glb",
+   "bytes": 59432,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "主动红外双目，95mm 基线，0.6–6m，IMU，USB-C",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "luxonis-oak-d-pro-poe": {
+   "file": "assets/models/luxonis-oak-d-pro-poe.glb",
+   "bytes": 37628,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "主动双目+IR 点阵，12MP RGB，RVC2 4TOPS，PoE/IP65",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "stereolabs-zed-2i": {
+   "file": "assets/models/stereolabs-zed-2i.glb",
+   "bytes": 30960,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "双目 120mm 基线，USB3.1，IP66，IMU/气压/磁力，深度 0.3–20m",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "arducam-ov9281": {
+   "file": "assets/models/arducam-ov9281.glb",
+   "bytes": 70196,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    38,
+    38
+   ],
+   "form": "camera",
+   "hotspots": [
+    {
+     "id": "lens",
+     "no": 1,
+     "side": "front",
+     "name": "镜头",
+     "desc": "OV9281 1MP 黑白全局快门，1280×800，M12 镜头，CSI",
+     "posMm": [
+      0,
+      27.5,
+      0
+     ]
+    },
+    {
+     "id": "board",
+     "no": 2,
+     "side": "front",
+     "name": "传感器板",
+     "desc": "排线/接口以规格为准。",
+     "posMm": [
+      16.0,
+      6,
+      11.4
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面接口",
+     "desc": "CSI/USB/网口示意。",
+     "posMm": [
+      0,
+      -13.0,
+      0
+     ]
+    }
+   ]
+  },
+  "sparkfun-ch340g-serial": {
+   "file": "assets/models/sparkfun-ch340g-serial.glb",
+   "bytes": 69564,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "CH340G，USB 转 TTL UART，3.3/5V",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "sparkfun-ft232rl-serial": {
+   "file": "assets/models/sparkfun-ft232rl-serial.glb",
+   "bytes": 72828,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "FT232RL，USB 转 TTL UART，带 DTR 自动复位",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "tplink-ue300-rtl8153": {
+   "file": "assets/models/tplink-ue300-rtl8153.glb",
+   "bytes": 17696,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    70,
+    100
+   ],
+   "form": "box",
+   "hotspots": [
+    {
+     "id": "body",
+     "no": 1,
+     "side": "front",
+     "name": "本体",
+     "desc": "USB3.0 转 RJ45 千兆，RTL8153，免驱",
+     "posMm": [
+      0,
+      23.5,
+      0
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 按键",
+     "desc": "接口位置示意，以实物为准。",
+     "posMm": [
+      31.0,
+      20.5,
+      30.0
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面 / 底座",
+     "desc": "底座与铭牌示意。",
+     "posMm": [
+      0,
+      -21.5,
+      0
+     ]
+    }
+   ]
+  },
+  "raspberry-pi-poe-plus-hat": {
+   "file": "assets/models/raspberry-pi-poe-plus-hat.glb",
+   "bytes": 67628,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "802.3at PoE+，5V/4A 输出，Pi 3B+/4，带风扇",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "tplink-tl-poe150s": {
+   "file": "assets/models/tplink-tl-poe150s.glb",
+   "bytes": 48340,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "802.3af，15.4W，千兆双口，48V",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "w5500-ethernet-module": {
+   "file": "assets/models/w5500-ethernet-module.glb",
+   "bytes": 86640,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "WIZnet W5500，10/100M，SPI，8 路硬件 Socket",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "waveshare-5g-dongle-adapter": {
+   "file": "assets/models/waveshare-5g-dongle-adapter.glb",
+   "bytes": 58292,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "M.2 Key B 3042/3052 转 USB3.1，四天线，Nano SIM，不含模组",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
+      0
+     ]
+    }
+   ]
+  },
+  "quectel-eg25-g-minipcie": {
+   "file": "assets/models/quectel-eg25-g-minipcie.glb",
+   "bytes": 68388,
+   "route": "photo",
+   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "dimsMm": [
+    28,
+    42
+   ],
+   "form": "module",
+   "hotspots": [
+    {
+     "id": "main",
+     "no": 1,
+     "side": "front",
+     "name": "主器件 / 模块本体",
+     "desc": "LTE Cat.4 150/50Mbps 全球频段，Mini PCIe，GNSS",
+     "posMm": [
+      0,
+      7,
+      -3.4
+     ]
+    },
+    {
+     "id": "iface",
+     "no": 2,
+     "side": "front",
+     "name": "接口 / 排针",
+     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "posMm": [
+      12.0,
+      5,
+      10.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面焊点与丝印示意。",
+     "posMm": [
+      0,
+      -4,
       0
      ]
     }

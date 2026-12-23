@@ -1,12 +1,12 @@
 # AI 硬件工坊 · Open Hardware Workshop
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Parts](https://img.shields.io/badge/parts-486-blue.svg)](data/parts.json)
+[![Parts](https://img.shields.io/badge/parts-598-blue.svg)](data/parts.json)
 [![Live page](https://img.shields.io/badge/live%20page-GitHub%20Pages-brightgreen.svg)](https://momoq.github.io/open-hardware-bom/)
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> 一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。486 项零件价格库、25 个点子、五段全流程开源。
+> 一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。
 
 ![AI 硬件工坊 · Open Hardware Workshop](assets/cover.png)
 
@@ -30,7 +30,7 @@
 
 | 层 | 内容 | 数据文件 |
 |---|---|---|
-| 1. 零件价格库 | 486 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（486 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. 零件价格库 | 598 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（598 项均带产品图，来源见 CREDITS.md） | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
 | 3. 外部 DIY 项目索引 | 51 个已核实的开源 AI 硬件项目（含 16 个树莓派项目），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 | 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |
@@ -77,7 +77,7 @@
 
 把一句话硬件想法拆成可落地的点子，有两层：
 
-- **Skill（方法沉淀）**：[`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md)——功能需求拆解六问、平台选型规则（ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / 树莓派 Zero 2 W / 树莓派 5 / Jetson / RK3588 / micro:bit / M5Stack 的适用场景与算力/摄像头/音频/功耗/价格取舍）、对接 486 项价格册组 BOM 预估单（核心件/辅料/可选件三组分列，整机总价=核心+辅料已计价项、可选另计，查不到标待核实、不编价，可复制清单）、五段实现步骤模板（创意→iterx `check/build/sim` 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案。输出字段与 `data/ideas.json` 点子对齐（title/pitch/platform/scene/aiCapability/hardware/aiApproach/mvpSteps/risks/bom/评分），可一键存点子。
+- **Skill（方法沉淀）**：[`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md)——功能需求拆解六问、平台选型规则（ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / 树莓派 Zero 2 W / 树莓派 5 / Jetson / RK3588 / micro:bit / M5Stack 的适用场景与算力/摄像头/音频/功耗/价格取舍）、对接 598 项价格册组 BOM 预估单（核心件/辅料/可选件三组分列，整机总价=核心+辅料已计价项、可选另计，查不到标待核实、不编价，可复制清单）、五段实现步骤模板（创意→iterx `check/build/sim` 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案。输出字段与 `data/ideas.json` 点子对齐（title/pitch/platform/scene/aiCapability/hardware/aiApproach/mvpSteps/risks/bom/评分），可一键存点子。
 - **规则数据（本地引擎）**：[`data/decompose-rules.json`](data/decompose-rules.json)——12 条场景规则（认鸟/摄像头识别、语音助手、温湿度监测、智能灯光/在场感知、机器人小车、穿戴/健康、浇花/农业、门禁/安防、桌面摆件/表情、音频播放、本地大模型中枢），每条含关键词、平台推荐（理由/备选/取舍）、零件与价格（引自 `parts.json`）、五段步骤与风险。网站默认走**本地规则拆解**（2026-12-23 起，Grok AI 拆解先停）；Grok 服务器中转与服务器 Key 配置保留、前端开关 `OHB_DECOMPOSE_AI` 预留，充值后改开关即可切回网站 AI（Key 只在服务器端、前端不接触，限流防刷），中转脚本见 [`scripts/decompose_relay.py`](scripts/decompose_relay.py)（自部署需在服务器环境文件自配 `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL`，兼容旧名 `GROK_*`，仓库不含任何密钥）；开源库默认本地规则，用户也可主动配置自己的 API Key 直连 AI 拆解（见下「BYOK 多厂商接入」，Key 只存本机浏览器 localStorage，不上传服务器）：关键词匹配生成结构化草稿，不调用模型，页面标注「本地规则拆解（非 AI 生成）」；草稿采购前仍须走仿真闸门并复核价格规格。
 
 ### BYOK 多厂商接入（开源版自配 API Key）
@@ -143,7 +143,7 @@ CORS 不通的厂商自部署中转：运行 [`scripts/decompose_relay.py`](scri
 
 **整机 3D/热点查看器**：小智桌面助手详情的仿真段内嵌查看器——拖动旋转、滚轮/双指缩放、翻转背面、自动旋转；9 个组件热点（ESP32-S3/OLED/INMP441/MAX98357A/DHT22/喇叭/18650+TP4056/排针焊点/USB-C）与正/背面索引联动，点击看参数、接线针脚（GPIO5/6/7/10 等）与价格册入口；组装步骤点击亮起对应热点，BOM 行 hover/点击定位组件。真 GLB 模型重建示意、非官方渲染，参数以接线图/BOM 为准；交互形式灵感来自浏览器内硬件说明书式查看器（如 @NebulaInscribe 的 ESP32-S31 查看器），自写实现、未用其素材/模型/文案。数据：[`data/board-viewer.json`](data/board-viewer.json)。
 
-**全部 486 项器件 3D 模型**：价格册每一项都带「🧊 3D 查看」，点开懒加载 GLB（`assets/models/`，共 487 个含小智整机拼装，单项约 30–558KB、均约 56KB）旋转/翻面/点热点看组件。30 项按官方公开尺寸/参考设计程序化重建（ESP32-S3 为乐鑫 DevKitC-1 参考设计坐标），457 项用产品图照片贴图+形状模板重建（显示屏/模块板/电池电机/线缆/工具/成品盒/灯带/轮子/机械臂等 27 类模板）并标注；逐项来源与路线见 [`data/models.json`](data/models.json)，生成脚本 [`scripts/build_models.py`](scripts/build_models.py) + [`scripts/build_models_all.py`](scripts/build_models_all.py)。全部为重建示意、非官方渲染，尺寸为典型值估算。
+**全部 598 项器件 3D 模型**：价格册每一项都带「🧊 3D 查看」，点开懒加载 GLB（`assets/models/`，共 487 个含小智整机拼装，单项约 30–558KB、均约 56KB）旋转/翻面/点热点看组件。30 项按官方公开尺寸/参考设计程序化重建（ESP32-S3 为乐鑫 DevKitC-1 参考设计坐标），457 项用产品图照片贴图+形状模板重建（显示屏/模块板/电池电机/线缆/工具/成品盒/灯带/轮子/机械臂等 27 类模板）并标注；逐项来源与路线见 [`data/models.json`](data/models.json)，生成脚本 [`scripts/build_models.py`](scripts/build_models.py) + [`scripts/build_models_all.py`](scripts/build_models_all.py)。全部为重建示意、非官方渲染，尺寸为典型值估算。
 
 **参数化外壳生成（组装子步）**：桌面 AI 小助手详情的组装段内嵌外壳生成器——按 ESP32-S3 官方尺寸（62.74×25.40mm）参数化生成底壳+上盖（USB 开口、OLED 窗、喇叭槽、拾音孔、散热槽、螺丝柱/卡扣），壁厚/间隙/内高/公差档可调、联动重算外形与耗材，纯前端导出 STL/3MF 可直接打印，附打印校验提示（粗估、非工业认证）。参数化思路灵感来自 Claude 3D Builds，自写实现、未用其服务/代码/素材。离线生成脚本 [`scripts/enclosure.py`](scripts/enclosure.py)，数据格式 [`data/enclosure.json`](data/enclosure.json)，样例文件 [`assets/enclosure/xiaozhi/`](assets/enclosure/xiaozhi/)（STL/3MF/GLB/预览图）。
 
@@ -189,7 +189,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#ai-硬件工坊--open-hardware-workshop) · **English**
 
-> One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 486-part price library, 25 ideas, five-stage workflow, fully open source.
+> One sentence in, AI breaks it down into platform and parts, simulate wiring and firmware before you buy, price the open BOM, assemble with step-by-step wiring guides — building hardware as easy as building software. 598-part price library, 25 ideas, five-stage workflow, fully open source.
 
 ![AI 硬件工坊 · Open Hardware Workshop](assets/cover.png)
 
@@ -199,18 +199,18 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 | Layer | Contents | Data |
 |---|---|---|
-| 1. Parts price database | 486 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (all 486 with product photos; sources in CREDITS.md) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
+| 1. Parts price database | 598 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (all 598 with product photos; sources in CREDITS.md) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
 | 4. Decomposition Skill + local rules | One-line idea → functional decomposition → platform choice → BOM → five stages → risks; local keyword-rule draft (not AI-generated) | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
 | 3. External DIY project index | 51 verified open-source projects (including 16 Raspberry Pi projects) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
 
 ## Idea-decomposition Skill + local rule-based decomposition
 
-The page opens with dual top tabs: **BOM Price Book** first (default; 486 parts with photos/prices, whole-machine BOMs, per-part 3D viewer), **AI Hardware Pipeline** second (five-stage flow, idea decomposition with step-by-step wizard + paste-a-link clone, Spark Collider, idea library). Deep links such as `#idea-1` auto-switch to the pipeline tab.
+The page opens with dual top tabs: **BOM Price Book** first (default; 598 parts with photos/prices, whole-machine BOMs, per-part 3D viewer), **AI Hardware Pipeline** second (five-stage flow, idea decomposition with step-by-step wizard + paste-a-link clone, Spark Collider, idea library). Deep links such as `#idea-1` auto-switch to the pipeline tab.
 
 Turn a one-line hardware idea into a buildable project, in two layers:
 
-- **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM estimate against the 486-part price database (core/accessories/optional grouped, total = priced core+accessories, optional counted separately, unverifiable prices labeled TBD, never invented, copyable list), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)
+- **Skill (the method)**: [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) — functional decomposition, platform selection rules (ESP32-S3 / XIAO ESP32S3 Sense / ESP32-CAM / Raspberry Pi Zero 2 W / Raspberry Pi 5 / Jetson / RK3588 / micro:bit / M5Stack: compute/camera/audio/power/price trade-offs), BOM estimate against the 598-part price database (core/accessories/optional grouped, total = priced core+accessories, optional counted separately, unverifiable prices labeled TBD, never invented, copyable list), the five-stage template (idea → iterx `check/build/sim` → purchase gate → assembly/soldering → acceptance), risks and alternatives. Output fields match `data/ideas.json` ideas, so a draft can be saved as an idea in one click. (Skill text is in Chinese.)
 - **Rule data (local engine)**: [`data/decompose-rules.json`](data/decompose-rules.json) — 12 scene rules (bird/camera recognition, voice assistant, temperature/humidity monitoring, presence lighting, robot car, wearable/health, watering/agriculture, access/security, desktop pet/expression, audio player, local-LLM hub), each with keywords, platform recommendation (reason/alternatives/trade-offs), parts priced from `parts.json`, five-stage steps and risks. The website defaults to **local rule-based decomposition** (since 2026-12-23; Grok AI decomposition paused); the Grok server relay and server-side key config are retained with a front-end `OHB_DECOMPOSE_AI` switch to re-enable website AI after topping up (the key lives only on the server, never reaches the browser, rate-limited), relay script in [`scripts/decompose_relay.py`](scripts/decompose_relay.py) (self-hosting requires your own `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL` in a server env file, legacy `GROK_*` names still work; this repo contains no keys); the open-source edition defaults to local rules and optionally lets users supply their own API key for AI decomposition (see "BYOK multi-provider" below; stored only in the browser localStorage, never uploaded): keyword matching produces a structured draft without calling a model, labeled "local rule-based decomposition (not AI-generated)"; drafts still must pass the simulation gate and a price/spec recheck before purchase.
 
 ### BYOK multi-provider (bring your own API key)
@@ -266,7 +266,7 @@ Stages: ① Idea (BOM from this repo) → ② Simulation (iterx project → wiri
 
 **3D/hotspot board viewer**: the Xiaozhi desktop assistant detail embeds a viewer in its simulation stage — drag to rotate, wheel/pinch to zoom, flip to the back, auto-rotate; 9 component hotspots (ESP32-S3/OLED/INMP441/MAX98357A/DHT22/speaker/18650+TP4056/solder joints/USB-C) linked with front/back index, click for specs, wiring pins (GPIO5/6/7/10 etc.) and price-library links; assembly steps light up their hotspots and BOM rows locate components. Real GLB-model reconstruction for illustration, not an official render — wiring diagram/BOM prevail. Interaction form inspired by in-browser hardware-manual viewers (e.g. @NebulaInscribe's ESP32-S31 viewer); independently implemented, no assets/models/copy reused. Data: [`data/board-viewer.json`](data/board-viewer.json).
 
-**3D models for all 486 parts**: every price-library item carries a "3D" button that lazy-loads a GLB (`assets/models/`, 487 files incl. the Xiaozhi assembly, ~30-558KB each, ~56KB average) with rotate/flip/hotspots. 30 are procedurally rebuilt from official published dimensions/reference designs (ESP32-S3 from Espressif DevKitC-1 reference coordinates); 457 use labelled photo-texture + shape-template reconstructions (27 templates: displays, modules, batteries/motors, cables, tools, enclosures, LED strips, wheels, robot arms, ...). Per-item route/source: [`data/models.json`](data/models.json); generators: [`scripts/build_models.py`](scripts/build_models.py) + [`scripts/build_models_all.py`](scripts/build_models_all.py). All are reconstructions, not official renders; dimensions are typical-size estimates.
+**3D models for all 598 parts**: every price-library item carries a "3D" button that lazy-loads a GLB (`assets/models/`, 487 files incl. the Xiaozhi assembly, ~30-558KB each, ~56KB average) with rotate/flip/hotspots. 30 are procedurally rebuilt from official published dimensions/reference designs (ESP32-S3 from Espressif DevKitC-1 reference coordinates); 457 use labelled photo-texture + shape-template reconstructions (27 templates: displays, modules, batteries/motors, cables, tools, enclosures, LED strips, wheels, robot arms, ...). Per-item route/source: [`data/models.json`](data/models.json); generators: [`scripts/build_models.py`](scripts/build_models.py) + [`scripts/build_models_all.py`](scripts/build_models_all.py). All are reconstructions, not official renders; dimensions are typical-size estimates.
 
 Status scale: unverified → project created → build passed → simulation passed. Data lives in [`data/sim-validation.json`](data/sim-validation.json) and is shown on the live page and on example-build cards. As of 2026-12-22 the desktop-assistant proof (ESP32-S3+DHT+OLED) passed simulation (OLED showed 25.0C/50%); BirdNETMic, Gizmo nest camera and the LD2410 presence node are unverified.
 

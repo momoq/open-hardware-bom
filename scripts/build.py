@@ -63,7 +63,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 硬件工坊 · Open Hardware Workshop</title>
-<meta name="description" content="一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。486 项零件价格库、25 个点子、五段全流程开源。">
+<meta name="description" content="一句话想法，AI 拆解推荐平台与零件，买前仿真验证接线与固件，对照开源 BOM 算账采购，步骤+接线图指导组装——造硬件和造软件一样容易。598 项零件价格库、25 个点子、五段全流程开源。">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
 (function(){try{var p=localStorage.getItem("ohb-theme")||"system";
@@ -719,7 +719,7 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 </header>
 
 <div class="maintabs" role="tablist" aria-label="主视图切换">
-  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>486 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>598 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
   <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
 </div>
 <section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
@@ -2430,7 +2430,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
           '" class="' + (i === 0 ? "sel" : "") + '">' + (i + 1) + " " + esc(r.name) + "</button>";
       }).join("") + "</div>" +
       '<p class="muted" data-ext3d-meta></p>' +
-      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 486 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
+      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 598 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
   }
   function initExtViewer(root, x, bom) {
     var box = root.querySelector("[data-ext-bv]"); if (!box) return;

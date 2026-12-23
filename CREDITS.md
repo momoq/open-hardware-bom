@@ -509,3 +509,117 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 ## 3D 模型纹理
 
 `assets/models/*.glb` 中照片贴图纹理取自上表各零件产品图（`assets/*.jpg`），来源与授权同上表逐项记录；模型几何为本项目程序化重建（`scripts/build_models.py`、`scripts/build_models_all.py`），非官方渲染。
+
+## 2026-12-23 品类扩充新增产品图
+- CH32V003 开发板（沁恒）（ch32v003-dev-board.jpg）：https://www.1688.com/chanpin/-B5A5C6ACBBFACFB5CDB3BFAAB7A2B0E5.html 产品图，权利归原厂商/商家，仅作选型参考。
+- CH32V307 开发板（沁恒）（ch32v307-dev-board.jpg）：https://coreonline.cn/newcenter/chip-news/domestic-risc-v-2026/ 产品图，权利归原厂商/商家，仅作选型参考。
+- GD32F103 开发板（兆易）（gd32f103-dev-board.jpg）：https://www.spider007.com/posts/embedded-boards-guide/ 产品图，权利归原厂商/商家，仅作选型参考。
+- GD32VF103 开发板 Sipeed Longan Nano（gd32vf103-longan-nano.jpg）：https://www.seeedstudio.com/Sipeed-Longan-Nano-RISC-V-GD32VF103CBT6-DEV-Board-p-4725.html 产品图，权利归原厂商/商家，仅作选型参考。
+- BL616 开发板 Sipeed M0S Dock（博流）（bl616-m0s-dock.jpg）：https://youyeetoo.com/products/sipeed-m0s 产品图，权利归原厂商/商家，仅作选型参考。
+- BL618 开发板 Ai-M61-32S-Kit（安信可）（bl618-ai-m61-32s-kit.jpg）：https://www.robotshop.com/products/botstore-ai-thinker-wifi-6-bluetooth-ble53-combo-module-bl618-chip-ai-m61-32s-development-board?variant=53947709194604 产品图，权利归原厂商/商家，仅作选型参考。
+- K210 AI 开发板 Sipeed MaixCube（嘉楠）（k210-maixcube.jpg）：https://files.seeedstudio.com/Bazaar/product_pdf/102110425.pdf 产品图，权利归原厂商/商家，仅作选型参考。
+- ESP32-H2-DevKitM-1 开发板（乐鑫）（esp32-h2-devkitm-1.jpg）：https://item.szlcsc.com/21281304.html?fromZone=s_s__%2522ESP32-H2-DEVKITM-1-N4%2522 产品图，权利归原厂商/商家，仅作选型参考。
+- ESP32-C5 开发板（微雪）（esp32-c5-dev-board.jpg）：https://shop.aerpu.com/product/esp32-c5-touch-lcd-2-8-en/ 产品图，权利归原厂商/商家，仅作选型参考。
+- STM32H743 核心板（WeAct）（stm32h743-weact-core.jpg）：https://store.siliconwit.io/products/weact-stm32h743vit6-core-board 产品图，权利归原厂商/商家，仅作选型参考。
+- STM32F411 BlackPill 开发板（WeAct V3.1）（stm32f411-blackpill.jpg）：https://store.siliconwit.io/products/weact-stm32f411-blackpill-usb-c 产品图，权利归原厂商/商家，仅作选型参考。
+- nRF54L15-DK 开发套件（Nordic）（nrf54l15-dk.jpg）：https://www.digikey.com/en/products/detail/nordic-semiconductor-asa/NRF54L15-DK/25601516 产品图，权利归原厂商/商家，仅作选型参考。
+- Air001 开发板（合宙）（air001-dev-board.jpg）：https://store.siqma.com/Air001-development-board.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Air32F103 开发板（合宙）（air32f103-dev-board.jpg）：https://www.cnblogs.com/milton/p/17274854.html 产品图，权利归原厂商/商家，仅作选型参考。
+- PY32F030 Startkit 开发板（普冉）（py32f030-startkit.jpg）：https://so.szlcsc.com/global.html?k=PY32F030,Startkit 产品图，权利归原厂商/商家，仅作选型参考。
+- CH32V203 开发板 Adafruit QT Py（ch32v203-qt-py.jpg）：https://www.adafruit.com/product/5996 产品图，权利归原厂商/商家，仅作选型参考。
+- HX711+称重传感器套装（hx711-load-cell-kit.jpg）：https://core-electronics.com.au/weight-sensor-module.html 产品图，权利归原厂商/商家，仅作选型参考。
+- ICM-20948 九轴 IMU 模块（icm-20948-module.jpg）：https://www.waveshare.net/left_column/Add-on-Module.htm 产品图，权利归原厂商/商家，仅作选型参考。
+- MPU9250 九轴 IMU 模块（mpu9250-module.jpg）：https://www.waveshare.net/left_column/Add-on-Module.htm 产品图，权利归原厂商/商家，仅作选型参考。
+- FSR 薄膜压力传感器（DFRobot SEN0293）（fsr-pressure-film.jpg）：https://www.dfrobot.com/search-thin film sensor.html?srsltid=AfmBOooD2EBEJz3mo_AVToBqiAKF0SbvyGxT2WNGWF10dNG8zYe9EyHQ 产品图，权利归原厂商/商家，仅作选型参考。
+- 光耦包 PC817（100 只）（pc817-optocoupler-pack.jpg）：https://so.szlcsc.com/global.html?k=PC817B 产品图，权利归原厂商/商家，仅作选型参考。
+- 三极管套装包（TO-92）（transistor-assortment-kit.jpg）：https://www.1688.com/chanpin/-3830353063.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 二极管套装包（100 只 8 种）（diode-assortment-kit.jpg）：https://dipscout.com/product/1n4148-1n4007-1n5819-1n5399-1n5408-1n5822-fr107-fr207-rectifier-diode-set-pack-electronic-i3256801667240595 产品图，权利归原厂商/商家，仅作选型参考。
+- MOS 管套装包（TO-220 混装）（mosfet-assortment-pack.jpg）：https://chinese.alibaba.com/g/irf540-transistors.html 产品图，权利归原厂商/商家，仅作选型参考。
+- TEC1-12706 半导体制冷片（tec1-12706-peltier.jpg）：https://www.accio.com/plp/thermoelectric_coolers 产品图，权利归原厂商/商家，仅作选型参考。
+- USB-C PD 65W GaN 充电头（gan-pd-65w-charger.jpg）：https://dir.jd.com/guide/jd-geo-guide-pd-65w-chong-dian-qi-v1 产品图，权利归原厂商/商家，仅作选型参考。
+- Matter 模组 MGM240P（Silicon Labs）（mgm240p-matter-module.jpg）：https://cn.silabs.com/wireless/zigbee/efr32mg24-series-2-modules?sl-l2attributefilterkey=security&sl-l2attributefiltervalue=SHA-1&sl-l2columnname=Security 产品图，权利归原厂商/商家，仅作选型参考。
+- VL53L1X ToF 测距模块（微雪）（vl53l1x-tof-module.jpg）：https://item.szlcsc.com/428385.html 产品图，权利归原厂商/商家，仅作选型参考。
+- SCD41 CO2 传感器模块（scd41-co2-module.jpg）：https://www.seeedstudio.com/Grove-CO2-Temperature-Humidity-Sensor-SCD41-p-5025.html 产品图，权利归原厂商/商家，仅作选型参考。
+- AS5600 磁编码器模块（as5600-magnetic-encoder.jpg）：https://www.adafruit.com/product/6357 产品图，权利归原厂商/商家，仅作选型参考。
+- LD2450 毫米波雷达（海凌科）（ld2450-mmwave-radar.jpg）：https://shop.hlktech.com/GoodProductRecommend?ColumnId=e02bc1bb-5e25-4ceb-8626-c9554c8d7809&condition=3&Title=&max=0&min=0 产品图，权利归原厂商/商家，仅作选型参考。
+- TF-Luna 激光测距模块（北醒）（tf-luna-lidar.jpg）：https://tools.mickeybee.cn/tools/modules/spatial-vision 产品图，权利归原厂商/商家，仅作选型参考。
+- SGP40 VOC 气体传感器模块（Seeed Grove）（sgp40-voc-module.jpg）：https://www.seeedstudio.com/Grove-Air-Quality-Sensor-SGP40-p-5700.html 产品图，权利归原厂商/商家，仅作选型参考。
+- ENS160 空气质量传感器模块（ens160-air-quality-module.jpg）：https://www.digikey.cn/zh/products/detail/dfrobot/SEN0514/18069262 产品图，权利归原厂商/商家，仅作选型参考。
+- QMI8658 六轴 IMU 模块（矽睿）（qmi8658-imu-module.jpg）：https://www.analoglamb.com/products/cic-qmi8658-breakout-six-axis-imu-sensor-breakout?cfb=03a95767-7649-82c0-abb1-74ef8001274d&scm=relative.v14.17.18.19.20&score=0.0000003333333333333333&ssp=spz 产品图，权利归原厂商/商家，仅作选型参考。
+- 高通 RB3 Gen 2 开发套件（QCS6490）（qualcomm-rb3-gen2.jpg）：https://www.thundercomm.com/product/qualcomm-rb3-gen-2/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 高通 Robotics RB5 开发套件（QRB5165）（qualcomm-rb5.jpg）：https://linuxgizmos.com/qualcomms-linux-driven-robotics-kit-taps-snapdragon-865/ 产品图，权利归原厂商/商家，仅作选型参考。
+- DragonBoard 410c（骁龙410）（dragonboard-410c.jpg）：https://www.qualcomm.com/news/onq/2015/08/dragonboard-410c-now-ready-makers 产品图，权利归原厂商/商家，仅作选型参考。
+- Thundercomm RUBIK Pi 3（QCS6490）（rubik-pi-3.jpg）：https://www.hackster.io/news/thundercomm-s-rubik-pi-3-edge-ai-board-developed-with-qualcomm-goes-on-sale-for-179-529c9a8384c2 产品图，权利归原厂商/商家，仅作选型参考。
+- 香橙派 Orange Pi 5 Pro（RK3588S）（orange-pi-5-pro.jpg）：https://www.notebookcheck.net/Orange-Pi-5-Pro-New-single-board-computer-released-with-LPDDR5-RAM-HDMI-2-1-and-AI-performance-chops.826247.0.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Radxa ROCK 5A（RK3588S）（radxa-rock-5a.jpg）：https://www.notebookcheck.net/Radxa-ROCK-5A-New-single-board-computer-introduced-with-Raspberry-Pi-form-factor-and-Rockchip-RK3588S-SoC.686491.0.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Firefly ROC-RK3588S-PC（firefly-roc-rk3588s-pc.jpg）：https://www.t-firefly.com/collections/mini-single-board-computer 产品图，权利归原厂商/商家，仅作选型参考。
+- 香橙派 Orange Pi 3B（RK3566）（orange-pi-3b.jpg）：https://post.smzdm.com/p/awz0369p/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 泰山派开发板（RK3566）（taishan-pi-rk3566.jpg）：https://tw.1688.com/item/-726BBFAAB7A2B0E5.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Radxa ROCK 3A（RK3568）（radxa-rock-3a.jpg）：https://forum.radxa.com/t/new-rock-3a-brought-to-you-by-radxa-and-rockchip/6800 产品图，权利归原厂商/商家，仅作选型参考。
+- Firefly ROC-RK3308B-CC-Plus（RK3308）（firefly-roc-rk3308b-cc-plus.jpg）：https://www.t-firefly.com/collections/mini-single-board-computer 产品图，权利归原厂商/商家，仅作选型参考。
+- 香橙派 Orange Pi 4 LTS（RK3399）（orange-pi-4-lts.jpg）：https://www.notebookcheck.net/Orange-Pi-4-LTS-Raspberry-Pi-alternative-with-a-Rockchip-RK3399-SoC-to-starts-from-US-55.595277.0.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Firefly ROC-RK3399-PC Pro（firefly-roc-rk3399-pc-pro.jpg）：https://www.t-firefly.com/products/roc-rk3399-pc-pro-six-core-64-bit-high-performance-main-board?variant=61807173304460&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card 产品图，权利归原厂商/商家，仅作选型参考。
+- Luckfox Pico Pro/Ultra（RV1106）（luckfox-pico-rv1106.jpg）：https://www.luckfox.com/Luckfox-Pico 产品图，权利归原厂商/商家，仅作选型参考。
+- RV1126 AI 摄像头开发板/核心板套件（rv1126-dev-board.jpg）：https://www.accio.com/plp/rv1126-board 产品图，权利归原厂商/商家，仅作选型参考。
+- 香橙派 Orange Pi Zero 2（全志 H616）（orange-pi-zero-2-h616.jpg）：https://www.vtera.net/index.php?route=product/search&tag=Zero 产品图，权利归原厂商/商家，仅作选型参考。
+- Banana Pi BPI-M4 Zero（全志 H618）（banana-pi-bpi-m4-zero.jpg）：https://www.notebookcheck.net/Banana-Pi-releases-BPI-M4-Zero-single-board-computer-with-8-GB-eMMC-storage-and-2-GB-RAM-for-28-90.782594.0.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 全志 T507 工业开发板/核心板套件（allwinner-t507-dev-board.jpg）：https://www.accio.com/plp/allwinner-soc-board 产品图，权利归原厂商/商家，仅作选型参考。
+- 全志 V853 AI 视觉开发板（allwinner-v853-dev-board.jpg）：https://www.accio.com/plp/allwinner-v853-npu-tops 产品图，权利归原厂商/商家，仅作选型参考。
+- Khadas VIM3（晶晨 A311D）（khadas-vim3-a311d.jpg）：https://www.seeedstudio.com/VIM3-Basic-p-4705.html 产品图，权利归原厂商/商家，仅作选型参考。
+- ODROID-C4（晶晨 S905X3）（odroid-c4-s905x3.jpg）：https://www.cnx-software.com/2020/04/23/50-odroid-c4-raspberry-pi-4-competitor-combines-amlogic-s905x3-soc-with-4gb-ram/ 产品图，权利归原厂商/商家，仅作选型参考。
+- Radxa Zero（晶晨 S905Y2）（radxa-zero-s905y2.jpg）：https://www.hackster.io/news/the-raspberry-pi-zero-gets-some-quad-core-competition-from-the-upcoming-radxa-zero-cac3208b5612.amp 产品图，权利归原厂商/商家，仅作选型参考。
+- Khadas VIM3L（晶晨 S905D3）（khadas-vim3l-s905d3.jpg）：https://linuxgizmos.com/scaled-back-version-of-khadas-vim3-starts-at-50/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 联发科 Genio 510 EVK（MT8370）（mediatek-genio-510-evk.jpg）：https://www.digikey.com/en/products/detail/mediatek/GENIO-510-EVK/24633569 产品图，权利归原厂商/商家，仅作选型参考。
+- 联发科 Genio 700 EVK（MT8390）（mediatek-genio-700-evk.jpg）：https://www.digikey.com/en/videos/m/mediatek/mediatek-genio-genius-at-the-edge 产品图，权利归原厂商/商家，仅作选型参考。
+- 联发科 Genio 1200 EVK（MT8395）（mediatek-genio-1200-evk.jpg）：https://www.digikey.com/en/products/detail/mediatek/GENIO-1200-EVK/24633566?s=N4IgjCBcoLQCxVAYygMwIYBsDOBTANCAG4B2aWehA9lANrgBMAHHGAKwgC6hADgC5QQIAL6igA 产品图，权利归原厂商/商家，仅作选型参考。
+- Radxa NIO 12L（联发科 Genio 1200）（radxa-nio-12l-genio1200.jpg）：https://www.alibaba.com/suppliersubdomainalibabacom/product-detail/Renesas-Radxa-NIO-12L-Development-Board_1601432873184.html 产品图，权利归原厂商/商家，仅作选型参考。
+- MT7621 OpenWrt 路由模块/开发板（mt7621-router-board.jpg）：https://www.accio.com/plp/openwrt-board 产品图，权利归原厂商/商家，仅作选型参考。
+- Banana Pi BPI-R3（联发科 MT7986）（banana-pi-bpi-r3-mt7986.jpg）：https://www.accio.com/plp/embedded-linux-router-board 产品图，权利归原厂商/商家，仅作选型参考。
+- NVIDIA Jetson Nano B01 开发套件（旧款）（jetson-nano-b01.jpg）：https://www.accio.com/plp/jetson-orin-nx-super-developer-kit 产品图，权利归原厂商/商家，仅作选型参考。
+- NVIDIA Jetson Xavier NX 开发套件（jetson-xavier-nx-devkit.jpg）：https://www.accio.com/plp/nvidia-jetson-edge-deployment 产品图，权利归原厂商/商家，仅作选型参考。
+- NVIDIA Jetson Orin Nano Super 开发套件（jetson-orin-nano-super.jpg）：https://www.accio.com/plp/tv-development-control-kit 产品图，权利归原厂商/商家，仅作选型参考。
+- ASUS NUC 14 Pro 迷你主机（asus-nuc-14-pro.jpg）：https://eshop.asus.com/us/90as0071-m00020-asus-nuc-14-pro.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Intel NUC 13 Pro 迷你主机（intel-nuc-13-pro.jpg）：https://datacenterdisk.com/asus-nuc-mini-pcs 产品图，权利归原厂商/商家，仅作选型参考。
+- Beelink SER5 Max（AMD Ryzen 迷你主机）（beelink-ser5-max-ryzen.jpg）：https://usefulhq.com/mini-pc-value/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 地瓜机器人 RDK Ultra（旭日级 96 TOPS SOM）（rdk-ultra.jpg）：https://www.hackster.io/news/d-robotics-launches-the-10-tops-edge-ai-rdk-x5-and-teases-the-96-tops-rdk-ultra-c88714dab9d5 产品图，权利归原厂商/商家，仅作选型参考。
+- 爱芯派 Pro（爱芯元智 AX650N）（axera-ax650n-aixinpai-pro.jpg）：http://ai.it168.com/a2026/1221/6966/000006966530.shtml 产品图，权利归原厂商/商家，仅作选型参考。
+- 寒武纪 MLU220-M.2 / 边缘盒子（cambricon-mlu220-m2.jpg）：https://ai.it168.com/a2026/1218/6965/000006965725.shtml 产品图，权利归原厂商/商家，仅作选型参考。
+- 算能 BM1684 M.2 加速卡（sophgo-bm1684-m2.jpg）：https://www.iotdt.com/news/xingyezixun/2631.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Milk-V Duo 256M（算能 SG2002）（milk-v-duo-256m-sg2002.jpg）：http://riscv-distros.org/en/boards/milkv-duo/ 产品图，权利归原厂商/商家，仅作选型参考。
+- Milk-V Duo S（算能 SG2000）（milk-v-duo-s-sg2000.jpg）：https://arace.tech/collections/milk-v 产品图，权利归原厂商/商家，仅作选型参考。
+- StarFive VisionFive 2（JH7110）（starfive-visionfive-2.jpg）：https://www.elektormagazine.com/articles/the-risc-v-architecture-16-boards-mcus 产品图，权利归原厂商/商家，仅作选型参考。
+- Milk-V Mars（JH7110）（milk-v-mars.jpg）：https://arace.tech/collections/milk-v 产品图，权利归原厂商/商家，仅作选型参考。
+- Sipeed Lichee Pi 4A（TH1520 RISC-V）（sipeed-lichee-pi-4a.jpg）：https://hn.shellbear.me/p/milk-v-duo 产品图，权利归原厂商/商家，仅作选型参考。
+- 移远 EC800M-CN 4G Cat.1 模组（quectel-ec800m-cn.jpg）：https://list.szlcsc.com/brand/1030.html?spm=sc.cidn.xh14.zy.p___sc.ipr.bc.2&lcsc_vid=QgRWVVIEQlQPXgEAQ1JYUVICQ1haXgADTwReV11QElYxVlNRRldWV1VSRlZaVTtW 产品图，权利归原厂商/商家，仅作选型参考。
+- 移远 EC200U-CN 4G Cat.1 模组（quectel-ec200u-cn.jpg）：https://item.szlcsc.com/product/jpg_3211415.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 微雪 SIM7600G-H 4G HAT（树莓派）（waveshare-sim7600g-h-hat.jpg）：https://core-electronics.com.au/waveshare-4g-hat-for-raspberry-pi-lte-cat-4-4g-3g-2g-gnss.html 产品图，权利归原厂商/商家，仅作选型参考。
+- SIMCom A7670C 4G Cat.1 开发板（simcom-a7670c-devboard.jpg）：https://wirelays.com/products/sim-a7670c-4g-lte-development-board 产品图，权利归原厂商/商家，仅作选型参考。
+- 中移 ML307A-GCLN 4G Cat.1 模组（ml307a-gcln.jpg）：https://item.szlcsc.com/51313684.html?fromZone=s_s__%2522ML307A-GCLN%2522 产品图，权利归原厂商/商家，仅作选型参考。
+- 合宙 Air780EP 4G Cat.1 核心板（air780ep-core-board.jpg）：https://tw.1688.com/item/-CEEFC1AACDF8C4A3BFE93467.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 移远 RM500U-CN 5G M.2 模组（quectel-rm500u-cn.jpg）：https://rlx.sk/en/gsmgprs3g4gltewimax5ggsm-boards-for-raspberry-pi/9413-quectel-rm500u-cn-5g-sub-6-ghz-module-m2-form-factor-ws-23213.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 移远 BC260Y-CN NB-IoT 模组（quectel-bc260y-cn.jpg）：https://item.szlcsc.com/3211434.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 亿佰特 E22-900M30S LoRa 模组（SX1262 1W）（ebyte-e22-900m30s.jpg）：https://ebyteiot.com/products/sx1262-lora-module-e22-900m30s-868mhz-wireless-module-30dbm-12km-range-ipex-antenna-spi-interface-low-power-consumption-ebyte 产品图，权利归原厂商/商家，仅作选型参考。
+- Silicon Labs EFR32xG24 Explorer Kit（efr32xg24-explorer-kit.jpg）：https://www.silabs.com/development-tools/wireless/efr32xg24-explorer-kit 产品图，权利归原厂商/商家，仅作选型参考。
+- ESP32-C5-DevKitC-1 开发板（WiFi 6 双频）（esp32-c5-devkitc-1.jpg）：https://www.mouser.com/en/ProductDetail/Espressif-Systems/ESP32-C5-DevKitC-1-N8R8?qs=6avfeC6zeS67aD1hu9NHBw%3D%3D 产品图，权利归原厂商/商家，仅作选型参考。
+- RTL8852BE WiFi 6 M.2 无线网卡（rtl8852be-wifi6-m2.jpg）：https://www.seeedstudio.com/RTL8852BE-WIFI-Module-M-2-Key-E-p-6835.html 产品图，权利归原厂商/商家，仅作选型参考。
+- Qorvo DWM3001CDK UWB 开发套件（dwm3001cdk-uwb-kit.jpg）：https://www.digikey.com/en/products/detail/qorvo/DWM3001CDK/24367348 产品图，权利归原厂商/商家，仅作选型参考。
+- SparkFun NEO-M9N GNSS 突破板（Qwiic）（sparkfun-neo-m9n.jpg）：https://www.digikey.com:443/en/products/detail/sparkfun-electronics/15733/11481329 产品图，权利归原厂商/商家，仅作选型参考。
+- 中科微 ATGM336H-5N71 北斗/GNSS 模组（atgm336h-5n71.jpg）：https://item.szlcsc.com/3308275.html 产品图，权利归原厂商/商家，仅作选型参考。
+- YDLIDAR X2 单线激光雷达（ydlidar-x2.jpg）：https://empa.com/lidar-distance-sensor-ydlidar-x2-en 产品图，权利归原厂商/商家，仅作选型参考。
+- 思岚 RPLIDAR S2 单线激光雷达（rplidar-s2.jpg）：https://apr0t0.github.io/microchooser/component/rplidar-s2/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 宇树 Unitree 4D LiDAR L2（unitree-lidar-l2.jpg）：https://physicalailab.io/en/unitree-4d-lidar-l2-price-specs-vs-l1/ 产品图，权利归原厂商/商家，仅作选型参考。
+- Arducam IMX477 12.3MP HQ 摄像头（IR-CUT）（arducam-imx477-ircut.jpg）：https://core-electronics.com.au/arducam-high-quality-ir-cut-camera-pi-12mp.html 产品图，权利归原厂商/商家，仅作选型参考。
+- 微雪 IMX219-160 广角摄像头（单目）（waveshare-imx219-160.jpg）：https://www.robotshop.com/products/waveshare-imx219-160-camera-160-fov-8mp-applicable-for-jetson-nano-raspberry-pi 产品图，权利归原厂商/商家，仅作选型参考。
+- Arducam 64MP OwlSight 摄像头（OV64A40）（arducam-64mp-ov64a40.jpg）：https://core-electronics.com.au/arducam-64mp-owlsight-auto-focus-camera-module-for-raspberry-pi.html 产品图，权利归原厂商/商家，仅作选型参考。
+- RealSense D455 深度相机（realsense-d455.jpg）：https://physicalailab.io/en/realsense-d455-vs-d435i-comparison/ 产品图，权利归原厂商/商家，仅作选型参考。
+- Luxonis OAK-D Pro PoE 深度相机（luxonis-oak-d-pro-poe.jpg）：https://shop.luxonis.com/products/oak-d-pro-poe 产品图，权利归原厂商/商家，仅作选型参考。
+- Stereolabs ZED 2i 双目相机（stereolabs-zed-2i.jpg）：https://store.stereolabs.com/products/zed-2i 产品图，权利归原厂商/商家，仅作选型参考。
+- Arducam OV9281 全局快门摄像头（arducam-ov9281.jpg）：https://www.robotshop.com/products/arducam-1mp-ov9281-monochrome-global-shutter-camera-module-for-raspberry-pi 产品图，权利归原厂商/商家，仅作选型参考。
+- SparkFun CH340G USB 转串口板（sparkfun-ch340g-serial.jpg）：https://www.sparkfun.com/sparkfun-serial-basic-breakout-ch340g.html 产品图，权利归原厂商/商家，仅作选型参考。
+- SparkFun FT232RL USB 转串口板（sparkfun-ft232rl-serial.jpg）：https://www.sparkfun.com/development-boards/programmers/serial.html 产品图，权利归原厂商/商家，仅作选型参考。
+- TP-Link UE300 USB 千兆网口适配器（RTL8153）（tplink-ue300-rtl8153.jpg）：https://tcsi-solutions.pt/en/produto/tp-link-ue300-adaptador-usb-3-0-gigabit-ethernet/ 产品图，权利归原厂商/商家，仅作选型参考。
+- 树莓派官方 PoE+ HAT（raspberry-pi-poe-plus-hat.jpg）：https://www.adafruit.com/product/5058 产品图，权利归原厂商/商家，仅作选型参考。
+- TP-Link TL-POE150S PoE 注入器（tplink-tl-poe150s.jpg）：https://www.moglix.com/tp-link-tl-poe150s-black-poe-injector/mp/msn2wa5sd25s5l 产品图，权利归原厂商/商家，仅作选型参考。
+- W5500 以太网模块（SPI 硬件 TCP/IP）（w5500-ethernet-module.jpg）：https://electropeak.com/w5500-tcp-ip-ethernet-module-compatible-with-wiz820io 产品图，权利归原厂商/商家，仅作选型参考。
+- 微雪 5G DONGLE 转接板（M.2 Key B 转 USB）（waveshare-5g-dongle-adapter.jpg）：https://geekobot.in/in/products/waveshare-5g-dongle-module-w-quad-antennas-usb3-1-and-m-2-key-b-interface 产品图，权利归原厂商/商家，仅作选型参考。
+- 移远 EG25-G LTE Cat.4 Mini PCIe 模组（quectel-eg25-g-minipcie.jpg）：https://www.524wifi.com/priceslider/slider/view/?dir=asc&id=197&limit=15&max=600&min=0&mode=list&order=name&p=1 产品图，权利归原厂商/商家，仅作选型参考。

@@ -59,59 +59,95 @@
    "risks": "云端延迟与断网体验；喇叭音腔决定音质下限。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-S3 开发板",
-     "note": "通用 ESP32-S3 清单价另有 ¥40–60 一说，规格不同",
-     "priceHigh": 36,
-     "priceKind": "taobao_ref",
-     "priceLow": 25,
+     "slug": "esp32-s3",
      "qty": 1,
-     "sourceLabel": "MakerOnSite 称淘宝价约 ¥30",
-     "sourceUrl": "https://makeronsite.com/blog/2026/10/esp32-s3-sdr-diy-guide/"
+     "kind": "core",
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=887690740161",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "INMP441 麦克风模块",
-     "note": "原片约 ¥12–12.82，兼容片约 ¥4–6",
-     "priceHigh": 15,
-     "priceKind": "taobao_ref",
-     "priceLow": 10,
+     "slug": "inmp441",
      "qty": 1,
-     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "kind": "core",
+     "priceLow": 2.98,
+     "priceHigh": 6.6,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=902138226066",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "MAX98357 功放模块",
-     "note": "品牌模块（如 DFRobot）约 ¥30；喇叭另购",
+     "slug": "max98357",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 8,
      "priceKind": "public_ref",
-     "priceLow": 5,
-     "qty": 1,
      "sourceLabel": "公开采购清单 ¥5–8",
-     "sourceUrl": "https://blog.csdn.net/weixin_42627902/article/details/172333956"
+     "sourceUrl": "https://blog.csdn.net/weixin_42627902/article/details/172333956",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "0.96寸 OLED 显示屏",
-     "note": "多源区间",
+     "slug": "oled-096",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 6.7,
      "priceHigh": 15,
      "priceKind": "taobao_ref",
-     "priceLow": 6.7,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "18650 锂电池+TP4056 充电模块",
-     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
      "priceHigh": 23,
      "priceKind": "taobao_ref",
-     "priceLow": 12,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -130,7 +166,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "语音,桌面宠物,小智AI"
+   "tags": "语音,桌面宠物,小智AI",
+   "bomTotal": {
+    "priceLow": 81.38,
+    "priceHigh": 140.5,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 2,
@@ -145,26 +188,56 @@
    "risks": "户外供电与防水；ESP32-CAM 画质对小鸟识别是短板，可能要升级摄像头。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-CAM",
-     "note": "裸板 ¥25–40，含烧录底座约 ¥41",
-     "priceHigh": 41,
-     "priceKind": "public_ref",
-     "priceLow": 25,
+     "slug": "esp32-cam",
      "qty": 1,
-     "sourceLabel": "IOTTourChina BOM 调查（2026-11-05）",
-     "sourceUrl": "https://www.iottourchina.com/news/esp32-cam-remote-viewer-real-bom-cost/"
+     "kind": "core",
+     "priceLow": 22.3,
+     "priceHigh": 28,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=1090829814996",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "18650 锂电池+TP4056 充电模块",
-     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
      "priceHigh": 23,
      "priceKind": "taobao_ref",
-     "priceLow": 12,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -183,7 +256,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "鸟类,摄像头,Alcedo联动"
+   "tags": "鸟类,摄像头,Alcedo联动",
+   "bomTotal": {
+    "priceLow": 78.6,
+    "priceHigh": 120.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 3,
@@ -198,26 +278,56 @@
    "risks": "Pi 5 涨价且货源不稳；本地模型效果与延迟要实测。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "树莓派 Raspberry Pi 5",
-     "note": "8GB 版价格源冲突大（¥650–1,550），2026 年内存涨价，下单前登录淘宝复核",
+     "slug": "raspberry-pi-5",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 500,
      "priceHigh": 600,
      "priceKind": "public_ref",
-     "priceLow": 500,
-     "qty": 1,
      "sourceLabel": "0oneup 硬件清单（2026 淘宝/立创参考）",
-     "sourceUrl": "https://www.0oneup.com/resources/hardware-list"
+     "sourceUrl": "https://www.0oneup.com/resources/hardware-list",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "树莓派摄像头 Camera Module 3",
-     "note": "广角版约 ¥200–280",
+     "slug": "pi-camera-3",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 180,
      "priceHigh": 260,
      "priceKind": "vendor",
-     "priceLow": 180,
-     "qty": 1,
      "sourceLabel": "微雪官网 ¥211.09",
-     "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Camera.htm"
+     "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Camera.htm",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -236,7 +346,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "本地推理,隐私,智能家居"
+   "tags": "本地推理,隐私,智能家居",
+   "bomTotal": {
+    "priceLow": 724.3,
+    "priceHigh": 929.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 4,
@@ -251,26 +368,56 @@
    "risks": "墨水屏刷新慢、灰阶有限，排版要克制。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "树莓派 Zero 2 W",
-     "note": "多源区间",
-     "priceHigh": 150,
-     "priceKind": "public_ref",
-     "priceLow": 80,
+     "slug": "pi-zero-2w",
      "qty": 1,
-     "sourceLabel": "公开渠道参考（称淘宝/华强北 ¥80–120）",
-     "sourceUrl": "https://mikesblogdesign.com/pi/"
+     "kind": "core",
+     "priceLow": 171,
+     "priceHigh": 297,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥297，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=682418411188",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "2.13寸墨水屏模块",
-     "note": "裸屏立创商城约 ¥41.59（索引显示缺货）",
+     "slug": "epaper-213",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 41.59,
      "priceHigh": 78.78,
      "priceKind": "vendor",
-     "priceLow": 41.59,
-     "qty": 1,
      "sourceLabel": "微雪官网 HAT 模块 ¥78.78",
-     "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm"
+     "sourceUrl": "https://www.waveshare.net/left_column/Raspberry-Pi-Display.htm",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -289,7 +436,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "墨水屏,低功耗,氛围感"
+   "tags": "墨水屏,低功耗,氛围感",
+   "bomTotal": {
+    "priceLow": 256.89,
+    "priceHigh": 445.68,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 5,
@@ -304,37 +458,69 @@
    "risks": "离线词表有限，嘈杂环境识别率下降；改装台灯注意用电安全。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Arduino Uno R4 WiFi",
-     "note": "Nano R4 ¥80–91；Nano 兼容版 ¥15–30",
+     "slug": "arduino-uno-r4",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 171,
      "priceHigh": 171,
      "priceKind": "vendor",
-     "priceLow": 171,
-     "qty": 1,
      "sourceLabel": "微雪官网标价",
-     "sourceUrl": "https://www.waveshare.net/left_column/Arduino.html"
+     "sourceUrl": "https://www.waveshare.net/left_column/Arduino.html",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "SU-03T 离线语音模块",
-     "note": "裸模块 ¥9–18，零售套件约 ¥30；通用离线语音模块 ¥30–60",
-     "priceHigh": 30,
-     "priceKind": "public_ref",
-     "priceLow": 9,
+     "slug": "su-03t",
      "qty": 1,
-     "sourceLabel": "厂家直售 ¥9 的公开报道",
-     "sourceUrl": "https://blog.itpub.net/70049243/viewspace-3182100/"
+     "kind": "core",
+     "priceLow": 7.79,
+     "priceHigh": 9.1,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥9.1，部分包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=981114183398",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "SG90 舵机",
-     "note": "",
+     "slug": "sg90",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 10,
      "priceKind": "taobao_ref",
-     "priceLow": 5,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -353,7 +539,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "离线,语音控制,适老"
+   "tags": "离线,语音控制,适老",
+   "bomTotal": {
+    "priceLow": 228.09,
+    "priceHigh": 260.0,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 6,
@@ -368,26 +561,56 @@
    "risks": "整机成本最高一档；功耗与散热、底盘承重都要算。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Jetson Orin Nano 开发套件",
-     "note": "2026-07 官方涨价，旧淘宝区间 ¥1,800–2,800 已过时",
+     "slug": "jetson-orin-nano",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 2873,
      "priceHigh": 3999,
      "priceKind": "vendor",
-     "priceLow": 3189,
-     "qty": 1,
      "sourceLabel": "微雪标价（4GB ¥3,469 / 8GB ¥3,819）",
-     "sourceUrl": "https://www.waveshare.net/left_column/NVIDIA-Jetson-AI.htm"
+     "sourceUrl": "https://www.waveshare.net/left_column/NVIDIA-Jetson-AI.htm",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "智能小车底盘套件",
-     "note": "4WD 版 ¥24.68–52.73",
+     "slug": "robot-chassis",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 15,
      "priceHigh": 27,
      "priceKind": "vendor",
-     "priceLow": 15,
-     "qty": 1,
      "sourceLabel": "伍陆电子 2WD 套件 ¥15",
-     "sourceUrl": "https://www.56dz.com/p/2767.html"
+     "sourceUrl": "https://www.56dz.com/p/2767.html",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 5,
@@ -406,7 +629,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "边缘AI,机器人,跟随"
+   "tags": "边缘AI,机器人,跟随",
+   "bomTotal": {
+    "priceLow": 2932.3,
+    "priceHigh": 4095.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 7,
@@ -421,15 +651,43 @@
    "risks": "国产板软件生态与驱动坑多；内存规格价格波动大。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "香橙派 Orange Pi 5",
-     "note": "5 Plus 32GB 另有淘宝采集价 ¥1,052.63–1,237.10（2026-12-09，it168）；5 Pro 裸板 ¥450–600",
+     "slug": "orange-pi-5",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 950,
      "priceHigh": 950,
      "priceKind": "public_ref",
-     "priceLow": 950,
-     "qty": 1,
      "sourceLabel": "什么值得买 2026-10-16 国内电商价",
-     "sourceUrl": "https://post.smzdm.com/p/ad7weovz/"
+     "sourceUrl": "https://post.smzdm.com/p/ad7weovz/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -448,7 +706,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "NPU,国产板,本地推理"
+   "tags": "NPU,国产板,本地推理",
+   "bomTotal": {
+    "priceLow": 994.3,
+    "priceHigh": 1019.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 8,
@@ -463,26 +728,56 @@
    "risks": "CoreS3 价格两说冲突（¥259/约430），下单前核实版本；舵机噪音。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "M5Stack CoreS3",
-     "note": "另一来源约 ¥430，两说冲突；淘宝商品 id=799408192499，实时价需登录核实",
+     "slug": "m5stack-cores3",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 259,
      "priceHigh": 430,
      "priceKind": "taobao_ref",
-     "priceLow": 259,
-     "qty": 1,
      "sourceLabel": "小智AI 文档参考价 ¥259（附淘宝链接）",
-     "sourceUrl": "https://xiaozhi.me/xz-docs/docs/dev-boards/xiaozhi-ai-supports-dev-board/"
+     "sourceUrl": "https://xiaozhi.me/xz-docs/docs/dev-boards/xiaozhi-ai-supports-dev-board/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "SG90 舵机",
-     "note": "",
+     "slug": "sg90",
+     "qty": 2,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 10,
      "priceKind": "taobao_ref",
-     "priceLow": 5,
-     "qty": 2,
      "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -501,7 +796,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "桌面宠物,Stack-chan"
+   "tags": "桌面宠物,Stack-chan",
+   "bomTotal": {
+    "priceLow": 313.3,
+    "priceHigh": 519.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 9,
@@ -516,26 +818,56 @@
    "risks": "续航与体积矛盾；公共场合拍摄的隐私边界要设计好。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "¥54 一说可能为非 Sense 版",
-     "priceHigh": 100,
-     "priceKind": "public_ref",
-     "priceLow": 54,
+     "slug": "xiao-esp32s3-sense",
      "qty": 1,
-     "sourceLabel": "公开清单标注淘宝/Seeed ¥70",
-     "sourceUrl": "https://github.com/maybemarvel/esp32-s3-j.a.r.v.i.s/blob/HEAD/docs/plan.md"
+     "kind": "core",
+     "priceLow": 48.99,
+     "priceHigh": 62,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "18650 锂电池+TP4056 充电模块",
-     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
      "priceHigh": 23,
      "priceKind": "taobao_ref",
-     "priceLow": 12,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -554,7 +886,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "可穿戴,记录,日记"
+   "tags": "可穿戴,记录,日记",
+   "bomTotal": {
+    "priceLow": 105.29,
+    "priceHigh": 154.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 10,
@@ -569,15 +908,43 @@
    "risks": "算力有限，动作类别别贪多；蓝牙配对体验。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "micro:bit V2",
-     "note": "国内兼容板约 ¥60–100",
+     "slug": "microbit-v2",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 140,
      "priceHigh": 190,
      "priceKind": "public_ref",
-     "priceLow": 140,
-     "qty": 1,
      "sourceLabel": "DigiKey 中国 GO 套装 ¥158.94",
-     "sourceUrl": "https://www.digikey.cn/zh/products/detail/kitronik-ltd/56104/26832931"
+     "sourceUrl": "https://www.digikey.cn/zh/products/detail/kitronik-ltd/56104/26832931",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -596,7 +963,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "TinyML,体感,教育"
+   "tags": "TinyML,体感,教育",
+   "bomTotal": {
+    "priceLow": 184.3,
+    "priceHigh": 259.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 11,
@@ -611,26 +985,56 @@
    "risks": "人脸识别可靠性与防照片攻击；MaixCAM 价格冲突大需核实。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "MaixCAM AI 摄像头",
-     "note": "第三方清单另有 ¥300–400，冲突大；K210 模块约 ¥100",
+     "slug": "maixcam",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 169,
      "priceHigh": 400,
      "priceKind": "vendor",
-     "priceLow": 169,
-     "qty": 1,
      "sourceLabel": "Sipeed 文档价 ¥169/249（两版本）",
-     "sourceUrl": "https://www.spotpear.cn/wiki/MaixPy.html"
+     "sourceUrl": "https://www.spotpear.cn/wiki/MaixPy.html",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "SG90 舵机",
-     "note": "",
+     "slug": "sg90",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 10,
      "priceKind": "taobao_ref",
-     "priceLow": 5,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -649,7 +1053,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "门禁,本地识别,隐私"
+   "tags": "门禁,本地识别,隐私",
+   "bomTotal": {
+    "priceLow": 218.3,
+    "priceHigh": 479.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 12,
@@ -664,26 +1075,56 @@
    "risks": "市电改装安全红线：必须隔离与绝缘，非专业勿碰强电。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "SU-03T 离线语音模块",
-     "note": "裸模块 ¥9–18，零售套件约 ¥30；通用离线语音模块 ¥30–60",
-     "priceHigh": 30,
-     "priceKind": "public_ref",
-     "priceLow": 9,
+     "slug": "su-03t",
      "qty": 1,
-     "sourceLabel": "厂家直售 ¥9 的公开报道",
-     "sourceUrl": "https://blog.itpub.net/70049243/viewspace-3182100/"
+     "kind": "core",
+     "priceLow": 7.79,
+     "priceHigh": 9.1,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥9.1，部分包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=981114183398",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "继电器模块",
-     "note": "本次检索未单独核价，价格待核实",
+     "slug": "relay-module",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": null,
      "priceHigh": null,
      "priceKind": "unverified",
-     "priceLow": null,
-     "qty": 1,
      "sourceLabel": "",
-     "sourceUrl": ""
+     "sourceUrl": "",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -702,7 +1143,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "改造,离线,低成本"
+   "tags": "改造,离线,低成本",
+   "bomTotal": {
+    "priceLow": 52.09,
+    "priceHigh": 79.0,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 13,
@@ -717,15 +1165,43 @@
    "risks": "套件价格与货源未核实；续航、重量、显示亮度都是硬骨头。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "智能眼镜开发套件",
-     "note": "淘宝需登录查看，未找到可信公开标价，价格待核实",
+     "slug": "smart-glasses-kit",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": null,
      "priceHigh": null,
      "priceKind": "unverified",
-     "priceLow": null,
-     "qty": 1,
      "sourceLabel": "",
-     "sourceUrl": ""
+     "sourceUrl": "",
+     "checkedAt": "",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 5,
@@ -744,7 +1220,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "眼镜,翻译,AR"
+   "tags": "眼镜,翻译,AR",
+   "bomTotal": {
+    "priceLow": 44.3,
+    "priceHigh": 69.9,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 14,
@@ -759,37 +1242,69 @@
    "risks": "光电传感器佩戴贴合度决定数据质量；不能宣称医疗功能。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "¥54 一说可能为非 Sense 版",
-     "priceHigh": 100,
-     "priceKind": "public_ref",
-     "priceLow": 54,
+     "slug": "xiao-esp32s3-sense",
      "qty": 1,
-     "sourceLabel": "公开清单标注淘宝/Seeed ¥70",
-     "sourceUrl": "https://github.com/maybemarvel/esp32-s3-j.a.r.v.i.s/blob/HEAD/docs/plan.md"
+     "kind": "core",
+     "priceLow": 48.99,
+     "priceHigh": 62,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "MAX30102 心率血氧模块",
-     "note": "多源区间取 ¥8–20",
+     "slug": "max30102",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 8,
      "priceHigh": 20,
      "priceKind": "taobao_ref",
-     "priceLow": 8,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝区间 ¥8–28",
-     "sourceUrl": "https://tools.mickeybee.cn/tools/modules/specialized"
+     "sourceUrl": "https://tools.mickeybee.cn/tools/modules/specialized",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "18650 锂电池+TP4056 充电模块",
-     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
      "priceHigh": 23,
      "priceKind": "taobao_ref",
-     "priceLow": 12,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -808,7 +1323,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "健康,手环,传感器"
+   "tags": "健康,手环,传感器",
+   "bomTotal": {
+    "priceLow": 113.29,
+    "priceHigh": 174.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 15,
@@ -823,48 +1345,82 @@
    "risks": "云端决策延迟高，避障要本地兜底；续航与电机驱动电流。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "智能小车底盘套件",
-     "note": "4WD 版 ¥24.68–52.73",
+     "slug": "robot-chassis",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 15,
      "priceHigh": 27,
      "priceKind": "vendor",
-     "priceLow": 15,
-     "qty": 1,
      "sourceLabel": "伍陆电子 2WD 套件 ¥15",
-     "sourceUrl": "https://www.56dz.com/p/2767.html"
+     "sourceUrl": "https://www.56dz.com/p/2767.html",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-CAM",
-     "note": "裸板 ¥25–40，含烧录底座约 ¥41",
-     "priceHigh": 41,
-     "priceKind": "public_ref",
-     "priceLow": 25,
+     "slug": "esp32-cam",
      "qty": 1,
-     "sourceLabel": "IOTTourChina BOM 调查（2026-11-05）",
-     "sourceUrl": "https://www.iottourchina.com/news/esp32-cam-remote-viewer-real-bom-cost/"
+     "kind": "core",
+     "priceLow": 22.3,
+     "priceHigh": 28,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=1090829814996",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "SG90 舵机",
-     "note": "",
+     "slug": "sg90",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 10,
      "priceKind": "taobao_ref",
-     "priceLow": 5,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考 ¥6（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "18650 锂电池+TP4056 充电模块",
-     "note": "电芯+盒 ¥10–18，TP4056 带保护 ¥2–5",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
      "priceHigh": 23,
      "priceKind": "taobao_ref",
-     "priceLow": 12,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -883,7 +1439,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "小车,看家,巡逻"
+   "tags": "小车,看家,巡逻",
+   "bomTotal": {
+    "priceLow": 98.6,
+    "priceHigh": 157.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 16,
@@ -898,37 +1461,69 @@
    "risks": "雷达安装角度影响误报；隐私上只存状态不存影像是卖点。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-S3 开发板",
-     "note": "通用 ESP32-S3 清单价另有 ¥40–60 一说，规格不同",
-     "priceHigh": 36,
-     "priceKind": "taobao_ref",
-     "priceLow": 25,
+     "slug": "esp32-s3",
      "qty": 1,
-     "sourceLabel": "MakerOnSite 称淘宝价约 ¥30",
-     "sourceUrl": "https://makeronsite.com/blog/2026/10/esp32-s3-sdr-diy-guide/"
+     "kind": "core",
+     "priceLow": 10.4,
+     "priceHigh": 18,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=887690740161",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "LD2410 毫米波雷达",
-     "note": "典型约 ¥17–19；LD2410B 淘宝 hilink旗舰店旧记录 ¥16.9",
-     "priceHigh": 40,
-     "priceKind": "taobao_ref",
-     "priceLow": 15,
+     "slug": "ld2410",
      "qty": 1,
-     "sourceLabel": "模块清单标注淘宝区间 ¥15–40",
-     "sourceUrl": "https://tools.mickeybee.cn/tools/modules/spatial-vision"
+     "kind": "core",
+     "priceLow": 7.5,
+     "priceHigh": 11.7,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥11.7，部分包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=692645927850",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "DHT22 温湿度传感器",
-     "note": "SHT31 人民币价未核实（SHT30 淘宝参考 ¥9）",
-     "priceHigh": 25,
-     "priceKind": "taobao_ref",
-     "priceLow": 10,
+     "slug": "dht22",
      "qty": 1,
-     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "kind": "core",
+     "priceLow": 2.9,
+     "priceHigh": 5.3,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥5.3，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=994544341927",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -947,7 +1542,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "毫米波,在场感知,健康"
+   "tags": "毫米波,在场感知,健康",
+   "bomTotal": {
+    "priceLow": 65.1,
+    "priceHigh": 104.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 17,
@@ -962,37 +1564,69 @@
    "risks": "电容式土壤传感器需校准；自动浇水涉及水泵与漏水风险，二期再说。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "树莓派 Zero 2 W",
-     "note": "多源区间",
-     "priceHigh": 150,
-     "priceKind": "public_ref",
-     "priceLow": 80,
+     "slug": "pi-zero-2w",
      "qty": 1,
-     "sourceLabel": "公开渠道参考（称淘宝/华强北 ¥80–120）",
-     "sourceUrl": "https://mikesblogdesign.com/pi/"
+     "kind": "core",
+     "priceLow": 171,
+     "priceHigh": 297,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥297，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=682418411188",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "土壤湿度传感器",
-     "note": "",
+     "slug": "soil-moisture",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
      "priceHigh": 15,
      "priceKind": "taobao_ref",
-     "priceLow": 5,
-     "qty": 1,
      "sourceLabel": "模块清单标注淘宝参考 ¥8（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "DHT22 温湿度传感器",
-     "note": "SHT31 人民币价未核实（SHT30 淘宝参考 ¥9）",
-     "priceHigh": 25,
-     "priceKind": "taobao_ref",
-     "priceLow": 10,
+     "slug": "dht22",
      "qty": 1,
-     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
-     "sourceUrl": "https://www.eastwutong.com/modules/"
+     "kind": "core",
+     "priceLow": 2.9,
+     "priceHigh": 5.3,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥5.3，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=994544341927",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -1011,7 +1645,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "seed",
-   "tags": "植物,传感器,养护"
+   "tags": "植物,传感器,养护",
+   "bomTotal": {
+    "priceLow": 223.2,
+    "priceHigh": 387.2,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 18,
@@ -1026,37 +1667,69 @@
    "risks": "项目很新无社区验证；识别层需自接。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-CAM",
-     "note": "",
+     "slug": "esp32-cam",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 22.3,
      "priceHigh": 28,
      "priceKind": "taobao_ref",
-     "priceLow": 22.3,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=1090829814996",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
      "name": "microSD 卡",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "slug": "microsd-card",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 29.9,
+     "priceHigh": 89,
+     "priceKind": "public_ref",
+     "sourceLabel": "京东转引/指南价 2026-12-22",
+     "sourceUrl": "",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
-     "name": "巢箱/防水外壳",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "name": "防水外壳/项目盒",
+     "slug": "waterproof-enclosure",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 14,
+     "priceHigh": 185,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发FOB至海外零售价 2026-12-22",
+     "sourceUrl": "https://www.tradewheel.com/p/small-abs-plastic-enclosure-electronic-enclosure-2745209/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -1075,7 +1748,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub,Alcedo联动,低成本"
+   "tags": "来源:GitHub,Alcedo联动,低成本",
+   "bomTotal": {
+    "priceLow": 110.5,
+    "priceHigh": 371.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 19,
@@ -1090,37 +1770,69 @@
    "risks": "BirdNET-Go/模型 CC BY-NC-SA 非商用，不能进 Alcedo 收费版；户外麦克风防风噪与供电。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-S3 开发板",
-     "note": "",
+     "slug": "esp32-s3",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 10.4,
      "priceHigh": 18,
      "priceKind": "taobao_ref",
-     "priceLow": 10.4,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=887690740161",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "INMP441 麦克风模块",
-     "note": "",
+     "slug": "inmp441",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 2.98,
      "priceHigh": 6.6,
      "priceKind": "taobao_ref",
-     "priceLow": 2.98,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=902138226066",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
      "name": "防水外壳/项目盒",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "slug": "waterproof-enclosure",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 14,
+     "priceHigh": 185,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发FOB至海外零售价 2026-12-22",
+     "sourceUrl": "https://www.tradewheel.com/p/small-abs-plastic-enclosure-electronic-enclosure-2745209/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -1139,7 +1851,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub,Alcedo联动,鸟叫,非商用许可注意"
+   "tags": "来源:GitHub,Alcedo联动,鸟叫,非商用许可注意",
+   "bomTotal": {
+    "priceLow": 71.68,
+    "priceHigh": 279.5,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 20,
@@ -1154,26 +1873,82 @@
    "risks": "PolyForm Noncommercial 非商用；电源件未核价，整机进 ¥100 不能保证；模型偏欧美鸟种。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-CAM",
-     "note": "",
+     "slug": "esp32-cam",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 22.3,
      "priceHigh": 28,
      "priceKind": "taobao_ref",
-     "priceLow": 22.3,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥28，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=1090829814996",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
-     "name": "AM312 PIR+太阳能板+18650+充电模块",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "name": "AM312 PIR 人体感应模块",
+     "slug": "am312-pir",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 3,
+     "priceHigh": 14,
+     "priceKind": "public_ref",
+     "sourceLabel": "通用模块经销价换算 2026-12-22",
+     "sourceUrl": "https://www.beemong.com/product/mini-am312-pir-motion-sensor-module-compact-sc0322-based-human-body-infrared-detection-board",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "太阳能板",
+     "slug": "solar-panel",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 5,
+     "priceHigh": 252,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit品牌ETFE板价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/5367",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "18650 锂电池+TP4056 充电模块",
+     "slug": "battery-18650-tp4056",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 12,
+     "priceHigh": 23,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "模块清单标注淘宝参考（2026-12-03）",
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -1192,7 +1967,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub,Alcedo联动,非商用许可注意"
+   "tags": "来源:GitHub,Alcedo联动,非商用许可注意",
+   "bomTotal": {
+    "priceLow": 86.6,
+    "priceHigh": 386.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 21,
@@ -1207,26 +1989,56 @@
    "risks": "仓库新、0 star；原模型北美鸟种必须重训；数据集需自建。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "",
+     "slug": "xiao-esp32s3-sense",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 48.99,
      "priceHigh": 62,
      "priceKind": "taobao_ref",
-     "priceLow": 48.99,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
      "name": "microSD 卡",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "slug": "microsd-card",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 29.9,
+     "priceHigh": 89,
+     "priceKind": "public_ref",
+     "sourceLabel": "京东转引/指南价 2026-12-22",
+     "sourceUrl": "",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 5,
@@ -1245,7 +2057,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub/ESP社区,Alcedo联动,TinyML"
+   "tags": "来源:GitHub/ESP社区,Alcedo联动,TinyML",
+   "bomTotal": {
+    "priceLow": 123.19,
+    "priceHigh": 220.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 22,
@@ -1260,37 +2079,95 @@
    "risks": "低价 S3 板未必带 PSRAM，下单前核规格；对话走云端非全离线；功放/喇叭/屏待核价。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "ESP32-S3 开发板",
-     "note": "须带PSRAM，低价板规格待确认",
+     "slug": "esp32-s3",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 10.4,
      "priceHigh": 18,
      "priceKind": "taobao_ref",
-     "priceLow": 10.4,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价，带PSRAM版待核实",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥18，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=887690740161",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "2026-12-22",
      "name": "INMP441 麦克风模块",
-     "note": "",
+     "slug": "inmp441",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 2.98,
      "priceHigh": 6.6,
      "priceKind": "taobao_ref",
-     "priceLow": 2.98,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥6.6，多数包邮",
+     "sourceUrl": "https://detail.tmall.com/item.htm?id=902138226066",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
-     "name": "MAX98357A功放+小喇叭+OLED",
-     "note": "价格待核实",
-     "priceHigh": null,
-     "priceKind": "unverified",
-     "priceLow": null,
+     "name": "MAX98357 功放模块",
+     "slug": "max98357",
      "qty": 1,
-     "sourceLabel": "",
-     "sourceUrl": ""
+     "kind": "core",
+     "priceLow": 5,
+     "priceHigh": 8,
+     "priceKind": "public_ref",
+     "sourceLabel": "公开采购清单 ¥5–8",
+     "sourceUrl": "https://blog.csdn.net/weixin_42627902/article/details/172333956",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "小喇叭",
+     "slug": "speaker",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 14,
+     "priceHigh": 14,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit厂商标价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/3923",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "0.96寸 OLED 显示屏",
+     "slug": "oled-096",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 6.7,
+     "priceHigh": 15,
+     "priceKind": "taobao_ref",
+     "sourceLabel": "模块清单标注淘宝参考 ¥12（2026-12-03）",
+     "sourceUrl": "https://www.eastwutong.com/modules/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 2,
@@ -1340,7 +2217,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub/ESP社区,桌面助手,MCP"
+   "tags": "来源:GitHub/ESP社区,桌面助手,MCP",
+   "bomTotal": {
+    "priceLow": 83.38,
+    "priceHigh": 131.5,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 23,
@@ -1355,26 +2239,56 @@
    "risks": "舵机/打印件待核价，整机进 ¥100 待定；装配较复杂。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "",
+     "slug": "xiao-esp32s3-sense",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 48.99,
      "priceHigh": 62,
      "priceKind": "taobao_ref",
-     "priceLow": 48.99,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
-     "checkedAt": "",
-     "name": "MG90S舵机×2+3D打印件",
-     "note": "价格待核实",
+     "name": "MG90S 舵机",
+     "slug": "mg90s",
+     "qty": 2,
+     "kind": "core",
+     "priceLow": null,
      "priceHigh": null,
      "priceKind": "unverified",
-     "priceLow": null,
-     "qty": 1,
      "sourceLabel": "",
-     "sourceUrl": ""
+     "sourceUrl": "",
+     "checkedAt": "",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -1393,7 +2307,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub,内容拍摄,Alcedo联动"
+   "tags": "来源:GitHub,内容拍摄,Alcedo联动",
+   "bomTotal": {
+    "priceLow": 93.29,
+    "priceHigh": 131.9,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 24,
@@ -1408,26 +2329,56 @@
    "risks": "仓库停维护代码旧；电池待核价；拍摄隐私与云端 API 可用性。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "",
+     "slug": "xiao-esp32s3-sense",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 48.99,
      "priceHigh": 62,
      "priceKind": "taobao_ref",
-     "priceLow": 48.99,
-     "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     },
     {
      "checkedAt": "",
      "name": "250mAh锂电池+打印夹",
-     "note": "价格待核实",
+     "note": "价格待核实 待核实未计入",
      "priceHigh": null,
      "priceKind": "unverified",
      "priceLow": null,
      "qty": 1,
      "sourceLabel": "",
-     "sourceUrl": ""
+     "sourceUrl": "",
+     "slug": null,
+     "kind": "core"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 3,
@@ -1446,7 +2397,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:GitHub,内容拍摄,可穿戴"
+   "tags": "来源:GitHub,内容拍摄,可穿戴",
+   "bomTotal": {
+    "priceLow": 93.29,
+    "priceHigh": 131.9,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   },
   {
    "id": 25,
@@ -1461,15 +2419,43 @@
    "risks": "官方示例面向官方板，换 XIAO 要改 BSP/引脚，非开箱即用。",
    "bom": [
     {
-     "checkedAt": "2026-12-22",
      "name": "Seeed XIAO ESP32S3 Sense",
-     "note": "",
+     "slug": "xiao-esp32s3-sense",
+     "qty": 1,
+     "kind": "core",
+     "priceLow": 48.99,
      "priceHigh": 62,
      "priceKind": "taobao_ref",
-     "priceLow": 48.99,
+     "sourceLabel": "淘宝登录核价 2026-12-22，中位约¥62，多数包邮",
+     "sourceUrl": "https://item.taobao.com/item.htm?id=1093462183132",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "杜邦线",
+     "slug": "dupont-wires",
      "qty": 1,
-     "sourceLabel": "淘宝登录核价",
-     "sourceUrl": ""
+     "kind": "aux",
+     "priceLow": 2.1,
+     "priceHigh": 14.2,
+     "priceKind": "public_ref",
+     "sourceLabel": "批发清单/经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.camthink.ai/store/2-54mm-40p-dupont-jumper-wires/",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
+    },
+    {
+     "name": "面包板",
+     "slug": "breadboard",
+     "qty": 1,
+     "kind": "aux",
+     "priceLow": 42.2,
+     "priceHigh": 55.7,
+     "priceKind": "public_ref",
+     "sourceLabel": "Adafruit/Jameco厂商经销商零售价换算 2026-12-22",
+     "sourceUrl": "https://www.adafruit.com/product/239",
+     "checkedAt": "2026-12-22",
+     "note": "价格与价格册自动对齐（slug 引用）"
     }
    ],
    "difficulty": 4,
@@ -1488,7 +2474,14 @@
    "finishedAt": "",
    "finishedNote": "",
    "source": "manual",
-   "tags": "来源:乐鑫官方/ESP社区,内容拍摄"
+   "tags": "来源:乐鑫官方/ESP社区,内容拍摄",
+   "bomTotal": {
+    "priceLow": 93.29,
+    "priceHigh": 131.9,
+    "currency": "CNY",
+    "unverifiedCount": 0,
+    "note": "核心+辅料已计价项合计（slug 引用价格册自动对齐）；待核实不计入、不编价"
+   }
   }
  ],
  "simRecords": [
