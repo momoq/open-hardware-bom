@@ -361,6 +361,19 @@ footer a{color:var(--accent)}
 .asm-steps li.bv-step-sel{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 @media (max-width:640px){.bv-stage{height:290px}.bv-body{grid-template-columns:1fr}
   .bv-index{border-right:0;border-bottom:1px solid #1e3448;max-height:150px}}
+/* ---------- 顶部双 Tab：BOM 价格册（默认）/ AI 硬件创意流水线（与网站版对齐） ---------- */
+:root{--maintabs-h:64px}
+.maintabs{position:sticky;top:var(--topbar-h);z-index:49;display:flex;gap:6px;padding:10px 0 8px;background:var(--bg)}
+.maintabs button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
+.maintabs button small{display:block;font-size:12px;font-weight:500;margin-top:2px}
+.maintabs button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+.maintabs button[aria-selected="true"] small{opacity:.85}
+@media (max-width:720px){:root{--maintabs-h:62px}.maintabs button{font-size:15px;min-height:44px}.maintabs button small{display:none}}
+.flowbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+.toolbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+aside.filters{top:calc(var(--topbar-h) + var(--maintabs-h) + 11px);
+  max-height:calc(100dvh - var(--topbar-h) - var(--maintabs-h) - 23px)}
+h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(--flowbar-h) + 14px)}
 @media (prefers-reduced-motion:reduce){.bv-hotspot.step-lit{animation:none}}
 
 /* 真 GLB 模型查看器 */
@@ -553,6 +566,21 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 .gen-panel{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px}
 .gen-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
 .gen-error{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-soft);color:var(--red);font-size:14px;line-height:1.65}
+/* HW-WIZARD 步骤引导 + 链接同款 */
+.hw-panel{margin-top:12px}
+.hw-progress{height:6px;border-radius:999px;background:var(--surface-2,#e8ecef);overflow:hidden}
+.hw-progress span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+.hw-q{margin:10px 0 0;font-size:16px;font-weight:800}
+.hw-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.hw-chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
+.hw-chip:hover{border-color:var(--accent);color:var(--accent)}
+.hw-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.hw-free{margin-top:10px}
+.hw-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hw-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;min-height:42px}
+.hw-src{display:flex;gap:12px;margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.hw-src-img{width:120px;height:90px;object-fit:cover;border-radius:8px;flex:none}
+@media (max-width:560px){.hw-src{flex-direction:column}.hw-src-img{width:100%;height:140px}}
 /* ---------- 参数化外壳生成（组装子步，灵感：Claude 3D Builds 参数化思路，自写实现） ---------- */
 .enc{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);min-width:0}
 .enc h4{margin-top:0}
@@ -601,13 +629,70 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ---------- A 视觉卡（vcard- 前缀，创意库 25 点子 + 外部项目 51 个；2026-12-23 泉拍板样张） ---------- */
+.vcard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.vcard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.vcard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.proj.vcard,.ext.vcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.vcard-media{position:relative;aspect-ratio:4/3;background:var(--imgbg);overflow:hidden;flex:none}
+.vcard-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard-price{position:absolute;top:8px;right:8px;max-width:calc(100% - 16px);background:#065f46;color:#fff;
+  font-weight:800;font-size:12.5px;line-height:1.35;padding:4px 10px;border-radius:999px;
+  box-shadow:0 2px 8px rgba(6,40,32,.35);font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-body{padding:12px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.vcard-title{margin:0;font-size:15.5px;font-weight:800;line-height:1.35;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.vcard-tag{flex:none;max-width:44%;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-tag.copyleft{background:var(--amber-soft);color:var(--amber)}
+.vcard-tag.noncom{background:var(--red-soft);color:var(--red)}
+.vcard-tag.unknown{background:var(--surface2);color:var(--muted)}
+.vcard-score{margin-left:auto;flex:none;color:#d97706;font-weight:800;font-size:13px;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.vcard-score .vcard-stars{letter-spacing:1px;font-size:11.5px}
+.vcard-desc{margin:0;color:var(--muted);font-size:13px;line-height:1.6;min-height:41.6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vcard-progress{margin-top:auto;border-top:1px solid var(--line);padding-top:9px}
+.vcard-segs{display:flex;gap:4px}
+.vcard-segs i{flex:1;height:4px;border-radius:2px;background:var(--surface2)}
+.vcard-segs i.done{background:var(--accent)}
+.vcard-segs i.current{background:#d98a1f}
+.vcard-stage{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin:6px 0 0;font-size:12px}
+.vcard-stage-now{min-width:0;font-weight:700;color:#b45309;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-stage-now .vcard-done{color:var(--accent)}
+.vcard-detail{flex:none;color:var(--accent);font-weight:800}
+.vcard-next{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.5;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcard-next b{color:var(--amber)}
+@media (max-width:760px){
+  .vcard-body{padding:10px 11px;gap:6px}
+  .vcard-title{font-size:13.5px}
+  .vcard-price{font-size:11px;padding:3px 8px;top:6px;right:6px}
+  .vcard-tag{font-size:10px;padding:2px 7px}
+  .vcard-score{font-size:11.5px}
+  .vcard-score .vcard-stars{font-size:10px;letter-spacing:0}
+  .vcard-desc{font-size:12px;min-height:38.4px}
+  .vcard-stage,.vcard-next{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){.proj.vcard,.ext.vcard{transition:none}}
+/* 双 Tab 叠层修正（须在抽屉 CSS 之后）：搜索栏/流程条/筛选栏叠在 maintabs 下，滚动不穿透 */
+:root{--maintabs-h:72px}
+.toolbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+.flowbar{top:calc(var(--topbar-h) + var(--maintabs-h))}
+aside.filters{top:calc(var(--topbar-h) + var(--maintabs-h) + 11px);
+  max-height:calc(100dvh - var(--topbar-h) - var(--maintabs-h) - 23px)}
+h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(--flowbar-h) + 14px)}
+@media (max-width:720px){:root{--maintabs-h:62px}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">AI 硬件工坊 <i>Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#spark-sec">火花碰撞器</a><a href="#ideas-sec">创意库</a><a href="#parts-sec">零件</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
+    <a href="#parts-sec-title">BOM 价格册</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">创意库</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -633,73 +718,11 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   <div class="stats" id="stats"></div>
 </header>
 
-<nav class="flowbar" aria-label="五段工作流"><div class="flowbar-in">
-  <a class="flow-step" href="#ideas-sec"><span class="fno">1</span><span class="ftxt"><span class="fname">创意</span><span class="fout">点子 + 方案与 BOM 草案</span></span><span class="fcount">25</span></a><span class="flow-arrow">→</span>
-  <a class="flow-step" href="#sim-sec"><span class="fno">2</span><span class="ftxt"><span class="fname">仿真验证</span><span class="fout">iterx 产物与接线图 · 采购闸门</span></span><span class="fcount">1/25</span></a><span class="flow-arrow">→</span>
-  <a class="flow-step" href="#parts-sec-title"><span class="fno">3</span><span class="ftxt"><span class="fname">采购</span><span class="fout">价格册核价 + BOM 合计</span></span><span class="fcount">1</span></a><span class="flow-arrow">→</span>
-  <a class="flow-step" href="#asm-sec"><span class="fno">4</span><span class="ftxt"><span class="fname">组装</span><span class="fout">步骤 + 配图 + 焊接注意</span></span><span class="fcount">0</span></a><span class="flow-arrow">→</span>
-  <a class="flow-step" href="#finished-sec"><span class="fno">5</span><span class="ftxt"><span class="fname">成品</span><span class="fout">点亮验收记录</span></span><span class="fcount">0</span></a>
-</div></nav>
-
-<h2 id="gen-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>描述想法，拆出实现方案</h2>
-<p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 Grok Key 直连 AI，或等网站 AI 档启用。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
-<div class="gen" id="ideaGen">
-  <label for="genInput">你的想法</label>
-  <div class="gen-row">
-    <input id="genInput" type="text" maxlength="120" placeholder="如：想做个阳台自动认鸟的 / 桌面语音助手 / 温湿度监测提醒">
-    <button type="button" class="sparkbtn" id="genGo">拆解需求</button>
-  </div>
-  <div class="gen-modes seg" role="group" aria-label="拆解方式">
-    <button type="button" data-gen-mode="local" aria-pressed="true">本地规则（默认）</button>
-    <button type="button" data-gen-mode="byok" aria-pressed="false">我的 Grok Key</button>
-    <button type="button" data-gen-mode="server" aria-pressed="false">网站 AI（预留）</button>
-  </div>
-  <div class="gen-panel" id="genPanelByok" hidden>
-    <label for="genKey">Grok API Key（xAI）</label>
-    <div class="gen-row">
-      <input id="genKey" type="password" autocomplete="off" placeholder="xai-…（只存本机浏览器）">
-      <input id="genModel" type="text" value="grok-4" aria-label="模型名" style="flex:0 1 150px;min-width:120px">
-      <button type="button" class="sparkbtn ghost" id="genKeySave">保存到本机</button>
-      <button type="button" class="sparkbtn ghost" id="genKeyClear">清除</button>
-    </div>
-    <p class="gen-note" id="genKeyStatus"></p>
-    <p class="gen-note">安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连 xAI API（api.x.ai），不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。</p>
-  </div>
-  <div class="gen-panel" id="genPanelServer" hidden>
-    <p class="gen-note" id="genServerStatus">网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则或自己的 Grok Key。</p>
-  </div>
-  <p class="gen-error" id="genError" role="alert" hidden></p>
-  <div class="gen-examples">示例：
-    <button type="button" data-gen-example="想做个阳台自动认鸟的">阳台自动认鸟</button>
-    <button type="button" data-gen-example="做个桌面语音助手，能聊天带屏幕">桌面语音助手</button>
-    <button type="button" data-gen-example="温湿度监测，太干了提醒我">温湿度监测提醒</button>
-    <button type="button" data-gen-example="阳台植物自动浇水，土壤干了浇">植物自动浇水</button>
-    <button type="button" data-gen-example="门口手势识别门禁">手势门禁</button>
-  </div>
-  <div class="gen-out" id="genOut" aria-live="polite"></div>
+<div class="maintabs" role="tablist" aria-label="主视图切换">
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>486 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
 </div>
-
-<h2 id="spark-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>火花碰撞器</h2>
-<p class="sub">平台 × AI 能力 × 场景，三槽组合撞灵感——与工作台同词表。命中创意库已有组合直接展示对应点子；未命中生成草稿骨架（公开版本地模板生成，不调用模型、不保存；工作台版可由 AI 展开成完整点子并入库存档）。</p>
-<div class="spark" id="spark">
-  <div class="spark-slots">
-    <div class="spark-slot"><label for="slotPlatform">平台</label><select id="slotPlatform"></select></div>
-    <div class="spark-slot"><label for="slotAi">AI 能力</label><select id="slotAi"></select></div>
-    <div class="spark-slot"><label for="slotScene">场景</label><select id="slotScene"></select></div>
-  </div>
-  <div class="spark-actions">
-    <button type="button" class="sparkbtn" id="sparkRoll">🎲 随机撞一下</button>
-    <button type="button" class="sparkbtn ghost" id="sparkGo">用这个组合生成草稿</button>
-  </div>
-  <div class="spark-out" id="sparkOut" aria-live="polite"></div>
-</div>
-
-<h2 id="ideas-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>创意库（25 个点子全量）</h2>
-<p class="sub">按五段工作流推进：点子先过仿真闸门，再采购、组装、成品。按段位筛选看卡在哪一步；点击卡片打开项目详情，按五段查看方案、仿真产物、BOM、组装与风险。</p>
-<div class="idea-filters" id="ideaFilters" role="group" aria-label="按段位筛选点子"></div>
-<div class="pgrid" id="ideas" style="margin-top:12px"></div>
-<p class="empty" id="ideaFilterEmpty" hidden></p>
-
+<section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
 <h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
 <div class="layout" id="parts-sec">
   <aside class="filters" id="filters" aria-label="零件筛选">
@@ -743,6 +766,89 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <p class="sub">用上面零件能拼的 AI 硬件项目，按 BOM 合计从便宜到贵。合计只算已计价项，待核实项单独标注，不编价。点击卡片打开对应点子的五段详情；未仿真通过的点子不进采购清单（见<a href="#sim-sec">买前验证流程</a>）。</p>
 <div class="pgrid" id="examples" style="margin-top:16px"></div>
 
+</section>
+<section id="panel-pipeline" role="tabpanel" aria-label="AI 硬件创意流水线" hidden>
+<nav class="flowbar" aria-label="五段工作流"><div class="flowbar-in">
+  <a class="flow-step" href="#ideas-sec"><span class="fno">1</span><span class="ftxt"><span class="fname">创意</span><span class="fout">点子 + 方案与 BOM 草案</span></span><span class="fcount">25</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#sim-sec"><span class="fno">2</span><span class="ftxt"><span class="fname">仿真验证</span><span class="fout">iterx 产物与接线图 · 采购闸门</span></span><span class="fcount">1/25</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#parts-sec-title"><span class="fno">3</span><span class="ftxt"><span class="fname">采购</span><span class="fout">价格册核价 + BOM 合计</span></span><span class="fcount">1</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#asm-sec"><span class="fno">4</span><span class="ftxt"><span class="fname">组装</span><span class="fout">步骤 + 配图 + 焊接注意</span></span><span class="fcount">0</span></a><span class="flow-arrow">→</span>
+  <a class="flow-step" href="#finished-sec"><span class="fno">5</span><span class="ftxt"><span class="fname">成品</span><span class="fout">点亮验收记录</span></span><span class="fcount">0</span></a>
+</div></nav>
+
+<h2 id="gen-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>描述想法，拆出实现方案</h2>
+<p class="sub">用一句话描述想做的东西，拆成功能需求、推荐平台、关键零件与五段实现步骤。默认本地规则拆解（关键词匹配，不调用模型、不保存输入）；也可填自己的 API Key 直连 AI（Grok / DeepSeek / OpenAI / 通义千问 / 智谱 / Kimi / 自定义 OpenAI 兼容端点，Key 只存本机浏览器）。工作台版为 AI 拆解（Skill: hardware-idea-decompose），可入库存档、跑仿真。</p>
+<div class="gen" id="ideaGen">
+  <label for="genInput">你的想法</label>
+  <div class="gen-row">
+    <input id="genInput" type="text" maxlength="120" placeholder="如：想做个阳台自动认鸟的 / 桌面语音助手 / 温湿度监测提醒">
+    <button type="button" class="sparkbtn" id="genGo">拆解需求</button>
+  </div>
+  <div class="gen-modes seg" role="group" aria-label="拆解方式">
+    <button type="button" data-gen-mode="local" aria-pressed="true">本地规则（默认）</button>
+    <button type="button" data-gen-mode="byok" aria-pressed="false">我的 API Key</button>
+    <button type="button" data-gen-mode="server" aria-pressed="false">网站 AI（预留）</button>
+  </div>
+  <div class="gen-panel" id="genPanelByok" hidden>
+    <label for="genProvider">AI 厂商（主流 OpenAI 兼容接口都可接入）</label>
+    <div class="gen-row">
+      <select id="genProvider" aria-label="AI 厂商" style="flex:0 1 190px;min-width:150px">
+        <option value="xai">Grok（xAI）</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="openai">OpenAI</option>
+        <option value="qwen">通义千问（阿里云百炼）</option>
+        <option value="zhipu">智谱 GLM</option>
+        <option value="kimi">月之暗面 Kimi</option>
+        <option value="custom">自定义 OpenAI 兼容端点</option>
+      </select>
+      <input id="genBaseUrl" type="url" aria-label="接口地址 base_url" placeholder="https://api.example.com/v1" style="flex:1 1 220px;min-width:180px">
+      <input id="genModel" type="text" aria-label="模型名" placeholder="模型名" style="flex:0 1 170px;min-width:120px">
+    </div>
+    <label for="genKey">API Key</label>
+    <div class="gen-row">
+      <input id="genKey" type="password" autocomplete="off" placeholder="粘贴你的 API Key（只存本机浏览器）">
+      <button type="button" class="sparkbtn ghost" id="genKeySave">保存到本机</button>
+      <button type="button" class="sparkbtn ghost" id="genKeyClear">清除</button>
+    </div>
+    <p class="gen-note" id="genKeyStatus"></p>
+    <p class="gen-note" id="genProviderNote"></p>
+    <p class="gen-note">安全说明：Key 只保存在你本机浏览器的 localStorage，拆解时由浏览器直连所选厂商 API，不上传本站服务器；本站不写死任何 Key。公共电脑请勿保存，用完点「清除」。未配置 Key 时默认本地规则拆解；AI 调用失败会自动降级本地规则并明示。</p>
+  </div>
+  <div class="gen-panel" id="genPanelServer" hidden>
+    <p class="gen-note" id="genServerStatus">网站 AI 为预留档：默认未启用。站长在服务器安全配置 Key 并设置同源中转接口后启用，前端不出现 Key；启用前请用本地规则，或切到「我的 API Key」填自己的 Key。</p>
+  </div>
+  <p class="gen-error" id="genError" role="alert" hidden></p>
+  <div class="gen-examples">示例：
+    <button type="button" data-gen-example="想做个阳台自动认鸟的">阳台自动认鸟</button>
+    <button type="button" data-gen-example="做个桌面语音助手，能聊天带屏幕">桌面语音助手</button>
+    <button type="button" data-gen-example="温湿度监测，太干了提醒我">温湿度监测提醒</button>
+    <button type="button" data-gen-example="阳台植物自动浇水，土壤干了浇">植物自动浇水</button>
+    <button type="button" data-gen-example="门口手势识别门禁">手势门禁</button>
+  </div>
+  <div class="gen-out" id="genOut" aria-live="polite"></div>
+</div>
+
+<h2 id="spark-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>火花碰撞器</h2>
+<p class="sub">平台 × AI 能力 × 场景，三槽组合撞灵感——与工作台同词表。命中创意库已有组合直接展示对应点子；未命中生成草稿骨架（公开版本地模板生成，不调用模型、不保存；工作台版可由 AI 展开成完整点子并入库存档）。</p>
+<div class="spark" id="spark">
+  <div class="spark-slots">
+    <div class="spark-slot"><label for="slotPlatform">平台</label><select id="slotPlatform"></select></div>
+    <div class="spark-slot"><label for="slotAi">AI 能力</label><select id="slotAi"></select></div>
+    <div class="spark-slot"><label for="slotScene">场景</label><select id="slotScene"></select></div>
+  </div>
+  <div class="spark-actions">
+    <button type="button" class="sparkbtn" id="sparkRoll">🎲 随机撞一下</button>
+    <button type="button" class="sparkbtn ghost" id="sparkGo">用这个组合生成草稿</button>
+  </div>
+  <div class="spark-out" id="sparkOut" aria-live="polite"></div>
+</div>
+
+<h2 id="ideas-sec"><span class="stage-eyebrow">阶段 1 · 创意</span>创意库（25 个点子全量）</h2>
+<p class="sub">按五段工作流推进：点子先过仿真闸门，再采购、组装、成品。按段位筛选看卡在哪一步；点击卡片打开项目详情，按五段查看方案、仿真产物、BOM、组装与风险。</p>
+<div class="idea-filters" id="ideaFilters" role="group" aria-label="按段位筛选点子"></div>
+<div class="vcard-grid" id="ideas" style="margin-top:12px"></div>
+<p class="empty" id="ideaFilterEmpty" hidden></p>
+
 <h2 id="external-sec">外部 AI 硬件 DIY 项目索引</h2>
 <p class="sub">已核实的开源项目：真实链接、许可证、难度与所用本仓零件。标注非商用的项目只能自用/学习；GPL 类项目产品化注意传染性。</p>
 <div id="external"></div>
@@ -759,6 +865,8 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
 <h3 id="finished-sec" class="anchor-sec" style="margin-top:26px"><span class="stage-eyebrow">阶段 5 · 成品</span>成品记录</h3>
 <div id="finishedList"></div>
 <p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。INMP441 / MAX98357 目录有件可录入，查不到的裸模块用虚拟件自定义针脚。仿真由 iterx 驱动（Apache-2.0，github.com/iterxlab/iterx-cli）。</p>
+
+</section>
 
 <footer>
   <p>数据口径：淘宝实核价为登录淘宝逐项核得的常见成交区间；其余为公开参考价并标注来源与检索日期；查不到可信价格的标「价格待核实」，不编价。价格随促销与规格浮动，下单前请到商品页复核。</p>
@@ -940,20 +1048,80 @@ function ideaStages(idea){
 const stageBar = idea => `<div class="stagebar" role="img" aria-label="五段进度">${ideaStages(idea).map(st=>
   `<div class="${st.state}" title="${esc(st.label)}：${esc(st.detail)}"><i></i>${esc(st.label)}${st.state==="done"?" ✓":""}</div>`).join("")}</div>`;
 const scoreBar = (label,v) => `<div class="scorebar"><span>${label}</span><span class="segs">${[1,2,3,4,5].map(i=>`<i class="${v!=null&&i<=v?"on":""}"></i>`).join("")}</span><b>${v??"?"}</b></div>`;
+
+/* ---------- A 视觉卡：核心零件图 / 价格徽章 / 五段细进度条（与网站版同口径） ---------- */
+const vcardPartByName = Object.fromEntries(parts.map(p => [p.name, p]));
+const IDEA_CORE_SLUG = {4:"epaper-213",14:"max30102",16:"ld2410",17:"soil-moisture"};
+const EXT_CORE_SLUG = {
+  "ESP-SR 离线语音命令（乐鑫官方）":"su-03t","ESP-WHO 视觉框架（乐鑫官方）":"esp32-cam",
+  "LD2410 在场感知节点（ESPHome）":"ld2410","Willow 本地语音助手":"esp32-s3-box-3",
+  "Home Assistant Voice PE 固件":"voice-pe-hardware","ESP-BOX AIoT 开发平台（乐鑫官方）":"esp32-s3-box-3",
+  "SenseCAP Watcher 固件（Seeed）":"sensecap-watcher","esp-tflite-micro（乐鑫官方 TinyML）":"xiao-esp32s3-sense",
+  "RoboEyes 机器人眼睛库":"oled-096","LVGL 嵌入式 UI 库":"m5stack-cores3","ESPHome":"ld2410",
+  "Tasmota":"relay-module","Watchy 开源墨水屏手表":"watchy-board",
+  "OpenEPaperLink 电子价签系统":"epaper-price-tag","Meshtastic 离网 Mesh 通信":"lilygo-t-beam",
+  "OpenMQTTGateway 多协议网关":"pn532-nfc-module","WLED 智能灯带固件":"ws2812-strip",
+  "Hailo RPi5 Examples（Pi 5 + Hailo NPU）":"ai-hat-hailo8l",
+  "Raspberry Pi AI Camera（IMX500）":"pi-ai-camera-imx500","Frigate NVR（本地 AI 监控）":"rtsp-ip-camera",
+  "TitPi（AI 喂鸟器认种）":"bird-feeder-shell","FeatherFeed（三级喂鸟系统）":"arducam-imx519",
+  "Linux Voice Assistant（HA 语音卫星）":"respeaker-2mic-hat",
+  "MagicMirror²（智能魔镜/信息屏）":"touch-display-7inch","DonkeyCar（模仿学习自动驾驶小车）":"robot-chassis",
+  "Raspberry Pi Weather Station（官方气象站）":"wind-rain-sensor-kit",
+  "Pimoroni Weather HAT + Inky 气象牌":"weather-hat","RetroPie（复古游戏机）":"bluetooth-gamepad",
+  "PiKVM（IP-KVM 远程控制）":"hdmi-capture"};
+function vcardMedia(part, badge, badgeTitle){
+  const img = part && part.image
+    ? `<img src="${esc(part.image)}" alt="${esc(part.name)} 实拍图（核心零件）" loading="lazy" width="640" height="480">`
+    : `<div class="noimg"><span>核心零件</span><small>图片待补</small></div>`;
+  return `<div class="vcard-media">${img}<span class="vcard-price" title="${esc(badgeTitle)}">${esc(badge)}</span></div>`;
+}
+function vcardProgress(stages){
+  const segs = stages.map(st=>`<i class="${st.state}" title="${esc(st.label)}：${esc(st.detail)}"></i>`).join("");
+  const done = stages.filter(st=>st.state==="done").map(st=>st.label);
+  const cur = stages.find(st=>st.state==="current");
+  const now = cur
+    ? (done.length ? `<span class="vcard-done">${done.map(d=>esc(d)+"✓").join(" ")}</span> · 当前：${esc(cur.label)}`
+                   : `当前：${esc(cur.label)}`)
+    : `<span class="vcard-done">五段已完成 ✓</span>`;
+  return `<div class="vcard-progress"><div class="vcard-segs" role="img" aria-label="五段进度">${segs}</div>` +
+    `<p class="vcard-stage"><span class="vcard-stage-now">${now}</span>` +
+    `<span class="vcard-detail">详情 →</span></p></div>`;
+}
+function budgetBadge(budget){
+  const b = budget || "";
+  const m = b.match(/¥\s*[\d,.]+(?:\s*[–—-]\s*¥?[\d,.]+)?/);
+  if(!m) return "预算待核实";
+  const amt = m[0].replace(/\s/g,""), head = b.slice(0,m.index);
+  if(/(超|明显超)\s*$/.test(head)) return "超"+amt;
+  const sufCh = (b.slice(m.index+m[0].length).trim()[0]||"");
+  const suf = (sufCh==="起"||sufCh==="内") ? sufCh : "";
+  if(head.includes("已知件")) return "已知件 "+amt+suf;
+  if(head.includes("迁移版")) return "迁移版 "+amt+suf;
+  if(head.includes("下位机")) return "下位机"+amt+suf;
+  if(head.includes("主控")) return "主控"+amt+suf;
+  if(head.includes("平替")) return "平替 "+amt+suf;
+  if(head.includes("参考")) return "参考"+amt+suf;
+  return amt+suf;
+}
 $("ideas").innerHTML = ideas.map(idea=>{
   const t=bomTotals(idea.bom), cost=costScore(idea.bom);
   const dims=[idea.feasibility,idea.fun,idea.usefulness,...(cost!=null?[cost]:[])];
   const composite=(dims.reduce((a,b)=>a+b,0)/dims.length).toFixed(1);
-  const rec=simRecords.find(r=>r.ideaId===idea.id);
-  return `<article class="proj idea" id="idea-${idea.id}" data-open-idea="${idea.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(idea.title)}">
-    <div class="proj-head"><div class="name">${esc(idea.title)}</div>
-      <div class="total">${t.priced?money(t.low)+(t.high!==t.low?"–"+money(t.high):""):"待核实"}</div></div>
-    <div class="tags" style="margin:8px 0"><span class="tag cat">${esc(idea.platform)}</span><span class="tag cat">${esc(idea.aiCapability)}</span><span class="tag cat">${esc(idea.scene)}</span><span class="tag ${idea.simStatus==="sim_passed"?"ver":"warn"}">${esc(SIM_LABEL[idea.simStatus])}</span><span class="tag date">${esc(STATUS_LABEL[idea.status]||idea.status)} · 综合 ${composite}</span></div>
-    <div class="note" style="-webkit-line-clamp:3">${esc(idea.pitch)}</div>
-    <div class="scores">${scoreBar("可行",idea.feasibility)}${scoreBar("趣味",idea.fun)}${scoreBar("实用",idea.usefulness)}${scoreBar("成本",cost)}</div>
-    ${stageBar(idea)}
-    <p class="next-line"><span class="nxt" data-next-text></span><span class="stars" role="img" aria-label="难度 ${idea.difficulty} / 5">${"★".repeat(idea.difficulty)}${"☆".repeat(5-idea.difficulty)}</span></p>
-    <div class="card-hint">查看五段详情 →</div>
+  const core = partBySlug[IDEA_CORE_SLUG[idea.id]] ||
+    (idea.bom||[]).map(r=>vcardPartByName[r.name]).find(Boolean) || null;
+  const badge = t.priced ? money(t.low)+(t.high!==t.low?"–"+money(t.high):"") : "价格待核实";
+  const badgeTitle = "整机 BOM 预估（核心件+辅料已计价项）" +
+    (t.unpriced ? `，另 ${t.unpriced} 项待核实未计入` : "，BOM 已全部计价") +
+    `；场景 ${idea.scene}；${SIM_LABEL[idea.simStatus]}；${STATUS_LABEL[idea.status]||idea.status}；难度 ${idea.difficulty}/5`;
+  return `<article class="proj idea vcard" id="idea-${idea.id}" data-open-idea="${idea.id}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(idea.title)}" title="${esc(idea.title)}">
+    ${vcardMedia(core, badge, badgeTitle)}
+    <div class="vcard-body">
+      <h3 class="vcard-title">${esc(idea.title)}</h3>
+      <p class="vcard-meta"><span class="vcard-tag">${esc(idea.platform)}</span><span class="vcard-tag">${esc(idea.aiCapability)}</span><span class="vcard-score" role="img" aria-label="综合分 ${composite} / 5">★ ${composite}</span></p>
+      <p class="vcard-desc" title="${esc(idea.pitch)}">${esc(idea.pitch)}</p>
+      ${vcardProgress(ideaStages(idea))}
+      <p class="vcard-next"><span data-next-text></span></p>
+    </div>
   </article>`;}).join("");
 
 /* 火花碰撞器 */
@@ -1026,18 +1194,26 @@ function licClass(lic) {
 const cats = [...new Set(external.map(x => x.category))];
 $("external").innerHTML = cats.map(c => `
   <h3 class="cat">${esc(c)} · ${external.filter(x=>x.category===c).length} 个</h3>
-  <div class="pgrid">${external.filter(x => x.category === c).map(x => `
-    <article class="ext" data-open-external="${external.indexOf(x)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(x.name)}" title="点击查看 BOM 拆解与 3D 拆解">
-      <span class="title">${esc(x.name)}</span>
-      <div class="tags" style="margin:8px 0">
-        <span class="lic ${licClass(x.license)}">${esc(x.license)}</span>
-        <span class="stars" role="img" aria-label="难度 ${x.difficulty} / 5">${"★".repeat(x.difficulty)}${"☆".repeat(5-x.difficulty)}</span>
+  <div class="vcard-grid">${external.filter(x => x.category === c).map(x => {
+    const core = partBySlug[EXT_CORE_SLUG[x.name]] ||
+      x.parts.map(s=>partBySlug[s]).find(Boolean) || null;
+    const stages = [
+      {label:"创意",state:"done",detail:"已收录进外部项目索引"},
+      {label:"仿真验证",state:"current",detail:"仿真未验证，照原项目方案跑 iterx"},
+      {label:"采购",state:"todo",detail:"未仿真通过，不进采购"},
+      {label:"组装",state:"todo",detail:"组装指导见原项目文档"},
+      {label:"成品",state:"todo",detail:"点亮验收+记录"}];
+    return `
+    <article class="ext vcard" data-open-external="${external.indexOf(x)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="查看项目详情：${esc(x.name)}" title="${esc(x.name)} · 点击查看 BOM 拆解与 3D 拆解">
+      ${vcardMedia(core, budgetBadge(x.budget), "原项目预算口径：" + x.budget)}
+      <div class="vcard-body">
+        <h3 class="vcard-title">${esc(x.name)}</h3>
+        <p class="vcard-meta"><span class="vcard-tag">${esc(x.category)}</span><span class="vcard-tag ${licClass(x.license)}" title="许可证：${esc(x.license)}">${esc(x.license)}</span><span class="vcard-score" role="img" aria-label="难度 ${x.difficulty} / 5" title="难度 ${x.difficulty} / 5"><span class="vcard-stars">${"★".repeat(x.difficulty)}${"☆".repeat(5-x.difficulty)}</span></span></p>
+        <p class="vcard-desc" title="${esc(x.note)}">${esc(x.note)}</p>
+        ${vcardProgress(stages)}
+        <p class="vcard-next" title="所用零件：${esc(x.parts.map(s => partBySlug[s]?.name ?? s).join("、"))}"><b>下一步：</b>进详情看 BOM 拆解 + 3D 拆解</p>
       </div>
-      <div class="note" style="-webkit-line-clamp:3" title="${esc(x.note)}">${esc(x.note)}</div>
-      <div class="meta" style="margin-top:8px">预算：${esc(x.budget)}</div>
-      <div class="meta">所用零件：${x.parts.map(s => esc(partBySlug[s]?.name ?? s)).join("、")}</div>
-      <div class="ext-hint">查看详情 · BOM 拆解 + 3D 拆解 →</div>
-    </article>`).join("")}
+    </article>`;}).join("")}
   </div>`).join("");
 
 window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, examples: examples, external: external,
@@ -2750,8 +2926,18 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openTemp(); }
     });
   }
-  /* 三档拆解：1 本地规则（默认） 2 BYOK Grok（key 只存本机 localStorage，浏览器直连 xAI）
+  /* 三档拆解：1 本地规则（默认） 2 BYOK 多厂商（key 只存本机 localStorage，浏览器直连厂商
+     OpenAI 兼容接口；CORS 不通的厂商走自部署中转 scripts/decompose_relay.py）
      3 网站服务器中转（预留：window.OHB_DECOMPOSE_API 或 meta[name=ohb-decompose-api]，默认空=不启用，前端无 key） */
+  var BYOK_PROVIDERS = {
+    xai:      {label: "Grok（xAI）", base: "https://api.x.ai/v1", model: "grok-4.1-fast", cors: "direct"},
+    deepseek: {label: "DeepSeek", base: "https://api.deepseek.com/v1", model: "deepseek-chat", cors: "relay"},
+    openai:   {label: "OpenAI", base: "https://api.openai.com/v1", model: "gpt-4o-mini", cors: "direct"},
+    qwen:     {label: "通义千问", base: "https://dashscope.aliyuncs.com/compatible-mode/v1", model: "qwen-plus", cors: "relay"},
+    zhipu:    {label: "智谱 GLM", base: "https://open.bigmodel.cn/api/paas/v4", model: "glm-4-flash", cors: "relay"},
+    kimi:     {label: "月之暗面 Kimi", base: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k", cors: "relay"},
+    custom:   {label: "自定义端点", base: "", model: "", cors: "unknown"}
+  };
   var genInput = $("genInput"), genGo = $("genGo");
   if (genInput && genGo) {
     var genMode = "local";
@@ -2762,17 +2948,46 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     };
     var serverApi = (window.OHB_DECOMPOSE_API || "") ||
       ((document.querySelector('meta[name="ohb-decompose-api"]') || {}).content || "");
-    var keyInput = $("genKey"), modelInput = $("genModel"), keyStatus = $("genKeyStatus");
-    var storedKey = function () { try { return localStorage.getItem("ohb-grok-key") || ""; } catch (e) { return ""; } };
-    var refreshKeyStatus = function () {
-      if (!keyStatus) return;
-      keyStatus.textContent = storedKey()
-        ? "已保存 Key 到本机浏览器（不显示明文），可直接拆解；点「清除」立即删除。"
-        : "尚未保存 Key：填入后点「保存到本机」，或只填不保存直接拆解（刷新即忘）。";
-      if (modelInput) {
-        try { modelInput.value = localStorage.getItem("ohb-grok-model") || modelInput.value || "grok-4"; } catch (e) {}
-      }
+    var keyInput = $("genKey"), modelInput = $("genModel"), keyStatus = $("genKeyStatus"),
+        providerSel = $("genProvider"), baseInput = $("genBaseUrl"), providerNote = $("genProviderNote");
+    var lsGet = function (k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+    /* 兼容旧版 Grok 单厂商存储 */
+    var storedKey = function () { return lsGet("ohb-byok-key") || lsGet("ohb-grok-key"); };
+    var curProvider = function () {
+      var id = (providerSel && providerSel.value) || lsGet("ohb-byok-provider") || "xai";
+      return BYOK_PROVIDERS[id] ? id : "xai";
     };
+    var applyProvider = function (id, keepCustom) {
+      var p = BYOK_PROVIDERS[id] || BYOK_PROVIDERS.xai;
+      if (providerSel) providerSel.value = id;
+      if (baseInput && !(keepCustom && baseInput.value.trim())) baseInput.value = p.base;
+      if (modelInput && !(keepCustom && modelInput.value.trim())) modelInput.value = p.model;
+      if (providerNote) providerNote.textContent = p.cors === "direct"
+        ? p.label + "：浏览器可直连（接口允许跨域），填 Key 即可拆解。模型名可改。"
+        : p.cors === "relay"
+        ? p.label + "：官方接口通常不允许浏览器跨域直连，页面直连大概率被 CORS 拦截。" +
+          "请自部署中转脚本 scripts/decompose_relay.py（Key 放服务器环境变量 AI_API_KEY、" +
+          "AI_BASE_URL=" + p.base + "、AI_MODEL=" + p.model + "），再把上方接口地址改成你的中转地址；" +
+          "或先直连试一次，失败会自动降级本地规则。"
+        : "自定义 OpenAI 兼容端点：填 base_url（如 https://api.example.com/v1）、模型名与 Key。" +
+          "端点需允许浏览器跨域（CORS），否则请自部署 scripts/decompose_relay.py 中转后填中转地址。";
+    };
+    var refreshKeyStatus = function () {
+      if (keyStatus) keyStatus.textContent = storedKey()
+        ? "已保存 Key 到本机浏览器（不显示明文），可直接拆解；点「清除」立即删除 Key 与配置。"
+        : "尚未保存 Key：选厂商、填 Key 后点「保存到本机」，或只填不保存直接拆解（刷新即忘）。未配置时默认本地规则。";
+    };
+    /* 初始化：恢复已存配置（无则 Grok 预设） */
+    (function () {
+      var savedId = lsGet("ohb-byok-provider") || "xai";
+      applyProvider(BYOK_PROVIDERS[savedId] ? savedId : "xai", false);
+      if (baseInput && lsGet("ohb-byok-base")) baseInput.value = lsGet("ohb-byok-base");
+      if (modelInput && (lsGet("ohb-byok-model") || lsGet("ohb-grok-model")))
+        modelInput.value = lsGet("ohb-byok-model") || lsGet("ohb-grok-model");
+      if (providerSel) providerSel.addEventListener("change", function () {
+        applyProvider(providerSel.value, false); showGenError(""); refreshKeyStatus();
+      });
+    })();
     document.querySelectorAll("[data-gen-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         genMode = btn.dataset.genMode;
@@ -2787,17 +3002,28 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       });
     });
     if ($("genKeySave")) $("genKeySave").addEventListener("click", function () {
-      var k = keyInput.value.trim();
-      if (!k) { showGenError("先填入你的 Grok API Key 再保存。"); keyInput.focus(); return; }
+      var k = keyInput.value.trim() || storedKey();
+      if (!k) { showGenError("先填入你的 API Key 再保存。"); keyInput.focus(); return; }
+      if (baseInput && !/^https:\/\//.test(baseInput.value.trim())) {
+        showGenError("接口地址需以 https:// 开头（如 https://api.deepseek.com/v1）。"); baseInput.focus(); return;
+      }
+      if (modelInput && !modelInput.value.trim()) {
+        showGenError("先填模型名（如 deepseek-chat / gpt-4o-mini）。"); modelInput.focus(); return;
+      }
       try {
-        localStorage.setItem("ohb-grok-key", k);
-        localStorage.setItem("ohb-grok-model", (modelInput.value || "grok-4").trim());
+        localStorage.setItem("ohb-byok-key", k);
+        localStorage.setItem("ohb-byok-provider", curProvider());
+        localStorage.setItem("ohb-byok-base", (baseInput && baseInput.value.trim()) || "");
+        localStorage.setItem("ohb-byok-model", (modelInput && modelInput.value.trim()) || "");
+        localStorage.removeItem("ohb-grok-key"); localStorage.removeItem("ohb-grok-model");
       } catch (e) { showGenError("浏览器拒绝保存（隐私模式？），可只填不保存直接拆解。"); return; }
       keyInput.value = ""; showGenError(""); refreshKeyStatus();
     });
     if ($("genKeyClear")) $("genKeyClear").addEventListener("click", function () {
-      try { localStorage.removeItem("ohb-grok-key"); } catch (e) {}
+      try { ["ohb-byok-key","ohb-byok-provider","ohb-byok-base","ohb-byok-model",
+             "ohb-grok-key","ohb-grok-model"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       if (keyInput) keyInput.value = "";
+      applyProvider("xai", false);
       showGenError(""); refreshKeyStatus();
     });
     var GEN_PROMPT = "你是硬件点子拆解助手（hardware-idea-decompose）。把用户的一句话想法拆成结构化点子草稿，" +
@@ -2848,23 +3074,29 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       showGenError("");
       if (genMode === "local") { genRender(genAnalyze(v)); return; }
       if (genMode === "server" && !serverApi) {
-        showGenError("网站 AI 档尚未启用（预留接口未配置）。请先用本地规则，或切到「我的 Grok Key」用自己的 Key 拆解。");
+        showGenError("网站 AI 档尚未启用（预留接口未配置）。请先用本地规则，或切到「我的 API Key」填自己的 Key 拆解。");
         return;
       }
       var key = genMode === "byok" ? ((keyInput && keyInput.value.trim()) || storedKey()) : "";
+      var byokBase = ((baseInput && baseInput.value.trim()) || BYOK_PROVIDERS[curProvider()].base).replace(/\/+$/, "");
+      var byokModel = (modelInput && modelInput.value.trim()) || BYOK_PROVIDERS[curProvider()].model;
       if (genMode === "byok" && !key) {
-        showGenError("还没有 Grok API Key：填入自己的 Key（只存本机浏览器）再拆解，或切回本地规则（无 Key 可用）。");
+        showGenError("还没有 API Key：选厂商填入自己的 Key（只存本机浏览器）再拆解，或切回本地规则（无 Key 可用）。");
         if (keyInput) keyInput.focus();
+        return;
+      }
+      if (genMode === "byok" && (!/^https:\/\//.test(byokBase) || !byokModel)) {
+        showGenError("接口地址或模型名没填好：base_url 需 https:// 开头，模型名不能为空。");
         return;
       }
       if (typeof fetch !== "function") { showGenError("当前浏览器不支持 fetch，无法直连 AI 接口，请用本地规则。"); return; }
       genGo.disabled = true; var oldText = genGo.textContent; genGo.textContent = "拆解中…";
       var done = function () { genGo.disabled = false; genGo.textContent = oldText; };
       var req = genMode === "byok"
-        ? fetch("https://api.x.ai/v1/chat/completions", {
+        ? fetch(byokBase + "/chat/completions", {
             method: "POST",
             headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key},
-            body: JSON.stringify({model: (modelInput && modelInput.value.trim()) || "grok-4",
+            body: JSON.stringify({model: byokModel,
               temperature: 0.4,
               messages: [{role: "system", content: GEN_PROMPT}, {role: "user", content: v}]})
           })
@@ -2873,7 +3105,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
       req.then(function (res) {
         if (!res.ok) throw new Error("接口返回 HTTP " + res.status +
           (res.status === 401 || res.status === 403 ? "：Key 无效或无权限，检查 Key 是否填对、账户是否开通。" :
-           res.status === 404 ? "：模型名可能不对，检查模型配置（默认 grok-4）。" :
+           res.status === 404 ? "：接口地址或模型名可能不对，检查 base_url 与模型配置。" :
            res.status === 429 ? "：请求太频繁或额度不足，稍后再试。" : "，稍后再试或切回本地规则。"));
         return res.json();
       }).then(function (data) {
@@ -2881,14 +3113,17 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
         if (genMode === "byok") {
           var content = data && data.choices && data.choices[0] && data.choices[0].message
             ? data.choices[0].message.content : "";
-          renderAiResult(parseAiJson(content), "Grok AI 拆解（BYOK）", v);
+          renderAiResult(parseAiJson(content), BYOK_PROVIDERS[curProvider()].label + " AI 拆解（BYOK）", v);
         } else {
           renderAiResult(data.result || data, "网站 AI 拆解", v);
         }
       }).catch(function (e) {
         done();
-        showGenError("AI 拆解没成功：" + (e && e.message ? e.message : "网络错误") +
-          " 本地规则档不受影响，可切回继续用。");
+        var why = e && e.message ? e.message : "网络错误";
+        if (genMode === "byok" && /failed to fetch|networkerror|load failed/i.test(why))
+          why += "（多为该厂商接口不允许浏览器跨域 CORS：请自部署 scripts/decompose_relay.py 中转后把接口地址改成中转地址）";
+        showGenError("AI 拆解没成功：" + why + " 已自动降级本地规则拆解（结果见下）。");
+        genRender(genAnalyze(v));
       });
     };
     genGo.addEventListener("click", runGen);
@@ -2900,6 +3135,187 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
     });
     refreshKeyStatus();
   }
+
+    /* ---------- 步骤引导向导 + 粘贴链接做同款（HW-WIZARD） ----------
+     向导按 Skill 功能六问逐步引导，汇总成完整需求句喂现有拆解；
+     链接同款只解析公开页面元信息，自研实现、注明灵感来源。 */
+  (function () {
+    var genInputW = $("genInput"), genGoW = $("genGo");
+    if (!genInputW || !genGoW || $("hwWizard")) return;
+    var LINK_API = window.OHB_LINK_API || (/tangoai\.club$/.test(location.hostname) ? "/tools/link-meta" : "");
+    var STEPS = [
+      {key:"what", q:"第 1 步 · 想做什么？", hint:"一句话说清核心功能，或点一个接近的", multi:false, free:true,
+       opts:["自动认鸟拍照","语音助手聊天","温湿度监测提醒","植物自动浇水","手势门禁","在场感知灯光","桌面信息屏","智能小车"]},
+      {key:"where", q:"第 2 步 · 用在哪？", hint:"使用场景决定防水、供电与体积", multi:false, free:true,
+       opts:["阳台/户外","桌面","家居室内","门口","可穿戴","办公","车载"]},
+      {key:"sense", q:"第 3 步 · 要感知什么？", hint:"可多选，没有就跳过", multi:true, free:true,
+       opts:["摄像头画面","声音/语音","温湿度","人体在场","土壤湿度","光线","心率血氧","距离/手势"]},
+      {key:"act", q:"第 4 步 · 要执行/输出什么？", hint:"可多选", multi:true, free:true,
+       opts:["手机推送提醒","屏幕显示","语音播报","灯光控制","电机/舵机动作","继电器开关","数据记录报表"]},
+      {key:"power", q:"第 5 步 · 怎么供电？", hint:"户外与长续航要早定", multi:false, free:true,
+       opts:["USB 插电","锂电池","太阳能+电池","纽扣/干电池","不确定，帮我选"]},
+      {key:"net", q:"第 6 步 · 联网需求？", hint:"离线优先更稳，云端能力更强", multi:false, free:true,
+       opts:["WiFi 联网","蓝牙连手机","完全离线","蜂窝网络","不确定，帮我选"]},
+      {key:"budget", q:"第 7 步 · 预算档？", hint:"便宜档先验证核心链路", multi:false, free:true,
+       opts:["100 元内便宜档","100–300 元","300–800 元","800 元以上性能优先","先看 BOM 再定"]}
+    ];
+    var answers = {}, stepIdx = 0;
+    var host = document.createElement("div");
+    host.innerHTML =
+      '<div class="gen-modes seg" role="group" aria-label="描述方式">' +
+      '<button type="button" data-hw-mode="quick" aria-pressed="true">一句话快捷</button>' +
+      '<button type="button" data-hw-mode="wizard" aria-pressed="false">步骤引导</button>' +
+      '<button type="button" data-hw-mode="link" aria-pressed="false">粘贴链接做同款</button></div>' +
+      '<div class="gen-panel hw-panel" id="hwWizard" hidden></div>' +
+      '<div class="gen-panel hw-panel" id="hwLink" hidden>' +
+      '<label for="hwLinkUrl">产品 / 项目链接</label>' +
+      '<div class="gen-row"><input id="hwLinkUrl" type="url" placeholder="粘贴电商商品、开源项目、视频帖链接，如 https://github.com/…">' +
+      '<button type="button" class="sparkbtn" id="hwLinkGo">解析并做同款</button></div>' +
+      '<p class="gen-note">只解析公开页面标题/描述等元信息，提取功能与形态后自研实现，不复制对方设计与素材，注明灵感来源；需登录/付费页面解析不了，会请你补一句描述。</p>' +
+      '<div id="hwLinkManual" hidden><label for="hwLinkDesc">补一句：它是什么、能做什么</label>' +
+      '<div class="gen-row"><input id="hwLinkDesc" type="text" maxlength="160" placeholder="如：桌面 AI 宠物，能语音聊天、屏幕表情、舵机转头">' +
+      '<button type="button" class="sparkbtn" id="hwLinkManualGo">按描述做同款</button></div></div>' +
+      '<div id="hwLinkSrc" aria-live="polite"></div></div>';
+    var genBox = genInputW.closest(".gen") || genInputW.parentNode;
+    var examples = genBox.querySelector(".gen-examples");
+    if (examples) genBox.insertBefore(host, examples); else genBox.appendChild(host);
+    var wiz = $("hwWizard"), linkPanel = $("hwLink");
+    function setMode(m) {
+      host.querySelectorAll("[data-hw-mode]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.hwMode === m));
+      });
+      wiz.hidden = m !== "wizard";
+      linkPanel.hidden = m !== "link";
+      if (m === "wizard") renderStep();
+    }
+    host.querySelectorAll("[data-hw-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.dataset.hwMode); });
+    });
+    function summary() {
+      var a = answers, parts = [];
+      if (a.what) parts.push("想做" + a.what);
+      if (a.where) parts.push("用在" + a.where);
+      if (a.sense) parts.push("感知" + a.sense);
+      if (a.act) parts.push("输出" + a.act);
+      if (a.power && a.power.indexOf("不确定") !== 0) parts.push(a.power + "供电");
+      if (a.net && a.net.indexOf("不确定") !== 0) parts.push(a.net);
+      if (a.budget) parts.push("预算" + a.budget);
+      return parts.join("，").slice(0, 190);
+    }
+    function renderStep() {
+      if (stepIdx >= STEPS.length) {
+        var s = summary();
+        wiz.innerHTML = '<p class="hw-q">汇总需求</p><p class="gen-note">' + esc(s) + "</p>" +
+          '<div class="hw-nav"><button type="button" class="hw-btn" id="hwBack">← 改一改</button>' +
+          '<button type="button" class="sparkbtn" id="hwRun">一键拆解出方案+BOM</button></div>';
+        $("hwBack").addEventListener("click", function () { stepIdx = STEPS.length - 1; renderStep(); });
+        $("hwRun").addEventListener("click", function () {
+          genInputW.value = s; genGoW.click();
+          var out = $("genOut"); if (out) out.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        return;
+      }
+      var st = STEPS[stepIdx], cur = answers[st.key] || "";
+      var chips = st.opts.map(function (o) {
+        var on = st.multi ? cur.split("、").indexOf(o) >= 0 : cur === o;
+        return '<button type="button" class="hw-chip' + (on ? " on" : "") +
+          '" data-hw-opt="' + esc(o) + '" aria-pressed="' + on + '">' + esc(o) + "</button>";
+      }).join("");
+      wiz.innerHTML =
+        '<div class="hw-progress" role="progressbar" aria-valuenow="' + (stepIdx + 1) +
+        '" aria-valuemax="' + STEPS.length + '"><span style="width:' +
+        Math.round((stepIdx + 1) / STEPS.length * 100) + '%"></span></div>' +
+        '<p class="hw-q">' + esc(st.q) + '</p><p class="gen-note">' + esc(st.hint) + "</p>" +
+        '<div class="hw-chips">' + chips + "</div>" +
+        '<div class="gen-row hw-free"><input id="hwFree" type="text" maxlength="60" placeholder="自由补充（可留空）" value="' +
+        esc(st.multi || st.opts.indexOf(cur) >= 0 ? "" : cur) + '"></div>' +
+        '<div class="hw-nav">' +
+        (stepIdx > 0 ? '<button type="button" class="hw-btn" id="hwPrev">← 上一步</button>' : "") +
+        '<button type="button" class="hw-btn" id="hwSkip">跳过</button>' +
+        '<button type="button" class="sparkbtn" id="hwNext">' +
+        (stepIdx === STEPS.length - 1 ? "看汇总" : "下一步 →") + "</button></div>" +
+        (summary() ? '<p class="gen-note">已答：' + esc(summary()) + "</p>" : "");
+      wiz.querySelectorAll("[data-hw-opt]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var o = b.dataset.hwOpt;
+          if (st.multi) {
+            var arr = (answers[st.key] || "").split("、").filter(Boolean);
+            var i = arr.indexOf(o);
+            if (i >= 0) arr.splice(i, 1); else arr.push(o);
+            answers[st.key] = arr.join("、");
+          } else answers[st.key] = o;
+          renderStep();
+        });
+      });
+      $("hwNext").addEventListener("click", function () {
+        var free = $("hwFree").value.trim();
+        if (free) answers[st.key] = st.multi
+          ? [answers[st.key], free].filter(Boolean).join("、") : free;
+        stepIdx++; renderStep();
+      });
+      $("hwSkip").addEventListener("click", function () { stepIdx++; renderStep(); });
+      var prev = $("hwPrev");
+      if (prev) prev.addEventListener("click", function () { stepIdx--; renderStep(); });
+    }
+    /* ---- 链接同款 ---- */
+    function srcCard(meta, url) {
+      var img = meta.image ? '<img class="hw-src-img" src="' + esc(meta.image) +
+        '" alt="原款页面预览图" loading="lazy" referrerpolicy="no-referrer">' : "";
+      $("hwLinkSrc").innerHTML = '<div class="hw-src">' + img + "<div><b>" +
+        esc(meta.title || url) + "</b>" +
+        (meta.description ? '<p class="gen-note">' + esc(meta.description) + "</p>" : "") +
+        '<p class="gen-note">灵感来源：<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(url) + "</a>。同款为自研实现：功能对齐、零件用价格册通用模块、外壳参数化自生成，与原款差异在拆解风险段说明。</p></div></div>";
+    }
+    function runClone(meta, url) {
+      srcCard(meta, url);
+      var desc = ("做同款：" + (meta.title || "") + "。" + (meta.description || "") +
+        " 自研实现不复制设计素材，说明与原款差异。").replace(/\s+/g, " ").slice(0, 190);
+      genInputW.value = desc; genGoW.click();
+      var out = $("genOut"); if (out) out.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    function linkFail(url, why) {
+      $("hwLinkSrc").innerHTML = '<p class="gen-error">链接解析没成功（' + esc(why) +
+        "）。可能是需登录/付费或站点拦截，补一句描述照样做同款。</p>";
+      $("hwLinkManual").hidden = false;
+      $("hwLinkDesc").focus();
+    }
+    function parseMetaHtml(html, url) {
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var pick = function (sel) { var el = doc.querySelector(sel); return el ? (el.content || el.textContent || "").trim() : ""; };
+      return {title: pick('meta[property="og:title"]') || pick("title"),
+        description: pick('meta[property="og:description"]') || pick('meta[name="description"]'),
+        image: pick('meta[property="og:image"]')};
+    }
+    $("hwLinkGo").addEventListener("click", function () {
+      var url = $("hwLinkUrl").value.trim();
+      if (!/^https?:\/\//i.test(url)) { linkFail(url, "链接要以 http(s):// 开头"); return; }
+      var btn = $("hwLinkGo"); btn.disabled = true; btn.textContent = "解析中…";
+      var done = function () { btn.disabled = false; btn.textContent = "解析并做同款"; };
+      var req = LINK_API
+        ? fetch(LINK_API, {method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({url: url})}).then(function (res) {
+            return res.json().then(function (d) {
+              if (!res.ok) throw new Error(d.error || ("HTTP " + res.status));
+              return d;
+            });
+          })
+        : fetch(url, {headers:{"Accept":"text/html"}}).then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          }).then(function (html) { return parseMetaHtml(html, url); });
+      req.then(function (meta) {
+        done();
+        if (!meta.title && !meta.description) { linkFail(url, "页面没给出标题/描述"); return; }
+        runClone(meta, url);
+      }).catch(function (e) { done(); linkFail(url, e && e.message ? e.message : "网络错误"); });
+    });
+    $("hwLinkManualGo").addEventListener("click", function () {
+      var url = $("hwLinkUrl").value.trim(), d = $("hwLinkDesc").value.trim();
+      if (!d) { $("hwLinkDesc").focus(); return; }
+      runClone({title: d, description: "用户补充描述的同款目标"}, url || "（用户未留链接）");
+    });
+  })();
 
   /* 深链：加载带 #idea-N 自动打开 */
   var m0 = location.hash.match(/^#idea-(\d+)$/);
@@ -3000,6 +3416,36 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
     e.preventDefault();
     open(b.dataset.model3d,b.dataset.model3dName||b.dataset.model3d,b.dataset.model3dImg||"");
   });
+})();
+</script>
+<script>
+/* 顶部双 Tab：BOM 价格册默认打开 / AI 硬件创意流水线切换（与网站版对齐） */
+(function(){
+  var tabs=document.querySelectorAll("[data-main-tab]");
+  var panels={bom:document.getElementById("panel-bom"),pipeline:document.getElementById("panel-pipeline")};
+  if(!tabs.length||!panels.bom||!panels.pipeline) return;
+  function show(name,scroll){
+    if(!panels[name]) name="bom";
+    tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.mainTab===name));});
+    panels.bom.hidden=name!=="bom";
+    panels.pipeline.hidden=name!=="pipeline";
+    if(scroll) window.scrollTo({top:0});
+  }
+  tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.mainTab,true);});});
+  var PIPELINE_HASH=/^#(idea-[0-9]+|ext-[0-9]+|gen-sec|spark-sec|ideas-sec|external-sec|sim-sec|asm-sec|finished-sec)$/;
+  function fromHash(){
+    var h=location.hash||"";
+    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
+  }
+  window.addEventListener("hashchange",fromHash);
+  document.addEventListener("click",function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    var h=a.getAttribute("href");
+    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
+  });
+  fromHash();
 })();
 </script>
 </body>
