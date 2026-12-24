@@ -1185,7 +1185,7 @@ async function mount3d(slug){
  svgEl.style.display="none";hint.style.display="";
  if(slug==="christmas-tree"){ /* 参考实现原样复制，iframe 嵌入（来源：泉提供参考） */
   cancelAnimationFrame(rafId);labObj=null;stage.classList.add("plab-xmas");hint.style.display="none";
-  $(".plab-3d").innerHTML='<iframe class="plab-xmas-frame" title="圣诞树点灯（泉提供参考实现）" src="assets/lab/christmas/index.html"></iframe>';
+  $(".plab-3d").innerHTML='<iframe class="plab-xmas-frame" title="圣诞树点灯（泉提供参考实现）" src="assets/lab/christmas/index.html?v=20261224b"></iframe>';
   render();return;
  }
  stage.classList.remove("plab-xmas");
