@@ -187,7 +187,16 @@ var LABS={
   var present=d<=6&&use>=25;
   return{read:[["移动能量",mv+" / 100",mv<25],["静止能量",st+" / 100",st<25],["判定",present?"有人在场":"无人",!present]],
   msg:d>6?"💥 超过约 6m 量程：能量值再高也不算数，门限外就是盲区。房间大就多装一个或换更远型号。":!present?"⚠️ 能量低于阈值 25：会被判无人。静止太久/距离太远时，调低对应门限阈值，但要防窗帘、风扇误报。":"✅ 有人在场。"+(mode===0?"连静止都能测，这正是它比 PIR 强的地方。":"移动能量最容易超阈值，难点从来是静止判定和误报。"),bad:!present,d:d,mode:mode,mv:mv,st:st,present:present};},
- svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}}
+ svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}},"christmas-tree":{t:"🎄 圣诞树点灯（节日限定）",sub:"平安夜点灯：120 颗 WS2812 缠上树，逐层亮起。常亮、呼吸、流水、随机四种模式——本质都是逐颗改颜色，再算一遍电流。",
+ vals:[10,25,50,75,100],unit:"%",def:1,label:"灯串亮度（满白估算）",brk:4,
+ vals2:[0,1,2,3],unit2:"",def2:0,label2:"闪烁模式",fmt2:["常亮","呼吸","流水","随机"],
+ formula:"和 WS2812 实验同一笔账：单颗满白约 60mA，120 颗 × 亮度% × 60mA。真实彩色图案平均电流远低于满白估算，软件钳亮度上限是最便宜的保险。点灯逐层亮起是程序按层延时，不是电自己爬的。",
+ calc:function(br,mode,lit){var I=lit?Math.round(120*br/100*60):0,over=I>500;
+  var modes=["常亮","呼吸","流水","随机"];
+  return{read:[["状态",lit?"🎄 已点亮":"未点灯",false],["灯珠","120 颗 WS2812",false],["估算电流",lit?(I>=1000?(I/1000).toFixed(2)+" A":I+" mA"):"0 mA",over]],
+  msg:!lit?"🎄 树还没点。点下面「点灯」，看它从树底一层层亮到星星。":over?"💥 满白估算超 USB 500mA：真做这棵树要独立 5V 电源并共地，120 颗哪怕 10% 亮度满白估算也超 500mA。彩色图案实际电流低得多，但按满白留余量不会错。":"✅ "+modes[mode]+"模式。平安夜快乐——这棵树和 WS2812 实验是同一串灯，节日限定，圣诞后下架。",bad:over,br:br,mode:mode,lit:!!lit,I:I};},
+ svg:function(c){return simpleSvg("🎄 圣诞树",c.lit?"已点亮":"未点灯","120 颗 WS2812 · "+c.I+" mA",Math.min(1,c.I/500),"#facc15");}}
+
 };
 function simpleSvg(title,big,small,frac,color){
  frac=Math.max(0,Math.min(1,frac));
@@ -808,7 +817,103 @@ function buildLD2410(){
   if(c.d!==lastD){lastD=c.d;var nl=label(c.d+" m",1.15,"#a7f3d0");dLabel.material.map=nl.material.map;dLabel.material.needsUpdate=true;}
  }};
 }
-var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer,"ldr-sensor-module":buildLDR,"pir-hc-sr501":buildPIR,"relay-module":buildRelay,"ws2812-strip":buildWS2812,"capacitor-kit":buildCapacitor,"hall-sensor-module":buildHall,"soil-moisture":buildSoil,"ld2410":buildLD2410};
+
+function buildChristmasTree(){
+ var g=new THREE.Group();
+ var trunk=cyl(.16,.22,.9,0x6b4423,.85);trunk.position.y=-.15;g.add(trunk);
+ var pot=cyl(.62,.48,.55,0xb91c1c,.6);pot.position.y=-.62;g.add(pot);
+ var potRim=cyl(.68,.68,.14,0x991b1b,.6);potRim.position.y=-.38;g.add(potRim);
+ var tiers=[[1.85,1.55,.55],[1.45,1.35,1.35],[1.05,1.15,2.05],[.66,.95,2.68]];
+ var greens=[0x0a3a22,0x0d4a2a,0x105c33,0x14703d];
+ tiers.forEach(function(tr,i){
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(tr[0],tr[1],42),mat(greens[i],.92,.01));
+  cone.position.y=tr[2];cone.castShadow=true;cone.receiveShadow=true;g.add(cone);
+  var skirt=new THREE.Mesh(new THREE.TorusGeometry(tr[0]*.97,.07,10,48),mat(greens[i],.95,.01));
+  skirt.rotation.x=Math.PI/2;skirt.position.y=tr[2]-tr[1]/2+.05;g.add(skirt);
+ });
+ /* 星星 */
+ var starShape=new THREE.Shape();
+ for(var si=0;si<10;si++){var ang=si*Math.PI/5-Math.PI/2,rad=si%2?.16:.38;
+  var sx=Math.cos(ang)*rad,sy=Math.sin(ang)*rad;
+  if(si===0)starShape.moveTo(sx,sy);else starShape.lineTo(sx,sy);}
+ starShape.closePath();
+ var starMat=new THREE.MeshStandardMaterial({color:0xfacc15,roughness:.3,metalness:.55,emissive:0xf59e0b,emissiveIntensity:.15});
+ var star=new THREE.Mesh(new THREE.ExtrudeGeometry(starShape,{depth:.12,bevelEnabled:true,bevelSize:.03,bevelThickness:.03}),starMat);
+ star.position.set(0,3.55,-.06);star.castShadow=true;g.add(star);
+ var starGlow=glowSprite("rgba(250,204,21,.65)");starGlow.position.set(0,3.55,.25);starGlow.scale.setScalar(.6);g.add(starGlow);
+ /* 灯串螺旋 + 彩灯 */
+ var bulbCols=[0xef4444,0xfacc15,0x38bdf8,0x4ade80,0xf472b6,0xfb923c];
+ var bulbs=[],wirePts=[];
+ var N=120;
+ for(var i=0;i<N;i++){
+  var f=i/(N-1),y=-.05+f*3.15;
+  var r=1.95*(1-f*.82)+.12;
+  var a=f*Math.PI*2*7.5;
+  var x=Math.cos(a)*r,z=Math.sin(a)*r;
+  wirePts.push(new THREE.Vector3(x,y,z));
+  var bm=new THREE.MeshStandardMaterial({color:bulbCols[i%6],roughness:.25,metalness:0,emissive:bulbCols[i%6],emissiveIntensity:0});
+  var bulb=new THREE.Mesh(new THREE.SphereGeometry(.085,18,14),bm);
+  bulb.position.set(x,y,z);g.add(bulb);
+  var gl=null;
+  if(i%3===0){gl=glowSprite("rgba(255,220,150,.5)");gl.position.set(x,y,z);gl.scale.setScalar(.01);gl.material.opacity=0;g.add(gl);}
+  bulbs.push({m:bm,glow:gl,y:y,idx:i,seed:Math.abs(Math.sin(i*127.1)*43758.5)%1});
+ }
+ var garland=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(wirePts),360,.022,8),mat(0x1f2937,.7,.1));
+ g.add(garland);
+ /* 挂饰球 */
+ for(var oi=0;oi<26;oi++){
+  var of=(oi+.5)/26,oy=.15+of*2.8,orad=1.9*(1-of*.82);
+  var oa=of*Math.PI*2*5.3+1.1;
+  var orn=new THREE.Mesh(new THREE.SphereGeometry(.11,20,16),
+   new THREE.MeshStandardMaterial({color:oi%2?0xd4af37:0xdc2626,roughness:.22,metalness:.75}));
+  orn.position.set(Math.cos(oa)*orad,oy,Math.sin(oa)*orad);orn.castShadow=true;g.add(orn);
+ }
+ /* 礼物 */
+ [[-1.75,-.62,1.15,.72,0x2563eb,0xfacc15],[1.8,-.66,.95,.6,0xdc2626,0xffffff],[1.15,-.72,1.75,.48,0x7c3aed,0xf472b6]].forEach(function(p){
+  var gift=box(p[3],p[3]*.72,p[3],p[4],.5);gift.position.set(p[0],p[1],p[2]);gift.rotation.y=p[0];g.add(gift);
+  var rib1=box(p[3]+.02,p[3]*.74,.13,p[5],.4);rib1.position.copy(gift.position);rib1.rotation.y=p[0];g.add(rib1);
+  var rib2=box(.13,p[3]*.74,p[3]+.02,p[5],.4);rib2.position.copy(gift.position);rib2.rotation.y=p[0];g.add(rib2);
+ });
+ /* 雪 */
+ var snowGeo=new THREE.BufferGeometry(),snowPos=new Float32Array(420*3);
+ for(var s2=0;s2<420;s2++){snowPos[s2*3]=(Math.random()-.5)*11;snowPos[s2*3+1]=Math.random()*6-1;snowPos[s2*3+2]=(Math.random()-.5)*11;}
+ snowGeo.setAttribute("position",new THREE.BufferAttribute(snowPos,3));
+ var snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.055,transparent:true,opacity:.85}));
+ g.add(snow);
+ var warm=new THREE.PointLight(0xffc46b,0,11);warm.position.set(0,1.8,2.6);g.add(warm);
+ var cool=new THREE.PointLight(0x7dd3fc,0,11);cool.position.set(-2.6,2.4,-1.5);g.add(cool);
+ var litSince=-1,wasLit=false;
+ return{group:g,update:function(c,v,t){
+  var pos=snowGeo.attributes.position;
+  for(var i2=0;i2<420;i2++){var yy=pos.getY(i2)-.008-((i2%5)*.0012);if(yy<-1)yy=5;pos.setY(i2,yy);}
+  pos.needsUpdate=true;
+  star.rotation.y=Math.sin(t*.8)*.35;
+  if(c.lit&&!wasLit)litSince=t;
+  wasLit=!!c.lit;
+  var prog=c.lit?Math.min(1,(t-litSince)/2.6):0;
+  var base=c.br/100;
+  bulbs.forEach(function(b){
+   var layerOn=prog>=(b.y+.05)/3.3;
+   var k=0;
+   if(c.lit&&layerOn){
+    if(c.mode===0)k=1;
+    else if(c.mode===1)k=.35+.65*(.5+.5*Math.sin(t*2.2));
+    else if(c.mode===2){var ph=((b.idx/12)-t*1.4)%1;if(ph<0)ph+=1;k=ph<.45?1:.12;}
+    else{var tw=Math.sin(t*(2+b.seed*5)+b.seed*40);k=tw>.25?1:.08;}
+   }
+   b.m.emissiveIntensity=k*(.25+base*2.1);
+   if(b.glow){b.glow.material.opacity=k*base*.75;b.glow.scale.setScalar(.25+k*base*.85);}
+  });
+  var starOn=c.lit&&prog>.92;
+  starMat.emissiveIntensity=starOn?1.6+.5*Math.sin(t*3):.15;
+  starGlow.material.opacity=starOn?.85:.12;
+  starGlow.scale.setScalar(starOn?1.7+.25*Math.sin(t*3):.6);
+  warm.intensity=c.lit?base*1.5*prog:0;
+  cool.intensity=c.lit?base*.55*prog:0;
+ }};
+}
+
+var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer,"ldr-sensor-module":buildLDR,"pir-hc-sr501":buildPIR,"relay-module":buildRelay,"ws2812-strip":buildWS2812,"capacitor-kit":buildCapacitor,"hall-sensor-module":buildHall,"soil-moisture":buildSoil,"ld2410":buildLD2410,"christmas-tree":buildChristmasTree};
 function startLoop(){
  cancelAnimationFrame(rafId);
  var prev=performance.now();
@@ -833,7 +938,7 @@ async function mount3d(slug){
   else{var ld=host.querySelector(".plab-loading");if(ld)ld.remove();}
   disposeScene();baseScene();
   labObj=BUILDERS[slug]();scene.add(labObj.group);
-  camera.position.set(3.7,2.7,5.1);controls.target.set(0,.55,0);controls.update();
+  if(slug==="christmas-tree"){camera.position.set(4.4,3.6,6.6);controls.target.set(0,1.35,0);}else{camera.position.set(3.7,2.7,5.1);controls.target.set(0,.55,0);}controls.update();
   resize3d();render();startLoop();
  }catch(e){
   $(".plab-3d").innerHTML="";hint.style.display="none";
@@ -865,7 +970,7 @@ function render(){
  ov.querySelectorAll(".plab-presets:not(.plab-presets2) button").forEach(function(b,i){b.className=i===idx?"cur":"";});
  ov.querySelectorAll(".plab-presets2 button").forEach(function(b,i){b.className=i===idx2?"cur":"";});
  var br=$(".plab-break");br.className="plab-break"+(broken?" on":"");
- br.textContent=broken?"↩ 修好它，回到安全值":"💥 故意弄坏：跳到危险值看看";
+ br.textContent=cur==="christmas-tree"?(broken?"🌑 熄灯":"🎄 点灯！逐层亮起"):(broken?"↩ 修好它，回到安全值":"💥 故意弄坏：跳到危险值看看");
  if(labObj)labObj.update(c,v,clockT);
 }
 var pageOpen=false,pushedHash=false,savedView=null;
@@ -939,6 +1044,7 @@ ov.addEventListener("click",function(e){
  if(p&&p.dataset.i2!=null){idx2=+p.dataset.i2;broken=false;ov.querySelector(".plab-range2").value=idx2;render();return;}
  if(p){idx=+p.dataset.i;broken=false;ov.querySelector("input[type=range]").value=idx;render();return;}
  if(e.target.closest(".plab-break")){var L=LABS[cur];
+  if(cur==="christmas-tree"){broken=!broken;render();return;}
   if(broken){idx=L.def;idx2=L.def2||0;broken=false;}
   else{idx=L.brk!=null?L.brk:((cur==="led-kit-5mm"||cur==="buzzer-module")?0:L.vals.length-1);
    if(L.brk2!=null)idx2=L.brk2;broken=true;}
@@ -952,10 +1058,10 @@ window.__plabOpen=open;
 
 /* ===== 动手实验室第三栏 ===== */
 var LAB_I18N={
- zh:{back:"← 返回动手实验室",tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"动动手，直观了解常见电子知识。13 个小实验，改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
- en:{back:"← Back to Hands-on Lab",tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"Get hands-on and see how common electronics work. 13 experiments — change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
- ja:{back:"← ハンズオンラボに戻る",tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"手を動かして、身近な電子の知識を直感的に。実験は13件。値を1つ変えると数字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
- ko:{back:"← 핸즈온 랩으로 돌아가기",tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 13개. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
+ zh:{back:"← 返回动手实验室",tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"动动手，直观了解常见电子知识。14 个小实验，改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
+ en:{back:"← Back to Hands-on Lab",tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"Get hands-on and see how common electronics work. 14 experiments — change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
+ ja:{back:"← ハンズオンラボに戻る",tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"手を動かして、身近な電子の知識を直感的に。実験は14件。値を1つ変えると数字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
+ ko:{back:"← 핸즈온 랩으로 돌아가기",tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 14개. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
 var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness and current. 10Ω burns it — on screen."],
  "sg90":["SG90 Servo","Angle is really pulse width. Past 180° it stalls and shakes."],
  "hc-sr04":["HC-SR04 Ultrasonic","Move the wall, watch the echo time. Blind zone and timeout included."],
@@ -968,10 +1074,11 @@ var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness a
  "capacitor-kit":["Capacitor Charging","RC time constant in action. Reverse polarity bulges the can."],
  "hall-sensor-module":["Hall Switch","Magnet distance vs field strength. Millimetres decide."],
  "soil-moisture":["Soil Moisture","Water content vs ADC. Dry, just right, or drowned."],
- "ld2410":["LD2410 Presence Radar","Move/still energy gates. Even a still person counts — within range."]};
+ "ld2410":["LD2410 Presence Radar","Move/still energy gates. Even a still person counts — within range."],
+ "christmas-tree":["🎄 Christmas Tree Lighting (holiday special)","Christmas Eve: 120 WS2812 pixels wrapped on a tree, lighting layer by layer. Steady, breathing, chase, random — plus the same current maths as the strip experiment."]};
 var LAB_CAT={"led-kit-5mm":"act","sg90":"act","hc-sr04":"sense","dht22":"sense","buzzer-module":"act",
  "ldr-sensor-module":"sense","pir-hc-sr501":"sense","relay-module":"act","ws2812-strip":"act",
- "capacitor-kit":"power","hall-sensor-module":"sense","soil-moisture":"sense","ld2410":"sense"};
+ "capacitor-kit":"power","hall-sensor-module":"sense","soil-moisture":"sense","ld2410":"sense","christmas-tree":"act"};
 var LAB_CAT_I18N={
  zh:{all:"全部",sense:"传感",act:"执行",power:"电源与基础",count:function(n){return n+" 个实验";}},
  en:{all:"All",sense:"Sensing",act:"Actuators",power:"Power & basics",count:function(n){return n+" experiments";}},
@@ -979,7 +1086,7 @@ var LAB_CAT_I18N={
  ko:{all:"전체",sense:"센서",act:"액추에이터",power:"전원·기초",count:function(n){return "실험 "+n+"개";}}};
 var LAB_STAGE={"led-kit-5mm":1,"capacitor-kit":1,"buzzer-module":1,"ws2812-strip":1,
  "ldr-sensor-module":2,"soil-moisture":2,
- "sg90":3,"relay-module":3,"pir-hc-sr501":3,"hall-sensor-module":3,"ld2410":3,"hc-sr04":3,"dht22":3};
+ "sg90":3,"relay-module":3,"pir-hc-sr501":3,"hall-sensor-module":3,"ld2410":3,"hc-sr04":3,"dht22":3,"christmas-tree":1};
 var LAB_STAGES_I18N={
  zh:{label:"阶段",soon:"实验在路上",soonSub:"这一阶段的实验还在做，先把前面的拧熟。",go6:"去看看 →",
   s:[[1,"从零开始学电子","电压、电流、电阻先摸清楚。改一个数，看灯怎么亮、声音怎么变。"],
@@ -1047,7 +1154,7 @@ function buildLabTab(){
  labPanel.id="panel-lab";labPanel.setAttribute("role","tabpanel");labPanel.setAttribute("aria-label",T.head);labPanel.hidden=true;
  var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔",
   "ldr-sensor-module":"☀️","pir-hc-sr501":"🚶","relay-module":"🔌","ws2812-strip":"🌈",
-  "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️"};
+  "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️","christmas-tree":"🎄"};
  var CT=LAB_CAT_I18N[lang];
  var catCount={all:Object.keys(LABS).length};
  Object.keys(LABS).forEach(function(k){catCount[LAB_CAT[k]]=(catCount[LAB_CAT[k]]||0)+1;});
@@ -1058,6 +1165,7 @@ function buildLabTab(){
   return '<article data-cat="'+LAB_CAT[slug]+'" data-stage="'+LAB_STAGE[slug]+'" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">'
    +'<img class="plab-cardimg" src="assets/lab/'+slug+'.jpg" alt="'+title+'" loading="lazy" width="640" height="400" onerror="this.style.display=\'none\'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:20px">'+icons[slug]+'</span>'
+   +(slug==="christmas-tree"?'<span style="font-size:12px;color:#b45309;border:1px solid #f59e0b;border-radius:999px;padding:3px 9px">🎄 '+({zh:"节日限定",en:"Holiday special",ja:"期間限定",ko:"시즌 한정"}[lang]||"节日限定")+'</span>':'')
    +'<span style="font-size:12px;color:var(--muted,#5b6b62);border:1px solid var(--line,#dce8e0);border-radius:999px;padding:3px 9px">'+CT[LAB_CAT[slug]]+'</span></div>'
    +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+title+'</h3>'
    +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+sub+'</p>'
