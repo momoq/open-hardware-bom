@@ -4564,7 +4564,7 @@ document.addEventListener("keydown",function(e){
 @media(max-width:480px){.plab-box{padding:14px}.plab-title{font-size:20px}}
 
 .plab-stage{position:relative;padding:0;overflow:hidden;height:320px}
-.plab-stage.plab-xmas{height:560px}.plab-xmas-frame{width:100%;height:100%;border:0;display:block;background:#050a14}@media(max-width:480px){.plab-stage.plab-xmas{height:480px}}
+.plab-xmas-ctl{display:none;flex-direction:column;gap:10px;margin-top:4px}.plab-xmas-row{display:flex;gap:6px;flex-wrap:wrap}.plab-xmas-row button{flex:1;min-height:42px;border-radius:10px;border:1px solid #d7e3dc;background:#fff;cursor:pointer;font-size:13px;padding:6px 4px}.plab-xmas-row button.on{background:#0f766e;color:#fff;border-color:#0f766e}.plab-xmas-ctl label{display:flex;justify-content:space-between;font-size:13px;color:#334155}.plab-xmas-ctl input[type=range]{width:100%;height:36px}.plab-stage.plab-xmas{height:560px}.plab-xmas-frame{width:100%;height:100%;border:0;display:block;background:#050a14}@media(max-width:480px){.plab-stage.plab-xmas{height:480px}}
 .plab-3d{position:absolute;inset:0}
 .plab-3d canvas{display:block;touch-action:none;cursor:grab}
 .plab-3d canvas:active{cursor:grabbing}
@@ -4717,12 +4717,12 @@ var LABS={
   msg:d>6?"💥 超过约 6m 量程：能量值再高也不算数，门限外就是盲区。房间大就多装一个或换更远型号。":!present?"⚠️ 能量低于阈值 25：会被判无人。静止太久/距离太远时，调低对应门限阈值，但要防窗帘、风扇误报。":"✅ 有人在场。"+(mode===0?"连静止都能测，这正是它比 PIR 强的地方。":"移动能量最容易超阈值，难点从来是静止判定和误报。"),bad:!present,d:d,mode:mode,mv:mv,st:st,present:present};},
  svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}},"christmas-tree":{t:"🎄 圣诞树点灯（节日限定）",sub:"平安夜点灯：开场暗场飘雪，彩灯逐层亮起；常亮、呼吸、流水、随机四种模式，亮度与雪量可调（场景基于泉提供的参考实现）。右边这笔账按 120 颗 WS2812 满白估算。",
  vals:[10,25,50,75,100],unit:"%",def:1,label:"灯串亮度（满白估算）",brk:4,
- vals2:[0,1,2,3],unit2:"",def2:0,label2:"闪烁模式",fmt2:["常亮","呼吸","流水","随机"],
- formula:"和 WS2812 实验同一笔账：单颗满白约 60mA，120 颗 × 亮度% × 60mA。真实彩色图案平均电流远低于满白估算，软件钳亮度上限是最便宜的保险。场景与灯光控制为泉提供的参考实现原样复制，来源已标注；外层亮度/模式只算电流账，树上效果用画面右下角面板调。",
- calc:function(br,mode,lit){var I=lit?Math.round(120*br/100*60):0,over=I>500;
+ vals2:[0,1,2,3],unit2:"",def2:1,label2:"灯光模式",fmt2:["常亮","呼吸","流水","随机"],
+ formula:"和 WS2812 实验同一笔账：单颗满白约 60mA，120 颗 × 亮度% × 60mA。真实彩色图案平均电流远低于满白估算，软件钳亮度上限是最便宜的保险。场景基于泉提供的参考实现（来源已标注）；右侧控件直接控制树：点灯、模式、亮度、雪量、辉光、旋转、视角。电流按模式平均系数估算（常亮1/呼吸0.65/流水0.5/随机0.57）。",
+ calc:function(br,mode,lit){var mf=[1,.65,.5,.57][mode]||1;var I=lit?Math.round(120*br/100*60*mf):0,over=I>500;
   var modes=["常亮","呼吸","流水","随机"];
   return{read:[["状态",lit?"🎄 已点亮":"未点灯",false],["灯珠","120 颗 WS2812",false],["估算电流",lit?(I>=1000?(I/1000).toFixed(2)+" A":I+" mA"):"0 mA",over]],
-  msg:!lit?"🎄 树已亮着（参考实现原样）。点下面「点灯」只是把电流账算上，树上效果用画面右下角面板调。":over?"💥 满白估算超 USB 500mA：真做这棵树要独立 5V 电源并共地，120 颗哪怕 10% 亮度满白估算也超 500mA。彩色图案实际电流低得多，但按满白留余量不会错。":"✅ "+modes[mode]+"模式。平安夜快乐——这棵树和 WS2812 实验是同一串灯，节日限定，圣诞后下架。",bad:over,br:br,mode:mode,lit:!!lit,I:I};},
+  msg:!lit?"🌑 已熄灯。点「点灯！逐层亮起」重新点亮。":over?"💥 满白估算超 USB 500mA：真做这棵树要独立 5V 电源并共地，120 颗哪怕 10% 亮度满白估算也超 500mA。彩色图案实际电流低得多，但按满白留余量不会错。":"✅ "+modes[mode]+"模式。平安夜快乐——这棵树和 WS2812 实验是同一串灯，节日限定，圣诞后下架。",bad:over,br:br,mode:mode,lit:!!lit,I:I};},
  svg:function(c){return simpleSvg("🎄 圣诞树",c.lit?"已点亮":"未点灯","120 颗 WS2812 · "+c.I+" mA",Math.min(1,c.I/500),"#facc15");}}
 
 };
@@ -5712,7 +5712,7 @@ async function mount3d(slug){
  svgEl.style.display="none";hint.style.display="";
  if(slug==="christmas-tree"){ /* 参考实现原样复制，iframe 嵌入（来源：泉提供参考） */
   cancelAnimationFrame(rafId);labObj=null;stage.classList.add("plab-xmas");hint.style.display="none";
-  $(".plab-3d").innerHTML='<iframe class="plab-xmas-frame" title="圣诞树点灯（泉提供参考实现）" src="assets/lab/christmas/index.html?v=20261224b"></iframe>';
+  $(".plab-3d").innerHTML='<iframe class="plab-xmas-frame" title="圣诞树点灯（泉提供参考实现）" src="assets/lab/christmas/index.html?v=20261224c"></iframe>';var _fr=$(".plab-xmas-frame");if(_fr)_fr.addEventListener("load",function(){sendXmas();});
   render();return;
  }
  stage.classList.remove("plab-xmas");
@@ -5742,11 +5742,14 @@ ov.innerHTML='<div class="plab-box"><button type="button" class="plab-back">← 
 +'<input type="range" step="1" aria-label="调参数"><div class="plab-presets"></div></div>'
 +'<div class="plab-ctl plab-ctl2" style="display:none"><label><span class="plab-lname2"></span><span class="plab-lval2"></span></label>'
 +'<input type="range" class="plab-range2" step="1" aria-label="调第二参数"><div class="plab-presets plab-presets2"></div></div>'
-+'<button type="button" class="plab-break"></button><div class="plab-msg"></div>'
++'<div class="plab-xmas-ctl">'+'<div class="plab-xmas-row"><button type="button" class="plab-xmas-rotate on">自动旋转</button>'+'<button type="button" class="plab-xmas-reset">重置视角</button>'+'<button type="button" class="plab-xmas-replay">重看开场</button></div>'+'<label><span>雪量</span><span class="plab-xmas-snow-val">70%</span></label>'+'<input type="range" class="plab-xmas-snow" min="0" max="100" value="70" aria-label="雪量">'+'<label><span>辉光强度</span><span class="plab-xmas-bloom-val">100%</span></label>'+'<input type="range" class="plab-xmas-bloom" min="0" max="150" value="100" aria-label="辉光强度">'+'</div>'+'<button type="button" class="plab-break"></button><div class="plab-msg"></div>'
 +'<div class="plab-formula"></div><p class="plab-note">教学模拟：公式与量程按真实器件，3D 为重建示意、非实测。故意弄坏模式只在屏幕上坏，真机别试。</p></div></div></div>';
 document.body.appendChild(ov);
 var cur=null,idx=0,idx2=0,broken=false,audioCtx=null;
 function $(s){return ov.querySelector(s);}
+var xmasCtl={rotate:true,snow:70,bloom:100};
+function sendXmas(extra){if(cur!=="christmas-tree")return;var fr=ov.querySelector(".plab-xmas-frame");if(!fr||!fr.contentWindow)return;var modes=["steady","breathe","chase","random"];var msg={type:"xmas-control",power:broken,mode:modes[idx2]||"breathe",brightness:LAB_XMAS_BR(),snow:xmasCtl.snow/100,bloom:xmasCtl.bloom/100*0.6,rotate:xmasCtl.rotate};if(extra)for(var k in extra)msg[k]=extra[k];fr.contentWindow.postMessage(msg,"*");}
+function LAB_XMAS_BR(){return LABS["christmas-tree"].vals[idx]*0.016;}
 function render(){
  var L=LABS[cur],v=L.vals[idx],v2=L.vals2?L.vals2[idx2]:null,c=L.calc(v,v2,broken);
  lastCalc=c;lastVal=v;
@@ -5761,6 +5764,7 @@ function render(){
  var br=$(".plab-break");br.className="plab-break"+(broken?" on":"");
  br.textContent=cur==="christmas-tree"?(broken?"🌑 熄灯":"🎄 点灯！逐层亮起"):(broken?"↩ 修好它，回到安全值":"💥 故意弄坏：跳到危险值看看");
  if(labObj)labObj.update(c,v,clockT);
+ if(cur==="christmas-tree")sendXmas();
 }
 var pageOpen=false,pushedHash=false,savedView=null;
 function labPanels(){return ["panel-bom","panel-pipeline","panel-lab"].map(function(id){return document.getElementById(id);}).filter(Boolean);}
@@ -5791,7 +5795,7 @@ function exitPage(){
  savedView=null;
 }
 function open(slug,opts){
- if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;idx2=L.def2||0;broken=false;
+ if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;idx2=L.def2||0;broken=(slug==="christmas-tree");$(".plab-xmas-ctl").style.display=slug==="christmas-tree"?"flex":"none";
  enterPage(opts&&opts.from);
  if(!(opts&&opts.noPush)&&location.hash!=="#lab-"+slug){
   try{history.pushState(null,"","#lab-"+slug);pushedHash=true;}catch(e){location.hash="lab-"+slug;}}
@@ -5825,8 +5829,8 @@ window.addEventListener("hashchange",function(){
  else if(pageOpen){pushedHash=false;exitPage();}
  else if(location.hash==="#hands-on-lab"&&typeof showLab==="function")showLab(false);
 });
-ov.querySelector("input[type=range]").addEventListener("input",function(e){idx=+e.target.value;broken=false;render();});
-ov.querySelector(".plab-range2").addEventListener("input",function(e){idx2=+e.target.value;broken=false;render();});
+ov.querySelector("input[type=range]").addEventListener("input",function(e){idx=+e.target.value;if(cur!=="christmas-tree")broken=false;render();});
+ov.querySelector(".plab-range2").addEventListener("input",function(e){idx2=+e.target.value;if(cur!=="christmas-tree")broken=false;render();});
 ov.addEventListener("click",function(e){
  if(e.target.closest(".plab-back")){close();return;}
  var p=e.target.closest(".plab-presets button");
@@ -5834,8 +5838,8 @@ ov.addEventListener("click",function(e){
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="square";o.frequency.value=f;
   g.gain.value=.04;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.6);return;}
- if(p&&p.dataset.i2!=null){idx2=+p.dataset.i2;broken=false;ov.querySelector(".plab-range2").value=idx2;render();return;}
- if(p){idx=+p.dataset.i;broken=false;ov.querySelector("input[type=range]").value=idx;render();return;}
+ if(p&&p.dataset.i2!=null){idx2=+p.dataset.i2;if(cur!=="christmas-tree")broken=false;ov.querySelector(".plab-range2").value=idx2;render();return;}
+ if(p){idx=+p.dataset.i;if(cur!=="christmas-tree")broken=false;ov.querySelector("input[type=range]").value=idx;render();return;}
  if(e.target.closest(".plab-break")){var L=LABS[cur];
   if(cur==="christmas-tree"){broken=!broken;render();return;}
   if(broken){idx=L.def;idx2=L.def2||0;broken=false;}
@@ -5847,6 +5851,12 @@ ov.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(b)open(b.dataset.plab);});
+window.addEventListener("message",function(e){if(e.data&&e.data.type==="xmas-ready")sendXmas();});
+ov.querySelector(".plab-xmas-rotate").addEventListener("click",function(){xmasCtl.rotate=!xmasCtl.rotate;this.classList.toggle("on",xmasCtl.rotate);sendXmas();});
+ov.querySelector(".plab-xmas-reset").addEventListener("click",function(){sendXmas({resetView:true});});
+ov.querySelector(".plab-xmas-replay").addEventListener("click",function(){broken=true;render();sendXmas({replayIntro:true});});
+ov.querySelector(".plab-xmas-snow").addEventListener("input",function(){xmasCtl.snow=+this.value;$(".plab-xmas-snow-val").textContent=this.value+"%";sendXmas();});
+ov.querySelector(".plab-xmas-bloom").addEventListener("input",function(){xmasCtl.bloom=+this.value;$(".plab-xmas-bloom-val").textContent=this.value+"%";sendXmas();});
 window.__plabOpen=open;
 
 /* ===== 动手实验室第三栏 ===== */
