@@ -5455,6 +5455,47 @@ var LAB_CAT_I18N={
  en:{all:"All",sense:"Sensing",act:"Actuators",power:"Power & basics",count:function(n){return n+" experiments";}},
  ja:{all:"すべて",sense:"センサー",act:"アクチュエータ",power:"電源・基礎",count:function(n){return "実験 "+n+" 件";}},
  ko:{all:"전체",sense:"센서",act:"액추에이터",power:"전원·기초",count:function(n){return "실험 "+n+"개";}}};
+var LAB_STAGE={"led-kit-5mm":1,"capacitor-kit":1,"buzzer-module":1,"ws2812-strip":1,
+ "ldr-sensor-module":2,"soil-moisture":2,
+ "sg90":3,"relay-module":3,"pir-hc-sr501":3,"hall-sensor-module":3,"ld2410":3,"hc-sr04":3,"dht22":3};
+var LAB_STAGES_I18N={
+ zh:{label:"阶段",soon:"实验在路上",soonSub:"这一阶段的实验还在做，先把前面的拧熟。",go6:"去看看 →",
+  s:[[1,"从零开始学电子","电压、电流、电阻先摸清楚。改一个数，看灯怎么亮、声音怎么变。"],
+     [2,"微控制器、Arduino 和 ESP32","传感器把真实世界变成数字。光和土，先学会读数。"],
+     [3,"电机、驱动器和传感器","让东西动起来，也让它感知人。舵机、继电器、雷达都在这一段。"],
+     [4,"底层是什么：处理器和网络","芯片里面在跑什么，WiFi 和蓝牙怎么把数据送出去。"],
+     [5,"完整的系统","零件拼成整机：供电、感知、执行、联网一起算账。"],
+     [6,"搭建你自己的 Lab","从实验走到自己的项目：拆需求、算 BOM、生成外壳。"]],
+  lab6:[["🧩","需求拆解","一句话说清想做什么，拆出平台、零件和 BOM 预估。","gen-sec"],
+        ["📦","外壳生成","参数化外壳，改尺寸导出 STL/3MF 自己打印。","ideas-sec"]]},
+ en:{label:"Stage",soon:"Experiments on the way",soonSub:"This stage is still being built. Master the earlier ones first.",go6:"Take a look →",
+  s:[[1,"Electronics from zero","Voltage, current and resistance first. Change a value, watch light and sound react."],
+     [2,"Microcontrollers, Arduino & ESP32","Sensors turn the real world into numbers. Start by reading light and soil."],
+     [3,"Motors, drivers & sensors","Make things move, and make them sense people. Servos, relays and radar live here."],
+     [4,"Under the hood: processors & networks","What runs inside the chip, and how WiFi and Bluetooth carry the data out."],
+     [5,"Complete systems","Parts become a machine: power, sensing, actuation and connectivity, costed together."],
+     [6,"Build your own Lab","From experiments to your own project: break down the idea, cost the BOM, generate an enclosure."]],
+  lab6:[["🧩","Idea breakdown","Describe what you want in one line; get platform, parts and a BOM estimate.","gen-sec"],
+        ["📦","Enclosure generator","Parametric enclosure — tweak dimensions, export STL/3MF to print.","ideas-sec"]]},
+ ja:{label:"ステージ",soon:"実験は準備中",soonSub:"このステージの実験は制作中です。まずは前のステージを。",go6:"見てみる →",
+  s:[[1,"ゼロから学ぶ電子","電圧・電流・抵抗から。値を変えて、光と音の変化を見る。"],
+     [2,"マイコン、Arduino と ESP32","センサーが現実を数字に変える。光と土の読み取りから。"],
+     [3,"モーター、ドライバとセンサー","動かすこと、人の気配を感じること。サーボ、リレー、レーダーはここ。"],
+     [4,"中身は何か：プロセッサとネットワーク","チップの中で何が動き、WiFiとBluetoothがどうデータを運ぶか。"],
+     [5,"完全なシステム","部品が機械になる。電源・感知・駆動・接続をまとめて計算。"],
+     [6,"自分の Lab を作る","実験から自分のプロジェクトへ。要件分解、BOM見積もり、外装生成。"]],
+  lab6:[["🧩","要件分解","やりたいことを一文で。プラットフォーム、部品、BOM見積もりが出ます。","gen-sec"],
+        ["📦","外装ジェネレータ","パラメトリック外装。寸法を変えてSTL/3MFを書き出し印刷。","ideas-sec"]]},
+ ko:{label:"단계",soon:"실험 준비 중",soonSub:"이 단계 실험은 만드는 중입니다. 앞 단계를 먼저 익혀 보세요.",go6:"보러 가기 →",
+  s:[[1,"제로부터 배우는 전자","전압, 전류, 저항부터. 값을 바꾸면 빛과 소리가 어떻게 변하는지 봅니다."],
+     [2,"마이크로컨트롤러, Arduino와 ESP32","센서가 현실을 숫자로 바꿉니다. 빛과 흙 읽기부터."],
+     [3,"모터, 드라이버와 센서","움직이게 하고, 사람을 감지하게. 서보, 릴레이, 레이더가 여기 있습니다."],
+     [4,"속은 무엇인가: 프로세서와 네트워크","칩 안에서 무엇이 돌고, WiFi와 블루투스가 데이터를 어떻게 나르는지."],
+     [5,"완전한 시스템","부품이 기계가 됩니다. 전원, 감지, 구동, 연결을 함께 계산."],
+     [6,"나만의 Lab 만들기","실험에서 내 프로젝트로. 요구 분해, BOM 견적, 외장 생성."]],
+  lab6:[["🧩","요구 분해","하고 싶은 것을 한 문장으로. 플랫폼, 부품, BOM 견적이 나옵니다.","gen-sec"],
+        ["📦","외장 생성기","파라메트릭 외장. 치수를 바꿔 STL/3MF로 내보내 출력.","ideas-sec"]]}};
+var LABS_COUNTED={sense:1,act:1,power:1};
 function labLang(){
  var q=new URLSearchParams(location.search).get("lang");
  var v=q||localStorage.getItem("tangoai_lang")||localStorage.getItem("ohb-lang")||document.documentElement.lang||"zh";
@@ -5488,15 +5529,41 @@ function buildLabTab(){
  var CT=LAB_CAT_I18N[lang];
  var catCount={all:Object.keys(LABS).length};
  Object.keys(LABS).forEach(function(k){catCount[LAB_CAT[k]]=(catCount[LAB_CAT[k]]||0)+1;});
- var cards=Object.keys(LABS).map(function(slug){
+ var ST=LAB_STAGES_I18N[lang];
+ function labCard(slug){
   var title=lang==="zh"?LABS[slug].t:(LAB_EN[slug]?LAB_EN[slug][0]:LABS[slug].t);
   var sub=lang==="zh"?LABS[slug].sub:(LAB_EN[slug]?LAB_EN[slug][1]:LABS[slug].sub);
-  return '<article data-cat="'+LAB_CAT[slug]+'" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
+  return '<article data-cat="'+LAB_CAT[slug]+'" data-stage="'+LAB_STAGE[slug]+'" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
    +'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:30px">'+icons[slug]+'</span>'
    +'<span style="font-size:12px;color:var(--muted,#5b6b62);border:1px solid var(--line,#dce8e0);border-radius:999px;padding:3px 9px">'+CT[LAB_CAT[slug]]+'</span></div>'
    +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+title+'</h3>'
    +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+sub+'</p>'
    +'<button type="button" class="plab-btn" data-plab="'+slug+'" style="align-self:flex-start;margin:0">'+T.go+'</button></article>';
+ }
+ var stageHtml=ST.s.map(function(st){
+  var n=st[0],slugs=Object.keys(LABS).filter(function(k){return LAB_STAGE[k]===n;});
+  var inner;
+  if(slugs.length){
+   inner='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">'+slugs.map(labCard).join("")+'</div>';
+  }else if(n===6){
+   inner='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">'
+    +ST.lab6.map(function(c){
+      return '<article data-cat="lab6" data-stage="6" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
+       +'<div style="font-size:30px">'+c[0]+'</div>'
+       +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+c[1]+'</h3>'
+       +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+c[2]+'</p>'
+       +'<button type="button" class="plab-btn" data-labgo="'+c[3]+'" style="align-self:flex-start;margin:0">'+ST.go6+'</button></article>';
+     }).join("")+'</div>';
+  }else{
+   inner='<article data-cat="soon" data-stage="'+n+'" style="border:1px dashed var(--line,#cbd5cf);border-radius:18px;padding:18px;color:var(--muted,#5b6b62)">'
+    +'<h3 style="margin:0 0 6px;font-size:16px">🛠️ '+ST.soon+'</h3>'
+    +'<p style="margin:0;font-size:14px;line-height:1.65">'+ST.soonSub+'</p></article>';
+  }
+  return '<section data-labstage="'+n+'" style="margin-top:26px">'
+   +'<p style="margin:0;color:#0b7a6d;font-size:13px;font-weight:700;letter-spacing:.04em">'+ST.label+' '+n+'</p>'
+   +'<h3 style="margin:4px 0 6px;font-size:21px;line-height:1.35">'+st[1]+'</h3>'
+   +'<p style="margin:0 0 14px;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;max-width:720px">'+st[2]+'</p>'
+   +inner+'</section>';
  }).join("");
  var chips=["all","sense","act","power"].map(function(k){
   return '<button type="button" data-labcat="'+k+'" style="border:1px solid var(--line,#cbd5cf);background:var(--surface,#fff);color:inherit;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;font-size:14px">'
@@ -5505,8 +5572,8 @@ function buildLabTab(){
   +'<p style="color:var(--muted,#5b6b62);line-height:1.7;max-width:720px">'+T.sub+'</p>'
   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px">'+chips
   +'<span data-labcount style="color:var(--muted,#5b6b62);font-size:14px;margin-left:4px">'+CT.count(catCount.all)+'</span></div>'
-  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px">'+cards+'</div>'
-  +'<p style="color:var(--muted,#5b6b62);font-size:12px;margin-top:14px">'+T.note+'</p>';
+  +stageHtml
+  +'<p style="color:var(--muted,#5b6b62);font-size:12px;margin-top:18px">'+T.note+'</p>';
  var pipe=document.getElementById("panel-pipeline");
  if(pipe&&pipe.parentNode)pipe.parentNode.insertBefore(labPanel,pipe.nextSibling);
  else mt.parentNode.insertBefore(labPanel,mt.nextSibling);
@@ -5516,12 +5583,23 @@ function buildLabTab(){
    labPanel.querySelectorAll("[data-labcat]").forEach(function(c){
     var on=c===chip;c.style.borderColor=on?"#0e9f8f":"";c.style.color=on?"#0b7a6d":"";c.style.fontWeight=on?"700":"";});
    labPanel.querySelectorAll("article[data-cat]").forEach(function(card){
-    var show=k==="all"||card.dataset.cat===k;card.style.display=show?"flex":"none";if(show)shown++;});
+    var show=k==="all"||card.dataset.cat===k;card.style.display=show?"flex":"none";
+    if(show&&LABS_COUNTED[card.dataset.cat])shown++;});
+   labPanel.querySelectorAll("[data-labstage]").forEach(function(sec){
+    var any=false;sec.querySelectorAll("article[data-cat]").forEach(function(c){
+     if(c.style.display!=="none")any=true;});
+    sec.style.display=any?"":"none";});
    var cnt=labPanel.querySelector("[data-labcount]");if(cnt)cnt.textContent=CT.count(shown);
   });
  });
  var firstChip=labPanel.querySelector('[data-labcat="all"]');
  if(firstChip){firstChip.style.borderColor="#0e9f8f";firstChip.style.color="#0b7a6d";firstChip.style.fontWeight="700";}
+ labPanel.querySelectorAll("[data-labgo]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var pb=document.querySelector('[data-main-tab="pipeline"]');if(pb)pb.click();
+   setTimeout(function(){var el=document.getElementById(b.dataset.labgo);
+    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);
+  });});
  labBtn.addEventListener("click",function(){showLab(true);});
  mt.addEventListener("click",function(e){
   var b=e.target.closest("[data-main-tab]");
