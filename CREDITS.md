@@ -675,3 +675,12 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   （官方尺寸/卡片版型）。已核未用：Soldered 官方 STEP（TAPR OHL，
   easyC/单端子版型与卡片不符）、Pololu STEP（授权未确认）、立创 3D
   （分发条款未核实）、GrabCAD 舵机模型（仅私人使用），均未随 GLB 分发。
+- raspberry-pi-4 / breadboard / pir-hc-sr501 / mpu6050-imu / bh1750 /
+  max30102 / hc-05-bluetooth / gps-neo6m-module / nrf24l01-module /
+  pn532-nfc-module / ov2640-camera / speaker / epaper-213 /
+  microsd-card / ds18b20-probe（2026-12-24 GrabCAD/SnapEDA 批）：
+  参数化自建（scripts/build_grabcad_snapeda.py）。GrabCAD 社区模型
+  仅私人使用、商用需作者许可；SnapEDA Design Files 为 CC BY-SA 4.0
+  + Design Exception、同一地点分发超 10 个需书面许可且下载需登录，
+  两站模型文件均未随 GLB 分发，仅作存在性/尺寸参照，几何按公开
+  尺寸自建，标注 3D 重建演示、非官方渲染。
