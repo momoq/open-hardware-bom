@@ -1580,6 +1580,20 @@
    ],
    "budget": "软件免费（电脑已有即可）；Agent CLI 自备账号、费用待核实；示例 PFC Boost 板零件待核实未计入，Blue Pill 仅作示例主控参照 ¥10–25",
    "note": "来源 X 帖 2135744129800044898，官网 https://open-power-electronics.github.io 。高校团队开源的电力电子设计工具，2026-11-21 建仓，415 stars / 38 forks / 131 commits / 9 releases，年轻但活跃；安装包 Win x64 / macOS arm64 / Linux x64。原生 KiCad 10 文件（.kicad_pro/.kicad_sch/.kicad_pcb），原理图/PCB 布局/3D 装配/源码四编辑器同一工程，ERC/DRC/ARC 检查，Gerber X2/Excellon/DXF 导出无需装 KiCad，支持层次原理图、自定义符号/封装/STEP 模型与外壳设计。Agent 侧检测本地 CLI（Codex/Claude Code/DeepSeek Harness/Pi/Antigravity），scoped tools 提议原理图/PCB/装配修改或跑仿真，Review 模式人工审核再应用；无 Agent 也能手动编辑仿真。仿真边界要看清：内置 ngspice 47/Pulsim/Gmsh/Elmer/Open CASCADE；SPICE 非生产验证、Pulsim 理想化开关无 MCU 固件执行、热仿真是板温非结温且无气流、EMC 是设计审查非合规结论、电源完整性单理想源 ≤16 恒流负载、PE Layout Skill 只是指导非自动布线。衔接造物工坊五段流程的画板段（创意→仿真→画板/打样→采购→组装→成品）：电力电子/自研板优先 OpenPE+Agent 审核，普通板 KiCad，嘉立创 EDA 备选。BOM 拆解：电脑（已有）/ OpenPE 免费 / KiCad 10 文件兼容 / Agent CLI 自备账号费用待核实不编价；示例 PFC Boost 板零件只列待核实。软件本身无 3D，下方 3D chips 为示例主控 STM32 Blue Pill 参照模型。"
+  },
+  {
+   "name": "NoModem（ESP32-S3 软件无线电 LTE）",
+   "category": "通信射频",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "license": "AGPL-3.0（强传染：基于它构建的作品须公开源码，即使只通过网络提供服务；含 srsRAN 4G AGPL-3.0、ESPARGOS esp-sdr GPL-3.0-or-later，逐文件看 SPDX 头）",
+   "difficulty": 5,
+   "parts": [
+    "esp32-s3",
+    "ipex-fpc-antenna",
+    "usb-c-cable"
+   ],
+   "budget": "只接收扫描 ¥12.2–20.5（ESP32-S3 ¥10.4–18 + IPEX 天线 ¥1.8–2.5，USB 线已有不计）；SoftSIM 配置、实验室基站、衰减器/同轴线待核实未计入",
+   "note": "⚠️合规红线：LTE 频段是授权频段，发射（手机入网/自建基站）无运营商许可在绝大多数地区违法且会干扰真实手机——只能在屏蔽实验室、有线连接自有测试基站并取得发射许可时做，项目默认关闭发射；造物工坊只收录只接收的基站扫描演示（cell_scan 无发射代码、构建期校验），不引导发射复现，扫描结果含小区标识/区域码会暴露位置、分享前先打码。2026-12-17 建仓，11,139 stars / 1,480 forks / 62 commits / 无 Release，个人业余项目、借高校实验室短时测试，极年轻但爆火。原理：把 ESP32-S3 的 2.4GHz WiFi 射频当软件定义无线电（基于 esp-sdr 读原始 I/Q、项目新增发射 I/Q），双核 240MHz+512KB RAM 跑完整 LTE 栈（PHY/MAC/RLC/PDCP/RRC/NAS/SIM 鉴权/加密，借 srsRAN），SoftSIM 软件配置文件（Monogoto/Onomondo）代替实体 SIM，入网拿真实 IP 走 UDP/TCP socket。进度：4G 手机 9/14、4G 基站 9/15（实验室有线实测，24/24 次入网换 DNS/UDP/TCP），5G 仅扫描读 MIB、入网时序差 2ms 未发射，3G 未做；射频可达约 1840–2780MHz，主攻 Band 1，Band 7 部分（20MHz 约 85% 成功），低频段够不着、TDD 未写。限制：10MHz 每构建一频点、MTU 80 字节、射频独占 CPU core 1、SoftSIM 只存 RAM 每次复位重载、链路会断需应用容忍丢包。BOM 拆解：扫描=ESP32-S3 开发板（推荐 WROOM-1U 天线座版）+宽带天线+USB 线；入网另加 SoftSIM 配置（约 $1/月量级、待核实）+Band 1 实验室基站+ESP-IDF 6.1.1；自建基站另需第二块 S3+30–40dB 衰减器×2+SMA 同轴+功分器，均待核实未计入。许可证 AGPL-3.0 强传染：商用闭源产品不能直接并入，要么开源全栈、要么只借思路自研。深挖报告见仓库外 proactivity/nomodem-54/。"
   }
  ]
 }

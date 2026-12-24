@@ -8,7 +8,7 @@
 
 **中文** · [English](#open-hardware-workshop-english)
 
-> **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。599 项零件，都有图和 3D；586 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 53 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
+> **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。599 项零件，都有图和 3D；586 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 54 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
 ![造物工坊 · IdeaForge：把想法，做成真的](assets/cover.png)
 
@@ -37,7 +37,7 @@
 |---|---|---|
 | 1. 零件价格库 | 599 项零件：开发板 / 线材连接 / 底板结构 / 摄像头 / 音频 / 无线 / 电源 / 基础元件 / 驱动执行 / 传感 / 显示 / 家居执行 / 智能家居成品参照 / 树莓派配件，含规格、价格区间、价格类型、来源、核价日期、备注（599 项均带产品图，来源见 CREDITS.md）；核心 100 项另有 Amazon.com 美元价（89 项核到、11 项待核实，2026-12-23 核，人民币按汇率 7.15 折算，多件装注明换算，数据 [`data/amazon-core100.json`](data/amazon-core100.json)），其余标「Amazon 价待补」 | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. 整机 BOM 示例 | 25 个 AI 硬件点子，含 BOM 明细与合计（合计只算已计价项） | [`data/projects.json`](data/projects.json) `examples` |
-| 3. 外部 DIY 项目索引 | 53 个已核实的开源项目（含 16 个树莓派项目、1 个画板工具 OpenPE），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
+| 3. 外部 DIY 项目索引 | 54 个已核实的开源项目（含 16 个树莓派项目、1 个画板工具 OpenPE、1 个通信射频 NoModem），含链接、许可证、难度、预算，并引用本仓零件——项目查价格、零件反查项目 | [`data/projects.json`](data/projects.json) `externalProjects` |
 | 4. 创意库 + 火花碰撞器 | 25 个点子全量（平台/AI能力/场景、四维评分、状态、BOM、五段字段）+ 平台×AI能力×场景三槽碰撞词表与组合逻辑 | [`data/ideas.json`](data/ideas.json) |
 | 6. 需求拆解 Skill + 本地规则 | 一句话想法→功能拆解→平台选型→BOM→五段步骤→风险；本地规则引擎关键词匹配生成草稿（非 AI 生成） | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
 | 5. 五段流程与买前验证 | 创意→仿真→采购→组装→成品；iterx 仿真状态全量（未仿真通过不进采购）、已验证接线图/屏幕输出、组装模板 | [`data/sim-validation.json`](data/sim-validation.json) · [`data/ideas.json`](data/ideas.json) `simRecords` |
@@ -135,7 +135,7 @@ CORS 不通的厂商自部署中转：运行 [`scripts/decompose_relay.py`](scri
 
 ## 外部 AI 硬件 DIY 项目索引
 
-共 53 个项目，分类计数：语音助手 7；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1；画板工具 1（OpenPE，Apache-2.0，AI 辅助电力电子画板与仿真，原生 KiCad 10 文件、Agent 提议人工 Review）。
+共 54 个项目，分类计数：语音助手 7；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1；画板工具 1（OpenPE，Apache-2.0，AI 辅助电力电子画板与仿真，原生 KiCad 10 文件、Agent 提议人工 Review）；通信射频 1（NoModem，AGPL-3.0 强传染，ESP32-S3 软件无线电 LTE；⚠️发射为授权频段、仅屏蔽实验室/许可，本仓只收录只接收扫描演示）。
 
 完整索引（链接/许可证/难度/预算/所用零件）见在线页或 [`data/projects.json`](data/projects.json) `externalProjects`。树莓派项目整机普遍超 ¥100（Zero 2 W 本身淘宝实核 ¥171–297），价值在借架构与生态，降本靠 ESP32/Pico 替代，逐项已标注。
 ️ 标注非商用（Noncommercial）的项目只能自用/学习，不能进收费产品；外部项目许可证以各仓库为准。
@@ -167,7 +167,7 @@ CORS 不通的厂商自部署中转：运行 [`scripts/decompose_relay.py`](scri
 - **公开参考价**：厂商/经销商标价或第三方清单，一律标注来源与检索日期。
 - **待核实**（`priceLow: null`）：查不到可信价格就不编价，待核价后回填。
 - 价格会变动，以购买时为准。
-- **BOM 闭包**：53 个外部项目与 25 个整机示例提到的每个硬件零件都在零件库有条目（有价带来源，或待核实占位）；`scripts/build.py` 校验示例 BOM 零件名必须存在于零件库。
+- **BOM 闭包**：54 个外部项目与 25 个整机示例提到的每个硬件零件都在零件库有条目（有价带来源，或待核实占位）；`scripts/build.py` 校验示例 BOM 零件名必须存在于零件库。
 
 ## 本地运行 / 生成
 
@@ -196,7 +196,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 [中文](#造物工坊--ideaforge) · **English**
 
-> **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 599 parts, all with photos & 3D; 586 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 53 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
+> **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 599 parts, all with photos & 3D; 586 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 54 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
 ![IdeaForge: Ideas, made real](assets/cover.png)
 
@@ -212,7 +212,7 @@ The page opens with a narrative hero (headline, four key numbers, dual CTAs; col
 | 1. Parts price database | 599 parts across dev boards / cables & connectors / baseplates & structure / cameras / audio / wireless / power / basic components / drivers & actuators / sensing / displays / home actuators / smart-home finished-product references / Raspberry Pi accessories, each with specs, price range, price type, source, check date and notes (all 599 with product photos; sources in CREDITS.md) | [`data/parts.json`](data/parts.json) · [`data/parts.csv`](data/parts.csv) |
 | 2. Project BOM examples | 25 AI hardware ideas with itemized BOMs and totals (totals count priced items only) | [`data/projects.json`](data/projects.json) `examples` |
 | 4. Decomposition Skill + local rules | One-line idea → functional decomposition → platform choice → BOM → five stages → risks; local keyword-rule draft (not AI-generated) | [`skills/hardware-idea-decompose/SKILL.md`](skills/hardware-idea-decompose/SKILL.md) · [`data/decompose-rules.json`](data/decompose-rules.json) |
-| 3. External DIY project index | 53 verified open-source projects (including 16 Raspberry Pi projects and 1 PCB design tool, OpenPE) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
+| 3. External DIY project index | 54 verified open-source projects (including 16 Raspberry Pi projects, 1 PCB design tool OpenPE, and 1 RF/comms project NoModem) with links, licenses, difficulty, budgets, and references to parts in this repo | [`data/projects.json`](data/projects.json) `externalProjects` |
 
 ## Idea-decomposition Skill + local rule-based decomposition
 
@@ -262,7 +262,7 @@ See the Chinese table above or `data/projects.json` — 25 builds with itemized 
 
 ## External AI hardware DIY projects
 
-53 projects in total. Category counts (Chinese labels): 语音助手 7；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1; 画板工具 1 (OpenPE, Apache-2.0, AI-assisted power-electronics PCB design & simulation, native KiCad 10 files, agent proposals with human review). Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
+54 projects in total. Category counts (Chinese labels): 语音助手 7；认鸟听鸟 4；视觉相机 8；感知节点 8；可穿戴 2；桌面机器人 4；灵感参考 3；树莓派·视觉相机 3；树莓派·认鸟听鸟 2；树莓派·语音助手 1；树莓派·感知节点 3；树莓派·桌面小工具 3；树莓派·机器人 3；树莓派·灵感参考 1; 画板工具 1 (OpenPE, Apache-2.0, AI-assisted power-electronics PCB design & simulation, native KiCad 10 files, agent proposals with human review); 通信射频 1 (NoModem, AGPL-3.0 copyleft, ESP32-S3 software-radio LTE; transmitting uses licensed spectrum, shielded lab/licence only — indexed here for the receive-only scanner demo). Full index with links/licenses/difficulty/budgets/parts is on the live page or in `data/projects.json`. Raspberry Pi builds generally exceed ¥100 (Zero 2 W alone is ¥171–297 verified); their value is architecture/ecosystem, with ESP32/Pico as the budget path. ⚠️ Projects marked Noncommercial are for personal/learning use only and must not ship in paid products.
 
 ## Idea library (25) + Spark Collider
 
@@ -286,7 +286,7 @@ Status scale: unverified → project created → build passed → simulation pas
 - **Public reference prices**: vendor/third-party prices, always with source and date.
 - **TBD** (`priceLow: null`): no trustworthy price found — labeled, not invented.
 - Prices change; verify before ordering.
-- **BOM closure**: every hardware part mentioned by the 53 external projects and 25 example builds has an entry in the parts database (priced with source, or TBD placeholder); `scripts/build.py` enforces that example BOM part names exist in the database.
+- **BOM closure**: every hardware part mentioned by the 54 external projects and 25 example builds has an entry in the parts database (priced with source, or TBD placeholder); `scripts/build.py` enforces that example BOM part names exist in the database.
 
 **Parametric enclosure generator (assembly sub-step)**: the desktop AI assistant detail embeds an enclosure generator in its assembly stage — bottom shell + lid sized from official ESP32-S3 dimensions (62.74x25.40mm) with USB cutout, OLED window, speaker slots, mic holes, vents and screw posts; wall/gap/height/tolerance parameters recompute size and filament estimates live, exporting print-ready STL/3MF entirely in the browser with rough print checks (not industrial certification). Parametric approach inspired by Claude 3D Builds; independently implemented, no service/code/assets reused. Offline generator [`scripts/enclosure.py`](scripts/enclosure.py), data format [`data/enclosure.json`](data/enclosure.json), samples in [`assets/enclosure/xiaozhi/`](assets/enclosure/xiaozhi/).
 
