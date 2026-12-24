@@ -975,11 +975,14 @@ function render(){
 }
 var pageOpen=false,pushedHash=false,savedView=null;
 function labPanels(){return ["panel-bom","panel-pipeline","panel-lab"].map(function(id){return document.getElementById(id);}).filter(Boolean);}
-function enterPage(){
+function enterPage(from){
  if(pageOpen)return;
  var mt=document.querySelector(".maintabs");
  savedView={scroll:window.scrollY,mtDisplay:mt?mt.style.display:"",
   panels:labPanels().map(function(el){return {el:el,hidden:el.hidden};})};
+ if(from==="hash"&&typeof labPanel!=="undefined"&&labPanel){
+  savedView.panels=labPanels().map(function(el){return {el:el,hidden:el!==labPanel};});
+  if(mt)savedView.scroll=Math.max(0,mt.getBoundingClientRect().top+window.scrollY-70);}
  if(typeof labPanel!=="undefined"&&labPanel&&labPanel.parentNode&&ov.parentNode!==labPanel.parentNode)
   labPanel.parentNode.insertBefore(ov,labPanel.nextSibling);
  labPanels().forEach(function(el){el.hidden=true;});
@@ -993,13 +996,14 @@ function exitPage(){
  if(mt)mt.style.display=savedView?savedView.mtDisplay:"";
  var restored=false;
  if(savedView)savedView.panels.forEach(function(p){p.el.hidden=p.hidden;if(!p.hidden)restored=true;});
- if(!restored&&typeof showLab==="function")showLab(false);
- if(savedView)window.scrollTo(0,savedView.scroll);
+ if(typeof labPanel!=="undefined"&&labPanel&&!labPanel.hidden&&typeof showLab==="function")showLab(false);
+ else if(!restored&&typeof showLab==="function")showLab(false);
+ if(savedView)window.scrollTo({top:savedView.scroll,behavior:"instant"});
  savedView=null;
 }
 function open(slug,opts){
  if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;idx2=L.def2||0;broken=false;
- enterPage();
+ enterPage(opts&&opts.from);
  if(!(opts&&opts.noPush)&&location.hash!=="#lab-"+slug){
   try{history.pushState(null,"","#lab-"+slug);pushedHash=true;}catch(e){location.hash="lab-"+slug;}}
  var backBtn=$(".plab-back");
@@ -1028,7 +1032,7 @@ function close(){
 }
 window.addEventListener("hashchange",function(){
  var mm=location.hash.match(/^#lab-([a-z0-9-]+)$/);
- if(mm&&LABS[mm[1]]){if(!pageOpen||cur!==mm[1])open(mm[1],{noPush:true});}
+ if(mm&&LABS[mm[1]]){if(!pageOpen||cur!==mm[1])open(mm[1],{noPush:true,from:"hash"});}
  else if(pageOpen){pushedHash=false;exitPage();}
  else if(location.hash==="#hands-on-lab"&&typeof showLab==="function")showLab(false);
 });
@@ -1242,7 +1246,7 @@ function buildLabTab(){
 }
 buildLabTab();
 
-var m=location.hash.match(/^#lab-([a-z0-9-]+)$/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1],{noPush:true});},350);
+var m=location.hash.match(/^#lab-([a-z0-9-]+)$/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1],{noPush:true,from:"hash"});},350);
 })();
 </script>
 <!-- PLAB:END -->
