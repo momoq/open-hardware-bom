@@ -5411,44 +5411,293 @@ function buildRelay(){
  }};
 }
 function buildWS2812(){
+ /* ws2812-real-v2 写实加强：柔性PCB丝印/5050三芯片/硅胶滴胶/焊线/自然弯曲/溢光/过流发热 */
  var g=new THREE.Group();
- var N=30,leds=[],glows=[];
- var pts=[];
- for(var i=0;i<N;i++){
-  var a=Math.PI*(.08+.84*i/(N-1));
-  pts.push([Math.cos(a)*2.6,Math.sin(a)*1.4-1.1,a]);
+ var N=30;
+ var cols=[0xe63b2e,0xf07d1e,0xf5c81e,0x35c759,0x14b8c4,0x2f6df6,0x8b5cf6,0xec4899];
+ /* ---- 灯带走向：S 形铺在切割垫上，尾端垂过垫沿落到桌面卷起 ---- */
+ var raw=[
+  [-3.2,-0.76,-0.9],[-2.49,-0.752,-1.4],[-1.66,-0.764,-0.7],[-0.82,-0.752,-1.25],
+  [0.01,-0.764,-0.6],[0.85,-0.752,-1.1],[1.6,-0.764,-0.45],[2.26,-0.752,-0.9],
+  [2.83,-0.758,-0.15],[3.05,-0.764,0.85],[2.65,-0.758,1.7],[1.99,-0.764,2.2],
+  [1.51,-0.798,2.75],[1.42,-0.845,3.2],[1.6,-0.852,3.65],[2.04,-0.848,3.95],
+  [2.48,-0.852,3.75]];
+ var curve=new THREE.CatmullRomCurve3(raw.map(function(p){return new THREE.Vector3(p[0],p[1],p[2]);}),false,"catmullrom",.35);
+ var totalLen=curve.getLength(),pitch=totalLen/N;
+ function frameAt(u){
+  var p=curve.getPointAt(u),T=curve.getTangentAt(u).normalize();
+  var up=new THREE.Vector3(0,1,0);
+  var S=new THREE.Vector3().crossVectors(T,up);
+  if(S.lengthSq()<.001)S.set(0,0,1);S.normalize();
+  var Nn=new THREE.Vector3().crossVectors(S,T).normalize();
+  /* 自然起伏：轻微侧倾 + 中段拱起 + 尾端卷边 */
+  var roll=.16*Math.sin(u*7.3+.8);
+  var tail=Math.max(0,(u-.86)/.14);roll+=.55*tail*tail;
+  var lift=.20*Math.abs(Math.sin(roll))+.055*Math.exp(-Math.pow((u-.55)/.07,2));
+  var Nr=Nn.clone().multiplyScalar(Math.cos(roll)).add(S.clone().multiplyScalar(Math.sin(roll)));
+  var Sr=S.clone().multiplyScalar(Math.cos(roll)).add(Nn.clone().multiplyScalar(-Math.sin(roll)));
+  p=p.clone();p.y+=lift;
+  return{p:p,T:T,N:Nr,S:Sr};
  }
- var cols=[0xc23b2e,0xc46a1e,0xd8b13a,0x2e8a4a,0x1e7a8a,0x2a56a8,0x6e4a9e,0xb04a7a];
+ function place(obj,f,along,upOff,sideOff){
+  obj.position.copy(f.p).addScaledVector(f.T,along||0).addScaledVector(f.N,upOff||0).addScaledVector(f.S,sideOff||0);
+  var m=new THREE.Matrix4().makeBasis(f.T,f.N,f.S);
+  obj.quaternion.setFromRotationMatrix(m);
+ }
+ /* ---- 柔性 PCB 程序化纹理：一格 = 一段（焊盘/铜箔/剪切线/丝印/箭头） ---- */
+ var pcbStripTex=cnvTex("ws2812pcb",512,256,function(gg,w,h){
+  gg.fillStyle="#17181d";gg.fillRect(0,0,w,h);
+  grain(gg,w,h,2600,.05);
+  /* 铜箔走线：三条纵向 */
+  var rows=[52,128,204];
+  rows.forEach(function(y){
+   gg.strokeStyle="rgba(146,104,52,.85)";gg.lineWidth=13;
+   gg.beginPath();gg.moveTo(0,y);gg.lineTo(w,y);gg.stroke();
+   gg.strokeStyle="rgba(212,164,84,.55)";gg.lineWidth=5;
+   gg.beginPath();gg.moveTo(0,y-2);gg.lineTo(w,y-2);gg.stroke();});
+  /* 过孔 */
+  gg.fillStyle="#c9a84c";
+  [150,300,430].forEach(function(x){rows.forEach(function(y){
+   gg.beginPath();gg.arc(x,y+26,5,0,7);gg.fill();
+   gg.fillStyle="#0c0d10";gg.beginPath();gg.arc(x,y+26,2.2,0,7);gg.fill();gg.fillStyle="#c9a84c";});});
+  /* LED 焊盘 footprint（5050 四脚）+ 丝印框 */
+  gg.strokeStyle="rgba(240,240,235,.75)";gg.lineWidth=3;gg.strokeRect(196,58,140,140);
+  gg.fillStyle="#d8b25e";
+  [[206,68],[206,162],[300,68],[300,162]].forEach(function(q){gg.fillRect(q[0],q[1],26,26);});
+  /* 电阻/电容小焊盘 */
+  gg.fillRect(392,44,20,16);gg.fillRect(392,196,20,16);
+  gg.strokeStyle="rgba(240,240,235,.5)";gg.lineWidth=2;
+  gg.strokeRect(388,40,28,24);gg.strokeRect(388,192,28,24);
+  /* 段间焊盘：跨剪切线（tile 左右各半，拼接成整块） */
+  rows.forEach(function(y){
+   var grd=gg.createLinearGradient(0,y-24,0,y+24);
+   grd.addColorStop(0,"#e8c877");grd.addColorStop(.5,"#c9a84c");grd.addColorStop(1,"#9a7a34");
+   gg.fillStyle=grd;
+   gg.fillRect(0,y-24,44,48);gg.fillRect(w-44,y-24,44,48);
+   gg.strokeStyle="rgba(60,44,16,.8)";gg.lineWidth=2;
+   gg.strokeRect(-2,y-24,46,48);gg.strokeRect(w-44,y-24,46,48);});
+  /* 剪切线：白色虚线 + 边缘三角缺口 */
+  gg.strokeStyle="rgba(245,245,240,.92)";gg.lineWidth=4;gg.setLineDash([16,12]);
+  gg.beginPath();gg.moveTo(2,6);gg.lineTo(2,h-6);gg.stroke();
+  gg.beginPath();gg.moveTo(w-2,6);gg.lineTo(w-2,h-6);gg.stroke();
+  gg.setLineDash([]);
+  gg.fillStyle="rgba(245,245,240,.92)";
+  [[0,0],[0,h],[w,0],[w,h]].forEach(function(q){
+   gg.beginPath();gg.moveTo(q[0],q[1]);
+   gg.lineTo(q[0]+(q[0]===0?18:-18),q[1]);gg.lineTo(q[0],q[1]+(q[1]===0?18:-18));gg.fill();});
+  /* 丝印：极性/信号/方向箭头/型号 */
+  gg.fillStyle="rgba(245,245,240,.95)";gg.font="700 27px system-ui";gg.textAlign="left";
+  gg.fillText("+5V",56,62);gg.fillText("DIN",56,138);gg.fillText("GND",56,214);
+  gg.font="700 24px system-ui";gg.fillText("WS2812B",150,34);
+  gg.font="600 20px system-ui";gg.fillText("DC5V",150,236);
+  gg.beginPath();gg.moveTo(428,108);gg.lineTo(472,128);gg.lineTo(428,148);gg.closePath();gg.fill();
+  gg.fillRect(408,120,24,16);
+ });
+ pcbStripTex.wrapS=THREE.RepeatWrapping;pcbStripTex.anisotropy=8;
+ /* ---- 沿曲线铺带：profile 截面扫掠 ---- */
+ function ribbon(profile,vList,material,uvPerLen){
+  var M=280,pos=[],uv=[],idx=[];
+  var frames=[];
+  for(var i=0;i<=M;i++)frames.push(frameAt(i/M));
+  for(var a=0;a<=M;a++){
+   var f=frames[a];
+   for(var b=0;b<profile.length;b++){
+    var pt=f.p.clone().addScaledVector(f.S,profile[b][0]).addScaledVector(f.N,profile[b][1]);
+    pos.push(pt.x,pt.y,pt.z);
+    uv.push(a/M*totalLen*(uvPerLen||0),vList[b]);
+   }
+  }
+  var P=profile.length;
+  for(var c=0;c<M;c++)for(var d=0;d<P-1;d++){
+   var i0=c*P+d,i1=i0+P;
+   idx.push(i0,i1,i0+1,i0+1,i1,i1+1);
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(idx);geo.computeVertexNormals();
+  var mesh=new THREE.Mesh(geo,material);
+  mesh.castShadow=true;mesh.receiveShadow=true;
+  return mesh;
+ }
+ var pcbMat=new THREE.MeshStandardMaterial({map:pcbStripTex,roughness:.46,metalness:.18,side:THREE.DoubleSide});
+ g.add(ribbon([[-.25,-.04],[-.25,0],[.25,0],[.25,-.04]],[1,1,0,0],pcbMat,1/pitch));
+ /* 背面胶层（尾端卷起时露出的浅色背胶） */
+ g.add(ribbon([[.25,-.042],[-.25,-.042]],[0,1],
+  new THREE.MeshStandardMaterial({color:0xd9d2c2,roughness:.85,side:THREE.DoubleSide}),0));
+ /* 硅胶滴胶层：透明罩，拱形截面，靠高光显形 */
+ var coatMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.12,
+  roughness:.06,metalness:0,depthWrite:false,side:THREE.DoubleSide});
+ var coat=ribbon([[-.27,-.012],[-.27,.05],[-.21,.12],[-.10,.16],[0,.175],
+  [.10,.16],[.21,.12],[.27,.05],[.27,-.012]],
+  [0,.1,.25,.4,.5,.6,.75,.9,1],coatMat,0);
+ coat.castShadow=false;coat.renderOrder=4;g.add(coat);
+ /* ---- 5050 灯珠：白壳 + 三色芯片 die + 透镜圆顶 ---- */
+ function dieTex(hex){
+  return cnvTex("wsdie"+hex,128,128,function(gg,w,h){
+   gg.fillStyle="#15161a";gg.fillRect(0,0,w,h);
+   var r=((hex>>16)&255)/255,gn=((hex>>8)&255)/255,bl=(hex&255)/255;
+   var chips=[[r,255,64,48],[gn,64,255,96],[bl,72,110,255]];
+   chips.forEach(function(ch,i){
+    var v=Math.max(.05,ch[0]);
+    gg.fillStyle="rgb("+Math.round(ch[1]*v)+","+Math.round(ch[2]*v)+","+Math.round(ch[3]*v)+")";
+    gg.fillRect(12+i*37,14,31,64);
+    gg.fillStyle="rgba(255,255,255,.35)";gg.fillRect(12+i*37,14,31,7);
+    gg.strokeStyle="rgba(232,200,119,.9)";gg.lineWidth=2;
+    gg.beginPath();gg.moveTo(28+i*36,76);gg.quadraticCurveTo(34+i*36,92,28+i*36,104);gg.stroke();});
+   gg.fillStyle="#101114";gg.fillRect(44,88,40,30);
+   gg.fillStyle="rgba(220,220,214,.8)";gg.font="700 13px system-ui";gg.textAlign="center";
+   gg.fillText("2812",64,108);
+   gg.fillStyle="#c9a84c";
+   [20,52,84].forEach(function(x){gg.fillRect(x,112,12,8);});
+  });
+ }
+ var poolTex=cnvTex("poolgrad",128,128,function(gg){
+  var grd=gg.createRadialGradient(64,64,4,64,64,64);
+  grd.addColorStop(0,"rgba(255,255,255,.9)");grd.addColorStop(.45,"rgba(255,255,255,.38)");
+  grd.addColorStop(1,"rgba(255,255,255,0)");
+  gg.fillStyle=grd;gg.fillRect(0,0,128,128);});
+ var shellGeo=null,dieGeo=null,lensGeo=null,resGeo=null,capGeo=null,blobGeo=null,poolGeo=null;
+ var leds=[];
+ var blobMat=new THREE.MeshStandardMaterial({color:0xd6dae0,roughness:.24,metalness:.95});
+ var resMat=mat(0x1d1e22,.42),capMat=mat(0xb98d5a,.5);
  for(var j=0;j<N;j++){
-  var q=pts[j],x=q[0],z=q[1];
-  var seg=box(.52,.05,.34,0x1c1e22,.55);seg.position.set(x,-.62,z);
-  seg.rotation.y=-(q[2]-Math.PI/2);g.add(seg);
-  [-.16,.16].forEach(function(off){
-   var pad=box(.09,.02,.2,0xc9a84c,.35,.85);
-   pad.position.set(x+Math.cos(q[2])*0+off*Math.sin(q[2]),-.585,z-off*Math.cos(q[2]));
-   pad.rotation.y=seg.rotation.y;g.add(pad);});
-  var m=new THREE.MeshStandardMaterial({color:0xf0ede4,emissive:cols[j%8],emissiveIntensity:.5,roughness:.4});
-  var led=rbox(.26,.13,.26,.03,0xf0ede4,.4);led.material=m;led.userData.c=cols[j%8];
-  led.position.set(x,-.53,z);led.rotation.y=seg.rotation.y;g.add(led);leds.push(led);
-  if(j%3===0){var gl=glowSprite("rgba(255,240,220,.4)");gl.position.set(x,-.35,z);g.add(gl);glows.push(gl);}
+  var u=(j+.5)/N,f=frameAt(u),hex=cols[j%8];
+  if(!shellGeo){
+   shellGeo=new THREE.BoxGeometry(.27,.125,.27);
+   dieGeo=new THREE.BoxGeometry(.215,.024,.215);
+   lensGeo=new THREE.SphereGeometry(.105,24,16);
+   resGeo=new THREE.BoxGeometry(.10,.04,.06);
+   capGeo=new THREE.BoxGeometry(.08,.046,.06);
+   blobGeo=new THREE.SphereGeometry(.04,14,10);
+   poolGeo=new THREE.PlaneGeometry(1.35,1.35);
+  }
+  var shellMat=new THREE.MeshStandardMaterial({color:0xe9e3d5,roughness:.5,metalness:0,
+   emissive:hex,emissiveIntensity:0});
+  var shell=new THREE.Mesh(shellGeo,shellMat);shell.castShadow=true;shell.receiveShadow=true;
+  place(shell,f,0,.06,0);g.add(shell);
+  var dt=dieTex(hex);
+  var dieMat=new THREE.MeshStandardMaterial({map:dt,emissive:0xffffff,emissiveMap:dt,
+   emissiveIntensity:.05,roughness:.35});
+  var die=new THREE.Mesh(dieGeo,dieMat);
+  place(die,f,0,.124,0);g.add(die);
+  var lensMat=new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.2,
+   roughness:.05,metalness:0,depthWrite:false,emissive:hex,emissiveIntensity:0});
+  var lens=new THREE.Mesh(lensGeo,lensMat);lens.scale.set(1,.48,1);lens.renderOrder=3;
+  place(lens,f,0,.135,0);lens.scale.set(1,.48,1);g.add(lens);
+  /* 段间电阻 + 电容 */
+  var res=new THREE.Mesh(resGeo,resMat);res.castShadow=true;
+  place(res,f,pitch*.34,.02,-.15);g.add(res);
+  var cap=new THREE.Mesh(capGeo,capMat);cap.castShadow=true;
+  place(cap,f,pitch*.34,.023,.15);g.add(cap);
+  /* 剪切线三焊点锡球 */
+  if(j<N-1){
+   var fj=frameAt((j+1)/N);
+   [-.15,0,.15].forEach(function(off){
+    var blob=new THREE.Mesh(blobGeo,blobMat);blob.scale.set(1.25,.5,1.1);
+    place(blob,fj,0,.006,off);blob.scale.set(1.25,.5,1.1);g.add(blob);});
+  }
+  /* 光晕 + 桌面溢光 */
+  var gl=glowSprite("rgba(255,255,255,.55)");
+  gl.material.color.setHex(hex);gl.renderOrder=5;
+  gl.position.copy(f.p).addScaledVector(f.N,.26);g.add(gl);
+  var poolMat=new THREE.MeshBasicMaterial({map:poolTex,color:hex,transparent:true,opacity:0,
+   blending:THREE.AdditiveBlending,depthWrite:false});
+  var pool=new THREE.Mesh(poolGeo,poolMat);
+  var onMat=Math.abs(f.p.x)<4.25&&f.p.z<2.65&&f.p.z>-2.65;
+  pool.rotation.x=-Math.PI/2;
+  pool.position.set(f.p.x,(onMat?-.793:-.883),f.p.z);
+  pool.renderOrder=1;g.add(pool);
+  leds.push({shellMat:shellMat,dieMat:dieMat,lensMat:lensMat,glow:gl,poolMat:poolMat,hex:hex});
  }
- var usbShell=rbox(.9,.36,.62,.05,0xb4b9c0,.32,.88);usbShell.position.set(2.95,-.55,1.2);usbShell.rotation.y=-.5;g.add(usbShell);
- var usbHole=box(.7,.2,.05,0x2c2f33,.6);usbHole.position.set(3.22,-.55,1.42);usbHole.rotation.y=-.5;g.add(usbHole);
- g.add(wire([[2.5,-.6,.95],[2.75,-.58,1.1]],0xb03028,.045));
- g.add(wire([[2.45,-.62,.8],[2.7,-.62,1.0]],0x26282c,.045));
- var warn=label("USB 过流!",1.2,"#ffb4a0");warn.position.set(0,1.35,.2);warn.visible=false;g.add(warn);
- var l1=label("WS2812 灯带",1.3);l1.position.set(0,.75,-1.25);g.add(l1);
- var nLabel=label("",1.05,"#f2c8dc");nLabel.position.set(0,.05,.55);g.add(nLabel);
+ /* 点光源近似溢光（移动降档：1 盏） */
+ var mob=Math.min(screen.width,screen.height)<520;
+ var pointLights=[];
+ (mob?[.5]:[.2,.5,.8]).forEach(function(uu){
+  var f=frameAt(uu);
+  var pl=new THREE.PointLight(cols[Math.floor(uu*N)%8],0,5.5,2);
+  pl.position.copy(f.p);pl.position.y+=.55;g.add(pl);pointLights.push(pl);});
+ /* ---- 5V 电源适配器 + 三线焊接 ---- */
+ var psu=new THREE.Group();
+ var psuMat=new THREE.MeshStandardMaterial({color:0xf1ede2,roughness:.42,metalness:0,
+  emissive:0xff2a00,emissiveIntensity:0});
+ var brick=new THREE.Mesh(new THREE.BoxGeometry(1.22,.66,1.68),psuMat);
+ brick.castShadow=true;brick.receiveShadow=true;psu.add(brick);
+ var psuTop=new THREE.Mesh(new THREE.PlaneGeometry(1.02,1.42),
+  texMat(printTex("psu5v2a",[["5V ⎓ 2A","800",64,78],["USB POWER","700",40,62],["WS2812 专用","600",38,58]],"#e9e4d6","#3a3f47","center"),.5));
+ psuTop.rotation.set(-Math.PI/2,0,Math.PI);psuTop.position.y=.333;psu.add(psuTop);
+ var portShell=box(.46,.2,.06,0xb4b9c0,.3,.9);portShell.position.set(0,-.02,.85);psu.add(portShell);
+ var portHole=box(.38,.13,.03,0x17181c,.6);portHole.position.set(0,-.02,.885);psu.add(portHole);
+ var tongue=box(.3,.045,.03,0x2456a8,.5);tongue.position.set(0,-.045,.89);psu.add(tongue);
+ var indMat=new THREE.MeshStandardMaterial({color:0x1d3a24,emissive:0x2ecc71,emissiveIntensity:1.2,roughness:.3});
+ var ind=new THREE.Mesh(new THREE.SphereGeometry(.045,16,12),indMat);
+ ind.position.set(.4,.18,.85);psu.add(ind);
+ psu.position.set(-3.85,-.52,-2.05);psu.rotation.y=.4;g.add(psu);
+ var head=frameAt(0);
+ var wireDefs=[
+  {off:-.15,color:0xb03028,from:[-3.52,-.60,-1.32],mid:[-4.08,-.70,-0.98]},
+  {off:0,color:0x1e8a4a,from:[-3.46,-.65,-1.38],mid:[-4.02,-.75,-0.90]},
+  {off:.15,color:0x26282c,from:[-3.40,-.60,-1.44],mid:[-3.96,-.70,-0.82]}];
+ var wireMats=[];
+ wireDefs.forEach(function(wd){
+  var end=head.p.clone().addScaledVector(head.S,wd.off).addScaledVector(head.N,.02);
+  var pre=head.p.clone().addScaledVector(head.T,-.42).addScaledVector(head.S,wd.off*1.4);
+  pre.y+=.10;
+  var wm=new THREE.MeshStandardMaterial({color:wd.color,roughness:.55,metalness:.02,
+   emissive:0xff2200,emissiveIntensity:0});
+  wireMats.push(wm);
+  var curveW=new THREE.CatmullRomCurve3([
+   new THREE.Vector3(wd.from[0],wd.from[1],wd.from[2]),
+   new THREE.Vector3(wd.mid[0],wd.mid[1],wd.mid[2]),
+   pre,end]);
+  var tube=new THREE.Mesh(new THREE.TubeGeometry(curveW,36,.037,10),wm);
+  tube.castShadow=true;g.add(tube);
+  /* 热缩管 + 焊点锡球 */
+  var hs=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.3,14),mat(wd.color,.68));
+  var hsPos=pre.clone().lerp(end,.35);
+  hs.position.copy(hsPos);
+  hs.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+   end.clone().sub(pre).normalize());
+  hs.castShadow=true;g.add(hs);
+  var blob=new THREE.Mesh(blobGeo,blobMat);blob.scale.set(1.35,.55,1.15);
+  place(blob,head,0,.012,wd.off);blob.scale.set(1.35,.55,1.15);g.add(blob);
+ });
+ /* 过流发热：热浪 + 红晕 */
+ var heat=smokeSet(g,-3.85,.02,-2.05,9);
+ var heatGlow=glowSprite("rgba(255,90,40,.5)");heatGlow.position.set(-3.85,-.35,-2.05);
+ heatGlow.renderOrder=6;heatGlow.visible=false;g.add(heatGlow);
+ var warn=label("USB 过流!",1.2,"#ffb4a0");warn.position.set(-.2,1.05,0);warn.visible=false;g.add(warn);
+ var hotLabel=label("电源发烫",1.2,"#ffb4a0");hotLabel.position.set(-3.85,.72,-2.05);
+ hotLabel.visible=false;g.add(hotLabel);
+ var l1=label("WS2812 灯带",1.3);l1.position.set(-.1,.42,-2.0);g.add(l1);
+ var nLabel=label("",1.05,"#f2c8dc");nLabel.position.set(.55,-.12,1.55);g.add(nLabel);
  var lastN=-1;
  return{group:g,update:function(c,v,t){
   var shown=Math.min(c.n,N),k=c.br/100;
-  leds.forEach(function(led,i){
+  var I=c.n*c.br/100*60;
+  var drop=c.over?.62:Math.min(.35,I/500*.22);
+  leds.forEach(function(L,i){
    var on=i<shown;
-   led.material.emissiveIntensity=on?.1+k*.95*(0.92+0.08*Math.sin(t*3+i)):.015;
-   led.material.color.setHex(on?led.userData.c:0x8a8d90);});
-  glows.forEach(function(gl,i){var on=i*3<shown;
-   gl.material.opacity=on?.15+k*.4:0;gl.scale.setScalar(.4+k*.8);});
-  warn.visible=c.over;
+   var factor=on?(1-drop*Math.pow(i/(N-1),1.5)):0;
+   if(c.over&&on&&i>shown*.65)factor*=.72+.28*Math.sin(t*23+i*7);
+   var b=k*factor;
+   L.dieMat.emissiveIntensity=on?.10+3.4*b:.03;
+   L.shellMat.emissiveIntensity=on?.08+2.1*b:0;
+   L.lensMat.emissiveIntensity=on?.7*b:0;
+   L.glow.material.opacity=on?.05+.48*b:0;
+   L.glow.scale.setScalar(.34+.72*b);
+   L.poolMat.opacity=on?.03+.42*b:0;
+  });
+  pointLights.forEach(function(pl){pl.intensity=k*(shown/N)*.45;});
+  warn.visible=c.over;hotLabel.visible=c.over;heatGlow.visible=c.over;
+  heat.set(c.over,t);
+  var heatPulse=c.over?.5+.5*Math.sin(t*6):0;
+  psuMat.emissiveIntensity=c.over?.06+.07*heatPulse:0;
+  wireMats.forEach(function(wm){wm.emissiveIntensity=c.over?.30+.25*heatPulse:0;});
+  heatGlow.material.opacity=c.over?.30+.25*heatPulse:0;
+  heatGlow.scale.setScalar(1.05+.35*heatPulse);
+  indMat.emissive.setHex(c.over?0xff2a1e:0x2ecc71);
+  indMat.emissiveIntensity=c.over?(Math.sin(t*9)>0?1.8:.25):1.2;
   if(c.n!==lastN){lastN=c.n;var txt=c.n>N?(c.n+" 颗（画 "+N+"）"):c.n+" 颗";
    var nl=label(txt,1.05,"#f2c8dc");nLabel.material.map=nl.material.map;nLabel.material.needsUpdate=true;}
  }};
