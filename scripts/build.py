@@ -1276,6 +1276,7 @@ function card(p, i) {
       ${p.note ? `<div class="note" title="${esc(p.note)}">${esc(p.note)}</div>` : ""}
       <div class="src">${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">价格来源 ↗</a>` : ""}</div>
       ${(DATA.models||{})[p.slug] ? `<button type="button" class="btn3d" data-model3d="${esc(p.slug)}" data-model3d-name="${esc(p.name)}" data-model3d-img="${esc(p.image||"")}">🧊 3D 查看</button>` : ""}
+      ${["led-kit-5mm","sg90","hc-sr04","dht22","buzzer-module"].includes(p.slug) ? `<button type="button" class="plab-btn" data-plab="${esc(p.slug)}">🔬 小实验</button>` : ""}
     </div>
   </article>`;
 }
@@ -4611,6 +4612,9 @@ def main():
     html = TEMPLATE.replace("__DATA__", embedded)
     if 'rel="icon"' not in html:
         html = html.replace("</title>", '</title>\n<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', 1)
+    _plab = ROOT / "scripts" / "plab_snippet.html"
+    if _plab.exists() and "PLAB:START" not in html:
+        html = html.replace("</body>", _plab.read_text(encoding="utf-8") + "\n</body>", 1)
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "
           f"{sum(p['priceLow'] is None for p in parts)} unverified, "

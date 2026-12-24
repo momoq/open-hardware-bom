@@ -1,0 +1,161 @@
+<!-- PLAB:START 零件小实验（教学模拟，公式真实、非实测） -->
+<style>
+.plab-btn{margin-top:8px;margin-left:6px;border:1px solid #b45309;color:#b45309;background:#fff7ed;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:700}
+.plab-btn:hover{background:#ffedd5}
+.plab-ov{position:fixed;inset:0;background:rgba(10,20,16,.5);z-index:400;display:none;align-items:center;justify-content:center;padding:14px}
+.plab-ov.open{display:flex}
+.plab-box{background:#fff;color:#14201a;border-radius:18px;max-width:640px;width:100%;max-height:92dvh;overflow-y:auto;padding:18px 18px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.plab-head{display:flex;gap:10px;align-items:flex-start}
+.plab-title{font-size:19px;font-weight:800;margin:0;flex:1;line-height:1.35}
+.plab-x{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid #d8e2dc;background:#fff;cursor:pointer;font-size:16px}
+.plab-sub{color:#5b6b62;font-size:13px;margin:6px 0 0;line-height:1.6}
+.plab-stage{background:linear-gradient(160deg,#0f2e2a,#14532d 130%);border-radius:14px;margin-top:12px;padding:8px}
+.plab-stage svg{width:100%;height:auto;display:block}
+.plab-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.plab-cell{background:#f2f7f4;border:1px solid #dce8e0;border-radius:10px;padding:8px 10px}
+.plab-cell b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.plab-cell span{font-size:12px;color:#5b6b62}
+.plab-cell.bad{background:#fef2f2;border-color:#fecaca}.plab-cell.bad b{color:#b91c1c}
+.plab-ctl{margin-top:14px}
+.plab-ctl label{font-weight:700;font-size:14px;display:flex;justify-content:space-between}
+.plab-ctl input[type=range]{width:100%;height:40px;accent-color:#0e9f8f}
+.plab-presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.plab-presets button{border:1px solid #cbd5cf;background:#fff;border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer;font-size:13px}
+.plab-presets button.cur{border-color:#0e9f8f;color:#0b7a6d;background:#e6f6f3;font-weight:700}
+.plab-break{margin-top:12px;width:100%;border:1px dashed #b91c1c;color:#b91c1c;background:#fff5f5;border-radius:10px;padding:10px;min-height:42px;cursor:pointer;font-weight:700}
+.plab-break.on{background:#b91c1c;color:#fff}
+.plab-msg{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.65;background:#eef6f2}
+.plab-msg.bad{background:#fef2f2;color:#7f1d1d}
+.plab-formula{margin-top:10px;font-size:13px;color:#3f4f46;background:#f8faf8;border:1px solid #e3ebe5;border-radius:10px;padding:9px 12px;line-height:1.7;font-variant-numeric:tabular-nums}
+.plab-note{margin-top:8px;font-size:12px;color:#7a8a80}
+@media(max-width:480px){.plab-box{padding:14px}.plab-title{font-size:17px}}
+</style>
+<script>
+(function(){
+"use strict";
+var LABS={
+"led-kit-5mm":{t:"LED + 电阻：调阻值看亮度",sub:"3.3V GPIO 点一颗红色 LED（正向压降约 2.0V）。电阻决定电流，电流决定亮度——也决定它活多久。",
+ vals:[10,22,47,100,220,330,470,1000,2200],unit:"Ω",def:4,label:"限流电阻 R",
+ formula:"I = (Vcc − Vf) / R = (3.3 − 2.0) / R；电阻功耗 P = I²R。普通 5mm LED 额定电流约 20mA，日常用 5–10mA 就够亮。",
+ calc:function(R){var I=1.3/R*1000,P=Math.pow(I/1000,2)*R*1000,b=Math.min(I/10,1.6);
+  return{read:[["电流 I",I.toFixed(1)+" mA",I>20],["相对亮度",Math.round(b*100)+"%",I>30],["电阻功耗",P.toFixed(0)+" mW",P>250]],
+  msg:I>35?"💥 电流远超额定：LED 会迅速发热、光衰甚至烧毁。真机上这一下可能就报废了。":I>20?"⚠️ 超过 20mA 额定值，短时间亮、寿命大打折扣。":I<1?"几乎不亮：电流太小，指示灯都嫌暗。":"✅ 安全区。220Ω 左右是 3.3V 点红 LED 的常用值。",bad:I>20,b:b,I:I};},
+ svg:function(c){var g=Math.min(c.b,1.4),r=26+g*46,o=.12+g*.55,smoke=c.I>35;
+  return '<svg viewBox="0 0 560 240"><defs><radialGradient id="plg"><stop offset="0%" stop-color="#fca5a5" stop-opacity="'+o+'"/><stop offset="100%" stop-color="#fca5a5" stop-opacity="0"/></radialGradient></defs>'
+  +'<circle cx="420" cy="95" r="'+r+'" fill="url(#plg)"/>'
+  +'<text x="30" y="40" fill="#a7f3d0" font-size="15" font-weight="700">3.3V</text><line x1="30" y1="95" x2="120" y2="95" stroke="#fbbf24" stroke-width="3"/>'
+  +'<rect x="120" y="80" width="90" height="30" rx="6" fill="#d6a35c"/><text x="132" y="70" fill="#fff" font-size="14">电阻 R</text>'
+  +'<line x1="210" y1="95" x2="395" y2="95" stroke="#fbbf24" stroke-width="3"/>'
+  +'<path d="M395 95 L420 60 Q445 95 420 130 Z" fill="'+(smoke?"#57534e":"#ef4444")+'" opacity="'+(.35+g*.45)+'"/>'
+  +'<line x1="420" y1="130" x2="420" y2="185" stroke="#cbd5e1" stroke-width="3"/><line x1="405" y1="185" x2="435" y2="185" stroke="#cbd5e1" stroke-width="3"/>'
+  +'<text x="452" y="80" fill="#fff" font-size="14">LED</text><text x="452" y="100" fill="#a7f3d0" font-size="12">Vf≈2.0V</text>'
+  +'<text x="392" y="212" fill="#a7f3d0" font-size="13">GND</text>'
+  +(smoke?'<text x="398" y="38" fill="#fca5a5" font-size="22">💨 烧了</text>':'')
+  +'<text x="30" y="215" fill="#d1fae5" font-size="13">电流 '+c.I.toFixed(1)+' mA → 亮度随电流走</text></svg>';}},
+"sg90":{t:"SG90 舵机：调角度看脉宽",sub:"舵机不认角度，认脉冲宽度。50Hz PWM 里高电平有多宽，舵盘就转到哪。",
+ vals:[0,30,45,90,135,180,200],unit:"°",def:3,label:"目标角度",
+ formula:"脉宽 ≈ 544µs + 角度 × (2400−544)/180（Arduino Servo 库口径，个体有偏差需校准）；周期 20ms（50Hz），占空比 = 脉宽/20ms。",
+ calc:function(a){var pw=544+a*(2400-544)/180,over=a>180;
+  return{read:[["脉宽",Math.round(pw)+" µs",over],["占空比",(pw/200).toFixed(1)+"%",over],["舵盘位置",over?"撞限位":a+"°",over]],
+  msg:over?"💥 超过 180° 机械限位：舵机堵转嗡嗡响、发热，齿轮可能扫齿。代码里先把角度钳在 0–180。":"✅ 正常行程。90° 是中位，装舵盘前先归中再拧螺丝。",bad:over,a:Math.min(a,180),over:over};},
+ svg:function(c){var rad=(180-c.a)*Math.PI/180,x=280+Math.cos(rad)*105,y=150-Math.sin(rad)*105;
+  return '<svg viewBox="0 0 560 240"><rect x="215" y="140" width="130" height="70" rx="10" fill="#2563eb"/>'
+  +'<text x="238" y="180" fill="#fff" font-size="15" font-weight="700">SG90</text><text x="238" y="200" fill="#bfdbfe" font-size="11">棕GND 红5V 橙信号</text>'
+  +'<circle cx="280" cy="150" r="17" fill="#f8fafc"/><line x1="280" y1="150" x2="'+x+'" y2="'+y+'" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>'
+  +'<circle cx="'+x+'" cy="'+y+'" r="9" fill="#f59e0b"/><text x="'+(x+14)+'" y="'+(y+4)+'" fill="#fff" font-size="14">舵盘 '+c.a+'°</text>'
+  +'<path d="M175 150 A105 105 0 0 1 385 150" fill="none" stroke="#475569" stroke-dasharray="4 5"/>'
+  +'<text x="150" y="150" fill="#a7f3d0" font-size="13">0°</text><text x="268" y="32" fill="#a7f3d0" font-size="13">90°</text><text x="392" y="150" fill="#a7f3d0" font-size="13">180°</text>'
+  +(c.over?'<text x="228" y="232" fill="#fca5a5" font-size="15">⚠ 堵转：电机顶着限位使劲</text>':'')+'</svg>';}},
+"hc-sr04":{t:"HC-SR04 超声波：调距离看回波",sub:"Trig 发一串 40kHz 超声波，Echo 高电平持续多久，障碍物就有多远。声速约 343m/s。",
+ vals:[1,5,20,50,100,200,400,450],unit:"cm",def:4,label:"障碍物距离",
+ formula:"距离 = 声速 × 回波时间 / 2；换算口诀：距离(cm) ≈ 回波(µs) / 58。温度影响声速，±10℃ 约 ±1.7% 误差。",
+ calc:function(d){var t=d*58.2,blind=d<2,far=d>400;
+  return{read:[["Echo 高电平",far?"无回波":Math.round(t)+" µs",blind||far],["往返路程",(d*2)+" cm",false],["判定",blind?"盲区":far?"超量程":"正常",blind||far]],
+  msg:blind?"💥 2cm 以内是盲区：回波回来时探头还在余震，分不清，读数乱跳。":far?"💥 超过约 4m：回波太弱收不到，Echo 等到超时（约 38ms）才落下，代码要设超时别死等。":"✅ 正常量程 2–400cm。测距前先想好：太近、太远、斜面吸波都会坑你。",bad:blind||far,d:d,far:far};},
+ svg:function(c){var x=150+Math.sqrt(Math.min(c.d,450)/450)*330,arcs="";
+  for(var i=1;i<=3;i++){var r=i*26;arcs+='<path d="M150 '+(105-r)+' A'+r+' '+r+' 0 0 1 150 '+(105+r)+'" fill="none" stroke="#38bdf8" stroke-width="3" opacity="'+(1-i*.25)+'"/>';}
+  return '<svg viewBox="0 0 560 240"><rect x="55" y="70" width="95" height="70" rx="8" fill="#14532d" stroke="#22c55e"/>'
+  +'<circle cx="82" cy="105" r="19" fill="#94a3b8"/><circle cx="122" cy="105" r="19" fill="#64748b"/>'
+  +'<text x="58" y="60" fill="#fff" font-size="14">HC-SR04</text><text x="60" y="162" fill="#a7f3d0" font-size="11">Trig 发射</text><text x="105" y="162" fill="#a7f3d0" font-size="11">Echo 接收</text>'
+  +arcs+'<rect x="'+x+'" y="45" width="16" height="130" rx="3" fill="'+(c.far?"#475569":"#f59e0b")+'"/>'
+  +'<text x="'+(x-8)+'" y="35" fill="#fff" font-size="14">障碍物 '+c.d+'cm</text>'
+  +'<line x1="150" y1="205" x2="'+x+'" y2="205" stroke="#a7f3d0" stroke-dasharray="5 4"/><text x="230" y="228" fill="#d1fae5" font-size="13">声波往返 '+(c.d*2)+' cm</text></svg>';}},
+"dht22":{t:"DHT22 温湿度：调温度看露点",sub:"湿度先固定 60%RH，只动温度。温度一变，空气能装多少水、露点在哪，全跟着变。",
+ vals:[-20,0,10,20,25,30,40,60,90],unit:"℃",def:4,label:"环境温度（RH 固定 60%）",
+ formula:"露点用 Magnus 公式：α=ln(RH/100)+17.625T/(243.04+T)，露点=243.04α/(17.625−α)。DHT22 量程 −40~80℃、0–100%RH，精度约 ±0.5℃。",
+ calc:function(T){var RH=60,a=Math.log(RH/100)+17.625*T/(243.04+T),dew=243.04*a/(17.625-a);
+  var es=6.112*Math.exp(17.625*T/(243.04+T)),ah=216.7*(RH/100*es)/(273.15+T),over=T>80;
+  return{read:[["露点",over?"读数无效":dew.toFixed(1)+" ℃",over],["绝对湿度",over?"—":ah.toFixed(1)+" g/m³",over],["凝露风险",T-dew<3?"高":"低",T-dew<3]],
+  msg:over?"💥 超过 80℃ 量程上限：DHT22 读数不可信甚至损坏。测高温换热电偶，别为难它。":T-dew<3?"⚠️ 温度逼近露点：冷表面开始结露，电路板防潮要提前想。":"✅ 正常。记住相对湿度是「相对」的——同 60%，30℃ 的水量是 10℃ 的三倍多。",bad:over,T:T,dew:dew};},
+ svg:function(c){var h=Math.max(8,Math.min(120,(c.T+20)/110*120)),col=c.T>35?"#ef4444":c.T>20?"#f59e0b":"#38bdf8";
+  return '<svg viewBox="0 0 560 240"><rect x="120" y="55" width="86" height="110" rx="10" fill="#f8fafc"/>'
+  +'<rect x="132" y="67" width="62" height="62" rx="6" fill="none" stroke="#94a3b8" stroke-width="3"/>'
+  +'<text x="112" y="42" fill="#fff" font-size="15" font-weight="700">DHT22</text><text x="112" y="190" fill="#a7f3d0" font-size="12">单总线数字输出</text>'
+  +'<rect x="300" y="35" width="26" height="140" rx="13" fill="#e2e8f0"/><rect x="300" y="'+(175-h)+'" width="26" height="'+h+'" rx="13" fill="'+col+'"/>'
+  +'<circle cx="313" cy="192" r="24" fill="'+col+'"/><text x="340" y="80" fill="#fff" font-size="20" font-weight="700">'+c.T+' ℃</text>'
+  +'<text x="340" y="108" fill="#a7f3d0" font-size="14">湿度 60 %RH</text><text x="340" y="134" fill="#d1fae5" font-size="14">露点 '+c.dew.toFixed(1)+' ℃</text>'
+  +'<text x="60" y="228" fill="#d1fae5" font-size="13">降到露点，水汽就凝成水珠</text></svg>';}},
+"buzzer-module":{t:"无源蜂鸣器：调频率听音高",sub:"无源蜂鸣器自己不会叫，给多快的方波就响多高的音。频率翻倍，音高升一个八度。",
+ vals:[0,262,440,523,880,1760,3520],unit:"Hz",def:2,label:"方波频率",
+ formula:"周期 T=1/f；440Hz 是标准音 A4。占空比 50% 方波最响。无源蜂鸣器靠外部方波驱动，有源的通电就叫、改不了音高。",
+ calc:function(f){var notes=[[262,"C4 哆"],[440,"A4 拉"],[523,"C5 哆"],[880,"A5"],[1760,"A6"],[3520,"A7"]];
+  var n="—";notes.forEach(function(x){if(Math.abs(x[0]-f)<3)n=x[1];});
+  return{read:[["周期",f?(1000/f).toFixed(2)+" ms":"∞（直流）",!f],["音名",f?n:"不响",!f],["听感",!f?"沉默":f<300?"低沉":f<1000?"清晰":f<2500?"尖细":"刺耳",!f]],
+  msg:!f?"💥 给直流电：振膜只「咔」一下就不动了。无源蜂鸣器必须喂方波，这是新手最常见的坑。":"✅ 点「听一下」用浏览器发声验证（音量已压低）。做提示音选 1–2kHz，人耳最敏感又不刺耳。",bad:!f,f:f};},
+ svg:function(c){var pts="",n=c.f?Math.max(1,Math.round(Math.log2(c.f/262)+1)*2):0;
+  if(c.f){for(var i=0;i<=40;i++){var x=60+i*11,y=105+((Math.floor(i/(40/n))%2)?-42:42);pts+=(i?"L":"M")+x+" "+y+" ";}}
+  return '<svg viewBox="0 0 560 240"><circle cx="110" cy="105" r="52" fill="#1f2937" stroke="#475569" stroke-width="4"/><circle cx="110" cy="105" r="20" fill="#0b1220"/>'
+  +'<text x="62" y="42" fill="#fff" font-size="15" font-weight="700">无源蜂鸣器</text><text x="72" y="182" fill="#a7f3d0" font-size="12">+ 极性别接反</text>'
+  +(c.f?'<path d="'+pts+'" fill="none" stroke="#38bdf8" stroke-width="3"/>':'<line x1="190" y1="70" x2="500" y2="70" stroke="#ef4444" stroke-width="3"/><text x="250" y="55" fill="#fca5a5" font-size="15">直流 = 一条直线，不振动</text>')
+  +'<text x="200" y="205" fill="#d1fae5" font-size="14">'+(c.f?("方波 "+c.f+" Hz，周期 "+(1000/c.f).toFixed(2)+" ms"):"频率 0 Hz")+'</text></svg>';}}
+};
+var ov=document.createElement("div");ov.className="plab-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ov.innerHTML='<div class="plab-box"><div class="plab-head"><h3 class="plab-title"></h3><button type="button" class="plab-x" aria-label="关闭">✕</button></div>'
++'<p class="plab-sub"></p><div class="plab-stage"></div><div class="plab-read"></div>'
++'<div class="plab-ctl"><label><span class="plab-lname"></span><span class="plab-lval"></span></label>'
++'<input type="range" step="1" aria-label="调参数"><div class="plab-presets"></div></div>'
++'<button type="button" class="plab-break"></button><div class="plab-msg"></div>'
++'<div class="plab-formula"></div><p class="plab-note">教学模拟：公式与量程按真实器件，画面为示意、非实测。故意弄坏模式只在屏幕上坏，真机别试。</p></div>';
+document.body.appendChild(ov);
+var cur=null,idx=0,broken=false,audioCtx=null;
+function $(s){return ov.querySelector(s);}
+function render(){
+ var L=LABS[cur],v=L.vals[idx],c=L.calc(v);
+ $(".plab-lval").textContent=v+" "+L.unit;
+ $(".plab-stage").innerHTML=L.svg(c);
+ $(".plab-read").innerHTML=c.read.map(function(r){return '<div class="plab-cell'+(r[2]?" bad":"")+'"><b>'+r[1]+'</b><span>'+r[0]+'</span></div>';}).join("");
+ var m=$(".plab-msg");m.textContent=c.msg;m.className="plab-msg"+(c.bad?" bad":"");
+ ov.querySelectorAll(".plab-presets button").forEach(function(b,i){b.className=i===idx?"cur":"";});
+ var br=$(".plab-break");br.className="plab-break"+(broken?" on":"");
+ br.textContent=broken?"↩ 修好它，回到安全值":"💥 故意弄坏：跳到危险值看看";
+}
+function open(slug){
+ if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;broken=false;
+ $(".plab-title").textContent="🔬 "+L.t;$(".plab-sub").textContent=L.sub;
+ $(".plab-lname").textContent=L.label;$(".plab-formula").textContent=L.formula;
+ var rg=ov.querySelector("input[type=range]");rg.min=0;rg.max=L.vals.length-1;rg.value=idx;
+ $(".plab-presets").innerHTML=L.vals.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v+L.unit+'</button>';}).join("")
+  +(slug==="buzzer-module"?'<button type="button" data-sound="1">🔊 听一下</button>':"");
+ ov.classList.add("open");render();$(".plab-x").focus();
+}
+function close(){ov.classList.remove("open");}
+ov.querySelector("input[type=range]").addEventListener("input",function(e){idx=+e.target.value;broken=false;render();});
+ov.addEventListener("click",function(e){
+ if(e.target===ov||e.target.closest(".plab-x")){close();return;}
+ var p=e.target.closest(".plab-presets button");
+ if(p&&p.dataset.sound){var f=LABS[cur].vals[idx];if(!f)return;
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="square";o.frequency.value=f;
+  g.gain.value=.04;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.6);return;}
+ if(p){idx=+p.dataset.i;broken=false;ov.querySelector("input[type=range]").value=idx;render();return;}
+ if(e.target.closest(".plab-break")){var L=LABS[cur];
+  if(broken){idx=L.def;broken=false;}else{idx=(cur==="led-kit-5mm"||cur==="buzzer-module")?0:L.vals.length-1;broken=true;}
+  ov.querySelector("input[type=range]").value=idx;render();}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(b)open(b.dataset.plab);});
+window.__plabOpen=open;
+var m=location.hash.match(/lab-([a-z0-9-]+)/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1]);},350);
+})();
+</script>
+<!-- PLAB:END -->
