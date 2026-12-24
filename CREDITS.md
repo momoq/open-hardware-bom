@@ -684,3 +684,5 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   + Design Exception、同一地点分发超 10 个需书面许可且下载需登录，
   两站模型文件均未随 GLB 分发，仅作存在性/尺寸参照，几何按公开
   尺寸自建，标注 3D 重建演示、非官方渲染。
+
+- Three.js r128（assets/three.min.js、assets/OrbitControls.js）：MIT License，Copyright © 2010-2021 three.js authors，用于零件小实验 3D 舞台。
