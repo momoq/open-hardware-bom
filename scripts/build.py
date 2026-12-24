@@ -1276,7 +1276,7 @@ function card(p, i) {
       ${p.note ? `<div class="note" title="${esc(p.note)}">${esc(p.note)}</div>` : ""}
       <div class="src">${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">价格来源 ↗</a>` : ""}</div>
       ${(DATA.models||{})[p.slug] ? `<button type="button" class="btn3d" data-model3d="${esc(p.slug)}" data-model3d-name="${esc(p.name)}" data-model3d-img="${esc(p.image||"")}">🧊 3D 查看</button>` : ""}
-      ${["led-kit-5mm","sg90","hc-sr04","dht22","buzzer-module"].includes(p.slug) ? `<button type="button" class="plab-btn" data-plab="${esc(p.slug)}">🔬 小实验</button>` : ""}
+      ${["led-kit-5mm","sg90","hc-sr04","dht22","buzzer-module","ldr-sensor-module","pir-hc-sr501","relay-module","ws2812-strip","capacitor-kit","hall-sensor-module","soil-moisture","ld2410"].includes(p.slug) ? `<button type="button" class="plab-btn" data-plab="${esc(p.slug)}">🔬 小实验</button>` : ""}
     </div>
   </article>`;
 }

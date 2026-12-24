@@ -116,8 +116,81 @@ var LABS={
   return '<svg viewBox="0 0 560 240"><circle cx="110" cy="105" r="52" fill="#1f2937" stroke="#475569" stroke-width="4"/><circle cx="110" cy="105" r="20" fill="#0b1220"/>'
   +'<text x="62" y="42" fill="#fff" font-size="15" font-weight="700">无源蜂鸣器</text><text x="72" y="182" fill="#a7f3d0" font-size="12">+ 极性别接反</text>'
   +(c.f?'<path d="'+pts+'" fill="none" stroke="#38bdf8" stroke-width="3"/>':'<line x1="190" y1="70" x2="500" y2="70" stroke="#ef4444" stroke-width="3"/><text x="250" y="55" fill="#fca5a5" font-size="15">直流 = 一条直线，不振动</text>')
-  +'<text x="200" y="205" fill="#d1fae5" font-size="14">'+(c.f?("方波 "+c.f+" Hz，周期 "+(1000/c.f).toFixed(2)+" ms"):"频率 0 Hz")+'</text></svg>';}}
+  +'<text x="200" y="205" fill="#d1fae5" font-size="14">'+(c.f?("方波 "+c.f+" Hz，周期 "+(1000/c.f).toFixed(2)+" ms"):"频率 0 Hz")+'</text></svg>';}},
+"ldr-sensor-module":{t:"光敏电阻：调光照看分压",sub:"光越强，阻值越小。模块把阻值变成分压电压，ADC 读到的就是这个电压——不是直接读 lux。",
+ vals:[0,1,10,50,200,500,1000,10000,50000],unit:"lux",def:4,label:"光照强度",brk:8,
+ formula:"GL5528 量级估算：R ≈ 10kΩ × (10/lux)^0.6（个体差异大）；与 1kΩ 分压，V = 3.3 × 1k/(R+1k)；12 位 ADC 读数 = 4095 × V/3.3。",
+ calc:function(lux){var R=lux<=0?1000:10*Math.pow(10/Math.max(lux,.1),.6),V=3.3/(R+1),adc=Math.round(4095*V/3.3);
+  var sat=lux>=10000,dark=lux<=1;
+  return{read:[["光敏阻值",R>=100?"≈1 MΩ":R.toFixed(R<1?2:1)+" kΩ",dark],["AO 电压",V.toFixed(2)+" V",sat],["ADC 读数",adc+" / 4095",sat]],
+  msg:sat?"💥 强光饱和：阻值压到几十欧，AO 贴近 3.3V，1 万 lux 和 5 万 lux 在 ADC 上几乎分不开。想测强光要换小分压电阻或加衰减。":dark?"🌑 近乎全黑：阻值冲到兆欧级，AO 约等于 0。注意这不是「测到了 0 lux」，是量程下限。":"✅ 正常区。室内约 200–500 lux，阴天窗边约 1000 lux。记住读数和 lux 不是线性关系，要标定。",bad:sat||dark,lux:lux,V:V,adc:adc};},
+ svg:function(c){return simpleSvg("光敏电阻",c.lux+" lux","AO "+c.V.toFixed(2)+"V · ADC "+c.adc,Math.min(1,c.adc/4095),"#facc15");}},
+"pir-hc-sr501":{t:"PIR 人体红外：调距离与移动",sub:"HC-SR501 看的不是「有没有人」，是红外热源有没有在动。人站着不动，它慢慢就当你不存在。",
+ vals:[0.5,1,2,3,5,7,9,12],unit:"m",def:3,label:"人的距离",brk:7,
+ vals2:[0,0.2,0.5,1,1.5],unit2:"m/s",def2:3,label2:"移动速度",
+ formula:"HC-SR501 标称探测约 7m、锥角约 110°；触发后输出高电平并保持延时（电位器可调约 3 秒–5 分钟）。静止热源不产生变化信号，不触发。",
+ calc:function(d,sp){var trig=d<=7&&sp>=0.2,far=d>7,still=sp<0.2;
+  var str=Math.max(0,Math.round(100*(1-d/9)));
+  return{read:[["判定",trig?"触发":"不触发",!trig],["输出",trig?"HIGH（保持延时）":"LOW",!trig],["信号强度（示意）",still?"无变化":str+"%",!trig]],
+  msg:far?"💥 超过约 7m：红外变化太弱，菲涅尔透镜也聚不回来。想测更远要换微波雷达（如 LD2410）。":still?"🧍 人不动就不触发：PIR 测的是热源变化。做「有人在场」别只靠 PIR，静止久了会误判没人。":"✅ 触发。真实模块还有灵敏度/延时两个电位器，装好后要实测调，不要只信标称 7m。",bad:!trig,d:d,sp:sp,trig:trig};},
+ svg:function(c){return simpleSvg("PIR HC-SR501",c.d+" m",c.trig?"触发 HIGH":"不触发",Math.max(0,1-c.d/12),"#38bdf8");}},
+"relay-module":{t:"继电器：调线圈电压与负载",sub:"小电流线圈吸合铁片，带动触点开关大电流。线圈电压不够吸不动，触点电流超了会粘连。",
+ vals:[0,2,3,3.75,5,6,9,12],unit:"V",def:4,label:"线圈电压（5V 型）",brk:7,brk2:5,
+ vals2:[0,1,5,10,16,30],unit2:"A",def2:2,label2:"触点负载电流",
+ formula:"SRD-05V 型线圈约 70Ω，5V 时约 71mA；吸合电压约额定 75%（≈3.75V）。触点标称 10A/250VAC，感性负载要留大余量。",
+ calc:function(V,load){var pulled=V>=3.75,hot=V>6,over=pulled&&load>10,coil=V/70*1000;
+  return{read:[["触点状态",pulled?"吸合（NO 导通）":"释放",!pulled&&V>0],["线圈电流",Math.round(coil)+" mA",hot],["触点负载",load+" A / 额定 10A",over]],
+  msg:over?"💥 触点过载：断开时拉弧烧蚀，触点可能熔焊粘连——线圈断电了负载还关不掉。电机/加热器这类负载要降额或换接触器。":hot?"🔥 线圈过压：功耗按 V² 涨，12V 加在 5V 线圈上约 5.8 倍功耗，烫手甚至烧线圈。":V>0&&!pulled?"⚠️ 电压没到吸合阈值（约 3.75V）：铁片吸不动，触点似接非接最伤。GPIO 也别直驱线圈，要三极管+续流二极管。":"✅ 正常。记住两条回路分开算：线圈侧看电压电流，触点侧看负载类型和电流。",bad:over||hot,V:V,load:load,pulled:pulled,over:over};},
+ svg:function(c){return simpleSvg("继电器",c.V+" V 线圈",c.pulled?"吸合":"释放",Math.min(1,c.load/10),"#60a5fa");}},
+"ws2812-strip":{t:"WS2812 灯带：调亮度与灯珠数",sub:"一颗灯珠满白约 60mA。颗数乘亮度，电流涨得比你想的快——USB 口先投降。",
+ vals:[5,10,25,50,75,100],unit:"%",def:2,label:"亮度（满白）",brk:5,brk2:5,
+ vals2:[1,8,16,30,60,144],unit2:"颗",def2:3,label2:"灯珠数",
+ formula:"电流估算 I ≈ 颗数 × 亮度 × 60mA（单颗满白，5V）；功率 P = 5V × I。普通 USB 口按 500mA 算，超了要独立 5V 电源并共地。",
+ calc:function(br,n){var I=Math.round(n*br/100*60),over=I>500;
+  return{read:[["总电流",I>=1000?(I/1000).toFixed(2)+" A":I+" mA",over],["功率",(5*I/1000).toFixed(1)+" W",over],["USB 500mA",over?"超了":"够用",over]],
+  msg:over?"💥 超过 USB 500mA：电压被拉低，灯带尾端变色、主控复位，USB 口还可能过流保护。降亮度、减颗数，或上独立电源。":"✅ USB 还扛得住。软件里先把亮度上限钳住，是最便宜的保险。",bad:over,br:br,n:n,I:I,over:over};},
+ svg:function(c){return simpleSvg("WS2812",c.n+" 颗 × "+c.br+"%","电流 "+c.I+" mA",Math.min(1,c.I/500),"#f472b6");}},
+"capacitor-kit":{t:"电容充放电：调时间与容量",sub:"5V 经 1kΩ 给电容充电，电压按指数曲线爬。时间常数 τ=RC，约 3τ 充到 95%。",
+ vals:[0,0.5,1,2,3,5,8],unit:"s",def:2,label:"充电时间 t",brk:2,
+ vals2:[100,470,1000,2200,4700],unit2:"µF",def2:2,label2:"电容量 C（R=1kΩ）",
+ formula:"τ = RC；V(t) = 5 × (1 − e^(−t/τ))；充电电流 I = (5 − V)/R。电解电容有极性，长脚为正、色带侧为负。",
+ calc:function(t,C,brk){var tau=C/1000,pct=1-Math.exp(-t/tau),V=5*pct,I=(5-V);
+  return{read:[["电容电压",(brk?"−":"")+V.toFixed(2)+" V",brk],["充电进度",Math.round(pct*100)+"%（τ="+tau+"s）",false],["充电电流",I.toFixed(1)+" mA",brk]],
+  msg:brk?"💥 反接了！电解电容反接会漏电、发热、鼓包，严重时泄压喷液。通电前先认色带负极——这一步真机没有重来。":pct>0.95?"✅ 基本充满（>3τ）。再等下去电压也只剩零点几伏的尾巴。":"✅ 充电中。注意电流一开始最大、越充越小，这正是限流电阻和电源要扛的峰值。",bad:!!brk,t:t,C:C,V:V,pct:pct,rev:!!brk};},
+ svg:function(c){return simpleSvg("电容充电",c.t+" s","电压 "+c.V.toFixed(2)+"V",c.pct,"#34d399");}},
+"hall-sensor-module":{t:"霍尔开关：调磁铁距离",sub:"磁铁靠近，霍尔元件输出翻转。磁场随距离衰减得非常快，差几毫米就是有和无。",
+ vals:[1,3,5,8,12,20,30,50],unit:"mm",def:2,label:"磁铁距离",brk:7,
+ formula:"教学模型：B ≈ 4500/(d+3)² mT（d 为 mm，磁铁强弱不同曲线整体平移）；开关型霍尔约 B≥25mT 吸合、≤15mT 释放（迟滞防抖）。",
+ calc:function(d){var B=4500/Math.pow(d+3,2),on=B>=25;
+  return{read:[["磁场强度 B",B.toFixed(B<10?1:0)+" mT",!on],["输出",on?"触发（低电平）":"未触发",!on],["吸合阈值","≈25 mT",false]],
+  msg:d>=30?"💥 太远了：磁场按距离平方以上衰减，30mm 外只剩几 mT。想远距离感应要换更强磁铁或线性霍尔+放大。":on?"✅ 触发。做门磁/转速计数时留迟滞余量，别让磁铁停在阈值边上抖。":"⚠️ 还没到阈值。再靠近几毫米，磁场会陡增——这正是它适合做「到位检测」的原因。",bad:!on,d:d,B:B,on:on};},
+ svg:function(c){return simpleSvg("霍尔开关",c.d+" mm","B "+c.B.toFixed(0)+" mT",Math.min(1,c.B/100),"#a78bfa");}},
+"soil-moisture":{t:"土壤湿度：调含水量看 ADC",sub:"电容式探头隔着绝缘层感应含水量：越湿，读数越低。先标定干土和湿土，再谈阈值。",
+ vals:[0,5,15,30,50,70,90,100],unit:"%",def:3,label:"土壤含水量（示意）",brk:7,
+ formula:"教学模型（电容式，3.3V）：ADC ≈ 3200 − 22 × 含水量%。真实值随土壤/探头深度漂移，必须用干、湿两点现场标定；浇水阈值示例 <35%。",
+ calc:function(m){var adc=Math.round(3200-22*m),V=3.3*adc/4095,soak=m>=90,dry=m<=5;
+  return{read:[["ADC 读数",adc+" / 4095",soak],["AO 电压",V.toFixed(2)+" V",false],["判定",soak?"泡水":m<35?"该浇水了":m>70?"偏湿":"适中",soak||dry]],
+  msg:soak?"💥 泡水了：读数贴近下限分不清多湿，探头长期泡水还会腐蚀漂移。排水孔先通，再谈自动浇水。":dry?"🏜️ 干透：读数贴近上限。注意干土和探头没插紧读数长得一样，安装接触先检查。":m<35?"💧 低于浇水阈值（35%）。自动浇水记得加回差：浇到 50% 再停，别在阈值边反复启停水泵。":"✅ 适中。电阻式探头便宜但会电解腐蚀，长期埋土优先电容式。",bad:soak||dry,m:m,adc:adc};},
+ svg:function(c){return simpleSvg("土壤湿度",c.m+" %","ADC "+c.adc,c.m/100,"#38bdf8");}},
+"ld2410":{t:"LD2410 在场雷达：调距离与状态",sub:"毫米波雷达连静止的人都能测：它给每个距离门限打移动能量和静止能量分，超阈值才算有人。",
+ vals:[0.5,1,2,3,4,5,6,8,10],unit:"m",def:3,label:"人的距离",brk:8,
+ vals2:[0,1,2],unit2:"",def2:2,label2:"人的状态",fmt2:["静止","微动","移动"],
+ formula:"LD2410 默认最远约 6m、按距离门限输出 0–100 能量值；教学模型：移动能量≈120−13d，静止能量≈95−15d，阈值示例 25。真实门限阈值需按房间标定。",
+ calc:function(d,mode){var mv=Math.max(0,Math.min(100,Math.round(120-13*d))),st=Math.max(0,Math.min(100,Math.round(95-15*d)));
+  var use=mode===0?st:mode===1?Math.max(st,Math.round(mv*.6)):mv;
+  var present=d<=6&&use>=25;
+  return{read:[["移动能量",mv+" / 100",mv<25],["静止能量",st+" / 100",st<25],["判定",present?"有人在场":"无人",!present]],
+  msg:d>6?"💥 超过约 6m 量程：能量值再高也不算数，门限外就是盲区。房间大就多装一个或换更远型号。":!present?"⚠️ 能量低于阈值 25：会被判无人。静止太久/距离太远时，调低对应门限阈值，但要防窗帘、风扇误报。":"✅ 有人在场。"+(mode===0?"连静止都能测，这正是它比 PIR 强的地方。":"移动能量最容易超阈值，难点从来是静止判定和误报。"),bad:!present,d:d,mode:mode,mv:mv,st:st,present:present};},
+ svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}}
 };
+function simpleSvg(title,big,small,frac,color){
+ frac=Math.max(0,Math.min(1,frac));
+ return '<svg viewBox="0 0 560 240"><text x="40" y="62" fill="#fff" font-size="24" font-weight="700">'+title+'</text>'
+ +'<text x="40" y="118" fill="#a7f3d0" font-size="34" font-weight="800">'+big+'</text>'
+ +'<text x="40" y="158" fill="#d1fae5" font-size="17">'+small+'</text>'
+ +'<rect x="40" y="185" width="480" height="20" rx="10" fill="#1f2937"/>'
+ +'<rect x="40" y="185" width="'+Math.round(480*frac)+'" height="20" rx="10" fill="'+color+'"/></svg>';
+}
 
 /* ===== Three.js 真3D舞台（懒加载，失败降级 SVG） ===== */
 var threeReady=null,renderer=null,scene=null,camera=null,controls=null,labObj=null,rafId=0,clockT=0,lastCalc=null,lastVal=null;
@@ -387,7 +460,349 @@ function buildBuzzer(){
   });
  }};
 }
-var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer};
+/* ---- 八个新场景 ---- */
+function makePerson(shirt){
+ var p=new THREE.Group();
+ var legs=box(.34,.72,.24,0x334155,.7);legs.position.y=.36;p.add(legs);
+ var torso=cyl(.24,.30,.78,shirt,.65);torso.position.y=1.08;p.add(torso);
+ var head=new THREE.Mesh(new THREE.SphereGeometry(.24,28,22),mat(0xf2c49b,.55));head.position.y=1.72;head.castShadow=true;p.add(head);
+ [-.36,.36].forEach(function(x){var arm=cyl(.085,.075,.68,shirt,.65);arm.position.set(x,1.05,0);arm.rotation.z=x>0?.18:-.18;p.add(arm);});
+ return p;
+}
+function smokeSet(g,x,y,z,n){
+ var arr=[];
+ for(var i=0;i<(n||12);i++){var sm=glowSprite("rgba(165,165,165,.35)");sm.material.blending=THREE.NormalBlending;sm.visible=false;g.add(sm);arr.push(sm);}
+ return{set:function(on,t){arr.forEach(function(sm,i){sm.visible=on;if(!on)return;
+  var ph=((t*.35+i/arr.length)%1);
+  sm.position.set(x+Math.sin(ph*7+i)*.16,y+ph*1.6,z+Math.cos(ph*5+i)*.1);
+  sm.scale.setScalar(.32+ph*1.1);sm.material.opacity=.5*(1-ph);});}};
+}
+function pcbBoard(w,d,color){
+ var b=box(w,.14,d,color,.5);return b;
+}
+function pinRow(g,x,y,z,n,dx,dz){
+ for(var i=0;i<n;i++){var pin=cyl(.032,.032,.5,0xd4af37,.25,.95);pin.position.set(x+i*(dx||0),y,z+i*(dz||0));g.add(pin);}
+}
+function buildLDR(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(2.0,1.5,0x1d4ed8);pcb.position.set(-.9,-.42,0);g.add(pcb);
+ var disc=cyl(.52,.52,.14,0xc98a4b,.5);disc.position.set(-1.25,.05,0);g.add(disc);
+ var pts=[];for(var i=0;i<=40;i++){var fx=-1.62+(i/40)*.74;pts.push([fx,.14,(i%2? .30:-.30)*(1-Math.abs(i/40-.5)*.7)]);}
+ g.add(wire(pts,0x7c2d12,.035));
+ [-.18,.18].forEach(function(z){var leg=cyl(.03,.03,.55,0xc0c8ce,.3,.9);leg.position.set(-1.25,-.28,z);g.add(leg);});
+ var pot=box(.5,.34,.5,0x2563eb,.45);pot.position.set(-.25,-.18,.35);g.add(pot);
+ var potTop=cyl(.16,.16,.08,0xfacc15,.4);potTop.position.set(-.25,.02,.35);g.add(potTop);
+ var chip=box(.55,.16,.4,0x111827,.45);chip.position.set(-.3,-.28,-.38);g.add(chip);
+ pinRow(g,-1.7,-.72,.55,4,.34,0);
+ var sun=new THREE.Mesh(new THREE.SphereGeometry(.42,32,24),
+  new THREE.MeshStandardMaterial({color:0xfde047,emissive:0xfacc15,emissiveIntensity:1,roughness:.4}));
+ sun.castShadow=true;g.add(sun);
+ var sunGlow=glowSprite("rgba(250,204,21,.55)");g.add(sunGlow);
+ var sunLight=new THREE.PointLight(0xffe9a3,0,12);g.add(sunLight);
+ var rays=[];
+ for(var r=0;r<5;r++){var ray=wire([[0,1,0],[0,.5,0],[0,0,0]],0xfde68a,.022);g.add(ray);rays.push(ray);}
+ var barBg=box(.34,1.9,.34,0x1f2937,.5);barBg.position.set(1.95,.45,0);g.add(barBg);
+ var barMat=new THREE.MeshStandardMaterial({color:0xfacc15,emissive:0xf59e0b,emissiveIntensity:.7,roughness:.4});
+ var bar=new THREE.Mesh(new THREE.BoxGeometry(.24,1,.24),barMat);bar.position.set(1.95,-.45,.08);g.add(bar);
+ var l1=label("光敏模块",1.3);l1.position.set(-.95,.85,0);g.add(l1);
+ var l2=label("AO",.8,"#fde68a");l2.position.set(1.95,1.75,0);g.add(l2);
+ var luxLabel=label("",1.25,"#fde68a");g.add(luxLabel);var lastLux=-1;
+ return{group:g,update:function(c,v,t){
+  if(c.lux==null)return;
+  var k=c.lux<=0?0:Math.min(1,(Math.log10(c.lux)+1)/5.7);
+  var sx=-2.3+k*3.4,sy=.4+k*2.0;
+  sun.position.set(sx,sy,-1.15);sunGlow.position.copy(sun.position);
+  sunGlow.scale.setScalar(.6+k*2.6);sunGlow.material.opacity=.15+k*.8;
+  sun.material.emissiveIntensity=.15+k*1.8;sunLight.position.copy(sun.position);sunLight.intensity=k*1.5;
+  disc.material.color.setHex(c.lux>=10000?0xe8b06a:0xc98a4b);
+  rays.forEach(function(ray,i){
+   var a=-.5+i*.25;
+   ray.geometry.dispose();
+   var curve=new THREE.CatmullRomCurve3([new THREE.Vector3(sx,sy,-1.0),
+    new THREE.Vector3((sx-1.25)/2,(sy+.35)/2,-.6),
+    new THREE.Vector3(-1.25+Math.sin(a)*.5,.35,Math.cos(a)*.35-.2)]);
+   ray.geometry=new THREE.TubeGeometry(curve,8,.02,6);
+   ray.material.transparent=true;ray.material.opacity=k*.85;
+  });
+  var h=Math.max(.04,c.adc/4095*1.8);bar.scale.y=h;bar.position.y=-.45+h/2;
+  barMat.color.setHex(c.lux>=10000?0xef4444:0xfacc15);
+  if(c.lux!==lastLux){lastLux=c.lux;var nl=label(c.lux+" lux",1.25,"#fde68a");luxLabel.material.map=nl.material.map;luxLabel.material.needsUpdate=true;}
+  luxLabel.position.set(sx,sy+.75,-1.15);
+ }};
+}
+function buildPIR(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(1.7,1.35,0x166534);pcb.position.set(-2.15,-.42,0);g.add(pcb);
+ var dome=new THREE.Mesh(new THREE.SphereGeometry(.62,36,22,0,Math.PI*2,0,Math.PI/2),
+  new THREE.MeshStandardMaterial({color:0xf8fafc,roughness:.32,transparent:true,opacity:.96}));
+ dome.position.set(-2.15,-.28,0);dome.rotation.z=-Math.PI/2;dome.castShadow=true;g.add(dome);
+ for(var i=0;i<3;i++){var ring=new THREE.Mesh(new THREE.TorusGeometry(.62-i*.16,.018,8,40),mat(0xcbd5e1,.5));
+  ring.rotation.y=Math.PI/2;ring.position.set(-2.15+.16+i*.17,-.28,0);g.add(ring);}
+ [-.35,.35].forEach(function(z){var pot=cyl(.15,.15,.12,0xf97316,.45);pot.position.set(-2.55,-.28,z);g.add(pot);});
+ pinRow(g,-2.15,-.78,-.42,3,0,.42);
+ var ledMat=new THREE.MeshStandardMaterial({color:0xef4444,emissive:0xff2222,emissiveIntensity:0,roughness:.3});
+ var led=new THREE.Mesh(new THREE.SphereGeometry(.09,18,14),ledMat);led.position.set(-1.55,-.2,.55);g.add(led);
+ var cone=new THREE.Mesh(new THREE.ConeGeometry(1.85,4.6,40,1,true),
+  new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));
+ cone.rotation.z=Math.PI/2;cone.position.set(.75,-.05,0);g.add(cone);
+ var person=makePerson(0x0ea5a4);person.position.y=-.52;g.add(person);
+ var l1=label("HC-SR501",1.3);l1.position.set(-2.15,.85,0);g.add(l1);
+ var dLabel=label("",1.15,"#a7f3d0");dLabel.position.set(.4,-.25,1.45);g.add(dLabel);var lastD=-1;
+ return{group:g,update:function(c,v,t){
+  var x=-.7+Math.sqrt(c.d/12)*3.6;
+  person.position.x+=(x-person.position.x)*.12;
+  person.position.z=c.sp>0?Math.sin(t*c.sp*1.7)*.85:0;
+  person.rotation.y=c.sp>0?Math.cos(t*c.sp*1.7)*.5:0;
+  cone.material.opacity=c.trig?.20:.07;
+  cone.material.color.setHex(c.d>7?0x64748b:0x38bdf8);
+  ledMat.emissiveIntensity=c.trig?1.6+Math.sin(t*6)*.5:0;
+  if(c.d!==lastD){lastD=c.d;var nl=label(c.d+" m",1.15,"#a7f3d0");dLabel.material.map=nl.material.map;dLabel.material.needsUpdate=true;}
+ }};
+}
+function buildRelay(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(3.4,1.9,0x1e40af);pcb.position.set(-.3,-.48,0);g.add(pcb);
+ var housing=new THREE.Mesh(new THREE.BoxGeometry(1.7,1.35,1.25),
+  new THREE.MeshStandardMaterial({color:0x2563eb,roughness:.25,transparent:true,opacity:.42}));
+ housing.position.set(-1.15,.28,0);housing.castShadow=true;g.add(housing);
+ var coil=cyl(.42,.42,.85,0xb45309,.45,.35);coil.rotation.x=Math.PI/2;coil.position.set(-1.5,.18,0);g.add(coil);
+ for(var i=0;i<5;i++){var turn=new THREE.Mesh(new THREE.TorusGeometry(.43,.045,10,36),mat(0xd97706,.4,.5));
+  turn.position.set(-1.5,.18,-.32+i*.16);g.add(turn);}
+ var core=cyl(.16,.16,1.0,0x9ca3af,.3,.9);core.rotation.x=Math.PI/2;core.position.set(-1.5,.18,0);g.add(core);
+ var arm=new THREE.Group();arm.position.set(-.95,.72,0);
+ var armBar=box(1.05,.09,.5,0xd1d5db,.3,.9);armBar.position.x=.42;arm.add(armBar);
+ var contact=cyl(.11,.11,.09,0xfacc15,.3,.9);contact.position.set(.82,-.08,0);arm.add(contact);
+ g.add(arm);
+ var fixed=cyl(.11,.11,.09,0xfacc15,.3,.9);fixed.position.set(-.13,.42,0);g.add(fixed);
+ var term=box(1.15,.62,1.5,0x16a34a,.5);term.position.set(1.15,-.12,0);g.add(term);
+ [-.45,0,.45].forEach(function(z){var screw=cyl(.13,.13,.1,0xc0c8ce,.25,.95);screw.position.set(1.15,.24,z);g.add(screw);});
+ var lampMat=new THREE.MeshStandardMaterial({color:0xfde68a,emissive:0xf59e0b,emissiveIntensity:0,roughness:.3,transparent:true,opacity:.95});
+ var lamp=new THREE.Mesh(new THREE.SphereGeometry(.34,28,22),lampMat);lamp.position.set(2.35,.55,.55);lamp.castShadow=true;g.add(lamp);
+ var lampGlow=glowSprite("rgba(251,191,36,.55)");lampGlow.position.copy(lamp.position);g.add(lampGlow);
+ g.add(wire([[1.6,.1,.45],[2.05,.3,.55],[2.35,.25,.55]],0xdc2626,.04));
+ var sparks=smokeSet(g,-.13,.55,0,10);
+ var l1=label("继电器",1.2);l1.position.set(-1.15,1.35,0);g.add(l1);
+ var l2=label("负载",.95,"#fde68a");l2.position.set(2.35,1.3,.55);g.add(l2);
+ return{group:g,update:function(c,v,t){
+  var target=c.pulled?-.16:.10;
+  arm.rotation.z+=(target-arm.rotation.z)*.3;
+  var on=c.pulled&&c.load>0;
+  lampMat.emissiveIntensity=on?.5+Math.min(1.6,c.load/10*1.6):0;
+  lampGlow.scale.setScalar(on?.8+c.load*.12:.01);lampGlow.material.opacity=on?.75:0;
+  housing.material.color.setHex(c.V>6?0x7f1d1d:0x2563eb);
+  sparks.set(c.over,t);
+ }};
+}
+function buildWS2812(){
+ var g=new THREE.Group();
+ var N=30,leds=[],glows=[];
+ var stripPts=[];
+ for(var i=0;i<N;i++){
+  var a=Math.PI*(.08+.84*i/(N-1));
+  var x=Math.cos(a)*2.55,z=Math.sin(a)*1.35-1.05;
+  stripPts.push([x,-.28,z]);
+ }
+ g.add(wire(stripPts,0x111827,.11));
+ var cols=[0xef4444,0xf97316,0xfacc15,0x22c55e,0x06b6d4,0x3b82f6,0xa855f7,0xec4899];
+ for(var j=0;j<N;j++){
+  var p=stripPts[j];
+  var m=new THREE.MeshStandardMaterial({color:0xf8fafc,emissive:cols[j%8],emissiveIntensity:.6,roughness:.35});
+  var led=box(.24,.16,.24,0xf8fafc,.35);led.material=m;led.userData.c=cols[j%8];led.position.set(p[0],-.16,p[2]);g.add(led);leds.push(led);
+  if(j%3===0){var gl=glowSprite("rgba(255,255,255,.4)");gl.position.set(p[0],.05,p[2]);g.add(gl);glows.push(gl);}
+ }
+ var usb=box(.85,.34,.6,0x9ca3af,.3,.85);usb.position.set(2.85,-.3,1.15);usb.rotation.y=-.5;g.add(usb);
+ g.add(wire([[2.45,-.28,.95],[2.7,-.3,1.1]],0xdc2626,.05));
+ var warn=label("USB 过流!",1.35,"#fca5a5");warn.position.set(0,1.55,.2);warn.visible=false;g.add(warn);
+ var l1=label("WS2812 灯带",1.5);l1.position.set(0,.95,-1.15);g.add(l1);
+ var nLabel=label("",1.2,"#fbcfe8");nLabel.position.set(0,.35,.55);g.add(nLabel);var lastN=-1;
+ return{group:g,update:function(c,v,t){
+  var shown=Math.min(c.n,N),k=c.br/100;
+  leds.forEach(function(led,i){
+   var on=i<shown;
+   led.visible=true;
+   led.material.emissiveIntensity=on?.12+k*1.05*(0.9+0.1*Math.sin(t*3+i)):.02;
+   led.material.color.setHex(on?led.userData.c:0x475569);
+  });
+  glows.forEach(function(gl,i){var on=i*3<shown;gl.material.opacity=on?.18+k*.42:0;gl.scale.setScalar(.45+k*.85);});
+  warn.visible=c.over;
+  if(c.n!==lastN){lastN=c.n;var txt=c.n>N?(c.n+" 颗（画 "+N+"）"):c.n+" 颗";
+   var nl=label(txt,1.2,"#fbcfe8");nLabel.material.map=nl.material.map;nLabel.material.needsUpdate=true;}
+ }};
+}
+function buildCapacitor(){
+ var g=new THREE.Group();
+ var batt=box(1.15,1.5,.75,0x334155,.45);batt.position.set(-2.05,.25,0);g.add(batt);
+ var battTop=box(1.15,.28,.75,0xdc2626,.45);battTop.position.set(-2.05,1.12,0);g.add(battTop);
+ var bl=label("5V",1.0,"#fde68a");bl.position.set(-2.05,.35,.48);g.add(bl);
+ var res=cyl(.16,.16,.95,0xd6a35c,.45);res.rotation.z=Math.PI/2;res.position.set(-.75,.95,0);g.add(res);
+ var rl=label("1kΩ",.95);rl.position.set(-.75,1.45,0);g.add(rl);
+ var capMat=mat(0x1e3a8a,.38,.15);
+ var cap=cyl(.62,.62,1.75,0x1e3a8a,.38,.15,44);cap.material=capMat;cap.position.set(1.15,.42,0);g.add(cap);
+ var stripe=box(.34,1.72,.06,0xe2e8f0,.5);stripe.position.set(.78,.42,.55);stripe.rotation.y=.5;g.add(stripe);
+ var top=cyl(.60,.60,.09,0xc0c8ce,.28,.9,44);top.position.set(1.15,1.34,0);g.add(top);
+ var vent1=box(.8,.035,.09,0x64748b,.5);vent1.position.set(1.15,1.40,0);g.add(vent1);
+ var vent2=box(.09,.035,.8,0x64748b,.5);vent2.position.set(1.15,1.40,0);g.add(vent2);
+ [-.25,.25].forEach(function(x){var leg=cyl(.035,.035,.6,0xc0c8ce,.25,.95);leg.position.set(1.15+x,-.72,0);g.add(leg);});
+ var plus=label("+",.7,"#fca5a5");plus.position.set(.82,-.15,.62);g.add(plus);
+ var minus=label("−",.7,"#e2e8f0");minus.position.set(1.5,-.15,.62);g.add(minus);
+ g.add(wire([[-1.55,.95,0],[-1.25,.95,0]],0xdc2626,.04));
+ g.add(wire([[-.25,.95,0],[.55,.95,0],[.9,.6,0]],0xdc2626,.04));
+ g.add(wire([[1.4,-.85,0],[.2,-.85,.5],[-1.8,-.5,.3]],0x334155,.04));
+ var barBg=box(.34,1.9,.34,0x1f2937,.5);barBg.position.set(2.45,.45,0);g.add(barBg);
+ var barMat=new THREE.MeshStandardMaterial({color:0x34d399,emissive:0x10b981,emissiveIntensity:.7,roughness:.4});
+ var bar=new THREE.Mesh(new THREE.BoxGeometry(.24,1,.24),barMat);bar.position.set(2.45,-.45,.08);g.add(bar);
+ var dots=[];
+ for(var i=0;i<7;i++){var dot=new THREE.Mesh(new THREE.SphereGeometry(.055,14,10),
+  new THREE.MeshBasicMaterial({color:0xfde68a}));g.add(dot);dots.push(dot);}
+ var smoke=smokeSet(g,1.15,1.5,0,12);
+ var l1=label("电解电容",1.3);l1.position.set(1.15,1.95,0);g.add(l1);
+ var revLabel=label("反接!",1.25,"#fca5a5");revLabel.position.set(1.15,2.45,0);revLabel.visible=false;g.add(revLabel);
+ return{group:g,update:function(c,v,t){
+  var h=Math.max(.04,c.pct*1.8);bar.scale.y=h;bar.position.y=-.45+h/2;
+  barMat.color.setHex(c.rev?0xef4444:0x34d399);
+  capMat.color.setHex(c.rev?0x7f1d1d:0x1e3a8a);
+  top.scale.y=c.rev?2.6:1;top.position.y=c.rev?1.42:1.34;
+  revLabel.visible=c.rev;smoke.set(c.rev,t);
+  var speed=c.rev?0:Math.max(.06,(5-c.V)/5);
+  dots.forEach(function(dot,i){
+   var ph=((t*speed*.55+i/7)%1);
+   dot.visible=!c.rev&&c.pct<.99;
+   dot.position.set(-1.5+ph*2.4,.95,0);
+  });
+ }};
+}
+function buildHall(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(1.6,1.25,0x166534);pcb.position.set(-2.0,-.48,0);g.add(pcb);
+ var sensor=new THREE.Group();sensor.position.set(-2.0,.05,0);
+ var body=cyl(.42,.42,.95,0x111827,.42);body.scale.z=.62;sensor.add(body);
+ var flat=box(.86,.95,.3,0x1f2937,.42);flat.position.z=.16;sensor.add(flat);
+ g.add(sensor);
+ pinRow(g,-2.35,-.78,0,3,.35,0);
+ var ledMat=new THREE.MeshStandardMaterial({color:0x22c55e,emissive:0x22c55e,emissiveIntensity:0,roughness:.3});
+ var led=new THREE.Mesh(new THREE.SphereGeometry(.1,18,14),ledMat);led.position.set(-1.35,-.25,.5);g.add(led);
+ var magnet=new THREE.Group();
+ var mN=box(.55,1.15,.62,0xdc2626,.4,.2);mN.position.x=-.28;magnet.add(mN);
+ var mS=box(.55,1.15,.62,0x2563eb,.4,.2);mS.position.x=.28;magnet.add(mS);
+ var nL=label("N",.75);nL.position.set(-.28,.15,.42);magnet.add(nL);
+ var sL=label("S",.75);sL.position.set(.28,.15,.42);magnet.add(sL);
+ magnet.position.y=.05;g.add(magnet);
+ var rings=[];
+ for(var r=0;r<4;r++){
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(.55,.026,10,48),
+   new THREE.MeshBasicMaterial({color:0xa78bfa,transparent:true,opacity:.7}));
+  ring.rotation.y=Math.PI/2;ring.position.y=.05;g.add(ring);rings.push(ring);
+ }
+ var l1=label("霍尔开关",1.25);l1.position.set(-2.0,1.0,0);g.add(l1);
+ var dLabel=label("",1.15,"#ddd6fe");dLabel.position.set(.2,-.3,1.35);g.add(dLabel);var lastD=-1;
+ return{group:g,update:function(c,v,t){
+  var x=-.85+Math.sqrt(c.d/50)*3.7;
+  magnet.position.x+=(x-magnet.position.x)*.14;
+  ledMat.emissiveIntensity=c.on?1.8:0;
+  var span=Math.max(.2,magnet.position.x-1.55);
+  rings.forEach(function(ring,i){
+   var ph=((t*.5+i/4)%1);
+   ring.position.x=magnet.position.x-.62-ph*span;
+   var s=.7+ph*.9;ring.scale.set(1,s,s);
+   ring.material.opacity=Math.min(.85,c.B/60)*(1-ph);
+   ring.material.color.setHex(c.on?0x22c55e:0xa78bfa);
+  });
+  if(c.d!==lastD){lastD=c.d;var nl=label(c.d+" mm",1.15,"#ddd6fe");dLabel.material.map=nl.material.map;dLabel.material.needsUpdate=true;}
+ }};
+}
+function buildSoil(){
+ var g=new THREE.Group();
+ var pot=cyl(1.35,1.0,1.35,0xb45309,.75,0,44);pot.position.set(-.7,-.05,0);g.add(pot);
+ var rim=cyl(1.48,1.42,.3,0x92400e,.75,0,44);rim.position.set(-.7,.72,0);g.add(rim);
+ var soilMat=mat(0x8a6a45,.95);
+ var soil=cyl(1.28,1.28,.16,0x8a6a45,.95,0,44);soil.material=soilMat;soil.position.set(-.7,.86,0);g.add(soil);
+ var cracks=[];
+ for(var i=0;i<6;i++){var cr=box(.75,.03,.07,0x4a3520,.95);cr.position.set(-.7+Math.cos(i*1.05)*.55,.96,Math.sin(i*1.05)*.55);cr.rotation.y=i*1.05;g.add(cr);cracks.push(cr);}
+ var puddle=cyl(1.05,1.05,.05,0x38bdf8,.15,.1,40);puddle.material.transparent=true;puddle.material.opacity=.75;puddle.position.set(-.7,.97,0);g.add(puddle);
+ var stem=cyl(.06,.09,.95,0x16a34a,.6);stem.position.set(-1.15,1.4,-.25);g.add(stem);
+ var leaves=[];
+ for(var lf=0;lf<6;lf++){
+  var leaf=new THREE.Mesh(new THREE.SphereGeometry(.34,20,14),mat(0x22c55e,.55));
+  leaf.scale.set(1.25,.38,.62);
+  var a=lf/6*Math.PI*2;
+  leaf.position.set(-1.15+Math.cos(a)*.42,1.92+((lf%2)*.16),-.25+Math.sin(a)*.42);
+  leaf.rotation.y=-a;leaf.castShadow=true;g.add(leaf);leaves.push(leaf);
+ }
+ var probe=new THREE.Group();probe.position.set(.35,.55,.35);probe.rotation.z=-.16;
+ var blade=box(.52,1.7,.09,0x14532d,.5);blade.position.y=-.45;probe.add(blade);
+ for(var s=0;s<5;s++){var trace=box(.4,.07,.03,0xd4af37,.35,.8);trace.position.set(0,-1.05+s*.3,.06);probe.add(trace);}
+ var head=box(.72,.55,.22,0x166534,.45);head.position.y=.62;probe.add(head);
+ var chip=box(.34,.3,.08,0x111827,.45);chip.position.set(0,.62,.15);probe.add(chip);
+ g.add(probe);
+ g.add(wire([[.45,1.15,.35],[1.25,1.3,.8],[2.15,.9,1.05]],0xf97316,.04));
+ var barBg=box(.34,1.9,.34,0x1f2937,.5);barBg.position.set(2.5,.45,.35);g.add(barBg);
+ var barMat=new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0284c7,emissiveIntensity:.65,roughness:.4});
+ var bar=new THREE.Mesh(new THREE.BoxGeometry(.24,1,.24),barMat);bar.position.set(2.5,-.45,.43);g.add(bar);
+ var drops=[];
+ for(var d=0;d<14;d++){var dr=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),
+  new THREE.MeshStandardMaterial({color:0x7dd3fc,roughness:.1,transparent:true,opacity:.9}));
+  dr.position.set(-1.6+Math.random()*1.8,1.2+Math.random(),(Math.random()-.5)*1.6);g.add(dr);drops.push(dr);}
+ var l1=label("电容式探头",1.35);l1.position.set(.4,1.75,.35);g.add(l1);
+ var l2=label("ADC",.8,"#bae6fd");l2.position.set(2.5,1.75,.35);g.add(l2);
+ return{group:g,update:function(c,v,t){
+  var k=c.m/100;
+  soilMat.color.setRGB(.54-.30*k,.42-.24*k,.27-.15*k);
+  cracks.forEach(function(cr){cr.visible=c.m<=15;});
+  puddle.visible=c.m>=90;
+  leaves.forEach(function(leaf,i){leaf.material.color.setHex(c.m<=5?0xa3a380:0x22c55e);
+   leaf.rotation.z=c.m<=5?.45:Math.sin(t*1.4+i)*.05;});
+  var h=Math.max(.04,c.adc/4095*1.8);bar.scale.y=h;bar.position.y=-.45+h/2;
+  drops.forEach(function(dr,i){
+   dr.visible=c.m>=70;
+   if(dr.visible){dr.position.y-=.02*(1+i%3);if(dr.position.y<.95)dr.position.y=2.3;}
+  });
+ }};
+}
+function buildLD2410(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(.22,1.5,0x14532d);pcb.rotation.y=0;pcb.scale.set(1,1,1);
+ pcb.geometry.dispose();pcb.geometry=new THREE.BoxGeometry(.22,1.7,1.15);
+ pcb.position.set(-2.45,.3,0);g.add(pcb);
+ var ant=box(.08,.85,.85,0xd4af37,.35,.8);ant.position.set(-2.3,.55,0);g.add(ant);
+ var chip=box(.1,.45,.45,0x111827,.45);chip.position.set(-2.3,-.25,0);g.add(chip);
+ pinRow(g,-2.45,-.85,-.36,3,0,.36);
+ var arcs=[];
+ for(var r=0;r<5;r++){
+  var arc=new THREE.Mesh(new THREE.TorusGeometry(.7,.028,10,48,Math.PI*1.15),
+   new THREE.MeshBasicMaterial({color:0x2dd4bf,transparent:true,opacity:.8}));
+  arc.rotation.y=Math.PI/2;arc.rotation.x=Math.PI*.92;arc.position.set(-2.2,.45,0);g.add(arc);arcs.push(arc);
+ }
+ var person=makePerson(0x7c3aed);person.position.y=-.52;g.add(person);
+ function energyBar(x,color){
+  var bg=box(.32,1.85,.32,0x1f2937,.5);bg.position.set(x,.42,1.35);g.add(bg);
+  var m=new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:.6,roughness:.4});
+  var bar=new THREE.Mesh(new THREE.BoxGeometry(.22,1,.22),m);bar.position.set(x,-.45,1.44);g.add(bar);
+  var th=box(.44,.045,.44,0xef4444,.5);th.position.set(x,-.45+25/100*1.75,1.35);g.add(th);
+  return bar;
+ }
+ var mvBar=energyBar(-.55,0x2dd4bf),stBar=energyBar(.25,0xfacc15);
+ var l1=label("LD2410",1.2);l1.position.set(-2.45,1.6,0);g.add(l1);
+ var l2=label("移动",.8,"#99f6e4");l2.position.set(-.55,1.68,1.35);g.add(l2);
+ var l3=label("静止",.8,"#fde68a");l3.position.set(.25,1.68,1.35);g.add(l3);
+ var dLabel=label("",1.15,"#a7f3d0");dLabel.position.set(1.15,-.3,1.35);g.add(dLabel);var lastD=-1;
+ return{group:g,update:function(c,v,t){
+  var x=-1.15+Math.sqrt(Math.min(c.d,10)/10)*3.9;
+  person.position.x+=(x-person.position.x)*.12;
+  person.position.z=c.mode===2?Math.sin(t*1.9)*.75:c.mode===1?Math.sin(t*.9)*.14:0;
+  person.rotation.y=c.mode===2?Math.cos(t*1.9)*.55:0;
+  arcs.forEach(function(arc,i){
+   var ph=((t*.6+i/5)%1);
+   var s=.55+ph*2.3;arc.scale.set(1,s,s);
+   arc.position.x=-2.2+ph*1.1;
+   arc.material.opacity=(c.present?.85:.4)*(1-ph);
+   arc.material.color.setHex(c.d>6?0x64748b:0x2dd4bf);
+  });
+  var h1=Math.max(.04,c.mv/100*1.75);mvBar.scale.y=h1;mvBar.position.y=-.45+h1/2;
+  var h2=Math.max(.04,c.st/100*1.75);stBar.scale.y=h2;stBar.position.y=-.45+h2/2;
+  if(c.d!==lastD){lastD=c.d;var nl=label(c.d+" m",1.15,"#a7f3d0");dLabel.material.map=nl.material.map;dLabel.material.needsUpdate=true;}
+ }};
+}
+var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer,"ldr-sensor-module":buildLDR,"pir-hc-sr501":buildPIR,"relay-module":buildRelay,"ws2812-strip":buildWS2812,"capacitor-kit":buildCapacitor,"hall-sensor-module":buildHall,"soil-moisture":buildSoil,"ld2410":buildLD2410};
 function startLoop(){
  cancelAnimationFrame(rafId);
  var prev=performance.now();
@@ -425,36 +840,46 @@ ov.innerHTML='<div class="plab-box"><div class="plab-head"><h3 class="plab-title
 +'<p class="plab-sub"></p><div class="plab-stage"><div class="plab-3d"></div><div class="plab-svg"></div><div class="plab-hint">拖动旋转 · 滚轮/双指缩放</div></div><div class="plab-read"></div>'
 +'<div class="plab-ctl"><label><span class="plab-lname"></span><span class="plab-lval"></span></label>'
 +'<input type="range" step="1" aria-label="调参数"><div class="plab-presets"></div></div>'
++'<div class="plab-ctl plab-ctl2" style="display:none"><label><span class="plab-lname2"></span><span class="plab-lval2"></span></label>'
++'<input type="range" class="plab-range2" step="1" aria-label="调第二参数"><div class="plab-presets plab-presets2"></div></div>'
 +'<button type="button" class="plab-break"></button><div class="plab-msg"></div>'
 +'<div class="plab-formula"></div><p class="plab-note">教学模拟：公式与量程按真实器件，3D 为重建示意、非实测。故意弄坏模式只在屏幕上坏，真机别试。</p></div>';
 document.body.appendChild(ov);
-var cur=null,idx=0,broken=false,audioCtx=null;
+var cur=null,idx=0,idx2=0,broken=false,audioCtx=null;
 function $(s){return ov.querySelector(s);}
 function render(){
- var L=LABS[cur],v=L.vals[idx],c=L.calc(v);
+ var L=LABS[cur],v=L.vals[idx],v2=L.vals2?L.vals2[idx2]:null,c=L.calc(v,v2,broken);
  lastCalc=c;lastVal=v;
- $(".plab-lval").textContent=v+" "+L.unit;
+ $(".plab-lval").textContent=(L.fmt?L.fmt[idx]:v)+" "+L.unit;
+ if(L.vals2)$(".plab-lval2").textContent=(L.fmt2?L.fmt2[idx2]:v2)+" "+L.unit2;
  var svgEl=$(".plab-svg");
  if(svgEl.style.display==="flex")svgEl.innerHTML=L.svg(c);
  $(".plab-read").innerHTML=c.read.map(function(r){return '<div class="plab-cell'+(r[2]?" bad":"")+'"><b>'+r[1]+'</b><span>'+r[0]+'</span></div>';}).join("");
  var m=$(".plab-msg");m.textContent=c.msg;m.className="plab-msg"+(c.bad?" bad":"");
- ov.querySelectorAll(".plab-presets button").forEach(function(b,i){b.className=i===idx?"cur":"";});
+ ov.querySelectorAll(".plab-presets:not(.plab-presets2) button").forEach(function(b,i){b.className=i===idx?"cur":"";});
+ ov.querySelectorAll(".plab-presets2 button").forEach(function(b,i){b.className=i===idx2?"cur":"";});
  var br=$(".plab-break");br.className="plab-break"+(broken?" on":"");
  br.textContent=broken?"↩ 修好它，回到安全值":"💥 故意弄坏：跳到危险值看看";
  if(labObj)labObj.update(c,v,clockT);
 }
 function open(slug){
- if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;broken=false;
+ if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;idx2=L.def2||0;broken=false;
  $(".plab-title").textContent="🔬 "+L.t;$(".plab-sub").textContent=L.sub;
  $(".plab-lname").textContent=L.label;$(".plab-formula").textContent=L.formula;
  var rg=ov.querySelector("input[type=range]");rg.min=0;rg.max=L.vals.length-1;rg.value=idx;
- $(".plab-presets").innerHTML=L.vals.map(function(v,i){return '<button type="button" data-i="'+i+'">'+v+L.unit+'</button>';}).join("")
+ $(".plab-presets").innerHTML=L.vals.map(function(v,i){return '<button type="button" data-i="'+i+'">'+(L.fmt?L.fmt[i]:v)+L.unit+'</button>';}).join("")
   +(slug==="buzzer-module"?'<button type="button" data-sound="1">🔊 听一下</button>':"");
- ov.classList.add("open");render();$(".plab-x").focus();
+ var ctl2=$(".plab-ctl2");
+ if(L.vals2){ctl2.style.display="";$(".plab-lname2").textContent=L.label2;
+  var rg2=ov.querySelector(".plab-range2");rg2.min=0;rg2.max=L.vals2.length-1;rg2.value=idx2;
+  $(".plab-presets2").innerHTML=L.vals2.map(function(v,i){return '<button type="button" data-i2="'+i+'">'+(L.fmt2?L.fmt2[i]:v)+L.unit2+'</button>';}).join("");
+ }else ctl2.style.display="none";
+ ov.classList.add("open");labObj=null;render();$(".plab-x").focus();
  mount3d(slug);
 }
 function close(){ov.classList.remove("open");cancelAnimationFrame(rafId);}
 ov.querySelector("input[type=range]").addEventListener("input",function(e){idx=+e.target.value;broken=false;render();});
+ov.querySelector(".plab-range2").addEventListener("input",function(e){idx2=+e.target.value;broken=false;render();});
 ov.addEventListener("click",function(e){
  if(e.target===ov||e.target.closest(".plab-x")){close();return;}
  var p=e.target.closest(".plab-presets button");
@@ -462,10 +887,15 @@ ov.addEventListener("click",function(e){
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
   var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="square";o.frequency.value=f;
   g.gain.value=.04;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.6);return;}
+ if(p&&p.dataset.i2!=null){idx2=+p.dataset.i2;broken=false;ov.querySelector(".plab-range2").value=idx2;render();return;}
  if(p){idx=+p.dataset.i;broken=false;ov.querySelector("input[type=range]").value=idx;render();return;}
  if(e.target.closest(".plab-break")){var L=LABS[cur];
-  if(broken){idx=L.def;broken=false;}else{idx=(cur==="led-kit-5mm"||cur==="buzzer-module")?0:L.vals.length-1;broken=true;}
-  ov.querySelector("input[type=range]").value=idx;render();}
+  if(broken){idx=L.def;idx2=L.def2||0;broken=false;}
+  else{idx=L.brk!=null?L.brk:((cur==="led-kit-5mm"||cur==="buzzer-module")?0:L.vals.length-1);
+   if(L.brk2!=null)idx2=L.brk2;broken=true;}
+  ov.querySelector("input[type=range]").value=idx;
+  if(L.vals2)ov.querySelector(".plab-range2").value=idx2;
+  render();}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(b)open(b.dataset.plab);});
@@ -473,15 +903,31 @@ window.__plabOpen=open;
 
 /* ===== 动手实验室第三栏 ===== */
 var LAB_I18N={
- zh:{tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"不用买零件，先在这里拧一拧。改一个变量，看数字和 3D 一起变；弄坏了也没事，屏幕上坏不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
- en:{tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"No parts needed. Twist a value and watch the numbers and the 3D move together. Break it here — on screen it costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
- ja:{tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"部品を買う前に、ここで値をいじってみてください。数字と3Dが一緒に動きます。壊しても画面の中だけです。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
- ko:{tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"부품을 사기 전에 여기서 값을 바꿔 보세요. 숫자와 3D가 함께 움직입니다. 망가뜨려도 화면 속이라 돈이 들지 않습니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
+ zh:{tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"造物工坊的副产品专栏：主线做整机，这里拆零件。13 个小实验，不用买零件先拧一拧，改一个变量看数字和 3D 一起变；弄坏了也没事，屏幕上坏不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
+ en:{tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"A side column of IdeaForge: the main line builds whole devices, here we take parts apart. 13 experiments — twist a value, watch numbers and 3D move together. Breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
+ ja:{tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"造物工坊の副産物コラム：本編は完成品、ここは部品の分解。実験は13件。値を変えると数字と3Dが一緒に動きます。壊しても画面の中だけです。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
+ ko:{tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"조물공방의 부수 코너: 본선은 완성품, 여기는 부품 분해. 실험 13개. 값을 바꾸면 숫자와 3D가 함께 움직입니다. 망가뜨려도 화면 속이라 공짜입니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
 var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness and current. 10Ω burns it — on screen."],
  "sg90":["SG90 Servo","Angle is really pulse width. Past 180° it stalls and shakes."],
  "hc-sr04":["HC-SR04 Ultrasonic","Move the wall, watch the echo time. Blind zone and timeout included."],
  "dht22":["DHT22 Temp & Humidity","Change temperature, watch dew point and condensation risk."],
- "buzzer-module":["Passive Buzzer","Feed it a frequency, hear the pitch. DC does nothing."]};
+ "buzzer-module":["Passive Buzzer","Feed it a frequency, hear the pitch. DC does nothing."],
+ "ldr-sensor-module":["Light Sensor (LDR)","Change the light, watch resistance, divider voltage and ADC."],
+ "pir-hc-sr501":["PIR Motion Sensor","Distance and movement decide the trigger. Standing still fools it."],
+ "relay-module":["Relay Module","Coil voltage pulls the contacts in. Overload welds them shut."],
+ "ws2812-strip":["WS2812 LED Strip","Brightness × pixel count = current. USB gives up first."],
+ "capacitor-kit":["Capacitor Charging","RC time constant in action. Reverse polarity bulges the can."],
+ "hall-sensor-module":["Hall Switch","Magnet distance vs field strength. Millimetres decide."],
+ "soil-moisture":["Soil Moisture","Water content vs ADC. Dry, just right, or drowned."],
+ "ld2410":["LD2410 Presence Radar","Move/still energy gates. Even a still person counts — within range."]};
+var LAB_CAT={"led-kit-5mm":"act","sg90":"act","hc-sr04":"sense","dht22":"sense","buzzer-module":"act",
+ "ldr-sensor-module":"sense","pir-hc-sr501":"sense","relay-module":"act","ws2812-strip":"act",
+ "capacitor-kit":"power","hall-sensor-module":"sense","soil-moisture":"sense","ld2410":"sense"};
+var LAB_CAT_I18N={
+ zh:{all:"全部",sense:"传感",act:"执行",power:"电源与基础",count:function(n){return n+" 个实验";}},
+ en:{all:"All",sense:"Sensing",act:"Actuators",power:"Power & basics",count:function(n){return n+" experiments";}},
+ ja:{all:"すべて",sense:"センサー",act:"アクチュエータ",power:"電源・基礎",count:function(n){return "実験 "+n+" 件";}},
+ ko:{all:"전체",sense:"센서",act:"액추에이터",power:"전원·기초",count:function(n){return "실험 "+n+"개";}}};
 function labLang(){
  var q=new URLSearchParams(location.search).get("lang");
  var v=q||localStorage.getItem("tangoai_lang")||localStorage.getItem("ohb-lang")||document.documentElement.lang||"zh";
@@ -509,23 +955,46 @@ function buildLabTab(){
  mt.appendChild(labBtn);
  labPanel=document.createElement("section");
  labPanel.id="panel-lab";labPanel.setAttribute("role","tabpanel");labPanel.setAttribute("aria-label",T.head);labPanel.hidden=true;
- var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔"};
+ var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔",
+  "ldr-sensor-module":"☀️","pir-hc-sr501":"🚶","relay-module":"🔌","ws2812-strip":"🌈",
+  "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️"};
+ var CT=LAB_CAT_I18N[lang];
+ var catCount={all:Object.keys(LABS).length};
+ Object.keys(LABS).forEach(function(k){catCount[LAB_CAT[k]]=(catCount[LAB_CAT[k]]||0)+1;});
  var cards=Object.keys(LABS).map(function(slug){
   var title=lang==="zh"?LABS[slug].t:(LAB_EN[slug]?LAB_EN[slug][0]:LABS[slug].t);
   var sub=lang==="zh"?LABS[slug].sub:(LAB_EN[slug]?LAB_EN[slug][1]:LABS[slug].sub);
-  return '<article style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
-   +'<div style="font-size:30px">'+icons[slug]+'</div>'
+  return '<article data-cat="'+LAB_CAT[slug]+'" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
+   +'<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:30px">'+icons[slug]+'</span>'
+   +'<span style="font-size:12px;color:var(--muted,#5b6b62);border:1px solid var(--line,#dce8e0);border-radius:999px;padding:3px 9px">'+CT[LAB_CAT[slug]]+'</span></div>'
    +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+title+'</h3>'
    +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+sub+'</p>'
    +'<button type="button" class="plab-btn" data-plab="'+slug+'" style="align-self:flex-start;margin:0">'+T.go+'</button></article>';
  }).join("");
+ var chips=["all","sense","act","power"].map(function(k){
+  return '<button type="button" data-labcat="'+k+'" style="border:1px solid var(--line,#cbd5cf);background:var(--surface,#fff);color:inherit;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;font-size:14px">'
+   +CT[k]+' · '+catCount[k]+'</button>';}).join("");
  labPanel.innerHTML='<h2><span class="stage-eyebrow">Hands-on Lab</span>'+T.head+'</h2>'
   +'<p style="color:var(--muted,#5b6b62);line-height:1.7;max-width:720px">'+T.sub+'</p>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px">'+chips
+  +'<span data-labcount style="color:var(--muted,#5b6b62);font-size:14px;margin-left:4px">'+CT.count(catCount.all)+'</span></div>'
   +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px">'+cards+'</div>'
   +'<p style="color:var(--muted,#5b6b62);font-size:12px;margin-top:14px">'+T.note+'</p>';
  var pipe=document.getElementById("panel-pipeline");
  if(pipe&&pipe.parentNode)pipe.parentNode.insertBefore(labPanel,pipe.nextSibling);
  else mt.parentNode.insertBefore(labPanel,mt.nextSibling);
+ labPanel.querySelectorAll("[data-labcat]").forEach(function(chip){
+  chip.addEventListener("click",function(){
+   var k=chip.dataset.labcat,shown=0;
+   labPanel.querySelectorAll("[data-labcat]").forEach(function(c){
+    var on=c===chip;c.style.borderColor=on?"#0e9f8f":"";c.style.color=on?"#0b7a6d":"";c.style.fontWeight=on?"700":"";});
+   labPanel.querySelectorAll("article[data-cat]").forEach(function(card){
+    var show=k==="all"||card.dataset.cat===k;card.style.display=show?"flex":"none";if(show)shown++;});
+   var cnt=labPanel.querySelector("[data-labcount]");if(cnt)cnt.textContent=CT.count(shown);
+  });
+ });
+ var firstChip=labPanel.querySelector('[data-labcat="all"]');
+ if(firstChip){firstChip.style.borderColor="#0e9f8f";firstChip.style.color="#0b7a6d";firstChip.style.fontWeight="700";}
  labBtn.addEventListener("click",function(){showLab(true);});
  mt.addEventListener("click",function(e){
   var b=e.target.closest("[data-main-tab]");
