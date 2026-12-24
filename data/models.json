@@ -1170,61 +1170,62 @@
   },
   "pi5-active-cooler": {
    "file": "assets/models/pi5-active-cooler.glb",
-   "bytes": 71560,
-   "route": "photo",
-   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 42480,
+   "route": "ref",
+   "source": "参数化重建：官方产品简报 SC1148 尺寸 63.5×42.5×13.7mm + 官方产品图布局。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    56,
-    65
+    42.5,
+    63.5
    ],
    "form": "hat",
+   "grade": "parametric-rebuild",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "fins",
      "no": 1,
      "side": "front",
-     "name": "SoC / 主芯片",
-     "desc": "铝散热片+温控鼓风扇 PWM最高8000RPM",
-     "posMm": [
-      -4.5,
-      6.8,
-      -5.2
-     ]
-    },
-    {
-     "id": "gpio",
-     "no": 2,
-     "side": "front",
-     "name": "GPIO 排针",
-     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
-     "posMm": [
-      24.0,
-      10.8,
-      -3.2
-     ]
-    },
-    {
-     "id": "ports",
-     "no": 3,
-     "side": "front",
-     "name": "USB / 网口 / 显示接口",
-     "desc": "板边接口示意布局，具体型号见规格。",
+     "name": "一体阳极氧化铝散热鳍片",
+     "desc": "单件铝散热器，预贴导热贴贴合 SoC/RAM/PMIC。官方尺寸 63.5×42.5×13.7mm。",
      "posMm": [
       0,
-      8.8,
-      25.5
+      14,
+      -16
      ]
     },
     {
-     "id": "pwr",
+     "id": "fan",
+     "no": 2,
+     "side": "front",
+     "name": "温控鼓风扇 30×30mm",
+     "desc": "PWM 温控，最高 8000RPM、1.09CFM，接 Pi 5 四针风扇座。",
+     "posMm": [
+      0,
+      16,
+      15
+     ]
+    },
+    {
+     "id": "pins",
+     "no": 3,
+     "side": "front",
+     "name": "弹簧卡扣 ×2",
+     "desc": "对准 Pi 5 散热器专用孔按压固定，装后不建议拆除。",
+     "posMm": [
+      -17,
+      13,
+      -26
+     ]
+    },
+    {
+     "id": "cable",
      "no": 4,
      "side": "front",
-     "name": "供电接口",
-     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "name": "四针风扇线",
+     "desc": "5V 供电 + PWM + 转速反馈。",
      "posMm": [
-      -23.0,
-      5.8,
-      11.7
+      15.6,
+      14,
+      30
      ]
     },
     {
@@ -1232,7 +1233,7 @@
      "no": 5,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为导热贴与鳍片根部，贴合主板芯片。",
      "posMm": [
       0,
       -4,
@@ -1243,49 +1244,74 @@
   },
   "pi5-official-case": {
    "file": "assets/models/pi5-official-case.glb",
-   "bytes": 44044,
-   "route": "photo",
-   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 23944,
+   "route": "ref",
+   "source": "参数化重建：官方产品简报 SC1159 尺寸 98.5×70.3×33mm + 官方产品图布局。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    70,
-    98
+    70.3,
+    98.5
    ],
    "form": "box",
+   "grade": "parametric-rebuild",
    "hotspots": [
     {
-     "id": "screen",
+     "id": "base",
      "no": 1,
      "side": "front",
-     "name": "屏幕 / 主面板",
-     "desc": "四件套ABS外壳内置温控风扇+散热片",
+     "name": "红色底座",
+     "desc": "四件套卡扣外壳之一，底部散热槽 + 硅胶脚垫。官方尺寸 98.5×70.3×33mm。",
      "posMm": [
       0,
-      8.0,
-      -7.8
+      8,
+      30
      ]
     },
     {
-     "id": "usb",
+     "id": "frame",
      "no": 2,
      "side": "front",
-     "name": "USB / 供电",
-     "desc": "充电、烧录与数据接口示意。",
+     "name": "白色中框",
+     "desc": "预留 USB/网口/USB-C/HDMI 开口，免工具卡扣拆装。",
      "posMm": [
       0,
-      7.0,
-      47.0
+      24,
+      40
      ]
     },
     {
-     "id": "body",
+     "id": "fan",
      "no": 3,
      "side": "front",
-     "name": "机身",
-     "desc": "整机外壳重建示意，尺寸见标注。",
+     "name": "内置温控风扇",
+     "desc": "接 Pi 5 四针风扇座，最高 8000RPM、2.79CFM；附 12×17×4mm 自粘散热片。",
      "posMm": [
-      32.0,
-      7.0,
-      29.4
+      0,
+      30,
+      -6
+     ]
+    },
+    {
+     "id": "lid",
+     "no": 4,
+     "side": "front",
+     "name": "白色上盖",
+     "desc": "可拆上盖露出风扇与 GPIO/排线槽；360° 进风缝在盖下。",
+     "posMm": [
+      10,
+      35,
+      20
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "底座背面散热槽与堆叠安装特征。",
+     "posMm": [
+      0,
+      -4,
+      0
      ]
     }
    ]
@@ -26820,45 +26846,118 @@
   },
   "orange-pi-zero-2-h616": {
    "file": "assets/models/orange-pi-zero-2-h616.glb",
-   "bytes": 60664,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 160476,
+   "route": "ref",
+   "source": "参数化重建：香橙派官方产品页尺寸 53×60mm + 卡片实拍布局。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    53.0,
+    60.0
    ],
-   "form": "module",
+   "form": "sbc",
+   "grade": "parametric-rebuild",
    "hotspots": [
     {
-     "id": "main",
+     "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "全志 H616 四核 A53、1GB、千兆、WiFi/BT、迷你板",
+     "name": "全志 H616",
+     "desc": "四核 Cortex-A53 1.5GHz + Mali-G31；官方尺寸 53×60mm 重建。",
      "posMm": [
-      0,
-      7,
-      -3.4
+      -6,
+      4.5,
+      2
      ]
     },
     {
-     "id": "iface",
+     "id": "ram",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "LPDDR3 1GB",
+     "desc": "双颗内存颗粒。",
      "posMm": [
-      12.0,
+      10,
+      4,
+      1
+     ]
+    },
+    {
+     "id": "rj45",
+     "no": 3,
+     "side": "front",
+     "name": "千兆 RJ45",
+     "desc": "板载千兆以太网口。",
+     "posMm": [
+      -14,
+      16,
+      -23
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 4,
+     "side": "front",
+     "name": "USB 2.0 Type-A",
+     "desc": "USB 主机口，另有 USB-C 供电。",
+     "posMm": [
+      8,
+      10,
+      -25
+     ]
+    },
+    {
+     "id": "usbc",
+     "no": 5,
+     "side": "front",
+     "name": "USB-C 供电",
+     "desc": "5V 供电口。",
+     "posMm": [
+      20,
+      6,
+      -18
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 6,
+     "side": "front",
+     "name": "26 针 GPIO + 调试串口",
+     "desc": "双侧排针，含 UART 调试口。",
+     "posMm": [
+      24.5,
+      8,
+      0
+     ]
+    },
+    {
+     "id": "wifi",
+     "no": 7,
+     "side": "front",
+     "name": "Wi-Fi/蓝牙 + IPEX 天线座",
+     "desc": "双频 Wi-Fi 5 + BT 5.0，外置天线。",
+     "posMm": [
+      -16,
       5,
-      10.5
+      20
+     ]
+    },
+    {
+     "id": "sd",
+     "no": 8,
+     "side": "front",
+     "name": "microSD 卡槽",
+     "desc": "系统卡槽。",
+     "posMm": [
+      14,
+      5,
+      24
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 9,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与丝印。",
      "posMm": [
       0,
       -4,
@@ -27114,45 +27213,106 @@
   },
   "radxa-zero-s905y2": {
    "file": "assets/models/radxa-zero-s905y2.glb",
-   "bytes": 63944,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 154452,
+   "route": "ref",
+   "source": "参数化重建：Radxa 官方文档尺寸 65×30mm + 卡片实拍布局。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    30.0,
+    65.0
    ],
-   "form": "module",
+   "form": "sbc",
+   "grade": "parametric-rebuild",
    "hotspots": [
     {
-     "id": "main",
+     "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "S905Y2 四核 A53 1.8GHz、0.5–4GB、Zero 尺寸、WiFi/BT",
+     "name": "晶晨 S905Y2",
+     "desc": "四核 Cortex-A53 1.8GHz + Mali-G31；官方尺寸 65×30mm 重建。",
      "posMm": [
-      0,
-      7,
-      -3.4
+      -1,
+      4.5,
+      -8
      ]
     },
     {
-     "id": "iface",
+     "id": "ram",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "LPDDR4 / eMMC",
+     "desc": "0.5–4GB LPDDR4、板载 eMMC（版本可选）。",
      "posMm": [
-      12.0,
+      -1,
+      4,
+      8
+     ]
+    },
+    {
+     "id": "gpio",
+     "no": 3,
+     "side": "front",
+     "name": "40 针 GPIO 孔",
+     "desc": "2×20 孔距 2.54mm，兼容树莓派 Zero 形态。",
+     "posMm": [
+      -11.4,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "sd",
+     "no": 4,
+     "side": "front",
+     "name": "microSD 卡槽",
+     "desc": "系统卡槽。",
+     "posMm": [
+      12.2,
       5,
-      10.5
+      25
+     ]
+    },
+    {
+     "id": "usbc",
+     "no": 5,
+     "side": "front",
+     "name": "USB-C ×2",
+     "desc": "USB 3.0 OTG + 供电口。",
+     "posMm": [
+      12.8,
+      6,
+      7
+     ]
+    },
+    {
+     "id": "hdmi",
+     "no": 6,
+     "side": "front",
+     "name": "Micro HDMI",
+     "desc": "4K60 输出（官方文档口径，非 mini HDMI）。",
+     "posMm": [
+      12.8,
+      6,
+      -11
+     ]
+    },
+    {
+     "id": "wifi",
+     "no": 7,
+     "side": "front",
+     "name": "Wi-Fi/蓝牙屏蔽罩",
+     "desc": "板载无线模块与天线区。",
+     "posMm": [
+      3,
+      4.5,
+      -24
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 8,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与测试点。",
      "posMm": [
       0,
       -4,
