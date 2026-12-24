@@ -68,6 +68,37 @@ var LABS={
   +'<text x="392" y="212" fill="#a7f3d0" font-size="13">GND</text>'
   +(smoke?'<text x="398" y="38" fill="#fca5a5" font-size="22">💨 烧了</text>':'')
   +'<text x="30" y="215" fill="#d1fae5" font-size="13">电流 '+c.I.toFixed(1)+' mA → 亮度随电流走</text></svg>';}},
+"pull-up-down":{t:"上拉下拉与浮空输入",sub:"输入引脚不接上拉/下拉就是浮空，读数被噪声牵着乱跳。电阻固定 10kΩ，切换模式、按按钮，看 GPIO 电平稳不稳。",
+ vals:[0,1,2],unit:"",fmt:["上拉","下拉","浮空"],def:0,label:"引脚模式（电阻 10kΩ）",brk:2,
+ vals2:[0,1],unit2:"",fmt2:["松开","按下"],def2:0,label2:"按钮",brk2:0,
+ formula:"上拉：松开=3.3V、按下=0V（按钮接 GND）；下拉反之。按下时电阻电流 I=3.3/10kΩ=0.33mA。ESP32 判高 ≥2.48V、判低 ≤0.83V，中间为不定区。",
+ calc:function(mode,pressed){var floating=mode===2&&!pressed;
+  var volts=pressed?(mode===1?3.3:0):mode===0?3.3:mode===1?0:1.65;
+  var level=floating?2:volts>1.65?1:0;
+  return{read:[["GPIO 电压",floating?"随机抖动":volts.toFixed(1)+" V",floating],["读数",floating?"不定（假触发）":level===1?"HIGH":"LOW",floating],["电阻电流",mode===2?"—":"0.33 mA",false]],
+  msg:floating?"💥 浮空了：引脚没接任何确定电平，手指靠近、旁边线翻转都能让它乱跳，程序会读到一串假按键。这就是为什么输入引脚必须上拉或下拉。":mode===2?"按钮按下把引脚硬拉到地，读数暂时确定；一松手又浮空。":"✅ "+(mode===0?"上拉":"下拉")+"给了引脚一个确定的家：松开读"+(mode===0?"高":"低")+"，按下翻转。INPUT_PULLUP 就是开芯片内部上拉。",
+  bad:floating,mode:mode,pressed:!!pressed,level:level};},
+ svg:function(c){return simpleSvg("上拉/下拉/浮空",c.level===2?"? V":(c.level===1?"3.3 V":"0 V"),["上拉","下拉","浮空"][c.mode]+" · "+(c.pressed?"按下":"松开"),c.level===2?0.5:c.level,c.level===2?"#d8a83a":"#2e9a6a");}},
+"button-debounce":{t:"按钮去抖：一次按下别数成十次",sub:"机械触点按下会弹跳几毫秒。放大波形，比较无去抖、延时去抖、状态机三种方式的误触发次数。",
+ vals:[0,1,2,5,10,20,30],unit:"ms",def:3,label:"触点抖动时长",brk:6,
+ vals2:[0,1,2],unit2:"",fmt2:["无去抖","延时去抖","状态机"],def2:0,label2:"去抖方式",brk2:0,
+ formula:"教学模型：抖动窗内触点约每 0.7ms 翻转一次，原始边沿≈抖动/0.7+1。延时去抖等 20ms 再读；状态机每 5ms 采样、连续 3 次一致才认（约 15ms）。",
+ calc:function(bounce,method){var raw=bounce===0?1:Math.ceil(bounce/0.7)+1;
+  var trig=method===0?raw:method===1?(bounce<=20?1:1+Math.ceil((bounce-20)/7)):(bounce<15?1:2);
+  var lat=method===0?0:method===1?20:15,falseTrig=trig-1;
+  return{read:[["原始边沿",raw+" 个",raw>1],["计为触发",trig+" 次",falseTrig>0],["响应延迟",lat+" ms",false]],
+  msg:falseTrig>0?(method===0?"💥 一次按下被数成 "+trig+" 次：触点弹跳的每个边沿都被当成新按键。计数器跳数、菜单乱翻，多半是它。":"⚠️ 抖动 "+bounce+"ms 超出了这种去抖的耐心，还是漏了 "+falseTrig+" 次误触发。"):bounce===0?"理想触点一次到位——真实机械按钮没有这么乖，典型抖动 1–10ms。":"✅ "+["无去抖","延时去抖","状态机"][method]+"把抖动吃掉了：只认 1 次，代价是晚 "+lat+"ms 响应，人手指感觉不到。",
+  bad:falseTrig>0,bounce:bounce,method:method,triggers:trig};},
+ svg:function(c){return simpleSvg("按钮去抖","触发 "+c.triggers+" 次","抖动 "+c.bounce+"ms",Math.min(1,c.triggers/12),c.triggers>1?"#dc2626":"#2e9a6a");}},
+"pwm-duty":{t:"PWM 占空比：频率与占空比双滑杆",sub:"波形、LED 亮度、电机转速一起变。频率太低，LED 闪烁直接看见；占空比就是等效电压的旋钮。",
+ vals:[5,10,25,50,100,250,1000,5000,20000],unit:"Hz",def:6,label:"PWM 频率",brk:0,
+ vals2:[0,10,25,50,75,90,100],unit2:"%",def2:3,label2:"占空比",brk2:3,
+ formula:"LED 支路平均电压 = 3.3V × 占空比；LED 峰值电流按限流电阻设计为 10mA。电机由独立 5V 电源经驱动供电、同一占空比调速，转速按 5V/3000rpm 粗估（GPIO 只给信号，不直接带电机）。",
+ calc:function(freq,duty){var vavg=3.3*duty/100,rpm=Math.round(3000*duty/100),flicker=freq<50&&duty>0&&duty<100;
+  return{read:[["LED 平均电压",vavg.toFixed(2)+" V",false],["LED 平均电流",(10*duty/100).toFixed(1)+" mA",false],["电机转速（粗估）",rpm+" rpm",flicker]],
+  msg:flicker?"⚠️ 频率太低，LED 在人眼前一闪一闪（临界闪烁融合频率约 50–90Hz）。调光至少几百 Hz，电机还要躲开可闻噪声段。":duty===0?"占空比 0%：一直低电平，LED 熄、电机停。":duty===100?"占空比 100%：一直高电平，等于直流全开。analogWrite(255) 就是它。":freq>=20000?"✅ 20kHz 超出人耳，电机不啸叫；但开关损耗更高，普通调光 1kHz 左右足够。":"✅ 频率够高时眼睛和电机惯性都只认平均值：占空比就是「等效电压」的旋钮。",
+  bad:flicker,freq:freq,duty:duty};},
+ svg:function(c){return simpleSvg("PWM 占空比",c.duty+"%",c.freq+"Hz · 平均 "+(3.3*c.duty/100).toFixed(2)+"V",c.duty/100,c.freq<50?"#d8a83a":"#2e9a6a");}},
 "sg90":{t:"SG90 舵机：调角度看脉宽",sub:"舵机不认角度，认脉冲宽度。50Hz PWM 里高电平有多宽，舵盘就转到哪。",
  vals:[0,30,45,90,135,180,200],unit:"°",def:3,label:"目标角度",
  formula:"脉宽 ≈ 544µs + 角度 × (2400−544)/180（Arduino Servo 库口径，个体有偏差需校准）；周期 20ms（50Hz），占空比 = 脉宽/20ms。",
@@ -124,6 +155,15 @@ var LABS={
   +'<text x="62" y="42" fill="#fff" font-size="15" font-weight="700">无源蜂鸣器</text><text x="72" y="182" fill="#a7f3d0" font-size="12">+ 极性别接反</text>'
   +(c.f?'<path d="'+pts+'" fill="none" stroke="#38bdf8" stroke-width="3"/>':'<line x1="190" y1="70" x2="500" y2="70" stroke="#ef4444" stroke-width="3"/><text x="250" y="55" fill="#fca5a5" font-size="15">直流 = 一条直线，不振动</text>')
   +'<text x="200" y="205" fill="#d1fae5" font-size="14">'+(c.f?("方波 "+c.f+" Hz，周期 "+(1000/c.f).toFixed(2)+" ms"):"频率 0 Hz")+'</text></svg>';}},
+"voltage-divider":{t:"分压与负载效应：拖负载看电压下垂",sub:"分压公式算得再准，接上负载就下垂。R2 固定 1kΩ，拖 R1 和负载，看分压点电压怎么塌——分压能测电压，不能当电源。",
+ vals:[100,220,470,1000,2200,4700,10000],unit:"",fmt:["100Ω","220Ω","470Ω","1kΩ","2.2kΩ","4.7kΩ","10kΩ"],def:3,label:"上臂电阻 R1（R2 固定 1kΩ）",brk:6,
+ vals2:[0,100000,10000,1000,100,10],unit2:"",fmt2:["无负载","ADC 100kΩ","10kΩ","1kΩ","100Ω","电机≈10Ω"],def2:0,label2:"负载（并在 R2 上）",brk2:5,
+ formula:"Vout = 5 × (R2∥RL)/(R1 + R2∥RL)，R2=1kΩ；空载时 RL=∞ 退化为 5×R2/(R1+R2)。电机转速按额定 5V/3000rpm 与电压成正比粗估。",
+ calc:function(r1,rl){var r2=1000,vnl=5*r2/(r1+r2),rpar=rl===0?r2:r2*rl/(r2+rl),vout=5*rpar/(r1+rpar),sag=1-vout/vnl,motor=rl===10,rpm=Math.round(3000*vout/5),collapsed=sag>0.5;
+  return{read:[["空载电压",vnl.toFixed(2)+" V",false],["带载电压 Vout",vout.toFixed(2)+" V",collapsed],[motor?"电机转速（粗估）":"下垂",motor?rpm+" rpm":Math.round(sag*100)+"%",sag>0.1]],
+  msg:collapsed?(motor?"💥 电压塌了：分压电阻供不出电机要的电流，Vout 被拖到接近 0，电机转不动。分压只能「量」电压，不能当电源——供电要用稳压芯片或 MOSFET 开关。":"💥 负载太重，分压点被拖垮：公式算的电压只在负载电流远小于分压电流时成立。"):sag>0.1?"⚠️ 已经下垂超过 10%：负载在跟 R2 抢电流。经验法则：分压电流至少是负载电流的 10 倍。":rl===0?"✅ 空载时公式精确成立。现在接个负载试试——先接 ADC 输入，再一路加重到电机。":"✅ 负载够轻，下垂可忽略。ADC 输入这类高阻负载，分压用得很安心。",
+  bad:collapsed,vout:vout,sag:sag,rpmFrac:motor?vout/5:0};},
+ svg:function(c){return simpleSvg("分压与负载",c.vout.toFixed(2)+" V","下垂 "+Math.round(c.sag*100)+"%",c.vout/5,c.sag>0.5?"#dc2626":"#2e9a6a");}},
 "ldr-sensor-module":{t:"光敏电阻：调光照看分压",sub:"光越强，阻值越小。模块把阻值变成分压电压，ADC 读到的就是这个电压——不是直接读 lux。",
  vals:[0,1,10,50,200,500,1000,10000,50000],unit:"lux",def:4,label:"光照强度",brk:8,
  formula:"GL5528 量级估算：R ≈ 10kΩ × (10/lux)^0.6（个体差异大）；与 1kΩ 分压，V = 3.3 × 1k/(R+1k)；12 位 ADC 读数 = 4095 × V/3.3。",
@@ -188,7 +228,33 @@ var LABS={
   var present=d<=6&&use>=25;
   return{read:[["移动能量",mv+" / 100",mv<25],["静止能量",st+" / 100",st<25],["判定",present?"有人在场":"无人",!present]],
   msg:d>6?"💥 超过约 6m 量程：能量值再高也不算数，门限外就是盲区。房间大就多装一个或换更远型号。":!present?"⚠️ 能量低于阈值 25：会被判无人。静止太久/距离太远时，调低对应门限阈值，但要防窗帘、风扇误报。":"✅ 有人在场。"+(mode===0?"连静止都能测，这正是它比 PIR 强的地方。":"移动能量最容易超阈值，难点从来是静止判定和误报。"),bad:!present,d:d,mode:mode,mv:mv,st:st,present:present};},
- svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}},"christmas-tree":{t:"🎄 圣诞树点灯（节日限定）",sub:"平安夜点灯：开场暗场飘雪，彩灯逐层亮起；常亮、呼吸、流水、随机四种模式，亮度与雪量可调（场景基于泉提供的参考实现）。右边这笔账按 120 颗 WS2812 满白估算。",
+ svg:function(c){return simpleSvg("LD2410",c.d+" m",c.present?"有人在场":"无人",Math.max(c.mv,c.st)/100,"#2dd4bf");}},"mosfet-flyback":{t:"MOSFET 与续流二极管",sub:"MOSFET 驱动电机，关断瞬间电感反扑出电压尖峰。默认有续流二极管安全关断——点故意弄坏，拆掉二极管看烧管。",
+ vals:[1,5,10,50,100],unit:"mH",def:2,label:"电机电感 L",brk:2,
+ vals2:[0.1,0.5,1,2,3],unit2:"A",def2:2,label2:"导通电流 I",brk2:2,
+ formula:"储能 E=½LI²；无二极管尖峰理论 V≈I×√(L/C杂散)（C杂散取 100pF 教学假设，实际被雪崩钳位，AO3400 额定 30V）；有二极管 Vds≈5V+0.7V，续流衰减 τ=L/R线圈（R 取 5Ω）。",
+ calc:function(lMh,i0,brk){var burnt=!!brk,energy=0.5*(lMh/1000)*i0*i0*1000;
+  var spike=i0*Math.sqrt((lMh/1000)/100e-12),tau=(lMh/1000/5)*1000;
+  return{read:[["电感储能 ½LI²",(energy<1?energy.toFixed(2):energy.toFixed(1))+" mJ",false],
+   ["关断尖峰 Vds",burnt?("理论 "+(spike>=1000?(spike/1000).toFixed(1)+"kV":Math.round(spike)+"V")):"≈5.7 V",burnt],
+   ["额定 / 续流 τ",burnt?"额定仅 30V":"30V · τ="+tau.toFixed(1)+"ms",burnt]],
+  msg:burnt?"💥 烧管了：关断瞬间电感电流无路可走，电压冲到把 MOSFET 雪崩击穿。继电器、电机、电磁阀这类感性负载，续流二极管不是选配。":"✅ 安全关断：电感电流改道经二极管续流，按 τ="+tau.toFixed(1)+"ms 衰减，Vds 只到约 5.7V。点故意弄坏拆掉二极管对比。",
+  bad:burnt,on:false,diode:!burnt,burnt:burnt,spikeFrac:burnt?1:0.1};},
+ svg:function(c){return simpleSvg("MOSFET 续流",c.burnt?"烧管了":"安全关断",c.diode?"有续流二极管":"无续流二极管",c.spikeFrac,c.burnt?"#dc2626":"#2e9a6a");}},
+"h-bridge":{t:"H 桥正反转：四只开关管",sub:"四只开关管决定电机正转、反转、刹车、滑行。同侧上下管一起导通就是电源短路——点故意弄坏看冒烟，真机别试。",
+ vals:[0,1,2,3],unit:"",fmt:["正转","反转","刹车","滑行"],def:0,label:"工作模式",brk:0,
+ vals2:[0,25,50,75,100],unit2:"%",def2:3,label2:"PWM 占空比（调速）",brk2:3,
+ formula:"正转 Q1+Q4、反转 Q3+Q2、刹车 Q2+Q4、滑行全关；电机电压=±5V×占空比，转速按 5V/3000rpm 粗估。直通电流按回路电阻约 0.2Ω 估：5/0.2=25A。",
+ calc:function(mode,duty,brk){var presets=[[1,0,0,1],[0,1,1,0],[0,1,0,1],[0,0,0,0]];
+  var short=!!brk,q=short?[1,1,0,1]:presets[mode];
+  var vm=short?0:mode===0?5*duty/100:mode===1?-5*duty/100:0;
+  var rpm=Math.round(3000*vm/5);
+  return{read:[["导通的管子",q.map(function(v,i){return v?"Q"+(i+1):null;}).filter(Boolean).join("+")||"无",short],
+   ["电机电压",(vm>=0?"+":"")+vm.toFixed(1)+" V",short],
+   ["状态",short?"短路 ≈25A":["正转","反转","刹车","滑行"][mode]+" · "+rpm+" rpm",short]],
+  msg:short?"💥 同侧直通：电源被上下管直接短路，电流冲到约 25A，管子冒烟。真实驱动芯片靠死区时间保证换向时先关后开，绝不重叠。":vm!==0?"✅ 对角导通，电流"+(vm>0?"左上→电机→右下":"右上→电机→左下")+"，电机"+(vm>0?"正":"反")+"转。占空比调速，换对角换向。":mode===2?"刹车：电机两端被短接到同一电位，转子动能变成电流快速耗掉，停得比滑行快得多。":"滑行：四管全关，电机靠惯性慢慢停。注意反电动势——高速滑行时电机端电压可能超过电源。",
+  bad:short,q:q,vmFrac:vm/5,short:short};},
+ svg:function(c){return simpleSvg("H 桥正反转",c.short?"直通短路!":(c.vmFrac>=0?"+":"")+(c.vmFrac*5).toFixed(1)+" V",c.short?"短路电流约 25A":"电机 "+Math.round(3000*c.vmFrac)+" rpm",Math.abs(c.vmFrac),c.short?"#dc2626":"#2e9a6a");}},
+"christmas-tree":{t:"🎄 圣诞树点灯（节日限定）",sub:"平安夜点灯：开场暗场飘雪，彩灯逐层亮起；常亮、呼吸、流水、随机四种模式，亮度与雪量可调（场景基于泉提供的参考实现）。右边这笔账按 120 颗 WS2812 满白估算。",
  vals:[10,25,50,75,100],unit:"%",def:1,label:"灯串亮度（满白估算）",brk:4,
  vals2:[0,1,2,3],unit2:"",def2:1,label2:"灯光模式",fmt2:["常亮","呼吸","流水","随机"],
  formula:"和 WS2812 实验同一笔账：单颗满白约 60mA，120 颗 × 亮度% × 60mA。真实彩色图案平均电流远低于满白估算，软件钳亮度上限是最便宜的保险。场景基于泉提供的参考实现（来源已标注）；右侧控件直接控制树：点灯、模式、亮度、雪量、辉光、旋转、视角。电流按模式平均系数估算（常亮1/呼吸0.65/流水0.5/随机0.57）。",
@@ -1742,7 +1808,320 @@ function buildChristmasTree(){
  }};
 }
 
-var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer,"ldr-sensor-module":buildLDR,"pir-hc-sr501":buildPIR,"relay-module":buildRelay,"ws2812-strip":buildWS2812,"capacitor-kit":buildCapacitor,"hall-sensor-module":buildHall,"soil-moisture":buildSoil,"ld2410":buildLD2410,"christmas-tree":buildChristmasTree};
+/* ===== 第一批地基实验场景（2026-12-24）：分压/上拉下拉/去抖/PWM/MOSFET/H桥 ===== */
+function breadMesh(){
+ var side=mat(0xe9e4d4,.72);
+ var bb=new THREE.Mesh(new THREE.BoxGeometry(4.9,.22,1.95),
+  [side,side,texMat(breadTex(),.66),side,side,side]);
+ bb.position.y=-.62;bb.castShadow=true;bb.receiveShadow=true;return bb;
+}
+function resistorMesh(bandHex){
+ var res=new THREE.Group();
+ var prof=[];[[0,-.52],[.10,-.52],[.155,-.40],[.175,-.18],[.175,.18],[.155,.40],[.10,.52],[0,.52]]
+  .forEach(function(q){prof.push(new THREE.Vector2(q[0],q[1]));});
+ var body=new THREE.Mesh(new THREE.LatheGeometry(prof,32),mat(0xc9a06b,.46));
+ body.rotation.z=Math.PI/2;body.castShadow=true;res.add(body);
+ bandHex.forEach(function(c,i){
+  var b=cyl(.179,.179,.085,c,.42);b.rotation.z=Math.PI/2;b.position.x=-.30+i*.185;res.add(b);});
+ var legL=cyl(.026,.026,.62,0xb8bcc2,.3,.9);legL.rotation.z=Math.PI/2;legL.position.x=-.8;res.add(legL);
+ var legR=cyl(.026,.026,.62,0xb8bcc2,.3,.9);legR.rotation.z=Math.PI/2;legR.position.x=.8;res.add(legR);
+ return res;
+}
+function motorMesh(){
+ var g=new THREE.Group();
+ var body=cyl(.42,.42,1.05,0x8f979f,.34,.85,36);body.rotation.z=Math.PI/2;g.add(body);
+ var cap=cyl(.34,.42,.22,0x3a3f45,.5,.4,36);cap.rotation.z=Math.PI/2;cap.position.x=-.62;g.add(cap);
+ var ring=cyl(.435,.435,.1,0xb03028,.5,.3,36);ring.rotation.z=Math.PI/2;ring.position.x=.38;g.add(ring);
+ var shaft=cyl(.055,.055,.5,0xd8dce2,.25,.95,20);shaft.rotation.z=Math.PI/2;shaft.position.x=.75;g.add(shaft);
+ var fan=new THREE.Group();fan.position.x=1.02;
+ for(var i=0;i<3;i++){
+  var blade=rbox(.05,.78,.3,.02,0x2e7d6b,.5);blade.position.y=.34;
+  var holder=new THREE.Group();holder.rotation.x=(i*Math.PI*2)/3;holder.add(blade);fan.add(holder);}
+ var hub=cyl(.13,.13,.12,0x23262b,.5,.4,24);hub.rotation.z=Math.PI/2;fan.add(hub);
+ g.add(fan);
+ var foot=rbox(.8,.16,.7,.03,0x3a3f45,.6);foot.position.y=-.5;g.add(foot);
+ return {group:g,fan:fan};
+}
+function scopeMesh(w,h){
+ var g=new THREE.Group();
+ var shell=rbox(w+.24,h+.24,.34,.06,0x2b2f36,.5,.25);g.add(shell);
+ var cv=document.createElement("canvas");cv.width=512;cv.height=Math.round(512*h/w);
+ var tx=new THREE.CanvasTexture(cv);
+ var screen=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx}));
+ screen.position.z=.185;g.add(screen);
+ var knob=cyl(.11,.11,.1,0x17191d,.5,.4,24);knob.rotation.x=Math.PI/2;
+ knob.position.set(w/2-.02,-h/2-.02,.2);g.add(knob);
+ return {group:g,draw:function(fn){
+  var ctx=cv.getContext("2d");if(!ctx)return;
+  ctx.fillStyle="#0b1f1a";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle="rgba(120,220,190,.18)";ctx.lineWidth=1;
+  for(var x=0;x<=cv.width;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
+  for(var y=0;y<=cv.height;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+  fn(ctx,cv.width,cv.height);tx.needsUpdate=true;
+ }};
+}
+function barMeter(x,z,color){
+ var g=new THREE.Group();g.position.set(x,0,z);
+ var bg=rbox(.4,2.0,.4,.05,0x23262b,.5);bg.position.y=.32;g.add(bg);
+ var barMat=new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:.5,roughness:.4});
+ var bar=new THREE.Mesh(new THREE.BoxGeometry(.26,1,.26),barMat);
+ bar.position.set(0,-.55,.12);g.add(bar);
+ for(var tk=0;tk<6;tk++){var tick=box(.34,.025,.02,0xd8dce2,.5);
+  tick.position.set(0,-.5+tk*.34,.22);g.add(tick);}
+ return {group:g,set:function(frac,bad){
+  var h=Math.max(.03,Math.min(1,frac)*1.8);
+  bar.scale.y=h;bar.position.y=-.55+h/2;
+  barMat.color.setHex(bad?0xb03028:color);barMat.emissive.setHex(bad?0xb03028:color);
+ }};
+}
+function dynLabel(scale,color){
+ var sp=label("",scale,color);var last="";
+ return {sprite:sp,set:function(text){
+  if(text===last)return;last=text;
+  var nl=label(text,scale,color);
+  sp.material.map=nl.material.map;sp.material.needsUpdate=true;
+ }};
+}
+function buildDivider(){
+ var g=new THREE.Group();g.add(breadMesh());
+ var bat=rbox(.72,.95,.6,.05,0x2b2f36,.5);bat.position.set(-2.35,-.05,-.45);g.add(bat);
+ var batTop=cyl(.13,.13,.12,0xc9a84c,.3,.9,24);batTop.position.set(-2.35,.48,-.45);g.add(batTop);
+ var r1=resistorMesh([0x7a3b1e,0x1c1c1c,0xa52a21,0xb08d3e]);r1.position.set(-1.35,-.05,.3);g.add(r1);
+ var r2=resistorMesh([0xa52a21,0xa52a21,0x7a3b1e,0xb08d3e]);r2.position.set(.45,-.05,.3);g.add(r2);
+ g.add(wire([[-2.35,.5,-.45],[-2.3,.35,.1],[-2.15,-.02,.3]],0xb03028,.04));
+ g.add(wire([[1.25,-.05,.3],[1.7,-.3,.1],[1.95,-.5,-.3]],0x26282c,.04));
+ var node=new THREE.Mesh(new THREE.SphereGeometry(.11,20,16),
+  new THREE.MeshStandardMaterial({color:0xf5c542,emissive:0xd8a83a,emissiveIntensity:.7,roughness:.35}));
+ node.position.set(-.45,-.05,.3);g.add(node);
+ var motor=motorMesh();motor.group.position.set(.75,-.08,-.75);g.add(motor.group);
+ g.add(wire([[-.45,-.05,.3],[-.1,-.3,-.35],[.25,-.15,-.7]],0xd8a83a,.035));
+ g.add(wire([[1.15,-.2,-.75],[1.7,-.45,-.5],[1.95,-.5,-.3]],0x26282c,.035));
+ var bar=barMeter(2.35,.45,0x2e9a6a);g.add(bar.group);
+ var l1=label("5V",.85,"#ffd9a0");l1.position.set(-2.35,.95,-.45);g.add(l1);
+ var l2=label("R1",.8);l2.position.set(-1.35,.42,.3);g.add(l2);
+ var l3=label("R2",.8);l3.position.set(.45,.42,.3);g.add(l3);
+ var l4=label("负载/电机",1.05);l4.position.set(.75,.72,-.75);g.add(l4);
+ var vLabel=dynLabel(1.1,"#ffe1b0");vLabel.sprite.position.set(-.45,.62,.3);g.add(vLabel.sprite);
+ var l5=label("Vout",.85,"#ffe1b0");l5.position.set(2.35,1.62,.45);g.add(l5);
+ var angle=0,lastT=0;
+ return{group:g,update:function(c,v,t){
+  var dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
+  angle+=dt*c.rpmFrac*26;motor.fan.rotation.x=angle;
+  bar.set(c.vout/5,c.sag>.5);
+  node.material.emissiveIntensity=.25+(c.vout/5)*.9;
+  vLabel.set(c.vout.toFixed(2)+"V");
+ }};
+}
+function buildPullup(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(2.5,1.7,0x1d4e89,"ESP32");pcb.position.set(-1.55,-.62,0);g.add(pcb);
+ var chip=rbox(.95,.16,.95,.03,0x1c1e22,.45);chip.position.set(-1.85,-.45,0);g.add(chip);
+ var shield=rbox(.7,.1,.7,.03,0xb9bec6,.3,.9);shield.position.set(-1.85,-.33,0);g.add(shield);
+ pinRow(g,-2.6,-.95,.68,6,.34,0);
+ var ledMat=new THREE.MeshStandardMaterial({color:0x2e8a4a,emissive:0x2ecc71,emissiveIntensity:1.4,roughness:.3});
+ var led=new THREE.Mesh(new THREE.SphereGeometry(.13,20,16),ledMat);
+ led.position.set(-.85,-.4,-.55);g.add(led);
+ var ledGlow=glowSprite("rgba(80,255,160,.5)");ledGlow.position.copy(led.position);g.add(ledGlow);
+ var res=resistorMesh([0xd8b13a,0x5b3a8e,0xc46a1e,0xb08d3e]);
+ res.rotation.z=Math.PI/2;res.position.set(.35,.15,-.55);g.add(res);
+ var btnBase=rbox(.85,.3,.85,.05,0x23262b,.55);btnBase.position.set(.55,-.5,.45);g.add(btnBase);
+ var cap=cyl(.3,.34,.26,0xb03028,.45,0,36);cap.position.set(.55,-.22,.45);g.add(cap);
+ g.add(wire([[-.85,-.45,-.2],[-.2,-.5,.1],[.2,-.45,.45]],0xd8a83a,.035));
+ g.add(wire([[.9,-.5,.45],[1.6,-.55,.2],[2.1,-.5,-.3]],0x26282c,.035));
+ var l1=label("ESP32",1.0);l1.position.set(-1.7,.25,0);g.add(l1);
+ var l2=label("按钮",.85);l2.position.set(.55,.35,.45);g.add(l2);
+ var modeLabel=dynLabel(1.15,"#ffe1b0");modeLabel.sprite.position.set(.35,1.15,-.55);g.add(modeLabel.sprite);
+ var gpioLabel=dynLabel(1.05,"#b8f2d4");gpioLabel.sprite.position.set(-.85,.15,-.55);g.add(gpioLabel.sprite);
+ var capY=-.22;
+ return{group:g,update:function(c){
+  var targetY=c.pressed?-.36:-.22;
+  capY+=(targetY-capY)*.35;cap.position.y=capY;
+  res.visible=c.mode!==2;
+  modeLabel.set(c.mode===0?"上拉电阻":c.mode===1?"下拉电阻":"浮空·无电阻");
+  if(c.level===2){
+   ledMat.emissive.setHex(0xf5c542);ledMat.emissiveIntensity=Math.random()*1.8;
+   ledGlow.material.opacity=Math.random()*.8;gpioLabel.set("GPIO ?");
+  }else if(c.level===1){
+   ledMat.emissive.setHex(0x2ecc71);ledMat.emissiveIntensity=1.6;
+   ledGlow.material.opacity=.65;gpioLabel.set("GPIO 高");
+  }else{
+   ledMat.emissive.setHex(0x2e8a4a);ledMat.emissiveIntensity=.05;
+   ledGlow.material.opacity=0;gpioLabel.set("GPIO 低");
+  }
+ }};
+}
+function buildDebounce(){
+ var g=new THREE.Group();g.add(breadMesh());
+ var btnBase=rbox(.85,.3,.85,.05,0x23262b,.55);btnBase.position.set(-1.95,-.5,.35);g.add(btnBase);
+ var cap=cyl(.3,.34,.26,0x2456a8,.45,0,36);cap.position.set(-1.95,-.22,.35);g.add(cap);
+ var scope=scopeMesh(2.9,1.85);scope.group.position.set(.85,.55,-.25);g.add(scope.group);
+ g.add(wire([[-1.6,-.45,.35],[-.9,-.5,.1],[-.55,-.1,-.2]],0xd8a83a,.035));
+ var l1=label("按钮",.85);l1.position.set(-1.95,.3,.35);g.add(l1);
+ var cntLabel=dynLabel(1.2,"#ffe1b0");cntLabel.sprite.position.set(.85,1.95,-.25);g.add(cntLabel.sprite);
+ var lastKey="";
+ return{group:g,update:function(c,v,t){
+  cap.position.y=-.3+Math.abs(Math.sin(t*1.4))*.14;
+  var key=c.bounce+"|"+c.method+"|"+c.triggers;
+  if(key===lastKey)return;lastKey=key;
+  cntLabel.set("触发 "+c.triggers+" 次");
+  var bounce=c.bounce,method=c.method;
+  scope.draw(function(ctx,w,h){
+   var x0=46,x1=w-24,msMax=42;
+   var X=function(ms){return x0+(ms/msMax)*(x1-x0);};
+   var rawY=function(ms){
+    if(ms<5)return 0;
+    if(ms>=5+bounce)return 1;
+    return Math.floor((ms-5)/0.7)%2===0?1:0;
+   };
+   var cleanY=function(ms){
+    if(method===0)return rawY(ms);
+    var delay=method===1?20:15;
+    if(ms<5+delay)return 0;
+    if(method===2&&bounce>=15&&ms<5+delay+4)return Math.floor((ms-5-delay)/1.4)%2===0?1:0;
+    if(method===1&&bounce>20&&ms<5+bounce)return rawY(ms);
+    return 1;
+   };
+   var trace=function(fn,yTop,yBot,color){
+    ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
+    var prev=fn(0);ctx.moveTo(X(0),prev?yBot:yTop);
+    for(var ms=0;ms<=msMax;ms+=0.2){
+     var vv=fn(ms);
+     if(vv!==prev){ctx.lineTo(X(ms),prev?yBot:yTop);ctx.lineTo(X(ms),vv?yBot:yTop);prev=vv;}
+     else ctx.lineTo(X(ms),vv?yBot:yTop);
+    }
+    ctx.stroke();
+   };
+   ctx.fillStyle="rgba(190,240,220,.9)";ctx.font="700 24px system-ui";
+   ctx.fillText("原始触点",x0,34);
+   ctx.fillText(method===0?"无去抖输出":method===1?"延时去抖输出":"状态机输出",x0,h/2+34);
+   trace(rawY,52,h/2-26,"#f5c542");
+   trace(cleanY,h/2+52,h-30,"#2ecc71");
+  });
+ }};
+}
+function buildPwm(){
+ var g=new THREE.Group();g.add(breadMesh());
+ var scope=scopeMesh(2.5,1.5);scope.group.position.set(-.95,.75,-.55);g.add(scope.group);
+ var ledMat=new THREE.MeshStandardMaterial({color:0xa81f18,roughness:.2,transparent:true,opacity:.9,emissive:0xff2a1e,emissiveIntensity:.8});
+ var lprof=[];[[0,0],[.28,0],[.3,.07],[.27,.13],[.26,.5],[.22,.7],[.15,.85],[0,.9]]
+  .forEach(function(q){lprof.push(new THREE.Vector2(q[0],q[1]));});
+ var ledBody=new THREE.Mesh(new THREE.LatheGeometry(lprof,40),ledMat);
+ ledBody.position.set(-1.75,-.5,.55);ledBody.castShadow=true;g.add(ledBody);
+ var ledGlow=glowSprite("rgba(255,70,55,.5)");ledGlow.position.set(-1.75,.05,.55);g.add(ledGlow);
+ var ledLight=new THREE.PointLight(0xff5040,0,6);ledLight.position.set(-1.75,.3,1.0);g.add(ledLight);
+ var motor=motorMesh();motor.group.position.set(1.15,-.08,.35);g.add(motor.group);
+ g.add(wire([[-.2,-.1,-.4],[.3,-.35,.1],[.55,-.15,.35]],0xd8a83a,.035));
+ var l1=label("PWM 波形",1.05);l1.position.set(-.95,1.95,-.55);g.add(l1);
+ var l2=label("LED",.8);l2.position.set(-1.75,.75,.55);g.add(l2);
+ var l3=label("电机",.85);l3.position.set(1.15,.72,.35);g.add(l3);
+ var dutyLabel=dynLabel(1.1,"#ffe1b0");dutyLabel.sprite.position.set(.15,1.5,.3);g.add(dutyLabel.sprite);
+ var angle=0,lastT=0,lastKey="";
+ return{group:g,update:function(c,v,t){
+  var dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
+  angle+=dt*(c.duty/100)*30;motor.fan.rotation.x=angle;
+  var bright=c.freq>40?c.duty/100:(((t*c.freq)%1)<c.duty/100?1:0);
+  ledMat.emissiveIntensity=.06+bright*1.7;
+  ledGlow.scale.setScalar(.3+bright*1.9);
+  ledGlow.material.opacity=bright*.75;
+  ledLight.intensity=bright*1.2;
+  dutyLabel.set(c.duty+"% · "+c.freq+"Hz");
+  var key=c.freq+"|"+c.duty;
+  if(key===lastKey)return;lastKey=key;
+  var cycles=Math.max(1,Math.min(10,Math.round(Math.log10(c.freq+1)*3)));
+  var duty=c.duty;
+  scope.draw(function(ctx,w,h){
+   var x0=30,x1=w-20,yTop=44,yBot=h-52;
+   ctx.strokeStyle="#2ecc71";ctx.lineWidth=5;ctx.beginPath();
+   var cw=(x1-x0)/cycles;ctx.moveTo(x0,yBot);
+   for(var i=0;i<cycles;i++){
+    var xs=x0+i*cw,xh=xs+cw*(duty/100);
+    ctx.lineTo(xs,yTop);ctx.lineTo(xh,yTop);ctx.lineTo(xh,yBot);ctx.lineTo(xs+cw,yBot);
+   }
+   ctx.stroke();
+   ctx.fillStyle="rgba(190,240,220,.9)";ctx.font="700 25px system-ui";
+   ctx.fillText("高电平占 "+duty+"%",x0,h-14);
+  });
+ }};
+}
+function buildMosfet(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(3.4,2.0,0x1e5c3a,"MOSFET");pcb.position.set(-.5,-.62,0);g.add(pcb);
+ var tab=rbox(.62,.95,.1,.03,0xb9bec6,.32,.9);tab.position.set(-1.75,.25,-.35);g.add(tab);
+ var tabHole=cyl(.11,.11,.14,0x3a3f45,.5,.6,24);tabHole.rotation.x=Math.PI/2;
+ tabHole.position.set(-1.75,.55,-.35);g.add(tabHole);
+ var mosMat=new THREE.MeshStandardMaterial({color:0x1c1e22,roughness:.45,emissive:0x000000,emissiveIntensity:0});
+ var mosBody=new THREE.Mesh(new THREE.BoxGeometry(.68,.8,.24),mosMat);
+ mosBody.position.set(-1.75,-.05,-.22);mosBody.castShadow=true;g.add(mosBody);
+ var mosMark=silkPlane("AO3400",.55,"rgba(220,220,214,.9)");
+ mosMark.position.set(-1.75,-.02,-.09);g.add(mosMark);
+ [-.22,0,.22].forEach(function(dx){
+  var leg=box(.07,.55,.03,0xc9ced6,.28,.95);
+  leg.position.set(-1.75+dx,-.62,-.22);g.add(leg);});
+ var motor=motorMesh();motor.group.position.set(.65,-.08,-.45);g.add(motor.group);
+ var diode=new THREE.Group();
+ var dBody=cyl(.14,.14,.62,0x1c1e22,.4,0,28);dBody.rotation.z=Math.PI/2;diode.add(dBody);
+ var dBand=cyl(.145,.145,.1,0xd8dce2,.4,0,28);dBand.rotation.z=Math.PI/2;dBand.position.x=.2;diode.add(dBand);
+ var dLegL=cyl(.025,.025,.55,0xb8bcc2,.3,.9);dLegL.rotation.z=Math.PI/2;dLegL.position.x=-.58;diode.add(dLegL);
+ var dLegR=cyl(.025,.025,.55,0xb8bcc2,.3,.9);dLegR.rotation.z=Math.PI/2;dLegR.position.x=.58;diode.add(dLegR);
+ diode.position.set(.1,.62,.55);g.add(diode);
+ g.add(wire([[-1.75,-.3,-.1],[-.9,-.45,.2],[.05,-.2,-.4]],0xd8a83a,.04));
+ g.add(wire([[.1,.62,.55],[.1,.2,.1],[.3,-.1,-.35]],0xb03028,.032));
+ var bar=barMeter(2.35,.5,0xd8a83a);g.add(bar.group);
+ var smoke=smokeSet(g,-1.75,.6,-.25,12);
+ var spark=glowSprite("rgba(255,190,80,.85)");spark.position.set(-1.75,.15,-.1);g.add(spark);
+ var l1=label("MOSFET",1.0);l1.position.set(-1.75,1.05,-.3);g.add(l1);
+ var l2=label("电机",.85);l2.position.set(.65,.72,-.45);g.add(l2);
+ var l3=label("续流二极管",1.15);l3.position.set(.1,1.12,.55);g.add(l3);
+ var l4=label("Vds 尖峰",1.0,"#ffe1b0");l4.position.set(2.35,1.62,.5);g.add(l4);
+ return{group:g,update:function(c,v,t){
+  diode.visible=c.diode;l3.visible=c.diode;
+  bar.set(c.spikeFrac,c.spikeFrac>.55);
+  mosMat.emissive.setHex(c.burnt?0x7a1a10:0x000000);
+  mosMat.emissiveIntensity=c.burnt?.8:0;
+  spark.material.opacity=c.burnt?.35+Math.random()*.55:0;
+  spark.scale.setScalar(1.1);
+  smoke.set(c.burnt,t);
+ }};
+}
+function buildHbridge(){
+ var g=new THREE.Group();
+ var pcb=pcbBoard(4.4,2.6,0x2456a8,"H-BRIDGE");pcb.position.set(0,-.66,0);g.add(pcb);
+ var pos=[[-1.75,.9],[-1.75,-.7],[1.75,.9],[1.75,-.7]];
+ var names=["Q1","Q2","Q3","Q4"];
+ var mats=[];
+ pos.forEach(function(q,i){
+  var m=new THREE.MeshStandardMaterial({color:0x1c1e22,roughness:.45,emissive:0x0d9488,emissiveIntensity:0});
+  mats.push(m);
+  var body=new THREE.Mesh(new THREE.BoxGeometry(.72,.95,.3),m);
+  body.position.set(q[0],q[1],-.35);body.castShadow=true;g.add(body);
+  var tab=rbox(.5,.3,.08,.02,0xb9bec6,.32,.9);
+  tab.position.set(q[0],q[1]+.62,-.42);g.add(tab);
+  var lb=label(names[i],.8);lb.position.set(q[0],q[1]+.05,.08);g.add(lb);
+ });
+ var motor=motorMesh();motor.group.position.set(-.35,-.1,.45);g.add(motor.group);
+ g.add(wire([[-1.75,.75,-.4],[-1.1,.45,.1],[-.95,-.05,.45]],0xd8a83a,.04));
+ g.add(wire([[1.75,.75,-.4],[1.0,.4,.15],[.35,-.15,.45]],0x38bdf8,.04));
+ g.add(wire([[-1.75,1.35,-.55],[0,1.55,-.55],[1.75,1.35,-.55]],0xb03028,.045));
+ g.add(wire([[-1.75,-1.45,-.55],[0,-1.6,-.55],[1.75,-1.45,-.55]],0x26282c,.045));
+ var smoke=smokeSet(g,-1.75,1.3,-.4,14);
+ var l1=label("+5V",.85,"#ffd9a0");l1.position.set(0,1.95,-.55);g.add(l1);
+ var l2=label("GND",.85,"#d8dce2");l2.position.set(0,-1.95,-.55);g.add(l2);
+ var l3=label("电机",.85);l3.position.set(-.35,.75,.45);g.add(l3);
+ var stateLabel=dynLabel(1.25,"#ffe1b0");stateLabel.sprite.position.set(1.15,1.5,.3);g.add(stateLabel.sprite);
+ var angle=0,lastT=0;
+ return{group:g,update:function(c,v,t){
+  var dt=Math.min(.05,Math.max(0,t-lastT));lastT=t;
+  angle+=dt*c.vmFrac*28;motor.fan.rotation.x=angle;
+  mats.forEach(function(m,i){
+   var on=!!c.q[i];
+   m.emissive.setHex(c.short&&on?0xb03028:0x0d9488);
+   m.emissiveIntensity=on?1.1:0;
+  });
+  smoke.set(c.short,t);
+  stateLabel.set(c.short?"直通短路!":c.vmFrac>.05?"正转":c.vmFrac<-.05?"反转":(c.q[1]&&c.q[3])||(c.q[0]&&c.q[2])?"刹车":"滑行");
+ }};
+}
+var BUILDERS={"led-kit-5mm":buildLED,"sg90":buildSG90,"hc-sr04":buildHCSR04,"dht22":buildDHT22,"buzzer-module":buildBuzzer,"ldr-sensor-module":buildLDR,"pir-hc-sr501":buildPIR,"relay-module":buildRelay,"ws2812-strip":buildWS2812,"capacitor-kit":buildCapacitor,"hall-sensor-module":buildHall,"soil-moisture":buildSoil,"ld2410":buildLD2410,"christmas-tree":buildChristmasTree,"voltage-divider":buildDivider,"pull-up-down":buildPullup,"button-debounce":buildDebounce,"pwm-duty":buildPwm,"mosfet-flyback":buildMosfet,"h-bridge":buildHbridge};
 function startLoop(){
  cancelAnimationFrame(rafId);
  var prev=performance.now();
@@ -1910,10 +2289,10 @@ window.__plabOpen=open;
 
 /* ===== 动手实验室第三栏 ===== */
 var LAB_I18N={
- zh:{back:"← 返回动手实验室",tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"动动手，直观了解常见电子知识。14 个小实验，改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
- en:{back:"← Back to Hands-on Lab",tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"Get hands-on and see how common electronics work. 14 experiments — change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
- ja:{back:"← ハンズオンラボに戻る",tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"手を動かして、身近な電子の知識を直感的に。実験は14件。値を1つ変えると数字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
- ko:{back:"← 핸즈온 랩으로 돌아가기",tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 14개. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
+ zh:{back:"← 返回动手实验室",tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"动动手，直观了解常见电子知识。20 个小实验，改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
+ en:{back:"← Back to Hands-on Lab",tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"Get hands-on and see how common electronics work. 20 experiments — change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
+ ja:{back:"← ハンズオンラボに戻る",tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"手を動かして、身近な電子の知識を直感的に。実験は20件。値を1つ変えると数字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
+ ko:{back:"← 핸즈온 랩으로 돌아가기",tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
 var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness and current. 10Ω burns it — on screen."],
  "sg90":["SG90 Servo","Angle is really pulse width. Past 180° it stalls and shakes."],
  "hc-sr04":["HC-SR04 Ultrasonic","Move the wall, watch the echo time. Blind zone and timeout included."],
@@ -1927,10 +2306,16 @@ var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness a
  "hall-sensor-module":["Hall Switch","Magnet distance vs field strength. Millimetres decide."],
  "soil-moisture":["Soil Moisture","Water content vs ADC. Dry, just right, or drowned."],
  "ld2410":["LD2410 Presence Radar","Move/still energy gates. Even a still person counts — within range."],
+ "voltage-divider":["Voltage Divider & Load","A divider sags under load. Drag R1 and the load, watch Vout collapse — dividers measure, they don't power."],
+ "pull-up-down":["Pull-up, Pull-down & Floating","A floating input reads noise. Switch modes, press the button, watch GPIO settle — or not."],
+ "button-debounce":["Button Debounce","Contacts bounce for milliseconds. Compare none, delay and state-machine debounce by false triggers."],
+ "pwm-duty":["PWM Duty Cycle","Frequency + duty sliders: waveform, LED brightness and motor speed together. Too slow and flicker shows."],
+ "mosfet-flyback":["MOSFET & Flyback Diode","Switching off an inductive load spikes Vds. With the diode it's 5.7V; without it, the MOSFET dies."],
+ "h-bridge":["H-Bridge Forward/Reverse","Four switches pick direction, brake or coast. Same-side shoot-through shorts the supply — smoke included."],
  "christmas-tree":["🎄 Christmas Tree Lighting (holiday special)","Christmas Eve: 120 WS2812 pixels wrapped on a tree, lighting layer by layer. Steady, breathing, chase, random — plus the same current maths as the strip experiment."]};
 var LAB_CAT={"led-kit-5mm":"act","sg90":"act","hc-sr04":"sense","dht22":"sense","buzzer-module":"act",
  "ldr-sensor-module":"sense","pir-hc-sr501":"sense","relay-module":"act","ws2812-strip":"act",
- "capacitor-kit":"power","hall-sensor-module":"sense","soil-moisture":"sense","ld2410":"sense","christmas-tree":"act"};
+ "capacitor-kit":"power","hall-sensor-module":"sense","soil-moisture":"sense","ld2410":"sense","christmas-tree":"act","voltage-divider":"power","pull-up-down":"sense","button-debounce":"sense","pwm-duty":"act","mosfet-flyback":"act","h-bridge":"act"};
 var LAB_CAT_I18N={
  zh:{all:"全部",sense:"传感",act:"执行",power:"电源与基础",count:function(n){return n+" 个实验";}},
  en:{all:"All",sense:"Sensing",act:"Actuators",power:"Power & basics",count:function(n){return n+" experiments";}},
@@ -1938,7 +2323,7 @@ var LAB_CAT_I18N={
  ko:{all:"전체",sense:"센서",act:"액추에이터",power:"전원·기초",count:function(n){return "실험 "+n+"개";}}};
 var LAB_STAGE={"led-kit-5mm":1,"capacitor-kit":1,"buzzer-module":1,"ws2812-strip":1,
  "ldr-sensor-module":2,"soil-moisture":2,
- "sg90":3,"relay-module":3,"pir-hc-sr501":3,"hall-sensor-module":3,"ld2410":3,"hc-sr04":3,"dht22":3,"christmas-tree":1};
+ "sg90":3,"relay-module":3,"pir-hc-sr501":3,"hall-sensor-module":3,"ld2410":3,"hc-sr04":3,"dht22":3,"christmas-tree":1,"voltage-divider":1,"pull-up-down":2,"button-debounce":2,"pwm-duty":2,"mosfet-flyback":3,"h-bridge":3};
 var LAB_STAGES_I18N={
  zh:{label:"阶段",soon:"实验在路上",soonSub:"这一阶段的实验还在做，先把前面的拧熟。",go6:"去看看 →",
   s:[[1,"从零开始学电子","电压、电流、电阻先摸清楚。改一个数，看灯怎么亮、声音怎么变。"],
@@ -2006,7 +2391,7 @@ function buildLabTab(){
  labPanel.id="panel-lab";labPanel.setAttribute("role","tabpanel");labPanel.setAttribute("aria-label",T.head);labPanel.hidden=true;
  var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔",
   "ldr-sensor-module":"☀️","pir-hc-sr501":"🚶","relay-module":"🔌","ws2812-strip":"🌈",
-  "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️","christmas-tree":"🎄"};
+  "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️","christmas-tree":"🎄","voltage-divider":"➗","pull-up-down":"🎚️","button-debounce":"🔘","pwm-duty":"〰️","mosfet-flyback":"⚡","h-bridge":"🔀"};
  var CT=LAB_CAT_I18N[lang];
  var catCount={all:Object.keys(LABS).length};
  Object.keys(LABS).forEach(function(k){catCount[LAB_CAT[k]]=(catCount[LAB_CAT[k]]||0)+1;});
@@ -2015,9 +2400,10 @@ function buildLabTab(){
   var title=lang==="zh"?LABS[slug].t:(LAB_EN[slug]?LAB_EN[slug][0]:LABS[slug].t);
   var sub=lang==="zh"?LABS[slug].sub:(LAB_EN[slug]?LAB_EN[slug][1]:LABS[slug].sub);
   return '<article data-cat="'+LAB_CAT[slug]+'" data-stage="'+LAB_STAGE[slug]+'" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">'
-   +'<img class="plab-cardimg" src="assets/lab/'+slug+'-v3.jpg" alt="'+title+'" loading="lazy" width="1280" height="800" onerror="this.style.display=\'none\'">'
+   +'<img class="plab-cardimg" src="assets/lab/'+slug+({"voltage-divider":1,"pull-up-down":1,"button-debounce":1,"pwm-duty":1,"mosfet-flyback":1,"h-bridge":1}[slug]?".svg":"-v3.jpg")+'" alt="'+title+'" loading="lazy" width="1280" height="800" onerror="this.style.display=\'none\'">'
    +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:20px">'+icons[slug]+'</span>'
    +(slug==="christmas-tree"?'<span style="font-size:12px;color:#b45309;border:1px solid #f59e0b;border-radius:999px;padding:3px 9px">🎄 '+({zh:"节日限定",en:"Holiday special",ja:"期間限定",ko:"시즌 한정"}[lang]||"节日限定")+'</span>':'')
+   +({"voltage-divider":1,"pull-up-down":1,"button-debounce":1,"pwm-duty":1,"mosfet-flyback":1,"h-bridge":1}[slug]?'<span style="font-size:12px;color:#0b7a6d;border:1px solid #0e9f8f;border-radius:999px;padding:3px 9px">'+({zh:"地基实验",en:"Foundation",ja:"基礎実験",ko:"기초 실험"}[lang]||"地基实验")+'</span>':'')
    +'<span style="font-size:12px;color:var(--muted,#5b6b62);border:1px solid var(--line,#dce8e0);border-radius:999px;padding:3px 9px">'+CT[LAB_CAT[slug]]+'</span></div>'
    +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+title+'</h3>'
    +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+sub+'</p>'
