@@ -4996,7 +4996,72 @@ ov.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(b)open(b.dataset.plab);});
 window.__plabOpen=open;
-var m=location.hash.match(/lab-([a-z0-9-]+)/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1]);},350);
+
+/* ===== 动手实验室第三栏 ===== */
+var LAB_I18N={
+ zh:{tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"不用买零件，先在这里拧一拧。改一个变量，看数字和 3D 一起变；弄坏了也没事，屏幕上坏不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
+ en:{tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"No parts needed. Twist a value and watch the numbers and the 3D move together. Break it here — on screen it costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
+ ja:{tab:"ハンズオンラボ",small:"値を変えて3Dで確認",head:"ハンズオンラボ",sub:"部品を買う前に、ここで値をいじってみてください。数字と3Dが一緒に動きます。壊しても画面の中だけです。",go:"実験を始める →",note:"公式は実物準拠、3Dは再構成の模式図で実測ではありません。"},
+ ko:{tab:"핸즈온 랩",small:"값을 바꾸면 3D가 반응",head:"핸즈온 랩",sub:"부품을 사기 전에 여기서 값을 바꿔 보세요. 숫자와 3D가 함께 움직입니다. 망가뜨려도 화면 속이라 돈이 들지 않습니다.",go:"실험 시작 →",note:"공식은 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다."}};
+var LAB_EN={"led-kit-5mm":["LED + Resistor","Dial resistance, watch brightness and current. 10Ω burns it — on screen."],
+ "sg90":["SG90 Servo","Angle is really pulse width. Past 180° it stalls and shakes."],
+ "hc-sr04":["HC-SR04 Ultrasonic","Move the wall, watch the echo time. Blind zone and timeout included."],
+ "dht22":["DHT22 Temp & Humidity","Change temperature, watch dew point and condensation risk."],
+ "buzzer-module":["Passive Buzzer","Feed it a frequency, hear the pitch. DC does nothing."]};
+function labLang(){
+ var q=new URLSearchParams(location.search).get("lang");
+ var v=q||localStorage.getItem("tangoai_lang")||localStorage.getItem("ohb-lang")||document.documentElement.lang||"zh";
+ v=String(v).slice(0,2);return LAB_I18N[v]?v:"zh";
+}
+var labPanel=null,labBtn=null;
+function showLab(scroll){
+ if(!labPanel)return;
+ document.querySelectorAll("[data-main-tab]").forEach(function(b){
+  var on=b.dataset.mainTab==="lab";b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+ ["panel-bom","panel-pipeline"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
+ labPanel.hidden=false;
+ var pill=document.querySelector(".maintabs-pill");
+ if(pill&&labBtn){pill.style.left=labBtn.offsetLeft+"px";pill.style.width=labBtn.offsetWidth+"px";}
+ if(scroll){var mt=document.querySelector(".maintabs");
+  if(mt)window.scrollTo({top:mt.getBoundingClientRect().top+window.scrollY-70,behavior:"smooth"});}
+}
+function buildLabTab(){
+ var mt=document.querySelector(".maintabs");if(!mt||document.getElementById("panel-lab"))return;
+ var lang=labLang(),T=LAB_I18N[lang];
+ labBtn=document.createElement("button");
+ labBtn.type="button";labBtn.setAttribute("role","tab");labBtn.dataset.mainTab="lab";
+ labBtn.setAttribute("aria-selected","false");labBtn.tabIndex=-1;
+ labBtn.innerHTML="🔬 "+T.tab+"<small>"+T.small+"</small>";
+ mt.appendChild(labBtn);
+ labPanel=document.createElement("section");
+ labPanel.id="panel-lab";labPanel.setAttribute("role","tabpanel");labPanel.setAttribute("aria-label",T.head);labPanel.hidden=true;
+ var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔"};
+ var cards=Object.keys(LABS).map(function(slug){
+  var title=lang==="zh"?LABS[slug].t:(LAB_EN[slug]?LAB_EN[slug][0]:LABS[slug].t);
+  var sub=lang==="zh"?LABS[slug].sub:(LAB_EN[slug]?LAB_EN[slug][1]:LABS[slug].sub);
+  return '<article style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">'
+   +'<div style="font-size:30px">'+icons[slug]+'</div>'
+   +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+title+'</h3>'
+   +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+sub+'</p>'
+   +'<button type="button" class="plab-btn" data-plab="'+slug+'" style="align-self:flex-start;margin:0">'+T.go+'</button></article>';
+ }).join("");
+ labPanel.innerHTML='<h2><span class="stage-eyebrow">Hands-on Lab</span>'+T.head+'</h2>'
+  +'<p style="color:var(--muted,#5b6b62);line-height:1.7;max-width:720px">'+T.sub+'</p>'
+  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px">'+cards+'</div>'
+  +'<p style="color:var(--muted,#5b6b62);font-size:12px;margin-top:14px">'+T.note+'</p>';
+ var pipe=document.getElementById("panel-pipeline");
+ if(pipe&&pipe.parentNode)pipe.parentNode.insertBefore(labPanel,pipe.nextSibling);
+ else mt.parentNode.insertBefore(labPanel,mt.nextSibling);
+ labBtn.addEventListener("click",function(){showLab(true);});
+ mt.addEventListener("click",function(e){
+  var b=e.target.closest("[data-main-tab]");
+  if(b&&b.dataset.mainTab!=="lab"&&labPanel)labPanel.hidden=true;
+ });
+ if(location.hash==="#hands-on-lab")setTimeout(function(){showLab(false);},60);
+}
+buildLabTab();
+
+var m=location.hash.match(/lab-([a-z0-9-]+)/);if(m&&LABS[m[1]])setTimeout(function(){showLab(false);open(m[1]);},350);
 })();
 </script>
 <!-- PLAB:END -->
