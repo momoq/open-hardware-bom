@@ -1,11 +1,11 @@
 {
  "meta": {
   "name": "hardware-idea-decompose-rules",
-  "version": "1.2.0",
-  "generatedAt": "2026-12-23",
+  "version": "1.3.0",
+  "generatedAt": "2026-12-24",
   "currency": "CNY",
   "purpose": "网站/开源库本地规则拆解：用户输入自然语言想法，本地引擎按 keywords 匹配规则，生成结构化点子草稿；不调用模型、不编价。",
-  "pricePolicy": "parts 价格直接引自 data/parts.json（486 项价格册，2026-12-22）；priceLow=null 标待核实，合计只算已计价非可选件。",
+  "pricePolicy": "parts 价格直接引自 data/parts.json（599 项价格册，2026-12-23）；priceLow=null 标待核实，合计只算已计价非可选件。",
   "matching": {
    "method": "小写化输入后做子串匹配，按命中关键词数与关键词长度计分，取最高分规则；同分按 priority 裁决（数值越大越优先），不靠遍历顺序；无命中返回通用拆解骨架（见 Skill）。",
    "priority": "复合场景按安全/失效模式优先：access-security（门禁/安防）最高，其次 wearable-health（贴身电池/健康）、watering-agri（水电同场）从严，再 presence-light（灯带大电流/市电改装）、robot-car（移动执行）、vision-recognition/bird-camera（隐私采集）、local-llm-hub（电源散热），其余纯传感/语音/桌面/音频靠后。同分取 priority 大者；门禁与视觉同分时选 access-security 为主框架，视觉作输入子系统（双主控分工见 Skill）。",
@@ -40,7 +40,8 @@
    "desktop-pet",
    "audio-player",
    "local-llm-hub",
-   "offline-tts"
+   "offline-tts",
+   "pcb-design"
   ]
  },
  "rules": [
@@ -2331,6 +2332,140 @@
     }
    ],
    "tags": "离线语音,TTS,ESP32-S3"
+  },
+  {
+   "id": "pcb-design",
+   "priority": 45,
+   "titleTemplate": "自研 PCB 画板打样",
+   "pitchTemplate": "面包板验证过了，把电路画成自己的板子打样：原理图、布局、仿真检查一气呵成。",
+   "keywords": [
+    "画板",
+    "PCB",
+    "原理图",
+    "电力电子",
+    "电源板",
+    "打样",
+    "Gerber",
+    "KiCad",
+    "OpenPE",
+    "自研板",
+    "布线",
+    "功率板",
+    "PFC",
+    "逆变器"
+   ],
+   "scene": "桌面/工作台",
+   "aiCapability": "AI 辅助画板",
+   "platform": {
+    "recommended": "OpenPE / KiCad",
+    "recommendedBoard": "OpenPE（电力电子/自研板）或 KiCad 10（普通板）",
+    "reason": "画板路线分流：电力电子/自研板优先 OpenPE（Apache-2.0，原生 KiCad 10 文件，原理图/PCB/3D 装配/源码四编辑器同工程，Agent CLI 提议修改、Review 人工审核再应用，ERC/DRC/ARC 与 Gerber X2 导出无需装 KiCad）；普通板用 KiCad；嘉立创 EDA 作备选（下单打样顺手）。OpenPE 仿真只是设计辅助：SPICE 非生产验证、Pulsim 理想化开关无 MCU 固件执行、热仿真板温非结温无气流、EMC 审查非合规结论、PE Layout Skill 只是指导非自动布线。",
+    "alternatives": [
+     {
+      "platform": "KiCad",
+      "board": "KiCad 10",
+      "tradeoff": "普通板生态最全、文件与 OpenPE 互通；无内置 Agent 审核流，电力电子仿真要自己搭 ngspice"
+     },
+     {
+      "platform": "嘉立创 EDA",
+      "board": "嘉立创 EDA（备选）",
+      "tradeoff": "打样下单顺手、元件库贴合国内采购；云端工具，文件与 KiCad 互通需转换"
+     }
+    ],
+    "tradeoffs": "先分清板子类型再选工具：功率/电力电子走 OpenPE+Agent 审核，普通控制板 KiCad 就够，赶打样用嘉立创 EDA。Agent 提议一律 Review 后再应用，不盲信自动布线。"
+   },
+   "hardware": "电脑（已有）+ OpenPE/KiCad 免费软件 + 示例主控 STM32 Blue Pill 参照；打样板与元器件按具体设计待核实",
+   "aiApproach": "本地 Agent CLI（Codex/Claude Code 等，自备账号）经 scoped tools 提议原理图/PCB/装配修改或跑仿真，Review 模式人工审核再应用；无 Agent 也可全手动编辑仿真。",
+   "parts": [
+    {
+     "name": "STM32 Blue Pill",
+     "qty": 1,
+     "role": "示例主控参照（PFC Boost 示例为 STM32 硬件源）",
+     "optional": true,
+     "priceLow": 10,
+     "priceHigh": 25,
+     "priceKind": "public_ref",
+     "kindLabel": "公开参考价",
+     "checkedAt": "2026-12-22",
+     "sourceLabel": "国内零售参考 2026-12-22",
+     "unverified": false,
+     "note": "仅作示例主控参照价；实际打样板元器件按设计选型，待核实不编价"
+    },
+    {
+     "name": "打样 PCB 与板上元器件（按设计选型）",
+     "qty": 1,
+     "role": "画板产物：Gerber 打样 + 元器件采购",
+     "optional": false,
+     "priceLow": null,
+     "priceHigh": null,
+     "priceKind": "unverified",
+     "kindLabel": "待核实",
+     "checkedAt": "2026-12-24",
+     "sourceLabel": "价格随板层/面积/器件选型浮动，未核实不编价",
+     "unverified": true,
+     "note": "Agent CLI 自备账号费用同样待核实；电脑与 OpenPE/KiCad 软件免费或已有，不计价"
+    }
+   ],
+   "mvpSteps": [
+    "面包板/仿真先验证电路原理",
+    "OpenPE/KiCad 画原理图并过 ERC",
+    "PCB 布局过 DRC，Agent 提议逐条 Review",
+    "导出 Gerber X2 打样并备料",
+    "焊接上电，实测波形与温升再改版"
+   ],
+   "risks": [
+    "OpenPE 年轻（2026-11-21 建仓），版本迭代快，工程文件注意备份与 KiCad 互通验证",
+    "SPICE/Pulsim 仿真非生产验证：理想化开关、无 MCU 固件执行，上电前仍需限流与实测",
+    "热仿真是板温非结温且无气流，EMC 只是设计审查非合规结论",
+    "Agent 修改必须 Review 后应用，PE Layout Skill 只是指导、不是自动布线"
+   ],
+   "bomTotal": {
+    "priceLow": null,
+    "priceHigh": null,
+    "currency": "CNY",
+    "unverifiedCount": 1,
+    "note": "软件免费、电脑已有；打样与元器件、Agent 账号费用待核实未计入、不编价；可选 Blue Pill 参照 ¥10–25 另计"
+   },
+   "scoreSuggestion": {
+    "difficulty": 3,
+    "feasibility": 4,
+    "fun": 3,
+    "usefulness": 5,
+    "rationale": "画板是五段流程里从原型到成品的关键一跃，工具已免费开源。"
+   },
+   "steps": [
+    {
+     "stage": "创意",
+     "title": "立项与拆解",
+     "detail": "先分板子类型：电力电子/自研板 OpenPE+Agent 审核，普通板 KiCad，嘉立创 EDA 备选。",
+     "gate": "画板路线确认后才进仿真"
+    },
+    {
+     "stage": "仿真",
+     "title": "电路仿真与检查",
+     "detail": "ngspice/Pulsim 跑关键波形，ERC/DRC/ARC 全过；记住仿真边界（非生产验证、板温非结温、EMC 非合规）。",
+     "gate": "仿真与检查通过才打样"
+    },
+    {
+     "stage": "采购",
+     "title": "打样与备料",
+     "detail": "导出 Gerber X2/Excellon 打样，元器件按 BOM 采购；价格待核实项先核价再下单。",
+     "gate": "未过 DRC 不打样"
+    },
+    {
+     "stage": "组装",
+     "title": "焊接与上电",
+     "detail": "先焊电源部分限流上电，测电压纹波再焊主控与功率级；功率板注意爬电距离与散热。",
+     "gate": "电源实测正常才全板上电"
+    },
+    {
+     "stage": "成品",
+     "title": "实测验收与改版",
+     "detail": "示波器看开关波形、测温升与效率，问题回填下一版原理图。",
+     "gate": "实测指标记录后才算成品"
+    }
+   ],
+   "tags": "画板,PCB,OpenPE,KiCad,电力电子"
   }
  ]
 }

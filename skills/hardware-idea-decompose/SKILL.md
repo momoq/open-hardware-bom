@@ -49,6 +49,8 @@ description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子
 
 选型决策顺序：①要离线实时视觉→MaixCAM/Jetson；②要本地大模型→RK3588/Jetson/树莓派5；③要摄像头+便宜→ESP32-CAM，要小体积多模态→XIAO Sense；④要开放语音对话→ESP32-S3+云端，固定指令→SU-03T；离线语音播报按语言分流：日语短句→Koyori-TTS Nano（ESP32-S3 无 PSRAM，假名输入、单句≤64音素，代码 Apache-2.0+模型可商用附规约），中文短句→SYN6288/XFS5152 模块（¥36–71）或 LingTTS（商用需书面授权），长文/多语→云端 TTS；⑤纯传感/开关→C3（组网 C6）；⑥穿戴→nRF52840 Sense；⑦省组装/重外观→M5Stack；⑧教育→micro:bit。树莓派项目借架构玩法，落地优先 ESP32 降本。
 
+**画板路线（原型转自研板，补五段流程画板段：创意→仿真→画板/打样→采购→组装→成品）**：面包板/模块验证通过、要画自己的 PCB 时按板子类型分流——①**电力电子/自研板优先 OpenPE**（外部项目第 53 个，Apache-2.0，https://github.com/Open-Power-Electronics/OpenPE）：原生 KiCad 10 文件（.kicad_pro/.kicad_sch/.kicad_pcb），原理图/PCB 布局/3D 装配/源码四编辑器同一工程，ERC/DRC/ARC、Gerber X2/Excellon/DXF 导出无需装 KiCad；Agent 检测本地 CLI（Codex/Claude Code/DeepSeek Harness/Pi/Antigravity）提议原理图/PCB/装配修改或跑仿真，**Review 模式人工审核再应用**，无 Agent 也能手动编辑仿真。②**普通板 KiCad**：生态最全、与 OpenPE 文件互通。③**嘉立创 EDA 备选**：打样下单顺手，文件互通需转换。仿真边界必须写进拆解风险：OpenPE 内置 ngspice 47/Pulsim/Gmsh/Elmer/Open CASCADE，但 SPICE 非生产验证、Pulsim 理想化开关无 MCU 固件执行、热仿真是板温非结温且无气流、EMC 是设计审查非合规结论、电源完整性单理想源 ≤16 恒流负载、PE Layout Skill 只是指导非自动布线。BOM 口径：电脑（已有）/OpenPE 与 KiCad 免费/Agent CLI 自备账号费用待核实不编价；打样板与元器件按设计选型待核实，示例主控（如 STM32 Blue Pill ¥10–25）只作参照另计。本地规则对应 `pcb-design`（画板/PCB/原理图/电力电子/打样等关键词）。
+
 **复合场景裁决（多规则/多需求同时命中时）**：先判安全与失效模式，再判功能亮点，不按命中词多少或演示效果定主场景。①**门禁 > 视觉**：只要涉及开锁/门禁/安防执行，门禁规则定主框架（失效安全、断电/断网状态、误开防护、执行与日志），视觉（人脸/手势识别）只是输入子系统，不得因视觉更显眼就丢掉门禁的风险与验收；②**穿戴、水电从严**：贴身电池/健康宣称、浇花水泵等水电同场场景，其安全约束（电池保护与发热、漏水/超时停泵、水电分离）优先于便宜与方便，冲突时先满足从严项再谈降配；③其余复合按失效后果排序：安防执行 > 贴身/水电 > 移动执行（电机/锁体等大电流）> 隐私采集（摄像头/麦克风）> 纯传感/显示/播放。本地规则引擎同分时按 `data/decompose-rules.json` 每条规则的 `priority` 裁决（数值越大越优先，access-security 最高），不靠遍历顺序；AI/人工拆解遇复合场景同理，先写明主场景与子系统分工。
 
 **双主控组合写法**（如手势门禁 = MaixCAM 识别 + ESP32-S3 执行）：①分工写死——视觉板只做识别并输出结构化事件（类别/置信度/时间戳），执行主控（ESP32-S3/C3 等）管锁体/继电器、门磁、推送与日志，执行权不交给视觉板；②通信写明接口（UART/I2C/SPI/GPIO 选一）、消息格式与心跳，超时/断线/置信度不足一律不执行（失效安全默认态要在拆解里写清）；③供电分别算：两块板各自稳压与电流预算、大电流执行件独立供电、与主控共地，电池续航按双板合计功耗估；④BOM 两块主控都进核心件，`hardware` 字段写成「视觉板（识别）+ 执行主控（执行/推送）」并注明通信方式；⑤仿真分开验两块板的状态机，再验接口事件与超时不执行，采购闸门对两块板同样适用。
@@ -137,7 +139,7 @@ description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子
 
 ## 本地规则拆解（网站/开源库引擎）
 
-`data/decompose-rules.json` 是本方法的机器可读子集：12 条场景规则（认鸟 bird-camera、摄像头 AI 识别 vision-recognition、语音助手 voice-assistant、温湿度监测 env-monitor、智能灯光/在场感知 presence-light、机器人小车 robot-car、穿戴/健康 wearable-health、浇花/农业 watering-agri、门禁/安防 access-security、桌面摆件/表情 desktop-pet、音频播放 audio-player、本地大模型中枢 local-llm-hub），每条含 `keywords[]`、`priority`、场景、AI 能力、平台推荐（理由/备选/取舍）、零件（价格引自 parts.json）、五段步骤、风险与评分建议。引擎做法：输入小写化后子串匹配关键词，按命中数与关键词长度计分取最高分规则；**同分时按 `priority` 裁决（数值越大越优先，access-security 最高，穿戴/水电等安全相关靠前，见 `meta.matching`），不靠遍历顺序**；套模板生成上面的结构化草稿；无命中时返回通用骨架并提示补充输入/输出/供电信息。页面必须标注「本地规则拆解（非 AI 生成）」，草稿采购前仍须走仿真闸门。新增场景时：先在本 Skill 补选型/风险知识，再往规则文件加一条并校验零件名存在于 parts.json。
+`data/decompose-rules.json` 是本方法的机器可读子集：14 条场景规则（认鸟 bird-camera、摄像头 AI 识别 vision-recognition、语音助手 voice-assistant、温湿度监测 env-monitor、智能灯光/在场感知 presence-light、机器人小车 robot-car、穿戴/健康 wearable-health、浇花/农业 watering-agri、门禁/安防 access-security、桌面摆件/表情 desktop-pet、音频播放 audio-player、本地大模型中枢 local-llm-hub、离线语音播报 offline-tts、画板打样 pcb-design），每条含 `keywords[]`、`priority`、场景、AI 能力、平台推荐（理由/备选/取舍）、零件（价格引自 parts.json）、五段步骤、风险与评分建议。引擎做法：输入小写化后子串匹配关键词，按命中数与关键词长度计分取最高分规则；**同分时按 `priority` 裁决（数值越大越优先，access-security 最高，穿戴/水电等安全相关靠前，见 `meta.matching`），不靠遍历顺序**；套模板生成上面的结构化草稿；无命中时返回通用骨架并提示补充输入/输出/供电信息。页面必须标注「本地规则拆解（非 AI 生成）」，草稿采购前仍须走仿真闸门。新增场景时：先在本 Skill 补选型/风险知识，再往规则文件加一条并校验零件名存在于 parts.json。
 
 ## 步骤引导描述想法（向导路径）
 
