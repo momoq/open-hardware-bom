@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 核心件分级见各条 grade/source；参数以官方文档/BOM为准",
+  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 与 core-100 补充批分级见各条 grade/source；参数以官方文档/BOM为准",
   "count": 600
  },
  "models": {
@@ -450,61 +450,63 @@
   },
   "arduino-uno-r4": {
    "file": "assets/models/arduino-uno-r4.glb",
-   "bytes": 72712,
+   "bytes": 1576652,
    "route": "ref",
-   "source": "Arduino Uno R4 WiFi official 68.6x53.4mm",
+   "source": "Arduino 官方 STEP（ABX00087，https://docs.arduino.cc/hardware/uno-r4-wifi/ ）转 GLB 并抽稀。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    53.4,
+    53.3,
     68.6
    ],
    "form": "sbc",
+   "grade": "official-step",
+   "board": "Arduino Uno R4 WiFi（RA4M1 + ESP32-S3）",
    "hotspots": [
     {
      "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "SoC / 主芯片",
-     "desc": "原装",
+     "name": "Renesas RA4M1",
+     "desc": "Cortex-M4 48MHz，256KB Flash/32KB SRAM；WiFi 版另有 ESP32-S3 做无线协处理。",
      "posMm": [
-      -4.3,
-      6.8,
-      -5.5
+      2,
+      6,
+      -2
      ]
     },
     {
-     "id": "gpio",
+     "id": "usb",
      "no": 2,
      "side": "front",
-     "name": "GPIO 排针",
-     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
+     "name": "USB-C 接口",
+     "desc": "USB-C 供电/烧录，5V 桶式电源口在旁。",
      "posMm": [
-      22.7,
-      10.8,
-      -3.4
+      -18,
+      8,
+      -30
      ]
     },
     {
-     "id": "ports",
+     "id": "led",
      "no": 3,
      "side": "front",
-     "name": "USB / 网口 / 显示接口",
-     "desc": "板边接口示意布局，具体型号见规格。",
+     "name": "12×8 LED 矩阵",
+     "desc": "板载 96 颗红色 LED 矩阵（Uno R4 标志）。",
      "posMm": [
-      0,
-      8.8,
-      27.3
+      8,
+      5,
+      14
      ]
     },
     {
-     "id": "pwr",
+     "id": "headers",
      "no": 4,
      "side": "front",
-     "name": "供电接口",
-     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "name": "Arduino 排母",
+     "desc": "与 Uno 盾板兼容的排母布局，3.3V/5V 双电源轨。",
      "posMm": [
-      -21.7,
-      5.8,
-      12.3
+      24,
+      9,
+      0
      ]
     },
     {
@@ -512,7 +514,7 @@
      "no": 5,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为走线与安装孔。",
      "posMm": [
       0,
       -4,
@@ -669,49 +671,63 @@
   },
   "m5stack-cores3": {
    "file": "assets/models/m5stack-cores3.glb",
-   "bytes": 34916,
+   "bytes": 285220,
    "route": "ref",
-   "source": "M5Stack CoreS3 official 54x54x15.5mm",
+   "source": "M5Stack 官方结构文件 CoreS3.stl（M5_Hardware 仓库 MIT，https://github.com/m5stack/M5_Hardware/tree/master/Products/K128_CoreS3/Structures ）取装配位上下壳转 GLB 并抽稀；2寸屏面/摄像头区按卡片补建。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    54,
-    54
+    54.0,
+    54.0
    ],
    "form": "box",
+   "grade": "official-shell-cad",
+   "board": "M5Stack CoreS3（官方结构 STL 上下壳 + 补建屏面）",
    "hotspots": [
     {
      "id": "screen",
      "no": 1,
      "side": "front",
-     "name": "屏幕 / 主面板",
-     "desc": "ESP32-S3，带屏/摄像头/麦克风",
+     "name": "2寸 IPS 触摸屏",
+     "desc": "320×240 IPS 电容触摸；屏面为补建，壳体为 M5Stack 官方结构 STL。",
      "posMm": [
       0,
-      8.0,
-      -4.3
+      35,
+      -4
      ]
     },
     {
-     "id": "usb",
+     "id": "cam",
      "no": 2,
      "side": "front",
-     "name": "USB / 供电",
-     "desc": "充电、烧录与数据接口示意。",
+     "name": "摄像头 + 双麦",
+     "desc": "GC0308 摄像头、双麦克风、扬声器、六轴 IMU、地磁、光距传感。",
      "posMm": [
-      0,
-      7.0,
-      25.0
+      16,
+      34,
+      20
      ]
     },
     {
-     "id": "body",
+     "id": "bus",
      "no": 3,
      "side": "front",
-     "name": "机身",
-     "desc": "整机外壳重建示意，尺寸见标注。",
+     "name": "M-Bus 底座接口",
+     "desc": "底部 M-Bus 排座接 Stack 模块；USB-C 供电/烧录在侧面。",
      "posMm": [
-      24.0,
-      7.0,
-      16.2
+      0,
+      4,
+      27
+     ]
+    },
+    {
+     "id": "back",
+     "no": 4,
+     "side": "back",
+     "name": "底面",
+     "desc": "底面为 M-Bus 与电池仓（500mAh）。",
+     "posMm": [
+      0,
+      -3.5,
+      0
      ]
     }
    ]
@@ -841,73 +857,75 @@
   },
   "microbit-v2": {
    "file": "assets/models/microbit-v2.glb",
-   "bytes": 68576,
+   "bytes": 157116,
    "route": "ref",
-   "source": "micro:bit V2 official 52x42mm",
+   "source": "参数化重建：官方机械尺寸 + 卡片实拍布局（5×5 LED/按键/金手指）。官方参考设计仓库（Solderpad SHL-0.51）的 V2 KiCad 为占位空文件、无可分发整板 STEP，未冒充。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    42,
-    52
+    42.0,
+    51.6
    ],
    "form": "sbc",
+   "grade": "parametric-rebuild",
+   "board": "micro:bit V2（官方机械尺寸 51.6×42mm）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "led",
      "no": 1,
      "side": "front",
-     "name": "SoC / 主芯片",
-     "desc": "官方版",
-     "posMm": [
-      -3.4,
-      6.8,
-      -4.2
-     ]
-    },
-    {
-     "id": "gpio",
-     "no": 2,
-     "side": "front",
-     "name": "GPIO 排针",
-     "desc": "40 针 GPIO 排针（HAT/扩展接口），针脚定义以官方文档为准。",
-     "posMm": [
-      17.0,
-      10.8,
-      -2.6
-     ]
-    },
-    {
-     "id": "ports",
-     "no": 3,
-     "side": "front",
-     "name": "USB / 网口 / 显示接口",
-     "desc": "板边接口示意布局，具体型号见规格。",
+     "name": "5×5 LED 矩阵",
+     "desc": "25 颗红色 LED，可编程显示图案/文字。",
      "posMm": [
       0,
-      8.8,
-      19.0
+      4,
+      -4
      ]
     },
     {
-     "id": "pwr",
+     "id": "btn",
+     "no": 2,
+     "side": "front",
+     "name": "按键 A/B + 触摸 Logo",
+     "desc": "V2 新增 Logo 电容触摸与板载扬声器、麦克风。",
+     "posMm": [
+      -15.5,
+      5,
+      -4
+     ]
+    },
+    {
+     "id": "edge",
+     "no": 3,
+     "side": "front",
+     "name": "金手指边缘连接器",
+     "desc": "25 针边缘接口，0/1/2/3V/GND 大孔可鳄鱼夹直连。",
+     "posMm": [
+      0,
+      3.5,
+      23.2
+     ]
+    },
+    {
+     "id": "usb",
      "no": 4,
      "side": "front",
-     "name": "供电接口",
-     "desc": "USB-C / DC 供电示意；大电流板卡注意电源规格。",
+     "name": "USB + 电池座",
+     "desc": "micro-USB 烧录/供电，JST 电池座；nRF52833 在背面。",
      "posMm": [
-      -16.0,
-      5.8,
-      9.4
+      -9,
+      6,
+      -23.5
      ]
     },
     {
      "id": "back",
      "no": 5,
      "side": "back",
-     "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "name": "背面 nRF52833 / 扬声器",
+     "desc": "背面：主控、六轴 IMU、扬声器与复位键。",
      "posMm": [
       0,
-      -4,
-      0
+      -4.5,
+      -8
      ]
     }
    ]
@@ -977,146 +995,126 @@
   },
   "relay-module": {
    "file": "assets/models/relay-module.glb",
-   "bytes": 72700,
-   "route": "photo",
-   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 92504,
+   "route": "ref",
+   "source": "参数化重建：通用版版型 + 卡片实拍。Soldered 官方 STEP（TAPR OHL）为单端子绿色板，版型与卡片不符，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    26,
-    50
+    26.0,
+    50.0
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "单路光耦隔离继电器模块（双蓝端子通用版）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "relay",
      "no": 1,
      "side": "front",
-     "name": "主控模组 / SoC",
-     "desc": "单路光耦隔离",
+     "name": "继电器 SRD-05VDC",
+     "desc": "5V 线圈，触点 10A/250VAC；Soldered 版为单端子绿色板、与卡片双蓝端子版型不符未用。",
      "posMm": [
       0,
-      5.8,
-      -11.5
+      19,
+      -2
      ]
     },
     {
-     "id": "usb",
+     "id": "load",
      "no": 2,
      "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电；避开保留脚，见项目接线图。",
+     "name": "负载端子 COM/NO/NC",
+     "desc": "常开/常闭触点接负载；强电接线注意绝缘与线径。",
      "posMm": [
       0,
-      5.8,
-      21.4
+      13,
+      -20.5
      ]
     },
     {
-     "id": "gpio",
+     "id": "ctrl",
      "no": 3,
      "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针引出 GPIO、电源与地，针脚定义以官方文档为准。",
+     "name": "控制端子 VCC/GND/IN",
+     "desc": "光耦隔离输入，低电平触发（跳线可选高低电平版以实物为准）。",
      "posMm": [
-      10.8,
-      6.8,
-      0
-     ]
-    },
-    {
-     "id": "btn",
-     "no": 4,
-     "side": "front",
-     "name": "按键 / LED",
-     "desc": "复位/启动按键与状态 LED 示意位置。",
-     "posMm": [
-      -7.3,
-      4.8,
-      15.0
+      0,
+      13,
+      20.5
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为触点走线（强电区）。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      -6
      ]
     }
    ]
   },
   "raspberry-pi-pico-2": {
    "file": "assets/models/raspberry-pi-pico-2.glb",
-   "bytes": 86180,
+   "bytes": 695732,
    "route": "ref",
-   "source": "Raspberry Pi Pico 2 official 51x21mm",
+   "source": "Raspberry Pi 官方 STEP（RP-009061，MIT，https://pip.raspberrypi.com/documents/RP-009061-CA ）转 GLB 并抽稀。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    21,
-    51
+    21.0,
+    51.0
    ],
    "form": "pico",
+   "grade": "official-step",
+   "board": "Raspberry Pi Pico 2（RP2350，无无线）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "usb",
      "no": 1,
      "side": "front",
-     "name": "主芯片",
-     "desc": "RP2350双核M33/RISC-V 520KB SRAM 4MB Flash 无无线",
+     "name": "USB 接口",
+     "desc": "micro-USB 供电/烧录，BOOTSEL 按键在旁。",
      "posMm": [
       0,
-      4.8,
-      -2.6
+      5,
+      -24.5
      ]
     },
     {
-     "id": "usb",
+     "id": "soc",
      "no": 2,
      "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电。",
+     "name": "RP2350",
+     "desc": "RP2350 双核 Cortex-M33/RISC-V 可切换，520KB SRAM，4MB Flash，无无线。",
      "posMm": [
       0,
-      5.8,
-      22.1
+      4.5,
+      -2
      ]
     },
     {
      "id": "gpio",
      "no": 3,
      "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "name": "2×20 排针孔（ castellated）",
+     "desc": "两侧 40 孔半孔焊盘，可焊排针或贴片；排针为散件未建模。",
      "posMm": [
-      8.3,
-      6.8,
-      0
-     ]
-    },
-    {
-     "id": "btn",
-     "no": 4,
-     "side": "front",
-     "name": "按键",
-     "desc": "启动/复位按键示意。",
-     "posMm": [
-      -6.3,
-      3.8,
-      14.3
+      -10.5,
+      3,
+      4
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为走线与测试点。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      6
      ]
     }
    ]
@@ -1367,49 +1365,75 @@
   },
   "esp32-s3-box-3": {
    "file": "assets/models/esp32-s3-box-3.glb",
-   "bytes": 39596,
-   "route": "photo",
-   "source": "照片贴图兜底：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 304464,
+   "route": "ref",
+   "source": "乐鑫官方外壳 STEP（esp-box 仓库 Apache-2.0，https://github.com/espressif/esp-box/tree/master/hardware/esp32_s3_box_3_shell ）上下壳 + DOCK 转 GLB 并抽稀；2.4寸屏面与主页键按卡片补建。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    42,
-    105
+    66.0,
+    61.0
    ],
    "form": "box",
+   "grade": "official-step",
+   "board": "ESP32-S3-BOX-3 主机 + DOCK 底座（官方外壳 STEP）",
    "hotspots": [
     {
      "id": "screen",
      "no": 1,
      "side": "front",
-     "name": "屏幕 / 主面板",
-     "desc": "乐鑫 ESP32-S3-BOX-3 含屏/麦克风阵列",
+     "name": "2.4寸触摸屏",
+     "desc": "320×240 SPI 触摸屏（红圈为触摸区）；屏面为补建，壳体为乐鑫官方 STEP。",
      "posMm": [
       0,
-      8.0,
-      -8.4
+      44,
+      13
      ]
     },
     {
-     "id": "usb",
+     "id": "mic",
      "no": 2,
      "side": "front",
-     "name": "USB / 供电",
-     "desc": "充电、烧录与数据接口示意。",
+     "name": "双麦克风阵列",
+     "desc": "ESP32-S3-WROOM-1（16MB Flash+16MB PSRAM），双数字麦 + 扬声器，语音唤醒。",
      "posMm": [
-      0,
-      7.0,
-      50.5
+      -24,
+      58,
+      12
      ]
     },
     {
-     "id": "body",
+     "id": "btn",
      "no": 3,
      "side": "front",
-     "name": "机身",
-     "desc": "整机外壳重建示意，尺寸见标注。",
+     "name": "功能键",
+     "desc": "正面主页键 + 侧面功能键，USB-C 供电/调试。",
      "posMm": [
-      18.0,
-      7.0,
-      31.5
+      0,
+      10.5,
+      13
+     ]
+    },
+    {
+     "id": "dock",
+     "no": 4,
+     "side": "front",
+     "name": "DOCK 扩展底座",
+     "desc": "金手指扩展：USB/IO/Pmod 引出；套件另含 SENSOR/BRACKET/BREAD 配件。",
+     "posMm": [
+      0,
+      -14,
+      16
+     ]
+    },
+    {
+     "id": "back",
+     "no": 5,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面为扬声器孔与扩展接口。",
+     "posMm": [
+      0,
+      36,
+      -6
      ]
     }
    ]
@@ -1733,25 +1757,27 @@
   },
   "raspberry-pi-pico-2w": {
    "file": "assets/models/raspberry-pi-pico-2w.glb",
-   "bytes": 86892,
+   "bytes": 699028,
    "route": "ref",
-   "source": "Raspberry Pi Pico 2 W official 51x21mm",
+   "source": "官方 STEP 为 Pico 2 同板型文件（RP-009061，MIT，https://pip.raspberrypi.com/documents/RP-009061-CA ），缺天线凸起；Wi-Fi 屏蔽罩按卡片实拍补建、位置近似。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    21,
-    51
+    21.0,
+    51.0
    ],
    "form": "pico",
+   "grade": "official-step",
+   "board": "Raspberry Pi Pico 2 W（RP2350 + CYW43439）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "wifi",
      "no": 1,
      "side": "front",
-     "name": "主芯片",
-     "desc": "RP2350+Wi-Fi/蓝牙",
+     "name": "Wi-Fi/蓝牙屏蔽罩（补建）",
+     "desc": "官方 STEP 为 Pico 2 无线版同板型文件、缺天线凸起；屏蔽罩按卡片实拍补建，位置为近似。",
      "posMm": [
       0,
-      4.8,
-      -2.6
+      5,
+      -19.5
      ]
     },
     {
@@ -1759,35 +1785,35 @@
      "no": 2,
      "side": "front",
      "name": "USB 接口",
-     "desc": "烧录与供电。",
+     "desc": "micro-USB 供电/烧录，BOOTSEL 按键在旁。",
      "posMm": [
       0,
-      5.8,
-      22.1
+      5,
+      -24.5
+     ]
+    },
+    {
+     "id": "soc",
+     "no": 3,
+     "side": "front",
+     "name": "RP2350 + CYW43439",
+     "desc": "RP2350 + CYW43439 Wi-Fi/蓝牙；板型与 Pico 2 相同。",
+     "posMm": [
+      0,
+      4.5,
+      -2
      ]
     },
     {
      "id": "gpio",
-     "no": 3,
-     "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针，针脚定义以官方文档为准。",
-     "posMm": [
-      8.3,
-      6.8,
-      0
-     ]
-    },
-    {
-     "id": "btn",
      "no": 4,
      "side": "front",
-     "name": "按键",
-     "desc": "启动/复位按键示意。",
+     "name": "2×20 排针孔（ castellated）",
+     "desc": "两侧 40 孔半孔焊盘，可焊排针或贴片；排针为散件未建模。",
      "posMm": [
-      -6.3,
-      3.8,
-      14.3
+      -10.5,
+      3,
+      4
      ]
     },
     {
@@ -1795,84 +1821,74 @@
      "no": 5,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为走线与测试点。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      6
      ]
     }
    ]
   },
   "raspberry-pi-pico-w": {
    "file": "assets/models/raspberry-pi-pico-w.glb",
-   "bytes": 85944,
+   "bytes": 191780,
    "route": "ref",
-   "source": "Raspberry Pi Pico W official 51x21mm",
+   "source": "Raspberry Pi 官方 STEP（RP-008318，设计文件开放无限制，https://pip.raspberrypi.com/categories/686-raspberry-pi-pico-w ）转 GLB 并抽稀。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    21,
-    51
+    21.0,
+    51.0
    ],
    "form": "pico",
+   "grade": "official-step",
+   "board": "Raspberry Pi Pico W（RP2040 + CYW43439）",
    "hotspots": [
     {
-     "id": "soc",
+     "id": "usb",
      "no": 1,
      "side": "front",
-     "name": "主芯片",
-     "desc": "RP2040+Wi-Fi",
+     "name": "USB 接口",
+     "desc": "micro-USB 供电/烧录，BOOTSEL 按键在旁。",
      "posMm": [
       0,
-      4.8,
-      -2.6
+      5,
+      -24.5
      ]
     },
     {
-     "id": "usb",
+     "id": "soc",
      "no": 2,
      "side": "front",
-     "name": "USB 接口",
-     "desc": "烧录与供电。",
+     "name": "RP2040 + CYW43439",
+     "desc": "RP2040 双核 M0+，CYW43439 提供 2.4GHz Wi-Fi/蓝牙（屏蔽罩下）。",
      "posMm": [
       0,
-      5.8,
-      22.1
+      4.5,
+      -2
      ]
     },
     {
      "id": "gpio",
      "no": 3,
      "side": "front",
-     "name": "排针 / GPIO",
-     "desc": "两侧排针，针脚定义以官方文档为准。",
+     "name": "2×20 排针孔（ castellated）",
+     "desc": "两侧 40 孔半孔焊盘，可焊排针或贴片；排针为散件未建模。",
      "posMm": [
-      8.3,
-      6.8,
-      0
-     ]
-    },
-    {
-     "id": "btn",
-     "no": 4,
-     "side": "front",
-     "name": "按键",
-     "desc": "启动/复位按键示意。",
-     "posMm": [
-      -6.3,
-      3.8,
-      14.3
+      -10.5,
+      3,
+      4
      ]
     },
     {
      "id": "back",
-     "no": 5,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意；接线以官方文档/接线图为准。",
+     "desc": "背面为走线与测试点。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      6
      ]
     }
    ]
@@ -4086,48 +4102,62 @@
   },
   "su-03t": {
    "file": "assets/models/su-03t.glb",
-   "bytes": 96420,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 112256,
+   "route": "ref",
+   "source": "参数化重建：模块版型 + 卡片实拍。立创 C879203 声称有 3D，分发条款未核实，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    21.0,
+    29.0
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "SU-03T 离线语音模块（绿板）",
    "hotspots": [
     {
-     "id": "main",
+     "id": "soc",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "离线语音识别，免联网",
+     "name": "SU-03T 离线语音 SoC",
+     "desc": "离线语音识别，免联网，串口输出识别结果；立创 3D 授权未确认未用。",
      "posMm": [
-      0,
-      7,
-      -3.4
+      1.5,
+      5,
+      3
      ]
     },
     {
-     "id": "iface",
+     "id": "mic",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "麦克风",
+     "desc": "板载麦克风拾音；外接喇叭可播报回复。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      -6.5,
+      6,
+      -3
+     ]
+    },
+    {
+     "id": "pins",
+     "no": 3,
+     "side": "front",
+     "name": "两侧排针孔",
+     "desc": "VCC/GND/TX/RX 与 IO 口，针序以丝印为准。",
+     "posMm": [
+      -8.9,
+      3.5,
+      0
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为走线。",
      "posMm": [
       0,
-      -4,
+      -3.5,
       0
      ]
     }
@@ -4335,37 +4365,51 @@
   },
   "soil-moisture": {
    "file": "assets/models/soil-moisture.glb",
-   "bytes": 60432,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 88152,
+   "route": "ref",
+   "source": "参数化重建：v1.2 黑板版型 + 卡片实拍。Soldered 官方 STEP（TAPR OHL）为绿色 easyC 版，版型与卡片不符，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    20,
-    90
+    23.0,
+    98.0
    ],
    "form": "probe",
+   "grade": "parametric-rebuild",
+   "board": "电容式土壤湿度传感器 v1.2（黑板探针）",
    "hotspots": [
     {
-     "id": "tip",
+     "id": "probe",
      "no": 1,
      "side": "front",
-     "name": "探头 / 传感端",
-     "desc": "电容式",
+     "name": "电容感应探针",
+     "desc": "电容式测土壤湿度，不直接接触电极、耐腐蚀；插入深度至标线。Soldered 版为绿色 easyC 版型不符未用。",
      "posMm": [
-      14.4,
-      8,
-      -16.2
+      0,
+      4,
+      -26
      ]
     },
     {
-     "id": "body",
+     "id": "iface",
      "no": 2,
      "side": "front",
-     "name": "本体 / 变送",
-     "desc": "接线定义以规格为准。",
+     "name": "3P 接口 VCC/GND/AOUT",
+     "desc": "模拟量输出 AOUT，3.3–5.5V；干/湿标定后换算含水率。",
      "posMm": [
-      -37.8,
-      13.0,
-      -16.2
+      0,
+      7,
+      45.5
+     ]
+    },
+    {
+     "id": "back",
+     "no": 3,
+     "side": "back",
+     "name": "背面",
+     "desc": "背面为感应铜箔区。",
+     "posMm": [
+      0,
+      -3.5,
+      -20
      ]
     }
    ]
@@ -4498,49 +4542,51 @@
   },
   "pi-camera-3": {
    "file": "assets/models/pi-camera-3.glb",
-   "bytes": 48360,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 1049356,
+   "route": "ref",
+   "source": "Raspberry Pi 官方 STEP（Camera_module_3_std_model_simple，https://pip.raspberrypi.com/categories/1207-design-files ）转 GLB 并抽稀，丝印层未随模型分发、板色按实物上色。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    38,
-    38
+    25.0,
+    23.9
    ],
    "form": "camera",
+   "grade": "official-step",
+   "board": "Raspberry Pi Camera Module 3 标准版（IMX708）",
    "hotspots": [
     {
      "id": "lens",
      "no": 1,
      "side": "front",
-     "name": "镜头",
-     "desc": "标准版",
+     "name": "IMX708 镜头（标准版）",
+     "desc": "12MP IMX708，自动对焦，标准版视场约 66°（广角版 120° 为另一 SKU）。官方 STEP 标准版。",
      "posMm": [
       0,
-      27.5,
-      0
+      10,
+      2.5
      ]
     },
     {
      "id": "board",
      "no": 2,
      "side": "front",
-     "name": "传感器板",
-     "desc": "排线/接口以规格为准。",
+     "name": "25×24mm 板体",
+     "desc": "四角 M2 安装孔；与 Pi 5/Zero 用 22pin 排线、与 Pi 4 用 15pin 排线。",
      "posMm": [
-      16.0,
-      6,
-      11.4
+      -9,
+      3,
+      -8
      ]
     },
     {
-     "id": "back",
+     "id": "fpc",
      "no": 3,
      "side": "back",
-     "name": "背面接口",
-     "desc": "CSI/USB/网口示意。",
+     "name": "FPC 排线接口（背面）",
+     "desc": "背面 22pin FPC 座；排线为散件未建模。",
      "posMm": [
       0,
-      -13.0,
-      0
+      -4.5,
+      8.8
      ]
     }
    ]
@@ -4805,74 +4851,102 @@
   },
   "ws2812-strip": {
    "file": "assets/models/ws2812-strip.glb",
-   "bytes": 19304,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 131528,
+   "route": "ref",
+   "source": "参数化重建：WS2812B 5050 封装（KiCad 官方封装尺寸）阵列于 10mm 柔性板，整卷 1 米取一段示意。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    14,
-    170
+    10.0,
+    170.0
    ],
    "form": "strip",
+   "grade": "parametric-rebuild",
+   "board": "WS2812B 灯带 60 灯/米（17cm 段示意）",
    "hotspots": [
     {
-     "id": "leds",
+     "id": "led",
      "no": 1,
      "side": "front",
-     "name": "LED 灯珠阵列",
-     "desc": "可寻址 RGB 灯带，1 米常见规格",
+     "name": "WS2812B 灯珠（5050）",
+     "desc": "每颗内置驱动 IC，单线串行控制；本模型为 60 灯/米规格的 17cm 段示意。",
      "posMm": [
       0,
-      9,
-      0
+      5,
+      -25
      ]
     },
     {
-     "id": "pads",
+     "id": "cut",
      "no": 2,
      "side": "front",
-     "name": "焊盘 / 供电端",
-     "desc": "电压与数据方向以丝印为准。",
+     "name": "裁剪焊盘",
+     "desc": "沿焊盘间虚线可裁剪，5V/GND/DIN 三焊盘；注意信号方向箭头。",
      "posMm": [
       0,
-      6,
-      81.0
+      3.5,
+      34
+     ]
+    },
+    {
+     "id": "wire",
+     "no": 3,
+     "side": "front",
+     "name": "引线 红=5V 白=DIN 黑=GND",
+     "desc": "整卷 1 米常见规格；大电流需独立 5V 电源并共地。",
+     "posMm": [
+      0,
+      4,
+      92
+     ]
+    },
+    {
+     "id": "back",
+     "no": 4,
+     "side": "back",
+     "name": "背面 3M 胶",
+     "desc": "背面为 3M 双面胶。",
+     "posMm": [
+      0,
+      -3,
+      0
      ]
     }
    ]
   },
   "hc-sr04": {
    "file": "assets/models/hc-sr04.glb",
-   "bytes": 70520,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 93944,
+   "route": "ref",
+   "source": "参数化重建：通用版规格 45×20mm + 卡片实拍。Soldered 官方 STEP（TAPR OHL）为 easyC 转接板、无探头，版型与卡片不符，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    20.0,
+    45.0
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "HC-SR04 通用蓝板（45×20mm）",
    "hotspots": [
     {
-     "id": "main",
+     "id": "trans",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "超声波测距，喂鸟器触发/避障常用",
+     "name": "超声波探头 T/R",
+     "desc": "40kHz 发射/接收探头，量程约 2cm–4m；Soldered easyC 版为转接板无探头、版型不符未用。",
      "posMm": [
-      0,
-      7,
-      -3.4
+      -6.5,
+      15,
+      -8
      ]
     },
     {
-     "id": "iface",
+     "id": "pins",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "4 针 VCC/Trig/Echo/GND",
+     "desc": "5V 供电，Trig 触发、Echo 回波脉宽测距；Echo 5V 电平接 3.3V MCU 需分压。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      0,
+      10,
+      19.8
      ]
     },
     {
@@ -4880,11 +4954,11 @@
      "no": 3,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为探头焊点与走线。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      -4
      ]
     }
    ]
@@ -4940,49 +5014,51 @@
   },
   "mg90s": {
    "file": "assets/models/mg90s.glb",
-   "bytes": 32252,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 53088,
+   "route": "ref",
+   "source": "参数化重建：公开规格 22.8×12×22.5mm + 卡片实拍。GrabCAD STEP 默认仅私人使用，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    23,
-    32
+    12.0,
+    22.8
    ],
    "form": "servo",
+   "grade": "parametric-rebuild",
+   "board": "MG90S 金属齿微型舵机",
    "hotspots": [
     {
      "id": "horn",
      "no": 1,
      "side": "front",
-     "name": "舵盘 / 输出轴",
-     "desc": "金属齿微型舵机，云台常用",
+     "name": "输出轴（花键）",
+     "desc": "配舵盘/舵臂（散件），中位 1500μs。",
      "posMm": [
       0,
-      28.0,
-      -6.4
+      31.0,
+      6.3
      ]
     },
     {
      "id": "body",
      "no": 2,
      "side": "front",
-     "name": "舵机本体",
-     "desc": "三线：电源/地/信号，电压以规格为准。",
+     "name": "MG90S 本体",
+     "desc": "金属齿轮微型舵机，4.8–6V，扭矩约 2.2kg·cm@6V；GrabCAD 模型仅私人使用未分发。",
      "posMm": [
-      8.5,
-      18.0,
-      6.4
+      9.0,
+      13.5,
+      0
      ]
     },
     {
-     "id": "back",
+     "id": "cable",
      "no": 3,
-     "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "side": "front",
+     "name": "三线引线",
+     "desc": "橙=信号、红=电源、棕=地，JR/Futaba 插头。",
      "posMm": [
-      0,
-      -18.0,
-      0
+      9,
+      5,
+      -26.4
      ]
     }
    ]
@@ -6424,36 +6500,38 @@
   },
   "tb6612-motor-driver": {
    "file": "assets/models/tb6612-motor-driver.glb",
-   "bytes": 13260,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 129112,
+   "route": "ref",
+   "source": "参数化重建：红板版型 25.4×20.3mm + 卡片实拍。Pololu 官方 STEP 授权未确认，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    25,
-    45
+    20.3,
+    25.4
    ],
    "form": "motor",
+   "grade": "parametric-rebuild",
+   "board": "TB6612FNG 驱动板（红板 SparkFun 版型）",
    "hotspots": [
     {
-     "id": "shaft",
+     "id": "chip",
      "no": 1,
      "side": "front",
-     "name": "输出轴",
-     "desc": "TB6612FNG双路1.2A直流电机驱动板",
+     "name": "TB6612FNG 芯片",
+     "desc": "双路 H 桥，1.2A 连续/3.2A 峰值，VM 4.5–13.5V；Pololu STEP 授权未确认未随模型分发。",
      "posMm": [
-      22.5,
-      16.5,
+      0,
+      4.5,
       0
      ]
     },
     {
-     "id": "body",
+     "id": "pins",
      "no": 2,
      "side": "front",
-     "name": "电机本体",
-     "desc": "供电电压/电流以规格为准。",
+     "name": "两侧排针孔",
+     "desc": "PWMA/AIN1/AIN2/STBY/BIN1/BIN2/PWMB 与 AO1/AO2/BO1/BO2 电机输出；排针散件。",
      "posMm": [
-      0,
-      17.5,
+      -7.6,
+      3.5,
       0
      ]
     },
@@ -6461,11 +6539,11 @@
      "id": "back",
      "no": 3,
      "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "name": "背面",
+     "desc": "背面为走线。",
      "posMm": [
       0,
-      -16.5,
+      -3,
       0
      ]
     }
@@ -6522,49 +6600,63 @@
   },
   "tt-geared-motor": {
    "file": "assets/models/tt-geared-motor.glb",
-   "bytes": 13252,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 30008,
+   "route": "ref",
+   "source": "参数化重建：TT 马达公开规格 + 小车底盘同款版型；无授权干净的现成 STEP。卡片图为 N20 齿轮电机，模型按 TT 规格。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    25,
-    45
+    22.0,
+    55.0
    ],
    "form": "motor",
+   "grade": "parametric-rebuild",
+   "board": "TT 直流减速电机（黄齿轮箱双轴）",
    "hotspots": [
     {
      "id": "shaft",
      "no": 1,
      "side": "front",
-     "name": "输出轴",
-     "desc": "TT直流减速电机3–6V 1:48约200rpm",
+     "name": "输出轴（D 轴）",
+     "desc": "双轴版两侧出轴，配 65mm 车轮；减速比常见 1:48，3–6V 约 200rpm。",
      "posMm": [
-      22.5,
-      16.5,
-      0
+      0,
+      17,
+      24
      ]
     },
     {
-     "id": "body",
+     "id": "motor",
      "no": 2,
      "side": "front",
-     "name": "电机本体",
-     "desc": "供电电压/电流以规格为准。",
+     "name": "直流电机",
+     "desc": "TT 马达本体，焊线端子在尾部；卡片图为 N20 齿轮电机，模型按 TT 规格重建。",
      "posMm": [
       0,
-      17.5,
-      0
+      24,
+      -13
+     ]
+    },
+    {
+     "id": "mount",
+     "no": 3,
+     "side": "front",
+     "name": "安装孔",
+     "desc": "侧面安装孔固定到底盘亚克力板。",
+     "posMm": [
+      11.5,
+      11,
+      5
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 4,
      "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "name": "尾部端子",
+     "desc": "正负极端子，交换极性反转。",
      "posMm": [
       0,
-      -16.5,
-      0
+      11,
+      -29
      ]
     }
    ]
@@ -6620,86 +6712,90 @@
   },
   "mg996r-servo": {
    "file": "assets/models/mg996r-servo.glb",
-   "bytes": 49652,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 53928,
+   "route": "ref",
+   "source": "参数化重建：公开规格 40.7×19.7×42.9mm + 卡片实拍。GrabCAD STEP 默认仅私人使用，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    23,
-    32
+    19.7,
+    40.7
    ],
    "form": "servo",
+   "grade": "parametric-rebuild",
+   "board": "MG996R 金属齿标准舵机",
    "hotspots": [
     {
      "id": "horn",
      "no": 1,
      "side": "front",
-     "name": "舵盘 / 输出轴",
-     "desc": "金属齿大扭力标准舵机55g 约9–11kg·cm 180°",
+     "name": "输出轴（花键）",
+     "desc": "配舵盘/舵臂（散件），中位 1500μs。",
      "posMm": [
       0,
-      28.0,
-      -6.4
+      45.5,
+      14.5
      ]
     },
     {
      "id": "body",
      "no": 2,
      "side": "front",
-     "name": "舵机本体",
-     "desc": "三线：电源/地/信号，电压以规格为准。",
+     "name": "MG996R 本体",
+     "desc": "金属齿轮标准舵机，4.8–7.2V，扭矩约 11kg·cm@6V，堵转电流大需独立供电；GrabCAD 模型仅私人使用未分发。",
      "posMm": [
-      8.5,
-      18.0,
-      6.4
+      12.8,
+      22.2,
+      0
      ]
     },
     {
-     "id": "back",
+     "id": "cable",
      "no": 3,
-     "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "side": "front",
+     "name": "三线引线",
+     "desc": "橙=信号、红=电源、棕=地，JR/Futaba 插头。",
      "posMm": [
-      0,
-      -18.0,
-      0
+      9,
+      5,
+      -35.4
      ]
     }
    ]
   },
   "bme280-sensor": {
    "file": "assets/models/bme280-sensor.glb",
-   "bytes": 42504,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 51224,
+   "route": "ref",
+   "source": "参数化重建：GY-BME280 紫板版型 + BME280 LGA-8 封装尺寸 2.5×2.5mm（KiCad 官方库同封装）。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    11.0,
+    15.0
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "BME280 模块 GY 版（紫板 4 针）",
    "hotspots": [
     {
-     "id": "main",
+     "id": "sensor",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "温湿度+气压三合一 I2C/SPI 微雪/DFRobot版",
+     "name": "BME280 传感器",
+     "desc": "温湿度+气压三合一，I2C/SPI；金属盖小孔为气压/湿度通气孔，勿堵。",
      "posMm": [
       0,
-      7,
-      -3.4
+      3.5,
+      1.8
      ]
     },
     {
-     "id": "iface",
+     "id": "pins",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "4 针焊盘 VIN/GND/SCL/SDA",
+     "desc": "I2C 地址 0x76/0x77（SDO 拉高低切换）；排针散件未焊（卡片同款）。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      0,
+      3,
+      -5.6
      ]
     },
     {
@@ -6707,10 +6803,10 @@
      "no": 3,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为走线。",
      "posMm": [
       0,
-      -4,
+      -3,
       0
      ]
     }
@@ -8054,48 +8150,74 @@
   },
   "pca9685-servo-driver": {
    "file": "assets/models/pca9685-servo-driver.glb",
-   "bytes": 78100,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 223148,
+   "route": "ref",
+   "source": "Adafruit 官方 Eagle 板文件 rev C（CC BY-SA，https://github.com/adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB ）解析板框 62.23×25.4mm 与器件位置重建，板色/端子按卡片克隆版。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    25.4,
+    62.23
    ],
    "form": "module",
+   "grade": "official-cad-rebuild",
+   "board": "PCA9685 16 路舵机驱动板（Adafruit 版型，蓝色克隆版）",
    "hotspots": [
     {
-     "id": "main",
+     "id": "chip",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "PCA9685 16路 PWM 舵机驱动板",
+     "name": "PCA9685 芯片",
+     "desc": "16 路 12 位 PWM，I2C 控制；器件位置按 Adafruit 官方 Eagle rev C 解析。",
      "posMm": [
-      0,
-      7,
-      -3.4
+      0.3,
+      4.5,
+      0.0
      ]
     },
     {
-     "id": "iface",
+     "id": "terminal",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "绿色螺丝端子（舵机电源 V+）",
+     "desc": "舵机电源独立输入 5–6V，与逻辑电源分开；克隆板同 Adafruit 版型。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      8.9,
+      12.5,
+      0.0
+     ]
+    },
+    {
+     "id": "servo",
+     "no": 3,
+     "side": "front",
+     "name": "16 路舵机排针",
+     "desc": "黄=信号、红=V+、棕=GND，每路 3 针；I2C 地址焊盘 A0–A5 在板端。",
+     "posMm": [
+      -8.8,
+      10,
+      0
+     ]
+    },
+    {
+     "id": "i2c",
+     "no": 4,
+     "side": "front",
+     "name": "I2C 排针（两端）",
+     "desc": "GND/OE/SCL/SDA/VCC/V+，可级联多块（地址焊盘改址）。",
+     "posMm": [
+      0.1,
+      9,
+      29.2
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 5,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为地址焊盘跳线与走线。",
      "posMm": [
       0,
-      -4,
+      -3.5,
       0
      ]
     }
@@ -8103,36 +8225,38 @@
   },
   "drv8833-motor-driver": {
    "file": "assets/models/drv8833-motor-driver.glb",
-   "bytes": 13236,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 99860,
+   "route": "ref",
+   "source": "参数化重建：黑板版型 20.3×15.2mm + 卡片实拍。Pololu 官方 STEP 授权未确认，未随 GLB 分发。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    25,
-    45
+    15.2,
+    20.3
    ],
    "form": "motor",
+   "grade": "parametric-rebuild",
+   "board": "DRV8833 驱动模块（黑板 Pololu 版型）",
    "hotspots": [
     {
-     "id": "shaft",
+     "id": "chip",
      "no": 1,
      "side": "front",
-     "name": "输出轴",
-     "desc": "DRV8833 双路电机驱动",
+     "name": "DRV8833 芯片",
+     "desc": "双路 H 桥，1.5A/路，VM 2.7–10.8V，适合低压小电机；Pololu STEP 授权未确认未随模型分发。",
      "posMm": [
-      22.5,
-      16.5,
+      0,
+      4.5,
       0
      ]
     },
     {
-     "id": "body",
+     "id": "pins",
      "no": 2,
      "side": "front",
-     "name": "电机本体",
-     "desc": "供电电压/电流以规格为准。",
+     "name": "两侧排针孔",
+     "desc": "AIN1/AIN2/BIN1/BIN2 控制与 AOUT/BOUT 电机输出，nSLEEP/FAULT 引脚。",
      "posMm": [
-      0,
-      17.5,
+      -5.1,
+      3.5,
       0
      ]
     },
@@ -8140,11 +8264,11 @@
      "id": "back",
      "no": 3,
      "side": "back",
-     "name": "引线 / 底座",
-     "desc": "引线颜色定义以规格为准。",
+     "name": "背面",
+     "desc": "背面为走线。",
      "posMm": [
       0,
-      -16.5,
+      -3,
       0
      ]
     }
@@ -24057,37 +24181,39 @@
   },
   "ld2410": {
    "file": "assets/models/ld2410.glb",
-   "bytes": 56128,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 51812,
+   "route": "ref",
+   "source": "参数化重建：模块版型 + 卡片实拍。立创 C5183133 声称有 3D，分发条款未核实，未使用。3D 重建演示，非官方渲染。",
    "dimsMm": [
-    28,
-    42
+    15.0,
+    44.0
    ],
    "form": "module",
+   "grade": "parametric-rebuild",
+   "board": "HLK-LD2410 毫米波雷达模块（蓝板长条）",
    "hotspots": [
     {
-     "id": "main",
+     "id": "ant",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "人体存在感应",
+     "name": "24GHz 雷达天线区",
+     "desc": "毫米波人体存在感应，静止/运动目标距离门可调；天线前方勿遮挡金属。立创 3D 授权未确认未用。",
      "posMm": [
       0,
-      7,
-      -3.4
+      4,
+      15
      ]
     },
     {
-     "id": "iface",
+     "id": "pins",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "5 针 VCC/GND/TX/RX/OUT",
+     "desc": "5V 供电，UART 配置 + OUT 高低电平输出存在状态。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      0,
+      9,
+      -19.5
      ]
     },
     {
@@ -24095,11 +24221,11 @@
      "no": 3,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为走线与屏蔽。",
      "posMm": [
       0,
-      -4,
-      0
+      -3.5,
+      4
      ]
     }
    ]

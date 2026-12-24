@@ -646,3 +646,32 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - pi-zero-2w / esp32-cam / oled-096 / battery-18650-tp4056 / dht22 /
   robot-chassis：参数化自建（官方尺寸/卡片版型）。GrabCAD 社区模型
   授权为私人/非商用公开、立创 EDA 3D 权利归立创，均未随 GLB 分发。
+
+## 3D 模型来源（core-100 补充批，2026-12-24）
+
+`assets/models/` 中 core-100 补充批 21 项的现成 3D 来源与授权（逐项
+记录亦见 `data/models.json` 的 grade/source 与 `scripts/core3d_meta.py`）；
+均为 3D 重建演示、非官方渲染，GLB 为转换/抽稀/补件后的派生文件：
+
+- pi-camera-3.glb：Raspberry Pi 官方 STEP 标准版
+  （https://pip.raspberrypi.com/categories/1207-design-files ）
+- raspberry-pi-pico-w.glb：Raspberry Pi 官方 STEP RP-008318（设计文件
+  开放无限制，https://pip.raspberrypi.com/categories/686-raspberry-pi-pico-w ）
+- raspberry-pi-pico-2.glb / raspberry-pi-pico-2w.glb：Raspberry Pi
+  官方 STEP RP-009061（MIT，https://pip.raspberrypi.com/documents/RP-009061-CA ）；
+  Pico 2 W 屏蔽罩为补建（官方文件缺天线凸起）
+- arduino-uno-r4.glb：Arduino 官方 STEP ABX00087
+  （https://docs.arduino.cc/hardware/uno-r4-wifi/ ）
+- esp32-s3-box-3.glb：乐鑫官方外壳 STEP（Apache-2.0，
+  https://github.com/espressif/esp-box ）；屏面/主页键为补建
+- m5stack-cores3.glb：M5Stack 官方结构 STL（M5_Hardware，MIT，
+  https://github.com/m5stack/M5_Hardware ）；屏面为补建
+- pca9685-servo-driver.glb：Adafruit 官方 Eagle rev C（CC BY-SA，
+  https://github.com/adafruit/Adafruit-16-Channel-PWM-Servo-Driver-PCB ）
+  解析板框/器件位置重建
+- microbit-v2 / bme280-sensor / ws2812-strip / hc-sr04 / soil-moisture /
+  relay-module / tb6612-motor-driver / drv8833-motor-driver / ld2410 /
+  su-03t / mg90s / mg996r-servo / tt-geared-motor：参数化自建
+  （官方尺寸/卡片版型）。已核未用：Soldered 官方 STEP（TAPR OHL，
+  easyC/单端子版型与卡片不符）、Pololu STEP（授权未确认）、立创 3D
+  （分发条款未核实）、GrabCAD 舵机模型（仅私人使用），均未随 GLB 分发。

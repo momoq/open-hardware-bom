@@ -3696,7 +3696,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
     }).join("");
     modal.innerHTML='<div class="m3d-box"><div class="m3d-head"><b>'+esc(name)+
       ' · 3D</b><span class="bv-tag">'+(m.board?esc(m.board)+" · ":"")+
-      (m.grade?"分级 "+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade):(m.route==="ref"?"参考设计尺寸":"照片贴图兜底"))+" · "+
+      (m.grade?"分级 "+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade):(m.route==="ref"?"参考设计尺寸":"照片贴图兜底"))+" · "+
       m.dimsMm[1]+"×"+m.dimsMm[0]+"mm · "+Math.round(m.bytes/1024)+' KB</span>'+
       '<span class="bv-tools"><button type="button" data-m3d-act="front">正面</button>'+
       '<button type="button" data-m3d-act="back">背面</button>'+
@@ -3714,7 +3714,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<div class="bv-body"><div class="bv-index"><h5>组件索引</h5>'+index+'</div>'+
       '<div class="bv-detail" data-m3d-detail></div></div>'+
       '<div class="bv-note">3D 重建演示，非官方渲染。'+
-      (m.board?"板型："+esc(m.board)+"。":"")+(m.grade?"来源分级："+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade)+"（"+esc(m.grade)+"）。":"")+
+      (m.board?"板型："+esc(m.board)+"。":"")+(m.grade?"来源分级："+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade)+"（"+esc(m.grade)+"）。":"")+
       "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。</div></div>";
     document.body.appendChild(modal); document.body.style.overflow="hidden";
     var mv=modal.querySelector("[data-m3d-mv]"),detail=modal.querySelector("[data-m3d-detail]");
