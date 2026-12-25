@@ -692,3 +692,6 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - ESP32-S3-DevKitC-1 N16R8 高细节三维模型（assets/kaataa-esp32s3/）：
   泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），与价格册
   esp32-s3 条目 3D 查看器并列；内含 Three.js（MIT License）。
+- ESP-Mosaico 高精度三维模型（assets/kaataa-mosaico/）：
+  泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），独立展示页，
+  不计入 599 项价格册；内含 Three.js（MIT License）。
