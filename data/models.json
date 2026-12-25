@@ -30280,17 +30280,70 @@
    }
   },
   "m5stack-stamp-p4x": {
-   "route": "procedural",
+   "showcase": {
+    "path": "stamp-p4x",
+    "only": true,
+    "board": "Stamp-P4X 程序化示意（非实拍、非官方图）"
+   },
+   "file": null,
+   "route": "showcase",
    "grade": "procedural-showcase",
    "board": "M5Stack Stamp-P4X（ESP32-P4 核心模块）",
-   "source": "造物工坊程序化示意页（CSS 3D 分层示意，非官方渲染、非 GLB）：assets/stamp-p4x/，参数以 M5Stack 官方商店页为准",
-   "kaataa": {
-    "tool": "procedural",
-    "author": "造物工坊",
-    "board": "M5Stack Stamp-P4X（程序化示意）",
-    "path": "assets/stamp-p4x/",
-    "note": "造物工坊自写程序化示意（拖动旋转/拆开看分层，中英文），非泉 kaataa3d 制作、非官方图"
-   }
+   "dimsMm": [
+    24,
+    48
+   ],
+   "source": "造物工坊程序化示意模型（CSS 3D 分层示意，非官方渲染、非 GLB）：assets/stamp-p4x/，参数以 M5Stack 官方商店页为准",
+   "hotspots": [
+    {
+     "id": "soc",
+     "no": 1,
+     "side": "front",
+     "name": "ESP32-P4NRW32X",
+     "desc": "双核 RISC-V 400MHz，32MB PSRAM，P4 本身无无线。",
+     "posMm": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "flash",
+     "no": 2,
+     "side": "front",
+     "name": "16MB Flash",
+     "desc": "板载 Flash，Wi-Fi 6/BLE 5 需另加 C6 模块。",
+     "posMm": [
+      0,
+      4,
+      12
+     ]
+    },
+    {
+     "id": "usb",
+     "no": 3,
+     "side": "front",
+     "name": "USB-C",
+     "desc": "供电/编程/数据，5V 输入。",
+     "posMm": [
+      0,
+      4,
+      -22
+     ]
+    },
+    {
+     "id": "pins",
+     "no": 4,
+     "side": "front",
+     "name": "44 GPIO",
+     "desc": "MIPI-DSI/CSI + 16位并行 RGB565/DVP，兼容 Stamp-AddOn 与 Grove。",
+     "posMm": [
+      10,
+      4,
+      0
+     ]
+    }
+   ]
   }
  },
  "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有程序化 Three.js 解析页（借鉴 kaataa3d 交互）"
