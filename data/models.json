@@ -342,7 +342,14 @@
       10
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "kaataa3d",
+    "author": "泉",
+    "board": "Raspberry Pi 5（点器件看 CPU / 电源 / GPIO / RP1 特写与背面）",
+    "path": "assets/kaataa-pi5/",
+    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），点器件看 CPU / 电源 / GPIO / RP1 特写与背面，与本查看器并列"
+   }
   },
   "pi-zero-2w": {
    "file": "assets/models/pi-zero-2w.glb",
@@ -30244,5 +30251,6 @@
     "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），整机外观 / 核心板正面 / 背面三视图"
    }
   }
- }
+ },
+ "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）"
 }
