@@ -1594,6 +1594,19 @@
    ],
    "budget": "只接收扫描 ¥12.2–20.5（ESP32-S3 ¥10.4–18 + IPEX 天线 ¥1.8–2.5，USB 线已有不计）；SoftSIM 配置、实验室基站、衰减器/同轴线待核实未计入",
    "note": "⚠️合规红线：LTE 频段是授权频段，发射（手机入网/自建基站）无运营商许可在绝大多数地区违法且会干扰真实手机——只能在屏蔽实验室、有线连接自有测试基站并取得发射许可时做，项目默认关闭发射；造物工坊只收录只接收的基站扫描演示（cell_scan 无发射代码、构建期校验），不引导发射复现，扫描结果含小区标识/区域码会暴露位置、分享前先打码。2026-12-17 建仓，11,139 stars / 1,480 forks / 62 commits / 无 Release，个人业余项目、借高校实验室短时测试，极年轻但爆火。原理：把 ESP32-S3 的 2.4GHz WiFi 射频当软件定义无线电（基于 esp-sdr 读原始 I/Q、项目新增发射 I/Q），双核 240MHz+512KB RAM 跑完整 LTE 栈（PHY/MAC/RLC/PDCP/RRC/NAS/SIM 鉴权/加密，借 srsRAN），SoftSIM 软件配置文件（Monogoto/Onomondo）代替实体 SIM，入网拿真实 IP 走 UDP/TCP socket。进度：4G 手机 9/14、4G 基站 9/15（实验室有线实测，24/24 次入网换 DNS/UDP/TCP），5G 仅扫描读 MIB、入网时序差 2ms 未发射，3G 未做；射频可达约 1840–2780MHz，主攻 Band 1，Band 7 部分（20MHz 约 85% 成功），低频段够不着、TDD 未写。限制：10MHz 每构建一频点、MTU 80 字节、射频独占 CPU core 1、SoftSIM 只存 RAM 每次复位重载、链路会断需应用容忍丢包。BOM 拆解：扫描=ESP32-S3 开发板（推荐 WROOM-1U 天线座版）+宽带天线+USB 线；入网另加 SoftSIM 配置（约 $1/月量级、待核实）+Band 1 实验室基站+ESP-IDF 6.1.1；自建基站另需第二块 S3+30–40dB 衰减器×2+SMA 同轴+功分器，均待核实未计入。许可证 AGPL-3.0 强传染：商用闭源产品不能直接并入，要么开源全栈、要么只借思路自研。深挖报告见仓库外 proactivity/nomodem-54/。"
+  },
+  {
+   "name": "SonicCam-64（64 麦克风 FPGA 声学相机）",
+   "category": "传感仪器",
+   "url": "https://github.com/jlcjak/sonic_camera",
+   "license": "⚠️无 LICENSE 文件（README 未声明许可证，X 帖称 MIT 不成立；无许可证默认保留所有权利，可看可学，复制/商用/再分发须先向作者确认）",
+   "difficulty": 5,
+   "parts": [
+    "rp2040-zero",
+    "usb-c-cable"
+   ],
+   "budget": "作者核心 BOM ~$97–103≈¥700–742（元件 $61.65/275 件 + PCB + UVC 摄像头 + 紧固件，5 件摊销；外壳另计）；价格册参照 RP2040 板 ¥28–36（板上裸芯片非等价）、USB-C 线 ¥24.9–27.9 已有不计；SPH0641×64/EP4CE10 FPGA/FT232HL/SHT40/M12 摄像头待核实未计入，国内打样贴片价待核实",
+   "note": "⚠️许可证先行：仓库无 LICENSE、README 未声明，传播帖称 MIT 与仓库不符——默认保留所有权利，造物工坊只做索引拆解、不搬设计文件，复刻/商用先向作者 jlcjak 确认授权。2026-12-01 建仓，约465 stars/41 forks/无 Release，用 Backplane AI 辅助画板。原理：64× Knowles SPH0641LM4H-1 超声 MEMS 麦克风 146mm Vogel 黄金角螺旋阵列围同轴 M12 UVC 摄像头，Intel Cyclone IV E EP4CE10 FPGA 做 64 路 DDR PDM 采集+CIC 抽取，RP2040 上电自动加载 FPGA 位流，SHT40 温湿度声速补偿，FE1.1S hub 合并 FT232HL 原始 64ch×96kS/s PCM（12.7MB/s）+720p 视频，一根 USB-C 连 Linux/Android 实时波束成形热力图；40kHz 分辨率约3.0°×3.7°，定位压缩空气泄漏/轴承故障/局部放电，对标 Fluke ii900 等 $4,000–12,000+ 商用机且原始数据开放。作者自报真机验证 64/64 麦克风在线、持续流 0 丢序 0 溢出。文件齐：KiCad/Gerber/BOM/CPL（275 件 ERC/DRC 0 错误）、FPGA Verilog+预编译 rbf、RP2040 固件、PC/Android App、外壳 CAD。难度5：4层板全贴片不建议手焊、摄像头改线、FT232H EEPROM 一次性烧写。合规：被动接收无发射无频段许可问题，注意现场录音隐私。BOM 拆解见 budget，待核实不编价。"
   }
  ]
 }

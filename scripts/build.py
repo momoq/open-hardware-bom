@@ -63,7 +63,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="把想法，做成真的。做硬件之前先算账：600 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、54 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
+<meta name="description" content="把想法，做成真的。做硬件之前先算账：600 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、55 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
 <meta property="og:description" content="把想法，做成真的。Ideas, made real. 600 项零件价格，待核实不编价，仿真过了再买。">
 <meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover-v2.png">
@@ -635,7 +635,7 @@ aside.filters{top:calc(var(--topbar-h) + var(--flowbar-h) + 11px);
   *{transition:none!important;scroll-behavior:auto!important}
 }
 
-/* ---------- A 视觉卡（vcard- 前缀，创意库 25 点子 + 外部项目 54 个；2026-12-23 泉拍板样张） ---------- */
+/* ---------- A 视觉卡（vcard- 前缀，创意库 25 点子 + 外部项目 55 个；2026-12-23 泉拍板样张） ---------- */
 .vcard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media (max-width:1100px){.vcard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.vcard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
