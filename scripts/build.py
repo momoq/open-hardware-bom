@@ -3713,6 +3713,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<button type="button" data-m3d-act="hots" aria-pressed="true">热点</button>'+
       '<button type="button" data-m3d-act="spin" aria-pressed="false">自动旋转</button>'+
       '<button type="button" data-m3d-act="reset">总览</button>'+
+      (m.kaataa?'<a class="kaataa3d-link" href="'+(CFG.asset==="site"?"assets/hardware/kaataa-esp32s3/":"assets/kaataa-esp32s3/")+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #0b7a6e;border-radius:999px;color:#0b7a6e;font-size:12px;text-decoration:none;background:rgba(11,122,110,.08)">kaataa3d 高细节版 ↗</a>':"")+
       '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
       '<div class="bv-stage m3d-stage"><model-viewer class="bv-mv" data-m3d-mv src="'+esc(modelUrl(m.file))+
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
@@ -3723,7 +3724,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<div class="bv-detail" data-m3d-detail></div></div>'+
       '<div class="bv-note">3D 重建演示，非官方渲染。'+
       (m.board?"板型："+esc(m.board)+"。":"")+(m.grade?"来源分级："+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade)+"（"+esc(m.grade)+"）。":"")+
-      "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。</div></div>";
+      "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。"+(m.kaataa?" 高细节版由泉用 kaataa3d 制作（ESP32-S3-DevKitC-1 N16R8），点上方「kaataa3d 高细节版」打开。":"")+"</div></div>";
     document.body.appendChild(modal); document.body.style.overflow="hidden";
     var mv=modal.querySelector("[data-m3d-mv]"),detail=modal.querySelector("[data-m3d-detail]");
     var flipped=false,theta=-35,phi=62,curId=null,hotsOn=true;

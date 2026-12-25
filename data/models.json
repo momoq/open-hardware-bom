@@ -173,7 +173,14 @@
       2.0
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "kaataa3d",
+    "author": "泉",
+    "board": "ESP32-S3-DevKitC-1 N16R8",
+    "path": "assets/kaataa-esp32s3/",
+    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），与本查看器并列"
+   }
   },
   "esp32-cam": {
    "file": "assets/models/esp32-cam.glb",

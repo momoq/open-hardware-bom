@@ -689,3 +689,6 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - 圣诞树点灯实验场景（assets/lab/christmas/）：基于泉提供的参考实现，开场与控制面板为本站改造
   （index.html 及 three.module.js / OrbitControls / EffectComposer /
   UnrealBloomPass 等依赖自托管，Three.js 为 MIT License）。
+- ESP32-S3-DevKitC-1 N16R8 高细节三维模型（assets/kaataa-esp32s3/）：
+  泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），与价格册
+  esp32-s3 条目 3D 查看器并列；内含 Three.js（MIT License）。
