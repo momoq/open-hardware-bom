@@ -721,3 +721,6 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   （无 UI 框），非实拍；Raspberry Pi 为 Raspberry Pi Ltd 商标。
 
 - Arduino Uno R4 WiFi / ESP32-CAM / 树莓派 Zero 2 W 程序化 3D 解析页（assets/kaataa-uno-r4/、assets/kaataa-esp32-cam/、assets/kaataa-pi-zero-2w/）：造物工坊自写程序化 Three.js 建模，借鉴 kaataa3d 的交互方式（拖动旋转、点器件特写），非 kaataa3d 制作、非官方渲染；尺寸按官方规格，细节示意。Three.js MIT。
+- M5Stack Stamp-P4X（slug m5stack-stamp-p4x，价格册第 601 项，¥93）：
+  参数与价格来自 M5Stack 官方商店（$12.95 模块价，https://shop.m5stack.com/products/m5stamp-esp32p4x-module ）；
+  卡图 assets/m5stack-stamp-p4x.webp 与示意页 assets/stamp-p4x/ 为造物工坊程序化示意，非官方图。

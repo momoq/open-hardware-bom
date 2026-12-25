@@ -30278,6 +30278,19 @@
     "path": "assets/kaataa-mosaico/",
     "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），整机外观 / 核心板正面 / 背面三视图"
    }
+  },
+  "m5stack-stamp-p4x": {
+   "route": "procedural",
+   "grade": "procedural-showcase",
+   "board": "M5Stack Stamp-P4X（ESP32-P4 核心模块）",
+   "source": "造物工坊程序化示意页（CSS 3D 分层示意，非官方渲染、非 GLB）：assets/stamp-p4x/，参数以 M5Stack 官方商店页为准",
+   "kaataa": {
+    "tool": "procedural",
+    "author": "造物工坊",
+    "board": "M5Stack Stamp-P4X（程序化示意）",
+    "path": "assets/stamp-p4x/",
+    "note": "造物工坊自写程序化示意（拖动旋转/拆开看分层，中英文），非泉 kaataa3d 制作、非官方图"
+   }
   }
  },
  "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有程序化 Three.js 解析页（借鉴 kaataa3d 交互）"

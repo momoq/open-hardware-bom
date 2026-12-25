@@ -1,6 +1,6 @@
 ---
 name: hardware-idea-decompose
-description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子：功能需求拆解、平台选型（ESP32-S3/XIAO Sense/ESP32-CAM/树莓派 Zero 2 W/树莓派5/Jetson/RK3588/micro:bit/M5Stack）、对接 600 项零件价格册组 BOM（查不到标待核实不编价）、五段实现步骤（创意→iterx 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案，输出与 data/ideas.json 对齐的结构化字段可一键存点子。Use when decomposing a hardware idea, choosing a dev board/platform, building a BOM, or generating a local rule-based idea draft for the hardware BOM site/repo.
+description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子：功能需求拆解、平台选型（ESP32-S3/XIAO Sense/ESP32-CAM/树莓派 Zero 2 W/树莓派5/Jetson/RK3588/micro:bit/M5Stack）、对接 601 项零件价格册组 BOM（查不到标待核实不编价）、五段实现步骤（创意→iterx 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案，输出与 data/ideas.json 对齐的结构化字段可一键存点子。Use when decomposing a hardware idea, choosing a dev board/platform, building a BOM, or generating a local rule-based idea draft for the hardware BOM site/repo.
 ---
 
 # 硬件需求拆解（hardware-idea-decompose）
