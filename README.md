@@ -12,7 +12,7 @@
 
 ![造物工坊 · IdeaForge：把想法，做成真的——600 项元器件全部 3D，右侧 ESP-Mosaico 与 ESP32-S3 两块板高精度 3D](assets/cover-v2.png)
 
-*封面右侧两块板：ESP-Mosaico（ESP32-S31，¥425–648，价格册第 600 项）与 ESP32-S3 开发板（¥10.4–18），均为泉用 kaataa3d 制作的高精度 3D 截图；Raspberry Pi 5（价格册第 3 项，¥500–600）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pi5/`](assets/kaataa-pi5/)，点 CPU / 电源 / GPIO / RP1 看特写）；600 项零件带图带 3D，587 项有参考价，13 项待核实不编价。*
+*封面右侧两块板：ESP-Mosaico（ESP32-S31，¥425–648，价格册第 600 项）与 ESP32-S3 开发板（¥10.4–18），均为泉用 kaataa3d 制作的高精度 3D 截图；Raspberry Pi 5（价格册第 3 项，¥500–600）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pi5/`](assets/kaataa-pi5/)，点 CPU / 电源 / GPIO / RP1 看特写）；Raspberry Pi Pico 2（价格册第 76 项，¥36–43，RP2350）另有泉用 kaataa3d 制作的高细节 3D 页（[`assets/kaataa-pico2/`](assets/kaataa-pico2/)，点器件切换视角、看引脚图）——四块 kaataa3d 高细节板（ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2）；600 项零件带图带 3D，587 项有参考价，13 项待核实不编价。*
 
 
 **在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [动手实验室 lab.html](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club 版](https://tangoai.club/tools/hardware.html) · [tangoai 实验室](https://tangoai.club/tools/lab.html)
@@ -202,7 +202,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 ![IdeaForge: Ideas, made real — 600 parts, all in 3D; ESP-Mosaico and ESP32-S3 high-detail 3D on the right](assets/cover-v2.png)
 
-*The two boards on the cover: ESP-Mosaico (ESP32-S31, ¥425–648, part #600 in the price book) and the ESP32-S3 dev board (¥10.4–18), both high-detail 3D made by Quan with kaataa3d; Raspberry Pi 5 (part #3, ¥500–600) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pi5/`](assets/kaataa-pi5/), tap CPU / power / GPIO / RP1 for close-ups); 600 parts with photos and 3D, 587 priced, 13 marked unverified.*
+*The two boards on the cover: ESP-Mosaico (ESP32-S31, ¥425–648, part #600 in the price book) and the ESP32-S3 dev board (¥10.4–18), both high-detail 3D made by Quan with kaataa3d; Raspberry Pi 5 (part #3, ¥500–600) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pi5/`](assets/kaataa-pi5/), tap CPU / power / GPIO / RP1 for close-ups); Raspberry Pi Pico 2 (part #76, ¥36–43, RP2350) also has a high-detail kaataa3d page by Quan ([`assets/kaataa-pico2/`](assets/kaataa-pico2/), tap components to switch views, pinout included) — four kaataa3d high-detail boards in all (ESP-Mosaico / ESP32-S3 / Raspberry Pi 5 / Pico 2); 600 parts with photos and 3D, 587 priced, 13 marked unverified.*
 
 
 **Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [Hands-on Lab](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club version](https://tangoai.club/tools/hardware.html) · [tangoai lab](https://tangoai.club/tools/lab.html)

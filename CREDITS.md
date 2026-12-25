@@ -711,3 +711,9 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   内含 Three.js（MIT License）。卡片图 assets/raspberry-pi-5-kaataa.jpg
   与宣传图 assets/kaataa-pi5-promo.jpg 为该模型截图裁主体（无 UI 框），
   非实拍；Raspberry Pi 为 Raspberry Pi Ltd 商标。
+- Raspberry Pi Pico 2 高精度三维模型（assets/kaataa-pico2/）：
+  泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），点器件
+  切换视角、看引脚图；与价格册查看器并列，内含 Three.js
+  （MIT License）。卡片图 assets/raspberry-pi-pico-2-kaataa.jpg
+  与宣传图 assets/kaataa-pico2-promo.jpg 为该模型截图裁主体
+  （无 UI 框），非实拍；Raspberry Pi 为 Raspberry Pi Ltd 商标。

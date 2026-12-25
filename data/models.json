@@ -1071,6 +1071,13 @@
    ]
   },
   "raspberry-pi-pico-2": {
+   "kaataa": {
+    "tool": "kaataa3d",
+    "author": "泉",
+    "board": "Raspberry Pi Pico 2（点器件切换视角、看引脚图）",
+    "path": "assets/kaataa-pico2/",
+    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），点器件切换视角、看引脚图，与本查看器并列"
+   },
    "file": "assets/models/raspberry-pi-pico-2.glb",
    "bytes": 695732,
    "route": "ref",
@@ -30252,5 +30259,5 @@
    }
   }
  },
- "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）"
+ "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）"
 }
