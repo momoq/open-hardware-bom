@@ -695,7 +695,9 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
 - ESP-Mosaico 高精度三维模型（assets/kaataa-mosaico/）：
   泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），整机外观 /
   核心板正面 / 背面三视图，2026-12-25 更新版新增「打开外壳」
-  交互式拆解；同日泉令入 BOM 价格册第 600 项
+  交互式拆解；同日 v3 版再增关键器件点击特写（悬停识别器件、
+  点击进入特写、返回观察，保留打开/合上外壳分离交互，中英文
+  双语）；同日泉令入 BOM 价格册第 600 项
   （slug esp-mosaico，¥425–648，官方店 $59 / Adafruit $89.95 按
   汇率 7.2 折算，来源 https://store.mosaico.ai/products/esp-mosaico），
   卡片「3D 查看」直达该展示页；内含 Three.js（MIT License）。
