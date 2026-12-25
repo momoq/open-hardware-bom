@@ -369,7 +369,7 @@ footer a{color:var(--accent)}
 /* ---------- 顶部双 Tab：BOM 价格册（默认）/ AI 硬件创意流水线（与网站版对齐） ---------- */
 :root{--maintabs-h:64px}
 .maintabs{position:sticky;top:var(--topbar-h);z-index:49;display:flex;gap:6px;padding:10px 0 8px;background:var(--bg)}
-.maintabs button{flex:1;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
+.maintabs button{flex:1 1 0;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer;padding:8px 6px}
 .maintabs button small{display:block;font-size:12px;font-weight:500;margin-top:2px}
 .maintabs button[aria-selected="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
 .maintabs button[aria-selected="true"] small{opacity:.85}
@@ -968,7 +968,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <div class="topbar"><div class="topbar-in">
   <a class="brand" href="#">造物工坊 <i>IdeaForge · Open Hardware Workshop</i></a>
   <nav class="topnav" aria-label="页面导航">
-    <a href="#parts-sec-title">BOM 价格册</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">创意库</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a>
+    <a href="#parts-sec-title">BOM 价格册</a><a href="#gen-sec">需求拆解</a><a href="#ideas-sec">创意库</a><a href="#examples-sec">整机 BOM</a><a href="#external-sec">DIY 项目</a><a href="#sim-sec">买前验证</a><a href="lab.html">动手实验室</a>
   </nav>
   <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
   <details class="deploy">
@@ -1019,7 +1019,9 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <div class="maintabs" role="tablist" aria-label="主视图切换"><span class="maintabs-pill" aria-hidden="true"></span>
   <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>599 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
   <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false" tabindex="-1">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
+  <button type="button" role="tab" data-main-tab="pcb" aria-selected="false" tabindex="-1">PCB 下单前检查卡<small>14 问 · 只回「没问题」的打回</small></button>
 </div>
+<p class="lab-entry" style="margin:10px 0 0"><a href="lab.html" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:inherit;text-decoration:none"><span><b>🔬 动手实验室</b><span style="color:var(--muted)"> · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）</span></span><b style="color:var(--accent)">进实验室 →</b></a></p>
 <section id="panel-bom" role="tabpanel" aria-label="BOM 价格册">
 <h2 id="parts-sec-title"><span class="stage-eyebrow">阶段 3 · 采购</span>BOM 价格册</h2>
 <div class="layout" id="parts-sec">
@@ -1165,6 +1167,10 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 <div id="finishedList"></div>
 <p class="sub" style="margin-top:10px">状态口径：未验证 → 已建项目 → 编译通过 → 仿真通过。INMP441 / MAX98357 目录有件可录入，查不到的裸模块用虚拟件自定义针脚。仿真由 iterx 驱动（Apache-2.0，github.com/iterxlab/iterx-cli）。</p>
 
+</section>
+
+<section id="panel-pcb" role="tabpanel" aria-label="PCB 下单前检查卡" hidden>
+<div id="pcbchk-root" class="pcbchk-page"></div>
 </section>
 
 <footer>
@@ -3776,10 +3782,10 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
 })();
 </script>
 <script>
-/* 顶部双 Tab：BOM 价格册默认打开 / AI 硬件创意流水线切换（与网站版对齐） */
+/* 顶部三 Tab：BOM 价格册默认打开 / AI 硬件创意流水线 / PCB 下单前检查卡（动手实验室为独立页 lab.html） */
 (function(){
   var tabs=document.querySelectorAll("[data-main-tab]");
-  var panels={bom:document.getElementById("panel-bom"),pipeline:document.getElementById("panel-pipeline")};
+  var panels={bom:document.getElementById("panel-bom"),pipeline:document.getElementById("panel-pipeline"),pcb:document.getElementById("panel-pcb")};
   if(!tabs.length||!panels.bom||!panels.pipeline) return;
   var pill=document.querySelector(".maintabs-pill");
   function movePill(){
@@ -3794,8 +3800,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       b.setAttribute("aria-selected",String(on));
       b.tabIndex=on?0:-1;
     });
-    panels.bom.hidden=name!=="bom";
-    panels.pipeline.hidden=name!=="pipeline";
+    Object.keys(panels).forEach(function(k){if(panels[k])panels[k].hidden=k!==name;});
     movePill();
     if(scroll){
       var mt=document.querySelector(".maintabs");
@@ -3823,14 +3828,16 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   var PIPELINE_HASH=/^#(idea-[0-9]+|ext-[0-9]+|gen-sec|spark-sec|ideas-sec|external-sec|sim-sec|asm-sec|finished-sec)$/;
   function fromHash(){
     var h=location.hash||"";
-    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    if(h==="#pcb-check") show("pcb",false);
+    else if(PIPELINE_HASH.test(h)) show("pipeline",false);
     else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
   }
   window.addEventListener("hashchange",fromHash);
   document.addEventListener("click",function(e){
     var a=e.target.closest('a[href^="#"]'); if(!a) return;
     var h=a.getAttribute("href");
-    if(PIPELINE_HASH.test(h)) show("pipeline",false);
+    if(h==="#pcb-check") show("pcb",false);
+    else if(PIPELINE_HASH.test(h)) show("pipeline",false);
     else if(/^#(parts-sec|parts-sec-title|examples-sec)/.test(h)) show("bom",false);
   });
   fromHash();
@@ -3886,7 +3893,7 @@ var EXACT={
 "拖动旋转 · 滚轮 / 双指缩放":"Drag to rotate · scroll / pinch to zoom",
 "造物工坊":"IdeaForge",
 "把想法，做成真的":"Ideas, made real.",
-"BOM 价格册":"BOM Price Book",
+"BOM 价格册":"BOM Price Book","PCB 下单前检查卡":"PCB Pre-order Checklist","14 问 · 只回「没问题」的打回":"14 questions · \u201clooks fine\u201d gets sent back","动手实验室":"Hands-on Lab"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 20 experiments — change one value, watch numbers and 3D move (standalone page)","进实验室 →":"Open the lab →",
 "AI 硬件创意流水线":"AI Hardware Pipeline",
 "创意流水线":"Idea Pipeline",
 "价格册":"Price Book",
@@ -4217,7 +4224,7 @@ var JA={
 "从想法到做完":"アイデアから完成まで",
 "599 项零件带图带价 · 整机 BOM · 零件 3D":"部品599点（写真・価格）· 本体BOM · 部品3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主视图切换":"メイン表示切替",
-"BOM 价格册":"BOM価格表","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
+"BOM 价格册":"BOM価格表","PCB 下单前检查卡":"PCB発注前チェックカード","14 问 · 只回「没问题」的打回":"14問 · 「問題なし」は差し戻し","动手实验室":"ハンズオンラボ"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 実験20件、値を変えて数字と3Dを確認（独立ページ）","进实验室 →":"ラボへ →","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
 "价格册":"価格表","创意库":"アイデア集","外部项目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
 "整机 BOM":"本体BOM","DIY 项目":"DIYプロジェクト","买前验证":"購入前検証","一键部署 ▾":"ワンクリック配備 ▾",
 "主题切换":"テーマ切替","页面导航":"ページナビ","浅色":"ライト","深色":"ダーク","跟随系统":"自動",
@@ -4262,7 +4269,7 @@ var KO={
 "从想法到做完":"아이디어부터 완성까지",
 "599 项零件带图带价 · 整机 BOM · 零件 3D":"부품 599개(사진·가격) · 본체 BOM · 부품 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主视图切换":"메인 화면 전환",
-"BOM 价格册":"BOM 가격표","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
+"BOM 价格册":"BOM 가격표","PCB 下单前检查卡":"PCB 주문 전 체크카드","14 问 · 只回「没问题」的打回":"14문항 · \u201c문제없음\u201d은 반려","动手实验室":"핸즈온 랩"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 실험 20개, 값 하나 바꾸면 숫자와 3D가 함께 (독립 페이지)","进实验室 →":"랩으로 →","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
 "价格册":"가격표","创意库":"아이디어 모음","外部项目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",
 "整机 BOM":"본체 BOM","DIY 项目":"DIY 프로젝트","买前验证":"구매 전 검증","一键部署 ▾":"원클릭 배포 ▾",
 "主题切换":"테마 전환","页面导航":"페이지 탐색","浅色":"라이트","深色":"다크","跟随系统":"자동",
@@ -4588,6 +4595,131 @@ document.addEventListener("keydown",function(e){
 """
 
 
+# --- 动手实验室独立页 lab.html 生成（2026-12-25 层级重构）---
+# 与 hardware/index 同级：CSS 复用主页面 <style>，内容由 plab_snippet 注入 #lab-root。
+# 本函数在开源 scripts/build.py 与网站 build_page.py 各存一份，改动须两处同步。
+def build_lab_html(css, snippet, hw_url, canonical, og_image, favicon, umami_id=None):
+    umami = ""
+    if umami_id:
+        umami = ('<script defer src="https://tangoai.club/umami/script.js" '
+                 'data-host-url="https://tangoai.club/umami" data-website-id="%s"></script>' % umami_id)
+    title = "动手实验室 · 20 个电子小实验｜造物工坊 IdeaForge"
+    desc = ("动动手，直观了解常见电子知识：20 个小实验按 6 个阶段排，改一个变量，看数字和 3D 一起变。"
+            "LED 限流、舵机脉宽、上拉下拉、去抖、PWM、MOSFET 续流、H 桥、圣诞树点灯——在这里弄坏，不花钱。")
+    return """<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f0f2f5">
+<title>__TITLE__</title>
+<meta name="description" content="__DESC__">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="__CANONICAL__">
+<link rel="alternate" hreflang="zh-CN" href="__CANONICAL__">
+<link rel="alternate" hreflang="en" href="__CANONICAL__?lang=en">
+<link rel="alternate" hreflang="ja" href="__CANONICAL__?lang=ja">
+<link rel="alternate" hreflang="ko" href="__CANONICAL__?lang=ko">
+<link rel="alternate" hreflang="x-default" href="__CANONICAL__">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="造物工坊 IdeaForge">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:url" content="__CANONICAL__">
+<meta property="og:image" content="__OGIMG__">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="__TITLE__">
+<meta name="twitter:description" content="__DESC__">
+<meta name="twitter:image" content="__OGIMG__">
+<link rel="icon" href="__FAVICON__" type="image/svg+xml">
+__UMAMI__
+<script>(function(){try{var p=localStorage.getItem("ohb-theme")||"system";
+var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+document.documentElement.dataset.theme=dark?"dark":"light";}catch(e){}})();</script>
+<style>__CSS__</style>
+<style>
+.lab-hero{padding:34px 0 6px}
+.lab-hero h1{font-size:clamp(30px,5vw,44px);margin:6px 0 10px;line-height:1.2}
+.lab-hero .lede{color:var(--muted,#5b6b62);line-height:1.75;max-width:760px;font-size:16px;margin:0}
+.lab-hero-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.lab-hero-links a{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line,#dce8e0);color:inherit;background:var(--surface,#fff)}
+.lab-hero-links a.primary{background:var(--accent,#0e9f8f);border-color:transparent;color:var(--accent-ink,#fff)}
+#labLangSel{white-space:nowrap;flex:none;min-height:40px;padding:8px 10px;border:1px solid var(--line,#d9e1dc);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;font-size:14px;font-weight:700}
+.topnav a[aria-current="page"]{color:var(--accent,#0e9f8f);font-weight:800}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <a class="brand" href="__HW__">造物工坊 <i>IdeaForge · Open Hardware Workshop</i></a>
+  <nav class="topnav" aria-label="页面导航">
+    <a href="__HW__#parts-sec-title" data-labnav="bom">BOM 价格册</a><a href="__HW__#ideas-sec" data-labnav="pipe">创意流水线</a><a href="__HW__#pcb-check" data-labnav="pcb">PCB 检查卡</a><a href="lab.html" aria-current="page" data-labnav="lab">动手实验室</a>
+  </nav>
+  <a class="topbtn" href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">GitHub</a>
+  <select id="labLangSel" aria-label="语言 / Language">
+    <option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+  </select>
+  <div class="seg" role="group" aria-label="主题切换">
+    <button type="button" data-theme-btn="light" aria-pressed="false">浅色</button>
+    <button type="button" data-theme-btn="dark" aria-pressed="false">深色</button>
+    <button type="button" data-theme-btn="system" aria-pressed="false">跟随系统</button>
+  </div>
+</div></div>
+<div class="wrap">
+<header class="lab-hero" id="lab-hero">
+  <p class="stage-eyebrow" style="margin:0" data-labhero="kick">动手实验室 · Hands-on Lab</p>
+  <h1 data-labhero="h1">动手实验室</h1>
+  <p class="lede" data-labhero="lede">动动手，直观了解常见电子知识。20 个小实验按 6 个阶段排：从零学电子，到搭建你自己的 Lab。改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。</p>
+  <div class="lab-hero-links">
+    <a class="primary" href="__HW__" data-labhero="back">← 回造物工坊（BOM 价格册 / 创意流水线）</a>
+    <a href="__HW__#pcb-check" data-labhero="pcb">🧾 PCB 下单前检查卡</a>
+  </div>
+</header>
+<main id="lab-root"></main>
+<footer>
+  <p data-labhero="foot">教学模拟：公式与量程按真实器件，3D 为重建示意、非实测。故意弄坏模式只在屏幕上坏，真机别试。圣诞树点灯为泉提供的参考实现原样复制，来源不明，不冒充原创。</p>
+  <p>开源仓库 <a href="https://github.com/momoq/open-hardware-bom" target="_blank" rel="noopener">github.com/momoq/open-hardware-bom</a>（MIT）· 网站版 <a href="https://tangoai.club/tools/lab.html">tangoai.club/tools/lab.html</a></p>
+</footer>
+</div>
+<script>window.__LAB_HW_URL__="__HW__";window.__LAB_URL__="lab.html";</script>
+__SNIPPET__
+<script>
+(function(){
+var D={
+ zh:{kick:"动手实验室 · Hands-on Lab",h1:"动手实验室",lede:"动动手，直观了解常见电子知识。20 个小实验按 6 个阶段排：从零学电子，到搭建你自己的 Lab。改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",back:"← 回造物工坊（BOM 价格册 / 创意流水线）",pcb:"🧾 PCB 下单前检查卡",foot:"教学模拟：公式与量程按真实器件，3D 为重建示意、非实测。故意弄坏模式只在屏幕上坏，真机别试。圣诞树点灯为泉提供的参考实现原样复制，来源不明，不冒充原创。",bom:"BOM 价格册",pipe:"创意流水线",pcbnav:"PCB 检查卡",lab:"动手实验室",title:"动手实验室 · 20 个电子小实验｜造物工坊 IdeaForge"},
+ en:{kick:"Hands-on Lab",h1:"Hands-on Lab",lede:"Get hands-on and see how common electronics work. 20 experiments in 6 stages, from zero to building your own lab. Change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",back:"← Back to IdeaForge (BOM Price Book / Pipeline)",pcb:"🧾 PCB pre-order checklist",foot:"Teaching simulation: real formulas and ranges, rebuilt 3D illustration, not measured data. Break-it mode only breaks on screen. The Christmas tree is a reference implementation provided by the site owner, copied as-is; origin unknown, not claimed as original.",bom:"BOM Price Book",pipe:"Idea Pipeline",pcbnav:"PCB Checklist",lab:"Hands-on Lab",title:"Hands-on Lab · 20 electronics experiments | IdeaForge"},
+ ja:{kick:"ハンズオンラボ",h1:"ハンズオンラボ",lede:"手を動かして、身近な電子の知識を直感的に。実験20件を6段階に配置。値を1つ変えると数字と3Dが一緒に動きます。抵抗が小さすぎればLEDが焼け、LEDテープが明るすぎればUSBが落ちる——ここで壊してもお金はかかりません。",back:"← IdeaForgeに戻る（BOM価格表 / パイプライン）",pcb:"🧾 PCB発注前チェックカード",foot:"教育用シミュレーション：公式とレンジは実物準拠、3Dは再構成の模式図で実測ではありません。クリスマスツリーはサイト所有者提供の参考実装をそのまま複製したもので、出典不明・自作とは主張しません。",bom:"BOM価格表",pipe:"アイデア・パイプライン",pcbnav:"PCBチェック",lab:"ハンズオンラボ",title:"ハンズオンラボ · 電子実験20件 | IdeaForge"},
+ ko:{kick:"핸즈온 랩",h1:"핸즈온 랩",lede:"직접 만져 보며 흔한 전자 지식을 직관적으로. 실험 20개를 6단계로 배치했습니다. 값 하나를 바꾸면 숫자와 3D가 함께 움직입니다. 저항이 너무 작으면 LED가 타고, LED 스트립이 너무 밝으면 USB가 버티지 못합니다 — 여기서 망가뜨리는 건 공짜입니다.",back:"← IdeaForge로 돌아가기 (BOM 가격표 / 파이프라인)",pcb:"🧾 PCB 주문 전 체크카드",foot:"교육용 시뮬레이션: 공식과 범위는 실제 소자 기준, 3D는 재구성 일러스트로 실측이 아닙니다. 크리스마스 트리는 사이트 소유자가 제공한 참고 구현을 그대로 복사한 것으로, 출처 미상이며 자작이라 주장하지 않습니다.",bom:"BOM 가격표",pipe:"아이디어 파이프라인",pcbnav:"PCB 체크카드",lab:"핸즈온 랩",title:"핸즈온 랩 · 전자 실험 20개 | IdeaForge"}};
+function lang(){var q=new URLSearchParams(location.search).get("lang");
+ var v=q||localStorage.getItem("ohb-lang")||localStorage.getItem("tangoai_lang")||"zh";
+ v=String(v).slice(0,2);return D[v]?v:"zh";}
+var L=lang(),T=D[L];
+document.documentElement.lang=L==="zh"?"zh-CN":L;document.title=T.title;
+document.querySelectorAll("[data-labhero]").forEach(function(el){var k=el.dataset.labhero;if(T[k])el.textContent=T[k];});
+document.querySelectorAll("[data-labnav]").forEach(function(el){var k=el.dataset.labnav==="pcb"?"pcbnav":el.dataset.labnav;if(T[k])el.textContent=T[k];});
+var sel=document.getElementById("labLangSel");sel.value=L;
+sel.addEventListener("change",function(){
+ try{localStorage.setItem("ohb-lang",sel.value);localStorage.setItem("tangoai_lang",sel.value);}catch(e){}
+ var u=new URL(location.href);u.searchParams.set("lang",sel.value);location.href=u.toString();});
+function applyTheme(p){
+ var dark=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+ document.documentElement.dataset.theme=dark?"dark":"light";
+ document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+  b.setAttribute("aria-pressed",String(b.dataset.themeBtn===p));});}
+var pref="system";try{pref=localStorage.getItem("ohb-theme")||"system";}catch(e){}
+applyTheme(pref);
+document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+ b.addEventListener("click",function(){pref=b.dataset.themeBtn;
+  try{localStorage.setItem("ohb-theme",pref);}catch(e){}applyTheme(pref);});});
+})();
+</script>
+</body>
+</html>
+""".replace("__TITLE__", title).replace("__DESC__", desc) \
+   .replace("__CANONICAL__", canonical).replace("__OGIMG__", og_image) \
+   .replace("__FAVICON__", favicon).replace("__UMAMI__", umami) \
+   .replace("__HW__", hw_url).replace("__CSS__", css).replace("__SNIPPET__", snippet)
+
 def main():
     parts_doc = load("parts.json")
     projects = load("projects.json")
@@ -4613,10 +4745,23 @@ def main():
     html = TEMPLATE.replace("__DATA__", embedded)
     if 'rel="icon"' not in html:
         html = html.replace("</title>", '</title>\n<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', 1)
-    _plab = ROOT / "scripts" / "plab_snippet.html"
-    if _plab.exists() and "PLAB:START" not in html:
-        html = html.replace("</body>", _plab.read_text(encoding="utf-8") + "\n</body>", 1)
+    # 层级重构（2026-12-25）：index 三 tab（BOM/流水线/PCB 检查卡），动手实验室独立页 lab.html
+    _pcb = ROOT / "scripts" / "pcb_snippet.html"
+    if _pcb.exists() and "PCBCHK:START" not in html:
+        html = html.replace("</body>", _pcb.read_text(encoding="utf-8") + "\n</body>", 1)
     (ROOT / "index.html").write_text(html, encoding="utf-8")
+    _plab = ROOT / "scripts" / "plab_snippet.html"
+    if _plab.exists():
+        import re as _re
+        _m = _re.search(r"<style>(.*?)</style>", TEMPLATE, _re.S)
+        _lab_html = build_lab_html(
+            _m.group(1) if _m else "", _plab.read_text(encoding="utf-8"),
+            hw_url="index.html",
+            canonical="https://momoq.github.io/open-hardware-bom/lab.html",
+            og_image="https://momoq.github.io/open-hardware-bom/assets/cover.png",
+            favicon="assets/favicon.svg")
+        (ROOT / "lab.html").write_text(_lab_html, encoding="utf-8")
+        print("Wrote lab.html (Hands-on Lab standalone page)")
     print(f"OK: {len(parts)} parts ({sum(p['verified'] for p in parts)} verified, "
           f"{sum(p['priceLow'] is None for p in parts)} unverified, "
           f"{sum(bool(p['image']) for p in parts)} with image), "

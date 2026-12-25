@@ -1,4 +1,4 @@
-<!-- PLAB:START 零件小实验 3D版（Three.js 真3D，教学模拟，公式真实、非实测） -->
+<!-- PLAB:START 动手实验室独立页 lab.html（20 实验 3D，Three.js 真3D，教学模拟，公式真实、非实测；2026-12-25 自 hardware 三 tab 拆出，PCB 检查卡移至 hardware 第三 tab） -->
 <style>
 .plab-btn{margin-top:8px;margin-left:6px;border:1px solid #b45309;color:#b45309;background:#fff7ed;border-radius:8px;padding:9px 14px;min-height:40px;cursor:pointer;font-weight:700}
 .plab-btn:hover{background:#ffedd5}
@@ -49,6 +49,9 @@
 <script>
 (function(){
 "use strict";
+var HW_URL=window.__LAB_HW_URL__||"hardware.html";
+var LAB_URL=window.__LAB_URL__||"lab.html";
+var IS_LAB_PAGE=!!document.getElementById("lab-root");
 var LABS={
 "led-kit-5mm":{t:"LED + 电阻：调阻值看亮度",sub:"3.3V GPIO 点一颗红色 LED（正向压降约 2.0V）。电阻决定电流，电流决定亮度——也决定它活多久。",
  vals:[10,22,47,100,220,330,470,1000,2200],unit:"Ω",def:4,label:"限流电阻 R",
@@ -2194,33 +2197,24 @@ function render(){
  if(labObj)labObj.update(c,v,clockT);
  if(cur==="christmas-tree")sendXmas();
 }
-var pageOpen=false,pushedHash=false,savedView=null;
-function labPanels(){return ["panel-bom","panel-pipeline","panel-lab"].map(function(id){return document.getElementById(id);}).filter(Boolean);}
+var pageOpen=false,pushedHash=false,savedScroll=0;
 function enterPage(from){
  if(pageOpen)return;
- var mt=document.querySelector(".maintabs");
- savedView={scroll:window.scrollY,mtDisplay:mt?mt.style.display:"",
-  panels:labPanels().map(function(el){return {el:el,hidden:el.hidden};})};
- if(from==="hash"&&typeof labPanel!=="undefined"&&labPanel){
-  savedView.panels=labPanels().map(function(el){return {el:el,hidden:el!==labPanel};});
-  if(mt)savedView.scroll=Math.max(0,mt.getBoundingClientRect().top+window.scrollY-70);}
- if(typeof labPanel!=="undefined"&&labPanel&&labPanel.parentNode&&ov.parentNode!==labPanel.parentNode)
-  labPanel.parentNode.insertBefore(ov,labPanel.nextSibling);
- labPanels().forEach(function(el){el.hidden=true;});
- if(mt)mt.style.display="none";
+ savedScroll=(from==="hash")?0:window.scrollY;
+ if(typeof labPanel!=="undefined"&&labPanel){
+  labPanel.hidden=true;
+  if(labPanel.parentNode&&ov.parentNode!==labPanel.parentNode)
+   labPanel.parentNode.insertBefore(ov,labPanel.nextSibling);
+ }
+ var hero=document.getElementById("lab-hero");if(hero)hero.hidden=true;
  pageOpen=true;
 }
 function exitPage(){
  if(!pageOpen)return;pageOpen=false;
  ov.classList.remove("open");cancelAnimationFrame(rafId);
- var mt=document.querySelector(".maintabs");
- if(mt)mt.style.display=savedView?savedView.mtDisplay:"";
- var restored=false;
- if(savedView)savedView.panels.forEach(function(p){p.el.hidden=p.hidden;if(!p.hidden)restored=true;});
- if(typeof labPanel!=="undefined"&&labPanel&&!labPanel.hidden&&typeof showLab==="function")showLab(false);
- else if(!restored&&typeof showLab==="function")showLab(false);
- if(savedView)window.scrollTo({top:savedView.scroll,behavior:"instant"});
- savedView=null;
+ if(typeof labPanel!=="undefined"&&labPanel)labPanel.hidden=false;
+ var hero=document.getElementById("lab-hero");if(hero)hero.hidden=false;
+ window.scrollTo({top:savedScroll,behavior:"instant"});
 }
 function open(slug,opts){
  if(!LABS[slug])return;cur=slug;var L=LABS[slug];idx=L.def;idx2=L.def2||0;broken=(slug==="christmas-tree");$(".plab-xmas-ctl").style.display=slug==="christmas-tree"?"flex":"none";
@@ -2255,7 +2249,8 @@ window.addEventListener("hashchange",function(){
  var mm=location.hash.match(/^#lab-([a-z0-9-]+)$/);
  if(mm&&LABS[mm[1]]){if(!pageOpen||cur!==mm[1])open(mm[1],{noPush:true,from:"hash"});}
  else if(pageOpen){pushedHash=false;exitPage();}
- else if(location.hash==="#hands-on-lab"&&typeof showLab==="function")showLab(false);
+ else if(location.hash==="#pcb-check"||location.hash==="#lab-pcb-check"){location.replace(HW_URL+location.search+"#pcb-check");}
+ else if(location.hash==="#hands-on-lab"&&pageOpen){pushedHash=false;exitPage();}
 });
 ov.querySelector("input[type=range]").addEventListener("input",function(e){idx=+e.target.value;if(cur!=="christmas-tree")broken=false;render();});
 ov.querySelector(".plab-range2").addEventListener("input",function(e){idx2=+e.target.value;if(cur!=="christmas-tree")broken=false;render();});
@@ -2278,7 +2273,7 @@ ov.addEventListener("click",function(e){
   render();}
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(b)open(b.dataset.plab);});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-plab]");if(!b)return;if(IS_LAB_PAGE)open(b.dataset.plab);else location.href=LAB_URL+location.search+"#lab-"+b.dataset.plab;});
 window.addEventListener("message",function(e){if(e.data&&e.data.type==="xmas-ready")sendXmas();});
 ov.querySelector(".plab-xmas-rotate").addEventListener("click",function(){xmasCtl.rotate=!xmasCtl.rotate;this.classList.toggle("on",xmasCtl.rotate);sendXmas();});
 ov.querySelector(".plab-xmas-reset").addEventListener("click",function(){sendXmas({resetView:true});});
@@ -2287,7 +2282,7 @@ ov.querySelector(".plab-xmas-snow").addEventListener("input",function(){xmasCtl.
 ov.querySelector(".plab-xmas-bloom").addEventListener("input",function(){xmasCtl.bloom=+this.value;$(".plab-xmas-bloom-val").textContent=this.value+"%";sendXmas();});
 window.__plabOpen=open;
 
-/* ===== 动手实验室第三栏 ===== */
+/* ===== 动手实验室独立页（lab.html） ===== */
 var LAB_I18N={
  zh:{back:"← 返回动手实验室",tab:"动手实验室",small:"改变量，看 3D 怎么变",head:"动手实验室",sub:"动动手，直观了解常见电子知识。20 个小实验，改一个变量，看数字和 3D 一起变。电阻太小会烧 LED，灯带太亮会拖垮 USB——在这里弄坏，不花钱。",go:"开始实验 →",note:"公式按真实器件，3D 为重建示意、非实测。"},
  en:{back:"← Back to Hands-on Lab",tab:"Hands-on Lab",small:"Change a value, watch 3D react",head:"Hands-on Lab",sub:"Get hands-on and see how common electronics work. 20 experiments — change one value and watch the numbers and the 3D move together. Too little resistance burns the LED, too bright a strip drags USB down — breaking things here costs nothing.",go:"Start experiment →",note:"Real formulas, rebuilt 3D illustration, not measured data."},
@@ -2367,28 +2362,12 @@ function labLang(){
  var v=q||localStorage.getItem("tangoai_lang")||localStorage.getItem("ohb-lang")||document.documentElement.lang||"zh";
  v=String(v).slice(0,2);return LAB_I18N[v]?v:"zh";
 }
-var labPanel=null,labBtn=null;
-function showLab(scroll){
- if(!labPanel)return;
- document.querySelectorAll("[data-main-tab]").forEach(function(b){
-  var on=b.dataset.mainTab==="lab";b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
- ["panel-bom","panel-pipeline"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
- labPanel.hidden=false;
- var pill=document.querySelector(".maintabs-pill");
- if(pill&&labBtn){pill.style.left=labBtn.offsetLeft+"px";pill.style.width=labBtn.offsetWidth+"px";}
- if(scroll){var mt=document.querySelector(".maintabs");
-  if(mt)window.scrollTo({top:mt.getBoundingClientRect().top+window.scrollY-70,behavior:"smooth"});}
-}
-function buildLabTab(){
- var mt=document.querySelector(".maintabs");if(!mt||document.getElementById("panel-lab"))return;
+var labPanel=null;
+function buildLabPage(){
+ var root=document.getElementById("lab-root");if(!root||document.getElementById("panel-lab"))return;
  var lang=labLang(),T=LAB_I18N[lang];
- labBtn=document.createElement("button");
- labBtn.type="button";labBtn.setAttribute("role","tab");labBtn.dataset.mainTab="lab";
- labBtn.setAttribute("aria-selected","false");labBtn.tabIndex=-1;
- labBtn.innerHTML="🔬 "+T.tab+"<small>"+T.small+"</small>";
- mt.appendChild(labBtn);
  labPanel=document.createElement("section");
- labPanel.id="panel-lab";labPanel.setAttribute("role","tabpanel");labPanel.setAttribute("aria-label",T.head);labPanel.hidden=true;
+ labPanel.id="panel-lab";labPanel.setAttribute("aria-label",T.head);
  var icons={"led-kit-5mm":"💡","sg90":"🦾","hc-sr04":"📡","dht22":"🌡️","buzzer-module":"🔔",
   "ldr-sensor-module":"☀️","pir-hc-sr501":"🚶","relay-module":"🔌","ws2812-strip":"🌈",
   "capacitor-kit":"🔋","hall-sensor-module":"🧲","soil-moisture":"🌱","ld2410":"🛰️","christmas-tree":"🎄","voltage-divider":"➗","pull-up-down":"🎚️","button-debounce":"🔘","pwm-duty":"〰️","mosfet-flyback":"⚡","h-bridge":"🔀"};
@@ -2423,7 +2402,12 @@ function buildLabTab(){
        +'<h3 style="margin:0;font-size:17px;line-height:1.4">'+c[1]+'</h3>'
        +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">'+c[2]+'</p>'
        +'<button type="button" class="plab-btn" data-labgo="'+c[3]+'" style="align-self:flex-start;margin:0">'+ST.go6+'</button></article>';
-     }).join("")+'</div>';
+      }).join("")
+    +'<article data-cat="lab6" data-stage="6" style="background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">'
+    +'<div style="font-size:20px">🧾</div>'
+    +'<h3 style="margin:0;font-size:17px;line-height:1.4">PCB 下单前检查卡</h3>'
+    +'<p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">14 问粘贴给画板 Agent：器件合并、测试点、烧录后路、规则有没有被偷偷放宽……只回「没问题」的打回。已搬到造物工坊第三个 Tab。</p>'
+    +'<a class="plab-btn" href="'+HW_URL+'#pcb-check" style="align-self:flex-start;margin:0;text-decoration:none;display:inline-block">打开检查卡 →</a></article></div>';
   }else{
    inner='<article data-cat="soon" data-stage="'+n+'" style="border:1px dashed var(--line,#cbd5cf);border-radius:18px;padding:14px;color:var(--muted,#5b6b62);display:flex;flex-direction:column;gap:8px;max-width:420px">'
     +'<img class="plab-cardimg" src="assets/lab/stage'+n+'-soon.svg" alt="'+ST.soon+'" loading="lazy" width="1280" height="800" onerror="this.style.display=\'none\'">'
@@ -2439,15 +2423,11 @@ function buildLabTab(){
  var chips=["all","sense","act","power"].map(function(k){
   return '<button type="button" data-labcat="'+k+'" style="border:1px solid var(--line,#cbd5cf);background:var(--surface,#fff);color:inherit;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;font-size:14px">'
    +CT[k]+' · '+catCount[k]+'</button>';}).join("");
- labPanel.innerHTML='<h2><span class="stage-eyebrow">Hands-on Lab</span>'+T.head+'</h2>'
-  +'<p style="color:var(--muted,#5b6b62);line-height:1.7;max-width:720px">'+T.sub+'</p>'
-  +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px">'+chips
+ labPanel.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px">'+chips
   +'<span data-labcount style="color:var(--muted,#5b6b62);font-size:14px;margin-left:4px">'+CT.count(catCount.all)+'</span></div>'
   +stageHtml
   +'<p style="color:var(--muted,#5b6b62);font-size:12px;margin-top:18px">'+T.note+'</p>';
- var pipe=document.getElementById("panel-pipeline");
- if(pipe&&pipe.parentNode)pipe.parentNode.insertBefore(labPanel,pipe.nextSibling);
- else mt.parentNode.insertBefore(labPanel,mt.nextSibling);
+ root.appendChild(labPanel);
  labPanel.querySelectorAll("[data-labcat]").forEach(function(chip){
   chip.addEventListener("click",function(){
    var k=chip.dataset.labcat,shown=0;
@@ -2467,90 +2447,22 @@ function buildLabTab(){
  if(firstChip){firstChip.style.borderColor="#0e9f8f";firstChip.style.color="#0b7a6d";firstChip.style.fontWeight="700";}
  labPanel.querySelectorAll("[data-labgo]").forEach(function(b){
   b.addEventListener("click",function(){
-   var pb=document.querySelector('[data-main-tab="pipeline"]');if(pb)pb.click();
-   setTimeout(function(){var el=document.getElementById(b.dataset.labgo);
-    if(el)el.scrollIntoView({behavior:"smooth",block:"start"});},80);
+   location.href=HW_URL+location.search+"#"+b.dataset.labgo;
   });});
- labBtn.addEventListener("click",function(){showLab(true);});
- mt.addEventListener("click",function(e){
-  var b=e.target.closest("[data-main-tab]");
-  if(b&&b.dataset.mainTab!=="lab"&&labPanel)labPanel.hidden=true;
- });
- if(location.hash==="#hands-on-lab")setTimeout(function(){showLab(false);},60);
 }
-buildLabTab();
-
-var m=location.hash.match(/^#lab-([a-z0-9-]+)$/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1],{noPush:true,from:"hash"});},350);
+if(IS_LAB_PAGE){
+ buildLabPage();
+ if(location.hash==="#pcb-check"||location.hash==="#lab-pcb-check")location.replace(HW_URL+location.search+"#pcb-check");
+ var m=location.hash.match(/^#lab-([a-z0-9-]+)$/);if(m&&LABS[m[1]])setTimeout(function(){open(m[1],{noPush:true,from:"hash"});},60);
+}else{
+ /* 旧页误嵌本 snippet：实验室深链跳独立页，不再注入第三 tab */
+ var legacy=function(){
+  if(location.hash==="#hands-on-lab")location.replace(LAB_URL+location.search+"#hands-on-lab");
+  else if(location.hash==="#lab-pcb-check")location.replace(location.pathname+location.search+"#pcb-check");
+  else{var mm=location.hash.match(/^#lab-([a-z0-9-]+)$/);if(mm&&LABS[mm[1]])location.replace(LAB_URL+location.search+location.hash);}
+ };
+ legacy();window.addEventListener("hashchange",legacy);
+}
 })();
 </script>
-<!-- pcb-check-v1 -->
-<style>
-.pcbchk-card{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.pcbchk-btn{border:1px solid #0e9f8f;background:#0e9f8f;color:#fff;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700}
-.pcbchk-btn.alt{background:transparent;color:#0b7a6d}
-.pcbchk-page{max-width:860px;margin:0 auto;padding:8px 2px 40px}
-.pcbchk-page h3{font-size:22px;margin:18px 0 8px}
-.pcbchk-q{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.7;font-size:15px}
-.pcbchk-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.pcbchk-note{color:var(--muted,#5b6b62);font-size:13px;line-height:1.7}
-</style>
-<script>
-(function(){
-var RULES="回答规矩，先说清：\n1. 不接受「没问题」「已检查」「符合规范」这类结论句。每条必须给证据：清单、表格、具体数值或距离（mm）、出处（数据手册型号+页码/章节，或板厂工艺页）。\n2. 查不到、没量、没核的，写「待核实」并说明缺什么，不许用推测填空，不许编页码、编库存、编价格。\n3. 每条按这个表头输出：检查项 | 证据（数值/距离/清单） | 出处 | 风险（高/中/低） | 要改什么。\n4. 发现问题先列问题再给改法；改完要说明改了哪几处、影响哪些网络/器件。\n5. 最后单独给一节「还没核实的事」，没有就写「无」，但前面出现过「待核实」时这里不许写「无」。";
-var Q=[
-"器件合并：同值同封装的器件能不能合并成一种料？逐组列合并前/后种类数、涉及位号，合并会不会牺牲性能余量。",
-"测试点：每条电源轨和关键信号的测试点逐个列位置、焊盘尺寸、探针够不够得着；没有测试点的信号逐条说明为什么。",
-"烧录后路：主烧录口之外，SWD/UART/bootloader 后路留没留？主口焊坏或固件砖了，怎么救回来，逐条写路径。",
-"DNP 保险：0Ω、DNP 预留位逐个列清单和各自兜底场景（换方案/改电平/断开支路），没预留的风险点单独标。",
-"板厂 DFM：最小线宽/线距、最小孔径、焊盘环宽、铜到板边距离，逐项列设计值 vs 板厂工艺下限并给出处；DFM/DRC 未解决报错逐条列，不许只报「通过」。",
-"极性丝印：二极管、LED、电解电容、芯片 1 脚，逐个列丝印标记和方向依据（封装标记/手册图），丝印会不会被器件本体盖住。",
-"板边 2.5mm：器件本体、铜皮、走线到板边的距离逐项量测（mm），小于 2.5mm 的逐条列并说明分板/装配风险。",
-"热隔离：大铜皮焊盘的热隔离（thermal relief）设置逐类列：连接方式、辐条宽度/数量，手焊和回流焊会不会虚焊或立碑。",
-"去耦回路：每个电源脚的去耦电容，量电容到引脚距离（mm）并画回路路径，走线先过电容还是先过芯片，回路面积大的逐个标。",
-"螺丝干涉：每个安装孔的螺丝头/垫圈外径与最近器件、走线的间隙（mm）逐个列表，螺丝刀操作空间够不够。",
-"残铜：孤岛铜、细长残铜条、尖角铜逐处列位置和处理（删除/接地/缝合过孔），没处理的说明为什么留。",
-"EMC：地回流有没有被切断、跨分割信号逐条列；滤波、屏蔽、线缆出口处理逐项给证据，没有的明说没有。",
-"规则有没有被偷偷放宽：把当前设计规则和初始规则/板厂规则做 diff，逐条列被放宽的规则、放宽了多少、是谁/为什么放宽，不许静默放宽。",
-"第二个 Agent 盲审：换一个新会话或另一个 Agent，不给它看前面的结论，独立复核整块板，输出它的结论和与第一份的分歧清单。"];
-var TIERS={beginner:{name:"入门",idx:[1,2,5,6,9]},mid:{name:"进阶",idx:[0,1,2,3,4,5,6,8,9,10]},high:{name:"高阶",idx:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}};
-var GATES=[["第一关 · 原理图",[0,2,3,5]],["第二关 · 布局",[1,6,7,8,9,10,11]],["第三关 · 下单前",[4,12,13]],["第四关 · 首板上电",[1,2]]];
-var PUSH="这条不接受。「没问题」不是证据。请按表头重答：检查项 | 证据（数值/距离 mm/清单） | 出处（手册型号+页码或工艺页） | 风险 | 要改什么。查不到就写待核实并说明缺什么。";
-function cardText(idxs){return "PCB 下单前检查卡（造物工坊自写，灵感来自 Michael W. @Michaelskywal 同题材长文）\n\n"+RULES+"\n\n请逐条回答，不要跳题：\n"+idxs.map(function(i){return (i+1)+". "+Q[i];}).join("\n");}
-function copy(t,btn){function done(){var o=btn.textContent;btn.textContent="✓ 已复制";setTimeout(function(){btn.textContent=o;},1600);}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
- function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){btn.textContent="复制失败，请长按选中";}ta.remove();}}
-function openPage(){
- var panel=document.getElementById("panel-lab");if(!panel)return;
- var page=document.getElementById("pcbchk-page");
- if(!page){page=document.createElement("section");page.id="pcbchk-page";page.className="pcbchk-page";panel.parentNode.insertBefore(page,panel.nextSibling);}
- panel.hidden=true;page.hidden=false;
- var h='<button type="button" class="pcbchk-btn alt" id="pcbchk-back">← 返回动手实验室</button>'
- +'<h3>🧾 PCB 下单前检查卡</h3><p class="pcbchk-note">下单花钱、等板一周，错一处整批废板。把整卡或分层卡粘贴给画板 Agent，要求逐条给清单、表格、距离和出处；只回「没问题」的打回。灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。</p>'
- +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制整卡（14 问）</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="beginner">入门 5 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="mid">进阶 10 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="high">高阶 14 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="push">复制打回话术</button></div>';
- GATES.forEach(function(g){h+='<h3>'+g[0]+'</h3>'+g[1].map(function(i){return '<div class="pcbchk-q"><b>'+(i+1)+'.</b> '+Q[i]+'</div>';}).join("");});
- h+='<p class="pcbchk-note">分层：入门（第一块板）问 2/3/6/7/10；进阶加 1/4/5/9/11；高阶（USB 高速/射频/大电流/量产前）全 14 问，含规则 diff 审计与第二个 Agent 盲审。板上有什么风险，就答到哪一层。</p>';
- page.innerHTML=h;
- page.querySelector("#pcbchk-back").addEventListener("click",function(){page.hidden=true;panel.hidden=false;if(location.hash==="#lab-pcb-check")history.pushState(null,"","#hands-on-lab");window.scrollTo({top:0});});
- page.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.copy;copy(k==="push"?PUSH:cardText(k==="all"?TIERS.high.idx:TIERS[k].idx),b);});});
- window.scrollTo({top:0});
-}
-function inject(){
- var panel=document.getElementById("panel-lab");if(!panel)return false;
- var sec=panel.querySelector('[data-labstage="6"]');if(!sec)return false;
- if(sec.querySelector(".pcbchk-card"))return true;
- var grid=sec.querySelector("div");if(!grid)return false;
- var card=document.createElement("article");card.className="pcbchk-card";card.dataset.cat="lab6";card.dataset.stage="6";
- card.innerHTML='<div style="font-size:20px">🧾</div><h3 style="margin:0;font-size:17px;line-height:1.4">PCB 下单前检查卡</h3><p style="margin:0;color:var(--muted,#5b6b62);font-size:14px;line-height:1.65;flex:1">14 问粘贴给画板 Agent：器件合并、测试点、烧录后路、规则有没有被偷偷放宽……只回「没问题」的打回。</p><button type="button" class="pcbchk-btn" style="align-self:flex-start">打开检查卡 →</button>';
- card.querySelector("button").addEventListener("click",function(){history.pushState(null,"","#lab-pcb-check");openPage();});
- grid.appendChild(card);return true;
-}
-var tries=0;var iv=setInterval(function(){tries++;if(inject()||tries>40){clearInterval(iv);if(location.hash==="#lab-pcb-check"){var b=document.querySelector('[data-main-tab="lab"]');if(b)b.click();setTimeout(openPage,120);}}},150);
-window.addEventListener("hashchange",function(){if(location.hash==="#lab-pcb-check")openPage();});
-})();
-</script>
-<!-- /pcb-check-v1 -->
 <!-- PLAB:END -->

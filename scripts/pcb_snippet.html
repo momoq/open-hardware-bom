@@ -1,0 +1,110 @@
+<!-- PCBCHK:START PCB 下单前检查卡（hardware/index 第三 tab，2026-12-25 自实验室移出）+ 实验室旧深链跳转 lab.html -->
+<style>
+.pcbchk-card{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pcbchk-btn{border:1px solid #0e9f8f;background:#0e9f8f;color:#fff;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700}
+.pcbchk-btn.alt{background:transparent;color:#0b7a6d}
+.pcbchk-page{max-width:860px;margin:0 auto;padding:8px 2px 40px}
+.pcbchk-page h3{font-size:22px;margin:18px 0 8px}
+.pcbchk-q{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.7;font-size:15px}
+.pcbchk-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.pcbchk-note{color:var(--muted,#5b6b62);font-size:13px;line-height:1.7}
+.maintabs button{flex:1 1 0;min-width:0}
+@media(max-width:720px){.maintabs button{font-size:13.5px;padding:8px 2px;line-height:1.35}}
+</style>
+<script>
+(function(){
+var LAB_URL=window.__LAB_URL__||"lab.html";
+var RULES="回答规矩，先说清：\n1. 不接受「没问题」「已检查」「符合规范」这类结论句。每条必须给证据：清单、表格、具体数值或距离（mm）、出处（数据手册型号+页码/章节，或板厂工艺页）。\n2. 查不到、没量、没核的，写「待核实」并说明缺什么，不许用推测填空，不许编页码、编库存、编价格。\n3. 每条按这个表头输出：检查项 | 证据（数值/距离/清单） | 出处 | 风险（高/中/低） | 要改什么。\n4. 发现问题先列问题再给改法；改完要说明改了哪几处、影响哪些网络/器件。\n5. 最后单独给一节「还没核实的事」，没有就写「无」，但前面出现过「待核实」时这里不许写「无」。";
+var Q=[
+"器件合并：同值同封装的器件能不能合并成一种料？逐组列合并前/后种类数、涉及位号，合并会不会牺牲性能余量。",
+"测试点：每条电源轨和关键信号的测试点逐个列位置、焊盘尺寸、探针够不够得着；没有测试点的信号逐条说明为什么。",
+"烧录后路：主烧录口之外，SWD/UART/bootloader 后路留没留？主口焊坏或固件砖了，怎么救回来，逐条写路径。",
+"DNP 保险：0Ω、DNP 预留位逐个列清单和各自兜底场景（换方案/改电平/断开支路），没预留的风险点单独标。",
+"板厂 DFM：最小线宽/线距、最小孔径、焊盘环宽、铜到板边距离，逐项列设计值 vs 板厂工艺下限并给出处；DFM/DRC 未解决报错逐条列，不许只报「通过」。",
+"极性丝印：二极管、LED、电解电容、芯片 1 脚，逐个列丝印标记和方向依据（封装标记/手册图），丝印会不会被器件本体盖住。",
+"板边 2.5mm：器件本体、铜皮、走线到板边的距离逐项量测（mm），小于 2.5mm 的逐条列并说明分板/装配风险。",
+"热隔离：大铜皮焊盘的热隔离（thermal relief）设置逐类列：连接方式、辐条宽度/数量，手焊和回流焊会不会虚焊或立碑。",
+"去耦回路：每个电源脚的去耦电容，量电容到引脚距离（mm）并画回路路径，走线先过电容还是先过芯片，回路面积大的逐个标。",
+"螺丝干涉：每个安装孔的螺丝头/垫圈外径与最近器件、走线的间隙（mm）逐个列表，螺丝刀操作空间够不够。",
+"残铜：孤岛铜、细长残铜条、尖角铜逐处列位置和处理（删除/接地/缝合过孔），没处理的说明为什么留。",
+"EMC：地回流有没有被切断、跨分割信号逐条列；滤波、屏蔽、线缆出口处理逐项给证据，没有的明说没有。",
+"规则有没有被偷偷放宽：把当前设计规则和初始规则/板厂规则做 diff，逐条列被放宽的规则、放宽了多少、是谁/为什么放宽，不许静默放宽。",
+"第二个 Agent 盲审：换一个新会话或另一个 Agent，不给它看前面的结论，独立复核整块板，输出它的结论和与第一份的分歧清单。"];
+var TIERS={beginner:{name:"入门",idx:[1,2,5,6,9]},mid:{name:"进阶",idx:[0,1,2,3,4,5,6,8,9,10]},high:{name:"高阶",idx:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}};
+var GATES=[["第一关 · 原理图",[0,2,3,5]],["第二关 · 布局",[1,6,7,8,9,10,11]],["第三关 · 下单前",[4,12,13]],["第四关 · 首板上电",[1,2]]];
+var PUSH="这条不接受。「没问题」不是证据。请按表头重答：检查项 | 证据（数值/距离 mm/清单） | 出处（手册型号+页码或工艺页） | 风险 | 要改什么。查不到就写待核实并说明缺什么。";
+function cardText(idxs){return "PCB 下单前检查卡（造物工坊自写，灵感来自 Michael W. @Michaelskywal 同题材长文）\n\n"+RULES+"\n\n请逐条回答，不要跳题：\n"+idxs.map(function(i){return (i+1)+". "+Q[i];}).join("\n");}
+function copy(t,btn){function done(){var o=btn.textContent;btn.textContent="✓ 已复制";setTimeout(function(){btn.textContent=o;},1600);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){btn.textContent="复制失败，请长按选中";}ta.remove();}}
+function renderPanel(){
+ var root=document.getElementById("pcbchk-root");if(!root)return;
+ var h='<h2><span class="stage-eyebrow">下单前 · 采购闸门</span>🧾 PCB 下单前检查卡</h2>'
+ +'<p class="pcbchk-note" style="font-size:15px">下单花钱、等板一周，错一处整批废板。把整卡或分层卡粘贴给画板 Agent，要求逐条给清单、表格、距离和出处；只回「没问题」的打回。灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。</p>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制整卡（14 问）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="beginner">入门 5 问</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="mid">进阶 10 问</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="high">高阶 14 问</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="push">复制打回话术</button></div>';
+ GATES.forEach(function(g){h+='<h3>'+g[0]+'</h3>'+g[1].map(function(i){return '<div class="pcbchk-q"><b>'+(i+1)+'.</b> '+Q[i]+'</div>';}).join("");});
+ h+='<p class="pcbchk-note">分层：入门（第一块板）问 2/3/6/7/10；进阶加 1/4/5/9/11；高阶（USB 高速/射频/大电流/量产前）全 14 问，含规则 diff 审计与第二个 Agent 盲审。板上有什么风险，就答到哪一层。</p>'
+ +'<p class="pcbchk-note">动手练手感去 <a href="'+LAB_URL+'">🔬 动手实验室</a>：20 个小实验，改一个变量，看数字和 3D 一起变。</p>';
+ root.innerHTML=h;
+ root.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.copy;copy(k==="push"?PUSH:cardText(k==="all"?TIERS.high.idx:TIERS[k].idx),b);});});
+}
+function showPcbTab(){
+ var b=document.querySelector('[data-main-tab="pcb"]');
+ if(window.__ohbShowTab)window.__ohbShowTab("pcb",false);
+ else if(b)b.click();
+}
+function ensurePanel(){
+ if(document.getElementById("panel-pcb"))return;
+ /* 兜底：旧模板没有静态第三 tab 时动态补齐 */
+ var mt=document.querySelector(".maintabs");var pipe=document.getElementById("panel-pipeline");
+ if(!mt||!pipe)return;
+ var btn=document.createElement("button");btn.type="button";btn.setAttribute("role","tab");
+ btn.dataset.mainTab="pcb";btn.setAttribute("aria-selected","false");btn.tabIndex=-1;
+ btn.innerHTML='PCB 下单前检查卡<small>14 问 · 只回「没问题」的打回</small>';
+ mt.appendChild(btn);
+ var panel=document.createElement("section");panel.id="panel-pcb";panel.setAttribute("role","tabpanel");
+ panel.setAttribute("aria-label","PCB 下单前检查卡");panel.hidden=true;
+ panel.innerHTML='<div id="pcbchk-root" class="pcbchk-page"></div>';
+ pipe.parentNode.insertBefore(panel,pipe.nextSibling);
+ btn.addEventListener("click",function(){
+  mt.querySelectorAll("[data-main-tab]").forEach(function(b){var on=b===btn;b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;});
+  ["panel-bom","panel-pipeline"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
+  panel.hidden=false;
+  var pill=mt.querySelector(".maintabs-pill");
+  if(pill){pill.style.left=btn.offsetLeft+"px";pill.style.width=btn.offsetWidth+"px";}
+ });
+ mt.addEventListener("click",function(e){
+  var b=e.target.closest("[data-main-tab]");
+  if(b&&b.dataset.mainTab!=="pcb")panel.hidden=true;
+ });
+}
+ensurePanel();renderPanel();
+/* tab 点击同步 hash：#pcb-check 可直达/可分享，其余 tab 清掉该 hash */
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-main-tab]");if(!b)return;
+ if(b.dataset.mainTab==="pcb"){if(location.hash!=="#pcb-check")history.pushState(null,"","#pcb-check");}
+ else if(location.hash==="#pcb-check")history.pushState(null,"",location.pathname+location.search);
+});
+/* 零件卡「小实验」按钮 -> 独立实验室页对应实验 */
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-plab]");if(!b)return;
+ location.href=LAB_URL+location.search+"#lab-"+b.dataset.plab;
+});
+/* 旧深链兼容：实验室已搬到 lab.html，检查卡旧链落到第三 tab */
+function legacyHash(){
+ var h=location.hash;
+ if(h==="#hands-on-lab"){location.replace(LAB_URL+location.search+"#hands-on-lab");return true;}
+ if(h==="#lab-pcb-check"){history.replaceState(null,"","#pcb-check");showPcbTab();return true;}
+ if(/^#lab-[a-z0-9-]+$/.test(h)){location.replace(LAB_URL+location.search+h);return true;}
+ if(h==="#pcb-check"){showPcbTab();return true;}
+ return false;
+}
+legacyHash();
+window.addEventListener("hashchange",legacyHash);
+})();
+</script>
+<!-- PCBCHK:END -->

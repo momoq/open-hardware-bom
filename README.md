@@ -13,9 +13,9 @@
 ![造物工坊 · IdeaForge：把想法，做成真的](assets/cover.png)
 
 
-**在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club 版](https://tangoai.club/tools/hardware.html)
+**在线检索 / Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [动手实验室 lab.html](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club 版](https://tangoai.club/tools/hardware.html) · [tangoai 实验室](https://tangoai.club/tools/lab.html)
 
-页面首屏为叙事入口（大字主张 + 四大数字 + 双 CTA，可收起并记忆），下方双 Tab 药丸滑动切换：**BOM 价格册**默认打开、**AI 硬件创意流水线**次之；支持方向键切 Tab、卡片键盘聚焦与 Enter/Space 打开、搜索清除与结果播报、抽屉 Esc/回焦、回顶与统一 toast，动效遵循 `prefers-reduced-motion`。四语切换（中文 / English / 日本語 / 한국어，默认中文、选择会记住）：EN 译 UI，日/韩译叙事 Hero 与顶栏/双 Tab 等骨架；零件备注等数据文本仍为中文，页内有标注，不假装全译。
+页面首屏为叙事入口（大字主张 + 四大数字 + 双 CTA，可收起并记忆），下方三 Tab 药丸滑动切换：**BOM 价格册**默认打开、**AI 硬件创意流水线**次之、**PCB 下单前检查卡**第三（14 问可复制：整卡/入门 5/进阶 10/高阶 14 + 打回话术，四关分组；深链 `#pcb-check` 直达）；**动手实验室**为独立页面 [`lab.html`](lab.html)（20 个小实验、6 阶段、真 3D，含圣诞树点灯；旧深链 `#hands-on-lab` / `#lab-<实验>` 自动跳转）；支持方向键切 Tab、卡片键盘聚焦与 Enter/Space 打开、搜索清除与结果播报、抽屉 Esc/回焦、回顶与统一 toast，动效遵循 `prefers-reduced-motion`。四语切换（中文 / English / 日本語 / 한국어，默认中文、选择会记住）：EN 译 UI，日/韩译叙事 Hero 与顶栏/三 Tab 等骨架；零件备注等数据文本仍为中文，页内有标注，不假装全译。
 
 ## 一键部署
 
@@ -78,7 +78,7 @@
 
 ## 需求拆解 Skill + 本地规则拆解
 
-页面顶部双 Tab：「BOM 价格册」在前默认打开，「AI 硬件创意流水线」（五段流程+需求拆解+火花碰撞器+创意库）随后切换。需求拆解三入口：一句话快捷、**步骤引导向导**（7 步：想做什么/用在哪/感知/执行/供电/联网/预算，选项+自由补充、进度条、可回退，汇总后一键拆解）、**粘贴链接做同款**（解析公开页面标题/描述/预览图提取功能形态，自研实现不复制设计素材、注明灵感来源，解析失败补一句描述继续；自部署中转 `scripts/decompose_relay.py` 含 `/link-meta` 端点，SSRF 防护+限流，只抓公开元信息）。
+页面顶部三 Tab：「BOM 价格册」在前默认打开，「AI 硬件创意流水线」（五段流程+需求拆解+火花碰撞器+创意库）随后，「PCB 下单前检查卡」第三。动手实验室在独立页 `lab.html`，从首页顶栏与三 Tab 下方入口进入。需求拆解三入口：一句话快捷、**步骤引导向导**（7 步：想做什么/用在哪/感知/执行/供电/联网/预算，选项+自由补充、进度条、可回退，汇总后一键拆解）、**粘贴链接做同款**（解析公开页面标题/描述/预览图提取功能形态，自研实现不复制设计素材、注明灵感来源，解析失败补一句描述继续；自部署中转 `scripts/decompose_relay.py` 含 `/link-meta` 端点，SSRF 防护+限流，只抓公开元信息）。
 
 把一句话硬件想法拆成可落地的点子，有两层：
 
@@ -201,9 +201,9 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 ![IdeaForge: Ideas, made real](assets/cover.png)
 
 
-**Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [tangoai.club version](https://tangoai.club/tools/hardware.html)
+**Live:** [GitHub Pages](https://momoq.github.io/open-hardware-bom/) · [Hands-on Lab](https://momoq.github.io/open-hardware-bom/lab.html) · [tangoai.club version](https://tangoai.club/tools/hardware.html) · [tangoai lab](https://tangoai.club/tools/lab.html)
 
-The page opens with a narrative hero (headline, four key numbers, dual CTAs; collapsible and remembered), then pill-style dual tabs: **BOM Price Book** by default, **AI Hardware Pipeline** second. Arrow-key tab switching, keyboard-focusable cards (Enter/Space to open), search clear + live result count, drawer Esc/focus-return, back-to-top and unified toasts; motion respects `prefers-reduced-motion`. Four languages (中文 / English / 日本語 / 한국어; Chinese by default, choice remembered): EN translates the UI, JA/KO cover the narrative hero and the top-bar/dual-tab skeleton; part notes and other data text remain in Chinese, noted on-page — not pretending to be fully translated.
+The page opens with a narrative hero (headline, four key numbers, dual CTAs; collapsible and remembered), then pill-style triple tabs: **BOM Price Book** by default, **AI Hardware Pipeline** second, **PCB Pre-order Checklist** third (14 copyable questions, tiered 5/10/14, four gates; deep link `#pcb-check`). The **Hands-on Lab** is a standalone page, [`lab.html`](lab.html) (20 experiments, 6 stages, real 3D; legacy `#hands-on-lab` / `#lab-<slug>` links redirect there). Arrow-key tab switching, keyboard-focusable cards (Enter/Space to open), search clear + live result count, drawer Esc/focus-return, back-to-top and unified toasts; motion respects `prefers-reduced-motion`. Four languages (中文 / English / 日本語 / 한국어; Chinese by default, choice remembered): EN translates the UI, JA/KO cover the narrative hero and the top-bar/triple-tab skeleton; part notes and other data text remain in Chinese, noted on-page — not pretending to be fully translated.
 
 ## What is this
 
