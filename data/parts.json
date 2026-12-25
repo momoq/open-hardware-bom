@@ -36,7 +36,7 @@
    "sourceUrl": "https://detail.tmall.com/item.htm?id=887690740161",
    "checkedAt": "2026-12-22",
    "note": "¥1.7–7.31 多为低配SKU引流起价；代表商品¥17.42包邮",
-   "image": "assets/esp32-s3.jpg",
+   "image": "assets/kaataa-esp32s3-promo-cut.webp",
    "currency": "CNY",
    "amazon": {
     "usdLow": 6.33,
@@ -90,7 +90,7 @@
    "sourceUrl": "https://www.0oneup.com/resources/hardware-list",
    "checkedAt": "2026-12-22",
    "note": "8GB 版价格源冲突大（¥650–1,550），2026 年内存涨价，下单前登录淘宝复核。高细节 3D 由泉用 kaataa3d 制作（点器件看 CPU / 电源 / GPIO / RP1 特写与背面），点卡片「3D 查看」打开；卡片图为 kaataa3d 模型截图，非实拍。",
-   "image": "assets/raspberry-pi-5-kaataa.jpg",
+   "image": "assets/kaataa-pi5-promo-cut.webp",
    "currency": "CNY",
    "amazon": {
     "usdLow": 137.99,
@@ -1861,7 +1861,7 @@
    "sourceUrl": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
    "checkedAt": "2026-12-22",
    "note": "带排针版约¥43；无线版Pico 2 W另计。高细节 3D 由泉用 kaataa3d 制作（点器件切换视角、看引脚图），点卡片「3D 查看」打开；卡片图为 kaataa3d 模型截图，非实拍。",
-   "image": "assets/raspberry-pi-pico-2-kaataa.jpg",
+   "image": "assets/kaataa-pico2-promo-cut.webp",
    "currency": "CNY",
    "amazon": {
     "usdLow": 11.99,
@@ -12217,7 +12217,7 @@
    "sourceUrl": "https://store.mosaico.ai/products/esp-mosaico",
    "checkedAt": "2026-12-25",
    "note": "泉令入册（2026-12-25）；高精度 3D 由泉用 kaataa3d 制作（整机外观 / 核心板正面 / 背面三视图，含打开外壳交互式拆解），点卡片「3D 查看」打开。国内渠道价未核，下单前复核。",
-   "image": "assets/esp-mosaico-v2.jpg",
+   "image": "assets/esp-mosaico-v2-cut.webp",
    "currency": "CNY"
   }
  ]
