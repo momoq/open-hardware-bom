@@ -1,13 +1,13 @@
 ---
 name: hardware-idea-decompose
-description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子：功能需求拆解、平台选型（ESP32-S3/XIAO Sense/ESP32-CAM/树莓派 Zero 2 W/树莓派5/Jetson/RK3588/micro:bit/M5Stack）、对接 599 项零件价格册组 BOM（查不到标待核实不编价）、五段实现步骤（创意→iterx 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案，输出与 data/ideas.json 对齐的结构化字段可一键存点子。Use when decomposing a hardware idea, choosing a dev board/platform, building a BOM, or generating a local rule-based idea draft for the hardware BOM site/repo.
+description: 把一句自然语言硬件想法拆成可落地的 AI 硬件点子：功能需求拆解、平台选型（ESP32-S3/XIAO Sense/ESP32-CAM/树莓派 Zero 2 W/树莓派5/Jetson/RK3588/micro:bit/M5Stack）、对接 600 项零件价格册组 BOM（查不到标待核实不编价）、五段实现步骤（创意→iterx 仿真→采购闸门→组装焊接→成品验收）、风险与替代方案，输出与 data/ideas.json 对齐的结构化字段可一键存点子。Use when decomposing a hardware idea, choosing a dev board/platform, building a BOM, or generating a local rule-based idea draft for the hardware BOM site/repo.
 ---
 
 # 硬件需求拆解（hardware-idea-decompose）
 
 一句话想法 → 能算账、能仿真、能采购、能验收的点子。两条硬规矩先行：
 
-1. **不编价**：零件名与价格区间只能来自价格册 `data/parts.json`（599 项，2026-12-23 口径；开源库内路径同名，工作台侧为 `~/workspace/open-hardware-bom/data/parts.json`）。查不到的零件标「待核实」，价格写 `null`，合计只算已计价项并注明另有 N 项待核实。
+1. **不编价**：零件名与价格区间只能来自价格册 `data/parts.json`（600 项，2026-12-25 口径；开源库内路径同名，工作台侧为 `~/workspace/open-hardware-bom/data/parts.json`）。查不到的零件标「待核实」，价格写 `null`，合计只算已计价项并注明另有 N 项待核实。
 2. **采购闸门**：未仿真通过（iterx `check/build/sim`，或 Linux 板的等价桌面验证）的点子不进采购清单。拆解产出的是草稿，不是下单许可。
 
 网站/开源库的**本地规则拆解**用同目录数据 `data/decompose-rules.json` 做关键词匹配（不调用模型），产出必须标注「本地规则拆解（非 AI 生成）」。本 Skill 是给人/Agent 用的完整方法，规则文件是它的机器可读子集；改方法时两处同步。

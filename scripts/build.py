@@ -63,9 +63,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>造物工坊 · IdeaForge</title>
-<meta name="description" content="把想法，做成真的。做硬件之前先算账：599 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、54 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
+<meta name="description" content="把想法，做成真的。做硬件之前先算账：600 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、54 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
-<meta property="og:description" content="把想法，做成真的。Ideas, made real. 599 项零件价格，待核实不编价，仿真过了再买。">
+<meta property="og:description" content="把想法，做成真的。Ideas, made real. 600 项零件价格，待核实不编价，仿真过了再买。">
 <meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
@@ -772,15 +772,13 @@ main{min-width:0}
 .ohbcv-bottom{position:absolute;left:5.4%;top:79.5%;margin:0;max-width:47%;font-size:1.52cqw;font-weight:600}
 .ohbcv-links{position:absolute;left:5.4%;top:87%;font-size:1.4cqw;line-height:1.55;color:#5c7072}
 .ohbcv-links span{display:block}
-.ohbcv-frame{position:absolute;left:58.8%;top:12.6%;max-width:27.5%;font-size:1.48cqw;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ohbcv-pct{position:absolute;right:7%;top:12.2%;font-size:2.05cqw;font-weight:800;color:#0a786c}
-.ohbcv-part{position:absolute;width:13.6%;font-size:1.14cqw;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ohbcv-p1{left:59.7%;top:36.6%}.ohbcv-p2{left:78.9%;top:36.6%}
-.ohbcv-p3{left:59.7%;top:58.4%}.ohbcv-p4{left:78.9%;top:58.4%}
-.ohbcv-p5{left:69.3%;top:80%}
+.ohbcv-frame{position:absolute;left:57.25%;top:11.3%;max-width:26%;font-size:1.48cqw;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohbcv-pct{position:absolute;right:6.6%;top:11.3%;font-size:1.55cqw;font-weight:800;color:#0a786c}
+.ohbcv-part{position:absolute;max-width:35%;font-size:1.38cqw;line-height:1.3;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohbcv-b1{left:58.1%;top:57.6%}.ohbcv-b2{left:58.1%;top:85.3%}
 @media(max-width:640px){
 .ohbcv{aspect-ratio:auto;display:flex;flex-direction:column}
-.ohbcv>img{position:static;order:2;height:290px;object-position:88% 50%}
+.ohbcv>img{position:static;order:2;height:290px;object-position:76% 50%}
 .ohbcv-tx{position:static;order:1;padding:20px 20px 6px;background:linear-gradient(150deg,#dff3ec,#f4faf7 60%,#fdf3e0)}
 .ohbcv-brand{position:static;font-size:13px;padding:6px 13px;gap:7px}
 .ohbcv-brand i{width:9px;height:9px}
@@ -995,18 +993,18 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
-    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base.png" alt="造物工坊 IdeaForge 零件拼装宣传图：开发板、屏幕、麦克风与传感器拼装成桌面 AI 助手" loading="eager"><div class="ohbcv-tx">
+    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base.png" alt="造物工坊 IdeaForge 宣传图：ESP-Mosaico 与 ESP32-S3 两块板的高精度 3D（泉用 kaataa3d 制作）" loading="eager"><div class="ohbcv-tx">
 <span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
 <p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
 <p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
-<div class="ohbcv-cards"><div class="ohbcv-card"><b>599</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
+<div class="ohbcv-cards"><div class="ohbcv-card"><b>600</b><span>项元器件 · 全部 3D</span></div><div class="ohbcv-card"><b>89</b><span>项 Amazon 美元价已核</span></div><div class="ohbcv-card"><b>五段</b><span>创意到成品流水线</span></div></div>
 <div class="ohbcv-stages"><ol><li>创意</li><li>仿真</li><li>采购</li><li>组装</li><li>成品</li></ol></div>
 <p class="ohbcv-bottom">一句话拆解创意 → 方案 + BOM 预估单</p>
 <div class="ohbcv-links"><span>tangoai.club/tools/hardware.html</span><span>github.com/momoq/open-hardware-bom</span></div>
-<span class="ohbcv-frame">桌面 AI 助手 · 组装完成 ✓</span><span class="ohbcv-pct">100%</span>
-<span class="ohbcv-part ohbcv-p1">ESP32-S3  ¥10.4–18</span><span class="ohbcv-part ohbcv-p2">OLED 屏</span><span class="ohbcv-part ohbcv-p3">INMP441 麦克风</span><span class="ohbcv-part ohbcv-p4">DHT22 温湿度</span><span class="ohbcv-part ohbcv-p5">3W 喇叭</span>
+<span class="ohbcv-frame">高精度 3D · 泉用 kaataa3d 制作</span><span class="ohbcv-pct">kaataa3d</span>
+<span class="ohbcv-part ohbcv-b1">ESP-Mosaico · ESP32-S31  ¥425–648</span><span class="ohbcv-part ohbcv-b2">ESP32-S3 开发板  ¥10.4–18</span>
 </div></figure>
-    <p class="kaataa-mosaico-entry reveal d2" style="margin:10px 0 0"><a href="assets/kaataa-mosaico/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line,#d8e2ea);border-radius:14px;color:inherit;text-decoration:none"><span><b>ESP-Mosaico 高精度 3D 展示</b><span style="opacity:.75"> · 泉用 kaataa3d 制作（整机 / 核心板正面 / 背面三视图，独立展示页，不计入 599 项价格册）</span></span><b>打开 3D →</b></a></p>
+    <p class="kaataa-mosaico-entry reveal d2" style="margin:10px 0 0"><a href="assets/kaataa-mosaico/" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line,#d8e2ea);border-radius:14px;color:inherit;text-decoration:none"><span style="flex:1;min-width:min(260px,100%)"><b>ESP-Mosaico 已入 BOM 价格册（第 600 项 · ¥425–648）</b><span style="opacity:.75"> · 乐鑫 ESP32-S31 模块化套件，2.16 寸 480 AMOLED + 摄像头 + 交互模块；高精度 3D 由泉用 kaataa3d 制作（整机 / 核心板正面 / 背面三视图）</span></span><b>打开 3D →</b></a></p>
     <div class="stats reveal d2" id="stats"></div>
     <p class="narrative-note reveal d3" id="narrativeNote"></p>
     <p class="narrative-note en-note">EN: UI is translated; some part notes remain in Chinese (not fully translated yet).</p>
@@ -1018,7 +1016,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
 </header>
 
 <div class="maintabs" role="tablist" aria-label="主视图切换"><span class="maintabs-pill" aria-hidden="true"></span>
-  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>599 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
+  <button type="button" role="tab" data-main-tab="bom" aria-selected="true">BOM 价格册<small>600 项零件带图带价 · 整机 BOM · 零件 3D</small></button>
   <button type="button" role="tab" data-main-tab="pipeline" aria-selected="false" tabindex="-1">AI 硬件创意流水线<small>创意 → 仿真 → 采购 → 组装 → 成品</small></button>
   <button type="button" role="tab" data-main-tab="pcb" aria-selected="false" tabindex="-1">PCB 下单前检查卡<small>14 问 · 只回「没问题」的打回</small></button>
 </div>
@@ -2764,7 +2762,7 @@ window.OHB_DRAWER = {ideas: ideas, simRecords: simRecords, parts: parts, example
           '" class="' + (i === 0 ? "sel" : "") + '">' + (i + 1) + " " + esc(r.name) + "</button>";
       }).join("") + "</div>" +
       '<p class="muted" data-ext3d-meta></p>' +
-      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 599 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
+      '<div class="bv-note">3D 重建示意、非官方渲染，复用价格册 600 项器件模型；整机拼装以原项目文档与接线为准。</div></div>';
   }
   function initExtViewer(root, x, bom) {
     var box = root.querySelector("[data-ext-bv]"); if (!box) return;
@@ -3687,8 +3685,11 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   }
   var modal=null;
   function close(){ if(modal){modal.remove();modal=null;document.body.style.overflow="";} }
+  function kaataaUrl(m){var p=(m.kaataa&&m.kaataa.path)||"assets/kaataa-esp32s3/";
+    return CFG.asset==="site"?p.replace(/^assets\//,"assets/hardware/"):p;}
   function open(slug,name,img){
     var m=MODELS[slug]; if(!m) return;
+    if(!m.file&&m.kaataa){window.open(kaataaUrl(m),"_blank","noopener");return;}
     close();
     modal=document.createElement("div"); modal.className="m3d-overlay";
     modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true");
@@ -3714,7 +3715,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<button type="button" data-m3d-act="hots" aria-pressed="true">热点</button>'+
       '<button type="button" data-m3d-act="spin" aria-pressed="false">自动旋转</button>'+
       '<button type="button" data-m3d-act="reset">总览</button>'+
-      (m.kaataa?'<a class="kaataa3d-link" href="'+(CFG.asset==="site"?"assets/hardware/kaataa-esp32s3/":"assets/kaataa-esp32s3/")+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #0b7a6e;border-radius:999px;color:#0b7a6e;font-size:12px;text-decoration:none;background:rgba(11,122,110,.08)">kaataa3d 高细节版 ↗</a>':"")+
+      (m.kaataa?'<a class="kaataa3d-link" href="'+kaataaUrl(m)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #0b7a6e;border-radius:999px;color:#0b7a6e;font-size:12px;text-decoration:none;background:rgba(11,122,110,.08)">kaataa3d 高细节版 ↗</a>':"")+
       '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
       '<div class="bv-stage m3d-stage"><model-viewer class="bv-mv" data-m3d-mv src="'+esc(modelUrl(m.file))+
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
@@ -3725,7 +3726,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<div class="bv-detail" data-m3d-detail></div></div>'+
       '<div class="bv-note">3D 重建演示，非官方渲染。'+
       (m.board?"板型："+esc(m.board)+"。":"")+(m.grade?"来源分级："+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade)+"（"+esc(m.grade)+"）。":"")+
-      "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。"+(m.kaataa?" 高细节版由泉用 kaataa3d 制作（ESP32-S3-DevKitC-1 N16R8），点上方「kaataa3d 高细节版」打开。":"")+"</div></div>";
+      "数据来源："+esc(m.source)+"。参数以官方文档 / BOM 为准。"+(m.kaataa?" 高细节版由泉用 kaataa3d 制作（"+esc(m.kaataa.board||name)+"），点上方「kaataa3d 高细节版」打开。":"")+"</div></div>";
     document.body.appendChild(modal); document.body.style.overflow="hidden";
     var mv=modal.querySelector("[data-m3d-mv]"),detail=modal.querySelector("[data-m3d-detail]");
     var flipped=false,theta=-35,phi=62,curId=null,hotsOn=true;
@@ -3867,12 +3868,8 @@ var EXACT={
 "五段":"5 steps",
 "创意到成品流水线":"idea to finished product",
 "一句话拆解创意 → 方案 + BOM 预估单":"Describe it in one line → plan + BOM estimate",
-"桌面 AI 助手 · 组装完成 ✓":"Desktop AI assistant · assembled ✓",
-"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
-"OLED 屏":"OLED display",
-"INMP441 麦克风":"INMP441 microphone",
-"DHT22 温湿度":"DHT22 temp+humidity",
-"3W 喇叭":"3W speaker",
+"高精度 3D · 泉用 kaataa3d 制作":"High-detail 3D · made by Quan with kaataa3d",
+"ESP32-S3 开发板  ¥10.4–18":"ESP32-S3 dev board  ¥10.4–18",
 "造物工坊 · IdeaForge":"IdeaForge · Maker Workshop",
 "把想法，":"Ideas,",
 "做成真的。":"made real.",
@@ -3881,7 +3878,7 @@ var EXACT={
 "先算钱，再下单":"Price it before you order",
 "拆一个想法看看 →":"Break down an idea →",
 "我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。":"We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product.","以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。":"Building hardware used to mean pricing parts, picking chips and laying out boards — one wrong step and the money was wasted, so most ideas stayed ideas. Now AI can break the idea down, pick parts, add up the cost and simulate it before you buy. What's left is assembling it with your hands.",
-"599 项零件带图带价 · 整机 BOM · 零件 3D":"599 parts with photos & prices · full-build BOMs · part 3D",
+"600 项零件带图带价 · 整机 BOM · 零件 3D":"600 parts with photos & prices · full-build BOMs · part 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"Idea → Simulate → Buy → Assemble → Finished",
 "主视图切换":"Main view","一键部署 ▾":"Deploy ▾","买前验证":"Before you buy",
 "项零件，都有图和 3D":"parts, all with photos & 3D",
@@ -4210,12 +4207,8 @@ var JA={
 "五段":"5段階",
 "创意到成品流水线":"アイデアから完成品まで",
 "一句话拆解创意 → 方案 + BOM 预估单":"一文で伝える → 方案 + BOM見積もり",
-"桌面 AI 助手 · 组装完成 ✓":"デスクトップAIアシスタント · 組立完了 ✓",
-"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
-"OLED 屏":"OLEDディスプレイ",
-"INMP441 麦克风":"INMP441 マイク",
-"DHT22 温湿度":"DHT22 温湿度",
-"3W 喇叭":"3W スピーカー",
+"高精度 3D · 泉用 kaataa3d 制作":"高精度3D · 泉がkaataa3dで制作",
+"ESP32-S3 开发板  ¥10.4–18":"ESP32-S3 開発ボード  ¥10.4–18",
 "仿真":"検証",
 "造物工坊 · IdeaForge":"IdeaForge · メーカーワークショップ","造物工坊":"IdeaForge",
 "把想法，":"アイデアを、","做成真的。":"本物に。","收起":"閉じる","展开":"開く",
@@ -4224,7 +4217,7 @@ var JA={
 "项零件，都有图和 3D":"点の部品、全部写真＆3D","项，价格我查到了":"点、価格を調べた",
 "我攒的点子 + 别人的项目":"私のアイデア＋他人のプロジェクト","5 段":"5段階",
 "从想法到做完":"アイデアから完成まで",
-"599 项零件带图带价 · 整机 BOM · 零件 3D":"部品599点（写真・価格）· 本体BOM · 部品3D",
+"600 项零件带图带价 · 整机 BOM · 零件 3D":"部品600点（写真・価格）· 本体BOM · 部品3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"アイデア → 検証 → 購入 → 組立 → 完成","主视图切换":"メイン表示切替",
 "BOM 价格册":"BOM価格表","PCB 下单前检查卡":"PCB発注前チェックカード","14 问 · 只回「没问题」的打回":"14問 · 「問題なし」は差し戻し","动手实验室":"ハンズオンラボ"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 実験20件、値を変えて数字と3Dを確認（独立ページ）","进实验室 →":"ラボへ →","AI 硬件创意流水线":"AIハードウェア・パイプライン","创意流水线":"アイデア・パイプライン",
 "价格册":"価格表","创意库":"アイデア集","外部项目":"外部プロジェクト","需求拆解":"要件分解","拆解需求":"分解する",
@@ -4255,12 +4248,8 @@ var KO={
 "五段":"5단계",
 "创意到成品流水线":"아이디어에서 완성품까지",
 "一句话拆解创意 → 方案 + BOM 预估单":"한 문장으로 설명 → 계획 + BOM 견적",
-"桌面 AI 助手 · 组装完成 ✓":"데스크톱 AI 어시스턴트 · 조립 완료 ✓",
-"ESP32-S3  ¥10.4–18":"ESP32-S3  ¥10.4–18",
-"OLED 屏":"OLED 디스플레이",
-"INMP441 麦克风":"INMP441 마이크",
-"DHT22 温湿度":"DHT22 온습도",
-"3W 喇叭":"3W 스피커",
+"高精度 3D · 泉用 kaataa3d 制作":"고정밀 3D · Quan이 kaataa3d로 제작",
+"ESP32-S3 开发板  ¥10.4–18":"ESP32-S3 개발보드  ¥10.4–18",
 "仿真":"검증",
 "造物工坊 · IdeaForge":"IdeaForge · 메이커 워크숍","造物工坊":"IdeaForge",
 "把想法，":"아이디어를 ","做成真的。":"진짜로。","收起":"접기","展开":"펼치기",
@@ -4269,7 +4258,7 @@ var KO={
 "项零件，都有图和 3D":"개 부품, 모두 사진＆3D","项，价格我查到了":"개, 가격을 찾아냈다",
 "我攒的点子 + 别人的项目":"내 아이디어＋남의 프로젝트","5 段":"5단계",
 "从想法到做完":"아이디어부터 완성까지",
-"599 项零件带图带价 · 整机 BOM · 零件 3D":"부품 599개(사진·가격) · 본체 BOM · 부품 3D",
+"600 项零件带图带价 · 整机 BOM · 零件 3D":"부품 600개(사진·가격) · 본체 BOM · 부품 3D",
 "创意 → 仿真 → 采购 → 组装 → 成品":"아이디어 → 검증 → 구매 → 조립 → 완성","主视图切换":"메인 화면 전환",
 "BOM 价格册":"BOM 가격표","PCB 下单前检查卡":"PCB 주문 전 체크카드","14 问 · 只回「没问题」的打回":"14문항 · \u201c문제없음\u201d은 반려","动手实验室":"핸즈온 랩"," · 20 个小实验，改一个变量，看数字和 3D 一起变（独立页面）":" · 실험 20개, 값 하나 바꾸면 숫자와 3D가 함께 (독립 페이지)","进实验室 →":"랩으로 →","AI 硬件创意流水线":"AI 하드웨어 파이프라인","创意流水线":"아이디어 파이프라인",
 "价格册":"가격표","创意库":"아이디어 모음","外部项目":"외부 프로젝트","需求拆解":"요구 분해","拆解需求":"분해하기",

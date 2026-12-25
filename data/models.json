@@ -1,7 +1,7 @@
 {
  "meta": {
-  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 与 core-100 补充批分级见各条 grade/source；参数以官方文档/BOM为准",
-  "count": 600
+  "note": "3D 重建示意、非官方渲染；ref=官方尺寸/参考设计/现成3D，photo=照片贴图+形状模板；P0 与 core-100 补充批分级见各条 grade/source；esp-mosaico 为泉用 kaataa3d 制作的高细节页（无 GLB，kaataa 字段指向展示页）；参数以官方文档/BOM为准",
+  "count": 601
  },
  "models": {
   "esp32-s3": {
@@ -30230,6 +30230,19 @@
      ]
     }
    ]
+  },
+  "esp-mosaico": {
+   "route": "kaataa",
+   "grade": "kaataa3d",
+   "board": "ESP-Mosaico（ESP32-S31 模块化套件）",
+   "source": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB）：整机外观 / 核心板正面 / 背面三视图，独立展示页 assets/kaataa-mosaico/；非官方渲染，参数以官方文档为准",
+   "kaataa": {
+    "tool": "kaataa3d",
+    "author": "泉",
+    "board": "ESP-Mosaico（ESP32-S31）",
+    "path": "assets/kaataa-mosaico/",
+    "note": "泉用 kaataa3d 制作的高细节三维模型（程序化 Three.js，非 GLB），整机外观 / 核心板正面 / 背面三视图"
+   }
   }
  }
 }

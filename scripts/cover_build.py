@@ -2,9 +2,10 @@
 """造物工坊 IdeaForge 宣传图生成（读 cover_copy.py 配置出图）。
 
 产物：
-- cover-base.png  无字底图 1600x900：渐变底 + 右侧零件拼装面板（五零件实拍卡，
-  标签条留空）。网页文字层 HTML/CSS 叠加，四语共用这一张，切语言不换图。
-  零件实拍本身的丝印/包装文字除外（实拍固有）。
+- cover-base.png  无字底图 1600x900：渐变底 + 右侧两块板面板（2026-12-25
+  泉令：ESP-Mosaico 醒目大图 + ESP32-S3，均为泉用 kaataa3d 制作的高精度
+  3D 截图裁主体，标签条留空）。网页文字层 HTML/CSS 叠加，四语共用这一张，
+  切语言不换图。板面丝印等模型固有文字除外。
 - cover-og-zh.png og 例外静态图（中文版，含文字）：社交抓取不执行 HTML 叠字，
   只能静态图；由同一配置生成，改文案重跑本脚本即可。
 用法：python3 cover_build.py [零件图目录] [输出目录]
@@ -18,7 +19,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-PART_FILES = ['esp32-s3.jpg', 'oled-096.jpg', 'inmp441.jpg', 'dht22.jpg', 'speaker-3w-40mm.jpg']
+# 右侧宣传位两块板（kaataa3d 高精度 3D 截图裁主体，无 UI 框）：
+# (文件, x, y, 图宽, 图高)；标签条在图下方 40px，文字走文字层/og 绘制
+BOARD_CARDS = [('esp-mosaico.jpg', 916, 170, 578, 340),
+               ('esp32-s3-kaataa.jpg', 916, 564, 578, 196)]
 
 SERIF_TTC = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
 SANS_TTC = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
@@ -31,10 +35,7 @@ FACE = {'ja': 0, 'ko': 1, 'zh': 2}  # Noto CJK ttc: JP=0 KR=1 SC=2
 INK = (13, 42, 46); TEAL = (14, 159, 143); TEALD = (10, 120, 108)
 AMBER = (245, 166, 35); GREY = (92, 112, 114)
 W, H = 1600, 900
-DX, DY, DW, DH = 905, 90, 620, 685
-PW, PH = 240, 138
-SLOTS = [(DX + 36, DY + 92), (DX + 344, DY + 92), (DX + 36, DY + 288),
-         (DX + 344, DY + 288), (DX + 190, DY + 482)]
+DX, DY, DW, DH = 880, 80, 650, 725
 
 
 def font(lang, sz, kind='sans'):
@@ -63,6 +64,15 @@ def thumb(name, w, h):
     return im.crop((x, y, x + w, y + h))
 
 
+def contain(name, w, h):
+    """等比完整放入 w×h（不裁主体），返回 (图, x偏移, y偏移)。"""
+    im = Image.open(os.path.join(SRC, name)).convert('RGB')
+    s = min(w / im.width, h / im.height)
+    im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))),
+                   Image.LANCZOS)
+    return im, (w - im.width) // 2, (h - im.height) // 2
+
+
 def rr(d, box, r, **kw):
     d.rounded_rectangle(box, radius=r, **kw)
 
@@ -84,25 +94,28 @@ def base_canvas():
     for gx in range(880, 1580, 46):
         for gy in range(60, 870, 46):
             d.ellipse([gx, gy, gx + 5, gy + 5], fill=(14, 140, 128, 110))
-    # 右侧拼装框（框标题/100% 是文字层，不进底图；进度条无字保留）
+    # 右侧两块板面板（框标题/kaataa3d 是文字层，不进底图；进度条无字保留）
     rr(d, [DX, DY, DX + DW, DY + DH], 34, fill=(255, 255, 255, 190), outline=TEAL, width=3)
-    for (sx, sy) in SLOTS:
-        rr(d, [sx - 6, sy - 6, sx + PW + 6, sy + PH + 44], 18, outline=(14, 159, 143, 90), width=2)
-    d.line([DX + 36, DY + 78, DX + DW - 36, DY + 78], fill=(215, 232, 227), width=6)
-    d.line([DX + 36, DY + 78, DX + DW - 36, DY + 78], fill=AMBER, width=6)
-    # 五零件实拍卡：照片 + 空白标签条（标签文字走 HTML 层）+ 完成勾（符号非文字）
-    for name, (x, y) in zip(PART_FILES, SLOTS):
-        sh = Image.new('RGBA', (PW + 30, PH + 76), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
-        rr(sd, [15, 18, PW + 15, PH + 58], 18, fill=(20, 70, 66, 60))
+    d.line([DX + 36, DY + 68, DX + DW - 36, DY + 68], fill=(215, 232, 227), width=6)
+    d.line([DX + 36, DY + 68, DX + DW - 36, DY + 68], fill=AMBER, width=6)
+    # 两块板卡：深色图区（与截图底色相近）+ 空白标签条（标签文字走 HTML 层）
+    for name, (x, y, w, h) in [(c[0], c[1:]) for c in BOARD_CARDS]:
+        sh = Image.new('RGBA', (w + 30, h + 70), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+        rr(sd, [15, 18, w + 15, h + 58], 18, fill=(20, 70, 66, 60))
         sh = sh.filter(ImageFilter.GaussianBlur(10))
         img.paste(sh, (x - 15, y - 12), sh)
         d = ImageDraw.Draw(img, 'RGBA')
-        rr(d, [x, y, x + PW, y + PH + 40], 16, fill=(255, 255, 255, 255))
-        img.paste(thumb(name, PW, PH), (x, y))
+        rr(d, [x, y, x + w, y + h + 40], 16, fill=(255, 255, 255, 255))
+        rr(d, [x, y, x + w, y + h], 16, fill=(35, 40, 46, 255))
+        # 模糊放大版作底衬，消除截图渐变底与图区填充色的接缝
+        bg = thumb(name, w, h).filter(ImageFilter.GaussianBlur(28))
+        mask = Image.new('L', (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w, h], 16, fill=255)
+        img.paste(bg, (x, y), mask)
+        im, ox, oy = contain(name, w, h)
+        img.paste(im, (x + ox, y + oy))
         d = ImageDraw.Draw(img, 'RGBA')
-        rr(d, [x, y, x + PW, y + PH + 40], 16, outline=(255, 255, 255), width=3)
-        d.ellipse([x + PW - 34, y + 10, x + PW - 10, y + 34], fill=TEAL)
-        d.text((x + PW - 22, y + 22), '✓', font=font('en', 17), fill=(255, 255, 255), anchor='mm')
+        rr(d, [x, y, x + w, y + h + 40], 16, outline=(255, 255, 255), width=3)
     return img
 
 
@@ -134,11 +147,11 @@ def render_og(lang='zh'):
     d.text((86, 716), c['bottom'], font=fit(lang, c['bottom'], 'sans', 740, 25), fill=INK)
     for i, link in enumerate(LINKS):
         d.text((86, 788 + i * 36), link, font=font('en', 23), fill=GREY)
-    d.text((DX + 36, DY + 30), c['frame_title'],
-           font=fit(lang, c['frame_title'], 'sans', DW - 72 - 105, 30), fill=INK)
-    d.text((DX + DW - 36, DY + 28), '100%', font=font('en', 34, 'sansb'), fill=TEALD, anchor='ra')
-    for label, (x, y) in zip(c['parts'], SLOTS):
-        d.text((x + 14, y + PH + 8), label, font=fit(lang, label, 'sans', PW - 28, 20, 13), fill=INK)
+    d.text((DX + 36, DY + 22), c['frame_title'],
+           font=fit(lang, c['frame_title'], 'sans', DW - 72 - 170, 30), fill=INK)
+    d.text((DX + DW - 36, DY + 28), 'kaataa3d', font=font('en', 28, 'sansb'), fill=TEALD, anchor='ra')
+    for label, (_, x, y, w, h) in zip(c['parts'], BOARD_CARDS):
+        d.text((x + 14, y + h + 8), label, font=fit(lang, label, 'sans', w - 28, 22, 13), fill=INK)
     return img
 
 

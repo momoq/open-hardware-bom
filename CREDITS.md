@@ -693,5 +693,14 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），与价格册
   esp32-s3 条目 3D 查看器并列；内含 Three.js（MIT License）。
 - ESP-Mosaico 高精度三维模型（assets/kaataa-mosaico/）：
-  泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），独立展示页，
-  不计入 599 项价格册；内含 Three.js（MIT License）。
+  泉用 kaataa3d 制作，程序化 Three.js 场景（非 GLB），整机外观 /
+  核心板正面 / 背面三视图；2026-12-25 泉令入 BOM 价格册第 600 项
+  （slug esp-mosaico，¥425–648，官方店 $59 / Adafruit $89.95 按
+  汇率 7.2 折算，来源 https://store.mosaico.ai/products/esp-mosaico），
+  卡片「3D 查看」直达该展示页；内含 Three.js（MIT License）。
+- 宣传位两块板截图（assets/esp-mosaico.jpg、assets/esp32-s3-kaataa.jpg，
+  及封面 assets/cover.png / cover-base.png 右侧面板）：
+  均为泉用 kaataa3d 制作的高精度 3D 模型截图裁主体（无 UI 框），
+  非官方渲染/实拍；封面由 scripts/cover_build.py 读
+  scripts/cover_copy.py 配置生成（无字底图 + HTML 文字层，
+  cover.png 为带字版 og/README 例外）。
