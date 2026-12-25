@@ -30280,20 +30280,15 @@
    }
   },
   "m5stack-stamp-p4x": {
-   "showcase": {
-    "path": "stamp-p4x",
-    "only": true,
-    "board": "Stamp-P4X 程序化示意（非实拍、非官方图）"
-   },
    "file": null,
-   "route": "showcase",
-   "grade": "procedural-showcase",
+   "route": "procedural",
+   "grade": "parametric-rebuild",
    "board": "M5Stack Stamp-P4X（ESP32-P4 核心模块）",
    "dimsMm": [
-    24,
-    48
+    22,
+    29.8
    ],
-   "source": "造物工坊程序化示意模型（CSS 3D 分层示意，非官方渲染、非 GLB）：assets/stamp-p4x/，参数以 M5Stack 官方商店页为准",
+   "source": "造物工坊程序化Three.js（借鉴kaataa3d交互）：assets/kaataa-stamp-p4x/，参数/原理图/PinMap以docs.m5stack.com/en/core/Stamp-P4X为准，非官方渲染",
    "hotspots": [
     {
      "id": "soc",
@@ -30343,7 +30338,14 @@
       0
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "procedural-threejs",
+    "label": "程序化 3D 解析 ↗",
+    "path": "assets/kaataa-stamp-p4x/",
+    "board": "Stamp-P4X",
+    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写，非泉 kaataa3d 制作），点器件看特写，中英文可切换；尺寸29.8×22×4.1mm与布局按M5Stack官方文档/原理图/PinMap，细节示意非实拍"
+   }
   }
  },
  "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有程序化 Three.js 解析页（借鉴 kaataa3d 交互）"

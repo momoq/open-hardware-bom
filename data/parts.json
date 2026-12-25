@@ -12226,7 +12226,7 @@
    "slug": "m5stack-stamp-p4x",
    "category": "开发板",
    "group": "主控板",
-   "spec": "ESP32-P4NRW32X 双核 RISC-V 400MHz，32MB PSRAM + 16MB Flash，44 GPIO，MIPI-DSI/CSI + 16位并行 RGB565/DVP，USB-C，24×48×6.9mm，15g；P4 本身无无线，Wi-Fi 6/BLE 5 需另加 C6 模块",
+   "spec": "ESP32-P4NRW32X 双核 RISC-V 400MHz，32MB PSRAM + 16MB Flash，44 GPIO，MIPI-DSI/CSI + 16位并行 RGB565/DVP，USB-C，29.8×22×4.1mm，2.9g；P4 本身无无线，Wi-Fi 6/BLE 5 需另加 C6 模块",
    "priceLow": 93,
    "priceHigh": 93,
    "priceKind": "public_ref",
@@ -12235,7 +12235,7 @@
    "sourceLabel": "M5Stack 官方店 $12.95（模块价，按汇率 7.2 折≈¥93），2026-12-25",
    "sourceUrl": "https://shop.m5stack.com/products/m5stamp-esp32p4x-module",
    "checkedAt": "2026-12-25",
-   "note": "泉令入册（2026-12-25）；$12.95 为模块价，P4 本身无无线，Wi-Fi 6 需另加 C6 模块约 $7，整套约 $19.95≈¥144；国内渠道价未核，下单前复核。卡图与示意 3D 为造物工坊程序化示意、非官方图，点卡片「3D 查看」打开示意页。",
+   "note": "泉令入册（2026-12-25）；$12.95 为模块价，P4 本身无无线，Wi-Fi 6 需另加 C6 模块约 $7，整套约 $19.95≈¥144；国内渠道价未核，下单前复核。卡图为程序化示意、非官方图；3D为造物工坊程序化Three.js解析（借鉴kaataa3d交互），点「程序化 3D 解析」打开。",
    "image": "assets/m5stack-stamp-p4x.webp",
    "currency": "CNY"
   }
