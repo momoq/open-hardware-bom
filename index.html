@@ -3629,7 +3629,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
   var modal=null;
   function close(){ if(modal){modal.remove();modal=null;document.body.style.overflow="";} }
   function kaataaUrl(m){var p=(m.kaataa&&m.kaataa.path)||"assets/kaataa-esp32s3/";
-    return CFG.asset==="site"?p.replace(/^assets\//,"assets/hardware/"):p;}
+    var u=CFG.asset==="site"?p.replace(/^assets\//,"assets/hardware/"):p; return u+"?lang="+(lang==="en"?"en":"zh");}
   function open(slug,name,img){
     var m=MODELS[slug]; if(!m) return;
     if(!m.file&&m.kaataa){window.open(kaataaUrl(m),"_blank","noopener");return;}
