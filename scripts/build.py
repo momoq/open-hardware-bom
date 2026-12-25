@@ -66,7 +66,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="description" content="把想法，做成真的。做硬件之前先算账：600 项零件的价格，查不到的标待核实、不编价；方案先仿真，过了再买。25 个点子、54 个外部项目，健康手环 BOM ¥74 起。Ideas, made real.">
 <meta property="og:title" content="造物工坊 · IdeaForge">
 <meta property="og:description" content="把想法，做成真的。Ideas, made real. 600 项零件价格，待核实不编价，仿真过了再买。">
-<meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover.png">
+<meta property="og:image" content="https://momoq.github.io/open-hardware-bom/assets/cover-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
 // 主题预置：避免首屏闪烁。偏好 light/dark/system，默认 system。
@@ -993,7 +993,7 @@ body.scrolled .maintabs-pill{top:6px;bottom:5px}
   <div class="narrative-body" id="narrativeBody">
     <p class="slogan reveal d2" id="sub"></p>
     <p class="narrative-note mission-note reveal d2">以前做硬件，要查价格、选芯片、画板子，错一步就白花钱，想法大多停在想法。现在 AI 能拆需求、挑零件、算总价，买之前先跑仿真。剩下的，就是动手组装。</p>
-    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base.png" alt="造物工坊 IdeaForge 宣传图：ESP-Mosaico 与 ESP32-S3 两块板的高精度 3D（泉用 kaataa3d 制作）" loading="eager"><div class="ohbcv-tx">
+    <figure class="ohbcv reveal d2"><img id="ohbCoverImg" src="assets/cover-base-v2.png" alt="造物工坊 IdeaForge 宣传图：ESP-Mosaico 与 ESP32-S3 两块板的高精度 3D（泉用 kaataa3d 制作）" loading="eager"><div class="ohbcv-tx">
 <span class="ohbcv-brand"><i aria-hidden="true"></i><span>造物工坊 · IdeaForge</span></span>
 <p class="ohbcv-title"><span>把想法，</span><span class="ohbcv-t2">做成真的。</span></p>
 <p class="ohbcv-sub">做硬件应该像做软件一样简单</p>
@@ -4749,7 +4749,7 @@ def main():
             _m.group(1) if _m else "", _plab.read_text(encoding="utf-8"),
             hw_url="index.html",
             canonical="https://momoq.github.io/open-hardware-bom/lab.html",
-            og_image="https://momoq.github.io/open-hardware-bom/assets/cover.png",
+            og_image="https://momoq.github.io/open-hardware-bom/assets/cover-v2.png",
             favicon="assets/favicon.svg")
         (ROOT / "lab.html").write_text(_lab_html, encoding="utf-8")
         print("Wrote lab.html (Hands-on Lab standalone page)")

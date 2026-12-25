@@ -10,7 +10,7 @@
 
 > **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。600 项零件，都有图和 3D；587 项价格我查到了，13 项没查到，标了待核实，没编。核心 100 项又查了亚马逊美元价，查到 89 项。25 个我攒的点子 + 54 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
-![造物工坊 · IdeaForge：把想法，做成真的——600 项元器件全部 3D，右侧 ESP-Mosaico 与 ESP32-S3 两块板高精度 3D](assets/cover.png)
+![造物工坊 · IdeaForge：把想法，做成真的——600 项元器件全部 3D，右侧 ESP-Mosaico 与 ESP32-S3 两块板高精度 3D](assets/cover-v2.png)
 
 *封面右侧两块板：ESP-Mosaico（ESP32-S31，¥425–648，价格册第 600 项）与 ESP32-S3 开发板（¥10.4–18），均为泉用 kaataa3d 制作的高精度 3D 截图；600 项零件带图带 3D，587 项有参考价，13 项待核实不编价。*
 
@@ -200,7 +200,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 > **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 600 parts, all with photos & 3D; 587 prices I tracked down, 13 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 25 of my ideas + 54 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
-![IdeaForge: Ideas, made real — 600 parts, all in 3D; ESP-Mosaico and ESP32-S3 high-detail 3D on the right](assets/cover.png)
+![IdeaForge: Ideas, made real — 600 parts, all in 3D; ESP-Mosaico and ESP32-S3 high-detail 3D on the right](assets/cover-v2.png)
 
 *The two boards on the cover: ESP-Mosaico (ESP32-S31, ¥425–648, part #600 in the price book) and the ESP32-S3 dev board (¥10.4–18), both high-detail 3D made by Quan with kaataa3d; 600 parts with photos and 3D, 587 priced, 13 marked unverified.*
 

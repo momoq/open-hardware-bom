@@ -2,7 +2,7 @@
 """造物工坊 IdeaForge 宣传图生成（读 cover_copy.py 配置出图）。
 
 产物：
-- cover-base.png  无字底图 1600x900：渐变底 + 右侧两块板面板（2026-12-25
+- cover-base-v2.png  无字底图 1600x900：渐变底 + 右侧两块板面板（2026-12-25
   泉令：ESP-Mosaico 醒目大图 + ESP32-S3，均为泉用 kaataa3d 制作的高精度
   3D 截图裁主体，标签条留空）。网页文字层 HTML/CSS 叠加，四语共用这一张，
   切语言不换图。板面丝印等模型固有文字除外。
@@ -21,7 +21,7 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 # 右侧宣传位两块板（kaataa3d 高精度 3D 截图裁主体，无 UI 框）：
 # (文件, x, y, 图宽, 图高)；标签条在图下方 40px，文字走文字层/og 绘制
-BOARD_CARDS = [('esp-mosaico.jpg', 916, 170, 578, 340),
+BOARD_CARDS = [('esp-mosaico-v2.jpg', 916, 170, 578, 340),
                ('esp32-s3-kaataa.jpg', 916, 564, 578, 196)]
 
 SERIF_TTC = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
@@ -158,8 +158,8 @@ def render_og(lang='zh'):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     base = base_canvas()
-    p = os.path.join(OUT, 'cover-base.png'); base.save(p)
+    p = os.path.join(OUT, 'cover-base-v2.png'); base.save(p)
     print(f'base: {p} {base.width}x{base.height} {os.path.getsize(p)} bytes')
     og = render_og('zh')
-    p = os.path.join(OUT, 'cover.png'); og.save(p)  # og 例外静态图（中文版）
+    p = os.path.join(OUT, 'cover-v2.png'); og.save(p)  # og 例外静态图（中文版）
     print(f'og-zh: {p} {og.width}x{og.height} {os.path.getsize(p)} bytes')
