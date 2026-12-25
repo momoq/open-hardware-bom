@@ -267,7 +267,14 @@
       -6
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "procedural-threejs",
+    "label": "程序化 3D 解析 ↗",
+    "path": "assets/kaataa-esp32-cam/",
+    "board": "ESP32-CAM",
+    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+   }
   },
   "raspberry-pi-5": {
    "file": "assets/models/raspberry-pi-5.glb",
@@ -460,7 +467,14 @@
       0
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "procedural-threejs",
+    "label": "程序化 3D 解析 ↗",
+    "path": "assets/kaataa-pi-zero-2w/",
+    "board": "Raspberry Pi Zero 2 W",
+    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+   }
   },
   "arduino-uno-r4": {
    "file": "assets/models/arduino-uno-r4.glb",
@@ -535,7 +549,14 @@
       0
      ]
     }
-   ]
+   ],
+   "kaataa": {
+    "tool": "procedural-threejs",
+    "label": "程序化 3D 解析 ↗",
+    "path": "assets/kaataa-uno-r4/",
+    "board": "Arduino Uno R4 WiFi",
+    "note": "程序化 Three.js 建模（借鉴 kaataa3d 交互方式，造物工坊自写），点器件看特写，中英文可切换；尺寸按官方规格，细节示意"
+   }
   },
   "jetson-orin-nano": {
    "file": "assets/models/jetson-orin-nano.glb",
@@ -30259,5 +30280,5 @@
    }
   }
  },
- "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）"
+ "note": "；raspberry-pi-5 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pi5/（与官方 GLB 并列）；raspberry-pi-pico-2 另有泉用 kaataa3d 制作的高细节页 assets/kaataa-pico2/（与官方 GLB 并列）；arduino-uno-r4/esp32-cam/pi-zero-2w 另有程序化 Three.js 解析页（借鉴 kaataa3d 交互）"
 }

@@ -719,3 +719,5 @@ ESP32-S3 坐标来自乐鑫 ESP32-S3-DevKitC-1 PCB V1.1 Layout PDF，文档 CC B
   （MIT License）。卡片图 assets/raspberry-pi-pico-2-kaataa.jpg
   与宣传图 assets/kaataa-pico2-promo.jpg 为该模型截图裁主体
   （无 UI 框），非实拍；Raspberry Pi 为 Raspberry Pi Ltd 商标。
+
+- Arduino Uno R4 WiFi / ESP32-CAM / 树莓派 Zero 2 W 程序化 3D 解析页（assets/kaataa-uno-r4/、assets/kaataa-esp32-cam/、assets/kaataa-pi-zero-2w/）：造物工坊自写程序化 Three.js 建模，借鉴 kaataa3d 的交互方式（拖动旋转、点器件特写），非 kaataa3d 制作、非官方渲染；尺寸按官方规格，细节示意。Three.js MIT。

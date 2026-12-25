@@ -1,0 +1,210 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Arduino Uno R4 WiFi · 3D 交互解析</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#0a1a22;color:#eaf4f2}
+#app{display:grid;grid-template-rows:auto 1fr;grid-template-columns:1fr 320px;grid-template-areas:'h h' 's i';height:100dvh}
+header{grid-area:h;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;background:rgba(10,26,34,.92);border-bottom:1px solid #1d3d4a;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,30px);margin:0}header p{margin:4px 0 0;color:#9fc4bd}
+.btns{display:flex;gap:8px;flex-wrap:wrap}button{background:#123240;color:#dff3ef;border:1px solid #26566a;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+button:hover{background:#1a4a5e}button.on{background:#0e9f8f;border-color:#0e9f8f;color:#fff}
+#stage{grid-area:s;min-height:0}#stage canvas{display:block}
+aside{grid-area:i;padding:20px;background:#0d222d;border-left:1px solid #1d3d4a;overflow:auto}
+aside h2{margin:0 0 10px;font-size:21px}aside p{line-height:1.65;color:#c6ddd8}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.hint{color:#7fe8d8}.note{font-size:13px;color:#8aa8a2}
+#book{display:inline-block;margin-top:10px;background:#0e9f8f;color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600}
+@media(max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;grid-template-areas:'h' 's' 'i'}aside{border-left:0;border-top:1px solid #1d3d4a;max-height:42dvh}}
+</style></head>
+<body><div id="app"></div>
+<script src="../three.min.js"></script>
+<script>window.BOARD={"slug": "arduino-uno-r4", "w": 68.6, "d": 53.4, "pcb": "#0b7a75", "cam": [62, 58, 86], "dist": 118, "title": {"zh": "Arduino Uno R4 WiFi · 3D 交互解析", "en": "Arduino Uno R4 WiFi · 3D Interactive Explorer"}, "sub": {"zh": "RA4M1 + ESP32-S3 · 12×8 LED 矩阵 · USB-C", "en": "RA4M1 + ESP32-S3 · 12×8 LED matrix · USB-C"}, "price": "¥171", "book": "https://tangoai.club/tools/hardware.html?q=arduino-uno-r4#parts-sec", "intro": {"zh": "Uno R4 WiFi 在经典 Uno 排母布局上换上 Renesas RA4M1，并用 ESP32-S3 做无线协处理，板载 12×8 LED 矩阵。点任意器件看特写。", "en": "Uno R4 WiFi keeps the classic Uno header layout, swaps in a Renesas RA4M1, adds an ESP32-S3 wireless co-processor and a 12×8 LED matrix. Click any component."}, "silk": [["ARDUINO", -14, -19, 0, 40], ["UNO R4 WiFi", 16, 20, 0, 36], ["DIGITAL", 24, -8, 1.57, 26], ["POWER", -24, 22, 0, 24], ["ANALOG IN", 10, -23, 0, 24]], "holes": [[-30, -22], [30, -22], [-30, 22], [16, 22]], "comps": {"mcu": {"name": {"zh": "Renesas RA4M1 主控", "en": "Renesas RA4M1 MCU"}, "desc": {"zh": "Cortex-M4 48MHz，256KB Flash / 32KB SRAM，兼容 Uno 盾板生态。", "en": "Cortex-M4 at 48MHz, 256KB Flash / 32KB SRAM, Uno shield compatible."}}, "wifi": {"name": {"zh": "ESP32-S3 无线协处理", "en": "ESP32-S3 wireless co-processor"}, "desc": {"zh": "负责 Wi-Fi / 蓝牙与 USB 桥接，屏蔽罩下为模组本体。", "en": "Handles Wi-Fi / Bluetooth and USB bridging under the shield."}}, "matrix": {"name": {"zh": "12×8 LED 矩阵", "en": "12×8 LED matrix"}, "desc": {"zh": "96 颗红色 LED，R4 标志性配置，可显示图标、文字与简单动画。", "en": "96 red LEDs — the R4 signature for icons, text and simple animation."}}, "usb": {"name": {"zh": "USB-C 接口", "en": "USB-C port"}, "desc": {"zh": "供电与烧录二合一，5V。", "en": "Power and programming over USB-C, 5V."}}, "barrel": {"name": {"zh": "DC 桶式电源口", "en": "DC barrel jack"}, "desc": {"zh": "7–24V 外部供电，适合电机等大电流负载。", "en": "7–24V external power for motors and heavier loads."}}, "headers": {"name": {"zh": "Arduino 排母", "en": "Arduino headers"}, "desc": {"zh": "数字 / 模拟 / 电源排母，与 Uno 盾板兼容，含 3.3V 与 5V 双轨。", "en": "Digital / analog / power headers, Uno shield compatible, 3.3V + 5V rails."}}, "reset": {"name": {"zh": "复位按键", "en": "Reset button"}, "desc": {"zh": "硬件复位；双击进入 bootloader。", "en": "Hardware reset; double-tap for bootloader."}}, "power": {"name": {"zh": "电源与稳压", "en": "Power regulation"}, "desc": {"zh": "稳压与滤波电容，把 USB / DC 输入转成板上 5V 与 3.3V。", "en": "Regulation and filtering converting USB / DC input to 5V and 3.3V rails."}}}, "parts": [{"type": "chip", "comp": "mcu", "x": -4, "z": 2, "size": [14, 14, 1.6], "label": ["RA4M1", "R7FA4M1AB"]}, {"type": "shield", "comp": "wifi", "x": -22, "z": -14, "size": [18, 14, 3], "label": ["ESP32-S3", "WiFi + BLE"]}, {"type": "ledmatrix", "comp": "matrix", "x": 14, "z": 8}, {"type": "port", "comp": "usb", "x": -27, "z": 14, "size": [9, 7.5, 3.2], "dir": -1}, {"type": "barrel", "comp": "barrel", "x": -28, "z": -2}, {"type": "headerF", "comp": "headers", "x": 8, "z": -24.5, "n": 14}, {"type": "headerF", "comp": "headers", "x": 8, "z": 24.5, "n": 12}, {"type": "headerF", "comp": "headers", "x": -14, "z": 24.5, "n": 6}, {"type": "button", "comp": "reset", "x": -30, "z": 23, "color": 12725806}, {"type": "cap", "comp": "power", "x": -16, "z": 8, "r": 3.4, "h": 8}, {"type": "cap", "comp": "power", "x": -16, "z": -2, "r": 3.4, "h": 8}, {"type": "chip", "comp": "power", "x": -8, "z": 16, "size": [7, 7, 1.4], "label": ["5V REG", ""]}, {"type": "crystal", "comp": "mcu", "x": 6, "z": -8}, {"type": "led", "comp": "power", "x": -2, "z": 20, "color": 3399031}, {"type": "smalls", "comp": "mcu", "x": 2, "z": -14, "w": 26, "d": 10, "n": 22, "seed": 11}, {"type": "smalls", "comp": "power", "x": -14, "z": 16, "w": 16, "d": 8, "n": 12, "seed": 5}]};</script>
+<script>/* IdeaForge procedural board viewer — kaataa-style interaction, own code.
+   Drag rotate / wheel zoom / click component for close-up. zh/en. */
+(function(){
+const B=window.BOARD;
+const q=new URLSearchParams(location.search);
+let lang=((q.get('lang')||localStorage.getItem('tangoai_lang')||localStorage.getItem('ohb-lang')||'zh')+'').toLowerCase().indexOf('en')===0?'en':'zh';
+const T={zh:{drag:'拖动旋转 · 滚轮缩放 · 点击器件看特写',front:'正面',back:'背面',top:'俯视',reset:'全景',price:'BOM 价格册',note:'程序化 Three.js 建模（借鉴 kaataa3d 交互方式），尺寸按官方规格，细节为示意、非实拍、非官方渲染。',made:'造物工坊 · IdeaForge'},en:{drag:'Drag to rotate · Scroll to zoom · Click a component',front:'Front',back:'Back',top:'Top',reset:'Overview',price:'BOM price book',note:'Procedural Three.js model (kaataa3d-style interaction), official dimensions, details illustrative — not a photo or official render.',made:'IdeaForge'}};
+document.title=B.title[lang];
+const app=document.getElementById('app');
+app.innerHTML=`<header><div><h1>${B.title[lang]}</h1><p>${B.sub[lang]} · ${B.price}</p></div>
+<div class="btns"><button data-v="front"></button><button data-v="back"></button><button data-v="top"></button><button data-v="reset"></button><button id="lang">${lang==='zh'?'EN':'中文'}</button></div></header>
+<div id="stage"></div>
+<aside id="info"><h2></h2><p></p><div id="chips"></div><p class="hint"></p><p class="note"></p>
+<a id="book" target="_blank" rel="noopener"></a></aside>`;
+const $=s=>document.querySelector(s);
+function applyLang(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=B.title[lang];
+ $('h1').textContent=B.title[lang];$('header p').textContent=B.sub[lang]+' · '+B.price;
+ document.querySelectorAll('[data-v]').forEach(b=>b.textContent=T[lang][b.dataset.v]);
+ $('#lang').textContent=lang==='zh'?'EN':'中文';$('.hint').textContent=T[lang].drag;$('.note').textContent=T[lang].note+' '+T[lang].made;
+ const book=$('#book');book.textContent=T[lang].price+' ↗';book.href=B.book+(lang==='en'?'&lang=en':'');
+ buildChips(); if(cur) showInfo(cur,false);}
+$('#lang').onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('tangoai_lang',lang);localStorage.setItem('ohb-lang',lang);}catch(e){}applyLang();};
+
+const stage=$('#stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1a22);
+scene.fog=new THREE.Fog(0x0a1a22,220,420);
+const camera=new THREE.PerspectiveCamera(38,1,.1,1000);
+const HOME=new THREE.Vector3(B.cam[0],B.cam[1],B.cam[2]);
+camera.position.copy(HOME);
+scene.add(new THREE.HemisphereLight(0xdff4ff,0x1a2a22,.95));
+const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(60,90,50);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-80;key.shadow.camera.right=80;key.shadow.camera.top=80;key.shadow.camera.bottom=-80;scene.add(key);
+const rim=new THREE.DirectionalLight(0x7fe8d8,.5);rim.position.set(-70,30,-60);scene.add(rim);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(150,48),new THREE.ShadowMaterial({opacity:.28}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-16;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.Mesh(new THREE.CircleGeometry(105,64),new THREE.MeshBasicMaterial({color:0x10303c,transparent:true,opacity:.35}));
+grid.rotation.x=-Math.PI/2;grid.position.y=-16.1;scene.add(grid);
+
+const root=new THREE.Group();scene.add(root);
+const M=(c,r=.55,m=.15)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const MAT={black:M(0x15181a,.5,.2),dark:M(0x23282c,.45,.3),silver:M(0xc9d2d6,.28,.9),gold:M(0xd8a93c,.3,.95),copper:M(0xb87333,.35,.9),white:M(0xf2f4f4,.5,.05),red:M(0xc22e2e,.45,.1),blue:M(0x2456a6,.45,.1),tan:M(0xc8a165,.6,.05),glass:M(0x0c1c2c,.12,.6)};
+function mesh(geo,mat,x=0,y=0,z=0,parent=root){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+const box=(w,h,d,mat,x,y,z,p)=>mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,p);
+const cyl=(r,h,mat,x,y,z,p,seg=28)=>mesh(new THREE.CylinderGeometry(r,r,h,seg),mat,x,y,z,p);
+
+/* silkscreen / PCB texture */
+function pcbTexture(){
+ const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*B.d/B.w);
+ const g=c.getContext('2d');g.fillStyle=B.pcb;g.fillRect(0,0,c.width,c.height);
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=2;
+ for(let i=0;i<130;i++){let x=rnd()*c.width,y=rnd()*c.height;g.beginPath();g.moveTo(x,y);
+   for(let s=0;s<3;s++){if(rnd()>.5)x+=(rnd()-.5)*260;else y+=(rnd()-.5)*260;g.lineTo(x,y);}g.stroke();
+   g.fillStyle='rgba(230,190,90,.55)';g.beginPath();g.arc(x,y,3,0,7);g.fill();}
+ g.fillStyle='rgba(255,255,255,.92)';g.font='700 44px system-ui,sans-serif';
+ (B.silk||[]).forEach(s=>{g.save();const x=(s[1]/B.w+.5)*c.width,y=(s[2]/B.d+.5)*c.height;g.translate(x,y);if(s[3])g.rotate(s[3]);g.font=`700 ${s[4]||34}px system-ui,sans-serif`;g.textAlign='center';g.fillText(s[0],0,0);g.restore();});
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t;
+}
+function labelTex(lines,bg='#191d20',fg='#e8ecec'){
+ const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');
+ g.fillStyle=bg;g.fillRect(0,0,512,256);g.fillStyle=fg;g.textAlign='center';
+ lines.forEach((L,i)=>{g.font=`${i?'500 40px':'700 58px'} system-ui,sans-serif`;g.fillText(L,256,86+i*62);});
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;
+}
+/* board body with rounded corners */
+(function(){
+ const w=B.w,d=B.d,r=Math.min(3,w/8),s=new THREE.Shape();
+ s.moveTo(-w/2+r,-d/2);s.lineTo(w/2-r,-d/2);s.quadraticCurveTo(w/2,-d/2,w/2,-d/2+r);
+ s.lineTo(w/2,d/2-r);s.quadraticCurveTo(w/2,d/2,w/2-r,d/2);s.lineTo(-w/2+r,d/2);
+ s.quadraticCurveTo(-w/2,d/2,-w/2,d/2-r);s.lineTo(-w/2,-d/2+r);s.quadraticCurveTo(-w/2,-d/2,-w/2+r,-d/2);
+ const geo=new THREE.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:true,bevelThickness:.25,bevelSize:.25,bevelSegments:2});
+ const top=new THREE.MeshStandardMaterial({map:pcbTexture(),roughness:.55,metalness:.12});
+ const side=M(new THREE.Color(B.pcb).multiplyScalar(.72).getHex(),.6,.1);
+ const b=new THREE.Mesh(geo,[side,side]);b.rotation.x=-Math.PI/2;b.position.y=.8;b.castShadow=b.receiveShadow=true;root.add(b);
+ const skin=new THREE.Mesh(new THREE.PlaneGeometry(w-1,d-1),top);skin.rotation.x=-Math.PI/2;skin.position.y=2.52;skin.receiveShadow=true;root.add(skin);
+ (B.holes||[]).forEach(h=>{const ring=mesh(new THREE.TorusGeometry(1.7,.45,10,28),MAT.gold,h[0],2.62,h[1]);ring.rotation.x=Math.PI/2;
+   cyl(1.35,.3,M(0x061014,.8,0),h[0],2.58,h[1]);});
+})();
+
+const pickables=[];const compGroups={};
+function comp(id){if(!compGroups[id]){const g=new THREE.Group();g.userData.comp=id;root.add(g);compGroups[id]=g;}return compGroups[id];}
+function tag(obj,id){obj.traverse(o=>{o.userData.comp=id;if(o.isMesh)pickables.push(o);});}
+
+/* generic part builders; coordinates in mm, y up, board top y≈1.7 */
+const builders={
+ chip(p,g){const [w,d,h]=p.size;const mats=[MAT.black,MAT.black,new THREE.MeshStandardMaterial({map:labelTex(p.label||[p.name||'']),roughness:.45,metalness:.25}),MAT.black,MAT.black,MAT.black];
+   box(w,h,d,mats,p.x,1.7+h/2,p.z,g);
+   const n=Math.max(4,Math.round(w/1.4));
+   for(let i=0;i<n;i++){const x=p.x-w/2+(i+.5)*w/n;box(.55,.35,1.1,MAT.silver,x,1.95,p.z-d/2-.4,g);box(.55,.35,1.1,MAT.silver,x,1.95,p.z+d/2+.4,g);}
+   const m=Math.max(4,Math.round(d/1.4));
+   for(let i=0;i<m;i++){const z=p.z-d/2+(i+.5)*d/m;box(1.1,.35,.55,MAT.silver,p.x-w/2-.4,1.95,z,g);box(1.1,.35,.55,MAT.silver,p.x+w/2+.4,1.95,z,g);}},
+ shield(p,g){const [w,d,h]=p.size;const mats=[MAT.silver,MAT.silver,new THREE.MeshStandardMaterial({map:labelTex(p.label||[],'#c9d2d6','#2a3136'),roughness:.3,metalness:.85}),MAT.silver,MAT.silver,MAT.silver];
+   box(w,h,d,mats,p.x,1.7+h/2,p.z,g);
+   for(let i=0;i<8;i++)box(.7,.5,.7,MAT.gold,p.x-w/2+2+i*(w-4)/7,1.9,p.z+d/2+.2,g);},
+ port(p,g){const [w,d,h]=p.size;box(w,h,d,MAT.silver,p.x,1.7+h/2,p.z,g);
+   box(w*.72,h*.5,.8,MAT.black,p.x,1.7+h/2,p.z+(p.dir||1)*d/2,g);},
+ barrel(p,g){const o=cyl(3.6,8,MAT.black,p.x,5.2,p.z,g);o.rotation.z=Math.PI/2;
+   const hole=cyl(2.2,.8,MAT.dark,p.x-4.6,5.6,p.z,g);hole.rotation.z=Math.PI/2;cyl(.8,1.2,MAT.silver,p.x-4.8,5.6,p.z,g).rotation.z=Math.PI/2;},
+ headerF(p,g){const n=p.n,vertical=p.vertical;const len=n*2.54;
+   box(vertical?2.5:len,8.5,vertical?len:2.5,MAT.black,p.x,5.9,p.z,g);
+   for(let i=0;i<n;i++){const o=-len/2+(i+.5)*2.54;
+     box(vertical?1.1:1.3,.7,vertical?1.3:1.1,M(0x05070a,.7,.1),p.x+(vertical?0:o),10.2,p.z+(vertical?o:0),g);}},
+ pins(p,g){const n=p.n,vertical=p.vertical,len=n*2.54,down=p.down;
+   box(vertical?2.5:len,2.5,vertical?len:2.5,MAT.black,p.x,down?-1.2:2.9,p.z,g);
+   for(let i=0;i<n;i++){const o=-len/2+(i+.5)*2.54;
+     box(.64,11,.64,MAT.gold,p.x+(vertical?0:o),down?-6:7,p.z+(vertical?o:0),g);}},
+ holes40(p,g){for(let r=0;r<2;r++)for(let i=0;i<20;i++){const x=p.x+(r?1.27:-1.27),z=p.z-24.13+i*2.54;
+   const ring=mesh(new THREE.TorusGeometry(.95,.32,8,20),MAT.gold,x,2.66,z,g);ring.rotation.x=Math.PI/2;
+   cyl(.72,.25,M(0x061014,.8,0),x,2.6,z,g);}},
+ ledmatrix(p,g){box(26,1.2,17,MAT.dark,p.x,2.3,p.z,g);
+   for(let r=0;r<8;r++)for(let i=0;i<12;i++){const on=(r*12+i)%5!==0;
+     const led=cyl(.62,.7,new THREE.MeshStandardMaterial({color:on?0xff3b30:0x5a1712,emissive:on?0xaa1408:0x000000,roughness:.35}),p.x-11+i*2,3.2,p.z-7+r*2,g,14);}},
+ camera(p,g){box(10,2.4,10,MAT.black,p.x,3.4,p.z,g);
+   cyl(4.3,4.6,MAT.dark,p.x,6.4,p.z,g);cyl(3.5,1.4,MAT.black,p.x,9.1,p.z,g);
+   const lens=cyl(2.4,.8,new THREE.MeshStandardMaterial({color:0x1a4a7a,roughness:.08,metalness:.7,emissive:0x06283f}),p.x,10,p.z,g);
+   box(5.5,.5,12,M(0xd8a93c,.5,.4),p.x,2.1,p.z+9,g);},
+ sdslot(p,g){const y=p.back?-2.6:3.1;box(p.w||14,2.6,p.d||13,MAT.silver,p.x,y,p.z,g);
+   box((p.w||14)*.8,1.2,.7,MAT.black,p.x,y,p.z+(p.dir||1)*((p.d||13)/2),g);},
+ button(p,g){box(6,2.4,6,MAT.silver,p.x,2.9,p.z,g);cyl(1.9,1.6,p.color?M(p.color,.4,.1):MAT.black,p.x,4.6,p.z,g);},
+ led(p,g){box(2,1.1,1.2,new THREE.MeshStandardMaterial({color:p.color||0x33dd77,emissive:p.color||0x118844,roughness:.3}),p.x,2.3,p.z,g);},
+ cap(p,g){cyl(p.r||2.6,p.h||7,MAT.dark,p.x,1.7+(p.h||7)/2,p.z,g);cyl((p.r||2.6)*.92,.5,MAT.silver,p.x,1.9+(p.h||7),p.z,g);},
+ crystal(p,g){box(5,1.4,3.2,MAT.silver,p.x,2.4,p.z,g);},
+ antenna(p,g){for(let i=0;i<6;i++)box(1.1,.35,7,MAT.gold,p.x-4+i*1.7,2.72,p.z,g);},
+ fpc(p,g){box(p.w||17,2.6,4.5,MAT.white,p.x,3,p.z,g);box(p.w||17,1,1.4,MAT.dark,p.x,4.4,p.z,g);},
+ smalls(p,g){let seed=p.seed||3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+   for(let i=0;i<(p.n||26);i++){const x=p.x+(rnd()-.5)*p.w,z=p.z+(rnd()-.5)*p.d;
+     if(rnd()>.45)box(1.7,.9,1,MAT.tan,x,2.15,z,g);else box(1.4,.8,.9,MAT.black,x,2.1,z,g);}}
+};
+B.parts.forEach(p=>{const g=comp(p.comp);builders[p.type](p,g);});
+Object.entries(compGroups).forEach(([id,g])=>tag(g,id));
+
+/* orbit (own, simple) */
+let theta=Math.atan2(HOME.x,HOME.z),phi=Math.acos(HOME.y/HOME.length()),dist=HOME.length();
+let target=new THREE.Vector3(0,2,0),anim=null,cur=null,hl=null;
+function place(){phi=Math.max(.12,Math.min(2.85,phi));dist=Math.max(28,Math.min(240,dist));
+ camera.position.set(target.x+dist*Math.sin(phi)*Math.sin(theta),target.y+dist*Math.cos(phi),target.z+dist*Math.sin(phi)*Math.cos(theta));
+ camera.lookAt(target);}
+function fly(toT,toDist,toPhi,toTheta){anim={t0:performance.now(),fromT:target.clone(),toT,fromD:dist,toD:toDist,fromP:phi,toP:toPhi??phi,fromTh:theta,toTh:toTheta??theta};}
+const ease=t=>1-Math.pow(1-t,3);
+let drag=null,moved=0;
+const el=renderer.domElement;el.style.touchAction='none';
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+ theta-=dx*.008;phi-=dy*.008;drag={x:e.clientX,y:e.clientY};anim=null;place();});
+el.addEventListener('pointerup',e=>{const wasDrag=moved>7;drag=null;if(wasDrag)return;
+ const r=el.getBoundingClientRect(),ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+ const ray=new THREE.Raycaster();ray.setFromCamera(ndc,camera);
+ const hit=ray.intersectObjects(pickables,false)[0];
+ if(hit&&hit.object.userData.comp)select(hit.object.userData.comp);});
+el.addEventListener('wheel',e=>{e.preventDefault();dist*=e.deltaY>0?1.1:.9;place();},{passive:false});
+let pinch=0;
+el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ if(pinch)dist*=pinch/d;pinch=d;place();}},{passive:true});
+el.addEventListener('touchend',()=>pinch=0);
+
+function buildChips(){const c=$('#chips');c.innerHTML='';
+ Object.entries(B.comps).forEach(([id,info])=>{const b=document.createElement('button');b.textContent=info.name[lang];
+  b.className=cur===id?'on':'';b.onclick=()=>select(id);c.appendChild(b);});}
+function showInfo(id,flyIt=true){const info=B.comps[id];cur=id;
+ $('#info h2').textContent=info.name[lang];$('#info>p').textContent=info.desc[lang];buildChips();
+ if(hl){scene.remove(hl);hl=null;}
+ const bb=new THREE.Box3().setFromObject(compGroups[id]);
+ hl=new THREE.Box3Helper(bb,0xffb03a);scene.add(hl);
+ if(flyIt){const c=bb.getCenter(new THREE.Vector3());const size=bb.getSize(new THREE.Vector3()).length();
+  fly(c,Math.max(42,size*2.6),info.back?2.25:.85,info.back?Math.PI+.5:.55);}}
+function select(id){showInfo(id,true);}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+ if(hl){scene.remove(hl);hl=null;}cur=null;buildChips();
+ $('#info h2').textContent=B.title[lang];$('#info>p').textContent=B.intro[lang];
+ if(v==='front')fly(new THREE.Vector3(0,2,0),B.dist,.95,.55);
+ if(v==='back')fly(new THREE.Vector3(0,0,0),B.dist,2.3,.55);
+ if(v==='top')fly(new THREE.Vector3(0,2,0),B.dist,.16,.01);
+ if(v==='reset')fly(new THREE.Vector3(0,2,0),HOME.length(),Math.acos(HOME.y/HOME.length()),Math.atan2(HOME.x,HOME.z));});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();place();applyLang();
+$('#info h2').textContent=B.title[lang];$('#info>p').textContent=B.intro[lang];
+let spin=q.get('spin')!=='0';
+(function loop(t){requestAnimationFrame(loop);
+ if(anim){const k=Math.min(1,(t-anim.t0)/900),e=ease(k);
+  target.lerpVectors(anim.fromT,anim.toT,e);dist=anim.fromD+(anim.toD-anim.fromD)*e;
+  phi=anim.fromP+(anim.toP-anim.fromP)*e;theta=anim.fromTh+(anim.toTh-anim.fromTh)*e;
+  if(k>=1)anim=null;place();}
+ else if(spin&&!drag&&!cur){theta+=.0016;place();}
+ renderer.render(scene,camera);})(performance.now());
+window.__select=select;window.__ready=true;
+})();
+</script></body></html>
