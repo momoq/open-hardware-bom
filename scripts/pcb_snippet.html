@@ -1,4 +1,4 @@
-<!-- PCBCHK:START PCB 下单前检查卡（hardware/index 第三 tab，2026-12-25 自实验室移出）+ 实验室旧深链跳转 lab.html -->
+<!-- PCBCHK:START PCB 下单前检查卡 v2 第一性原理版（五原理框架+示例答案+空白模板+分享图，2026-12-26 重构） -->
 <style>
 .pcbchk-card{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .pcbchk-btn{border:1px solid #0e9f8f;background:#0e9f8f;color:#fff;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700}
@@ -34,11 +34,51 @@
 @media(max-width:820px){.pcbflow-wrap{grid-template-columns:1fr}.pcb3d-box{position:static;order:-1}}
 .maintabs button{flex:1 1 0;min-width:0}
 @media(max-width:720px){.maintabs button{font-size:13.5px;padding:8px 2px;line-height:1.35}}
+
+.pcbchk-hook{background:linear-gradient(150deg,#07332b,#0b5a4a);color:#fff;border-radius:18px;padding:20px 18px;margin:10px 0 14px}
+.pcbchk-hook .pcbchk-kicker{color:#ffd75e;font-size:13px;font-weight:800;letter-spacing:.08em;margin:0 0 6px}
+.pcbchk-hook h3{margin:0 0 8px;font-size:26px;line-height:1.35}
+.pcbchk-hook p{margin:0;line-height:1.75;font-size:15.5px;color:#e6f4ef}
+.pcbchk-hook b{color:#ffd75e}
+.pcbchk-prins{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:12px 0}
+.pcbchk-prin{text-align:left;border:1.5px solid var(--line,#cfe0d6);background:var(--surface,#fff);color:inherit;border-radius:16px;padding:13px 14px;cursor:pointer;font:inherit;line-height:1.55}
+.pcbchk-prin:hover{border-color:#0e9f8f}
+.pcbchk-prin.on{border-color:#0e9f8f;box-shadow:0 0 0 2px #0e9f8f inset;background:#eef8f4}
+.pcbchk-prin .pcbchk-pnum{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0e9f8f;color:#fff;font-weight:800;font-size:14px;margin-bottom:7px}
+.pcbchk-prin h4{margin:0 0 4px;font-size:16.5px}
+.pcbchk-prin p{margin:0 0 6px;font-size:13.5px;color:var(--muted,#5b6b62)}
+.pcbchk-prin .pcbchk-pfail{font-size:13px;color:#b23a1d;font-weight:600}
+.pcbchk-prin .pcbchk-pqs{font-size:12.5px;color:#0b7a6d;font-weight:700;margin-top:7px}
+.pcbchk-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:12px 0}
+.pcbchk-case{border:1px solid #f0d9c8;background:#fff8f1;border-radius:16px;padding:13px 15px;line-height:1.65;font-size:14.5px}
+.pcbchk-case h4{margin:0 0 5px;font-size:15.5px;color:#8a3b12}
+.pcbchk-case p{margin:0}
+.pcbchk-case .pcbchk-cost{color:#b23a1d;font-weight:700}
+.pcbchk-tag{display:inline-block;background:#e6f4ef;color:#0b7a6d;border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:800;margin-right:6px;vertical-align:1px}
+.pcbchk-fail{color:#b23a1d;font-weight:600}
+.pcbchk-ex{background:#f4f8f5;border-left:4px solid #0e9f8f;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0 0;font-size:14px}
+.pcbchk-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0;font-size:13.5px;line-height:1.6}
+.pcbchk-vs div{border-radius:10px;padding:8px 11px}
+.pcbchk-vs .pcbchk-bad{background:#fdf0ec;color:#7c2d12}
+.pcbchk-vs .pcbchk-good{background:#eef8f4;color:#0b4a3e}
+.pcbchk-q.dim,.pcbflow-node.dim{opacity:.32}
+.pcbchk-q.hl{border-color:#0e9f8f;box-shadow:0 0 0 2px #0e9f8f inset}
+.pcbchk-filterbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:14px}
+.pcbchk-filterbar.on{display:flex}
+@media(max-width:560px){.pcbchk-vs{grid-template-columns:1fr}.pcbchk-hook h3{font-size:22px}.pcbchk-prins{grid-template-columns:1fr 1fr}}
 </style>
 <script>
 (function(){
 var LAB_URL=window.__LAB_URL__||"lab.html";
-var RULES="回答规矩，先说清：\n1. 不接受「没问题」「已检查」「符合规范」这类结论句。每条必须给证据：清单、表格、具体数值或距离（mm）、出处（数据手册型号+页码/章节，或板厂工艺页）。\n2. 查不到、没量、没核的，写「待核实」并说明缺什么，不许用推测填空，不许编页码、编库存、编价格。\n3. 每条按这个表头输出：检查项 | 证据（数值/距离/清单） | 出处 | 风险（高/中/低） | 要改什么。\n4. 发现问题先列问题再给改法；改完要说明改了哪几处、影响哪些网络/器件。\n5. 最后单独给一节「还没核实的事」，没有就写「无」，但前面出现过「待核实」时这里不许写「无」。";
+var HOOK="DRC 零报错 ≠ 能下单。废板只来自五种物理：电流没回路、热没出路、机械装不下、制造做不出、故障测不到。";
+var PRIN=[
+ {t:"电流必须有回路",d:"电流出去，就得有路回来。回路越小，板子越安静。",f:"回路断了或绕远：复位乱跳、噪声、烧器件。"},
+ {t:"热必须有出路",d:"焊的时候热要进得去，工作时热要散得出。",f:"热进不去虚焊立碑，散不出过热降额。"},
+ {t:"机械必须装得下",d:"板子不是图。螺丝头、垫圈、手指都要占地方。",f:"装配一拧，压破阻焊短路，或根本装不进壳。"},
+ {t:"制造必须做得出",d:"板厂和贴片厂只做得出工艺内的东西。",f:"超工艺：蚀刻断线、贴错料、整批报废。"},
+ {t:"故障必须测得到",d:"板子一定会出问题。先想好怎么测、怎么救。",f:"测不到只能猜，救不回整批变砖。"}];
+var FRAMEWORK="先按五种物理推理，再逐问答。废板只来自五种物理：\n① 电流必须有回路——回路断了或绕远，复位乱跳、噪声、烧器件。\n② 热必须有出路——热进不去虚焊立碑，散不出过热降额。\n③ 机械必须装得下——螺丝头、垫圈、手指都要占地方，装配一拧就短路。\n④ 制造必须做得出——超工艺就是蚀刻断线、贴错料、整批报废。\n⑤ 故障必须测得到——测不到只能猜，救不回整批变砖。\n每问先说它防的是哪种物理、答错会怎样，再给证据。";
+var RULES="回答规矩，先说清：\n1. 不接受「没问题」「已检查」「符合规范」这类结论句。每条必须给证据：清单、表格、具体数值或距离（mm）、出处（数据手册型号+页码/章节，或板厂工艺页）。\n2. 查不到、没量、没核的，写「待核实」并说明缺什么，不许用推测填空，不许编页码、编库存、编价格。\n3. 每条按这个表头输出：原理 | 检查项 | 证据（数值/距离/清单） | 出处 | 风险（高/中/低） | 要改什么。\n4. 发现问题先列问题再给改法；改完要说明改了哪几处、影响哪些网络/器件。\n5. 最后单独给一节「还没核实的事」，没有就写「无」，但前面出现过「待核实」时这里不许写「无」。";
 var Q=[
 "器件合并：同值同封装的器件能不能合并成一种料？逐组列合并前/后种类数、涉及位号，合并会不会牺牲性能余量。",
 "测试点：每条电源轨和关键信号的测试点逐个列位置、焊盘尺寸、探针够不够得着；没有测试点的信号逐条说明为什么。",
@@ -54,9 +94,30 @@ var Q=[
 "EMC：地回流有没有被切断、跨分割信号逐条列；滤波、屏蔽、线缆出口处理逐项给证据，没有的明说没有。",
 "规则有没有被偷偷放宽：把当前设计规则和初始规则/板厂规则做 diff，逐条列被放宽的规则、放宽了多少、是谁/为什么放宽，不许静默放宽。",
 "第二个 Agent 盲审：换一个新会话或另一个 Agent，不给它看前面的结论，独立复核整块板，输出它的结论和与第一份的分歧清单。"];
+/* p=所属原理(0-4) fail=答错的后果 ex=示例答案(数值示意) bad/good=敷衍 vs 合格 */
+var META=[
+{p:3,fail:"料种越多越容易贴错、缺料，一颗错整批返工。",ex:"10k 有 0603 六颗（R3/R7/R9…）和 0805 两颗，合并为 0603，料种 12→11；分压精度仍 1%，余量未动。",bad:"「已优化 BOM。」",good:"逐组列位号、合并前后料种数、精度/功率余量还剩多少。"},
+{p:4,fail:"板子不工作时没处下探针，只能猜，查一天。",ex:"3V3 测试点 TP4 在板边，焊盘 Ø1.0mm，探针可达；SDA 无测试点，因排针 J2-3 可直接测。",bad:"「关键信号都有测试点。」",good:"逐条列位置、焊盘尺寸；没测试点的逐条说为什么、替代测法是什么。"},
+{p:4,fail:"固件砖了又没后路，整批板变砖。",ex:"主口 USB DFU；后路一 SWD 排针，后路二 BOOT 按键拉高进 ROM bootloader，砖了短接 BOOT 重刷。",bad:"「可以烧录。」",good:"主口焊坏、固件砖两种情况各写一条救回路径，写到操作步骤。"},
+{p:4,fail:"方案改一点就得重打板，等一周。",ex:"R15 0Ω 预留 DNP，换传感器电平时断开支路；C9 空位预留，电源噪声大时补滤波。",bad:"「预留了保险。」",good:"逐个列位号和兜底场景；没预留的风险点单独标出来。"},
+{p:3,fail:"超工艺的线蚀刻就断，板回来才发现。",ex:"线宽设计 0.15mm，板厂下限 0.09mm（出处：板厂工艺页）；最小孔 0.3mm 对下限 0.2mm；未解决报错 0 条。",bad:"「DFM 通过。」",good:"逐项设计值 vs 工艺下限并给出处，未解决报错逐条列。"},
+{p:0,fail:"极性贴反，上电就烧。",ex:"D1 丝印三角对阴极；LED 缺口朝 R5；C7 的「+」印在本体外侧，贴上后仍看得见。",bad:"「极性正确。」",good:"逐个列丝印标记和方向依据，并确认丝印不被本体盖住。"},
+{p:2,fail:"分板崩边、装配干涉，边缘器件被碰掉。",ex:"最近器件本体距板边 3.1mm，铜到板边 0.6mm；小于 2.5mm 的两处已列，均为测试点焊盘，分板无风险。",bad:"「板边距离足够。」",good:"逐项量测 mm，小于 2.5mm 的逐条列并说风险。"},
+{p:1,fail:"大铜皮把热吸走，虚焊、立碑，时通时断。",ex:"GND 大焊盘 4 条辐条、每条宽 0.3mm；手焊约 3 秒上锡，回流无立碑风险。",bad:"「已做热隔离。」",good:"逐类列连接方式、辐条宽度/数量，手焊和回流各说一句。"},
+{p:0,fail:"去耦太远等于没装，电机一转就复位乱跳。",ex:"U1 电源脚的 C3 距引脚 1.8mm，走线先过 C3 再进脚；回路面积最大的 C5 已标出并改版挪近。",bad:"「去耦电容已放置。」",good:"逐脚量距离 mm，写清先过电容还是先过芯片。"},
+{p:2,fail:"螺丝头比孔大一圈，拧紧压破阻焊短路。",ex:"M3 螺丝头 Ø5.5mm、垫圈外径 6mm，距最近走线 1.2mm；四孔逐个列表，螺丝刀垂直可达。",bad:"「安装孔无干涉。」",good:"按螺丝头/垫圈外径逐孔量间隙 mm，不按孔径算。"},
+{p:3,fail:"孤岛铜当天线收发噪声，细条蚀刻易断易翘。",ex:"左下孤岛铜约 3×5mm 已删除；一条细长残铜改为接地并加 2 个缝合过孔。",bad:"「已清理残铜。」",good:"逐处列位置和处理方式，没处理的说明为什么留。"},
+{p:0,fail:"回流被地分割切断，辐射超标、抗扰差。",ex:"USB 差分对跨地分割 0 处；线缆出口有共模电感 L1；无屏蔽罩，明说没有，靠出口滤波。",bad:"「EMC 没问题。」",good:"跨分割信号逐条列，滤波/屏蔽/出口逐项给证据，没有就明说。"},
+{p:3,fail:"规则被悄悄放宽，DRC 全绿是假的。",ex:"与初始规则 diff：线距 0.15→0.12mm 一处，因 BGA 扇出，已记录；其余规则无放宽。",bad:"「DRC 零报错。」",good:"逐条列被放宽的规则、放宽多少、为什么，不许静默放宽。"},
+{p:4,fail:"自己查自己，盲区还在，错一处整批废。",ex:"第二个 Agent 独立结论：2 处分歧（去耦距离、螺丝间隙），已逐条裁决并改版一处。",bad:"「已复核，无问题。」",good:"不给它看前面的结论，输出它的结论和分歧清单。"}];
+var CASES=[
+{t:"去耦太远，整批复位",p:0,b:"电容放在芯片另一头，DRC 全绿。电机一转，芯片就复位。图上什么都对，回路太大了。"},
+{t:"螺丝头压走线",p:2,b:"孔边没走线，看着安全。实物螺丝头加垫圈比孔大一圈，拧紧压破阻焊，电源对地短路。"},
+{t:"极性丝印被盖住",p:0,b:"电解电容的「+」印在本体底下。贴片只能凭感觉，整批贴反，上电鼓包。"}];
 var TIERS={beginner:{name:"入门",idx:[1,2,5,6,9]},mid:{name:"进阶",idx:[0,1,2,3,4,5,6,8,9,10]},high:{name:"高阶",idx:[0,1,2,3,4,5,6,7,8,9,10,11,12,13]}};
 var GATES=[["第一关 · 原理图",[0,2,3,5]],["第二关 · 布局",[1,6,7,8,9,10,11]],["第三关 · 下单前",[4,12,13]],["第四关 · 首板上电",[1,2]]];
-var PUSH="这条不接受。「没问题」不是证据。请按表头重答：检查项 | 证据（数值/距离 mm/清单） | 出处（手册型号+页码或工艺页） | 风险 | 要改什么。查不到就写待核实并说明缺什么。";
+var PUSH="这条不接受。「没问题」不是证据。请按表头重答：原理 | 检查项 | 证据（数值/距离 mm/清单） | 出处（手册型号+页码或工艺页） | 风险 | 要改什么。查不到就写待核实并说明缺什么。";
+var SHARE_URL="https://tangoai.club/tools/hardware.html#pcb-check";
 /* 文案配置：改这里（或页面预置 window.PCBCHK_CONFIG）即可换字，不动逻辑 */
 var CONFIG=Object.assign({
  flowTitle:"检查流程示意图 · 点一问，看板上哪一区",
@@ -67,20 +128,94 @@ var CONFIG=Object.assign({
  prev:"← 上一问",next:"下一问 →",copyOne:"📋 复制这一问",
  boardNote:"3D 为教学示意板，非真实产品渲染"
 },window.PCBCHK_CONFIG||{});
-function cardText(idxs){return "PCB 下单前检查卡（造物工坊自写，灵感来自 Michael W. @Michaelskywal 同题材长文）\n\n"+RULES+"\n\n请逐条回答，不要跳题：\n"+idxs.map(function(i){return (i+1)+". "+Q[i];}).join("\n");}
+var activePrin=-1;
+function prinQs(p){var r=[];META.forEach(function(m,i){if(m.p===p)r.push(i);});return r;}
+function cardText(idxs){return "PCB 下单前检查卡（造物工坊自写，灵感来自 Michael W. @Michaelskywal 同题材长文）\n\n"+HOOK+"\n\n"+FRAMEWORK+"\n\n"+RULES+"\n\n请逐条回答，不要跳题：\n"+idxs.map(function(i){return (i+1)+". 【原理"+(META[i].p+1)+" "+PRIN[META[i].p].t+"】"+Q[i]+"（答错的后果："+META[i].fail+"）";}).join("\n");}
+function templateText(){
+ var rows=Q.map(function(q,i){return "| "+(META[i].p+1)+". "+PRIN[META[i].p].t+" | "+(i+1)+". "+CONFIG.short[i]+" |  |  |  |  |";}).join("\n");
+ return "PCB 下单前检查表（空白模板，逐行填证据，不许只写「没问题」）\n\n"+HOOK+"\n\n| 原理 | 检查项 | 证据 | 出处 | 风险 | 改法 |\n|---|---|---|---|---|---|\n"+rows+"\n\n还没核实的事：\n";}
+function promoText(lang){
+ if(lang==="en")return "Zero DRC errors ≠ ready to order. Dead boards come from five kinds of physics: current with no return path, heat with no way out, mechanics that don't fit, manufacturing that can't build it, faults you can't measure. 14-question pre-order checklist — paste it to your PCB agent, reject any \"looks fine\": "+SHARE_URL;
+ return HOOK+"14 问检查卡，复制给你的画板 Agent，只回「没问题」的打回："+SHARE_URL;}
 function copy(t,btn){function done(){var o=btn.textContent;btn.textContent="✓ 已复制";setTimeout(function(){btn.textContent=o;},1600);}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else fallback();
  function fallback(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){btn.textContent="复制失败，请长按选中";}ta.remove();}}
+/* ===== 分享图：canvas 1080×1350 ===== */
+function drawShare(cv){
+ cv.width=1080;cv.height=1350;var g=cv.getContext("2d");
+ var grad=g.createLinearGradient(0,0,1080,1350);grad.addColorStop(0,"#07332b");grad.addColorStop(1,"#0b5a4a");
+ g.fillStyle=grad;g.fillRect(0,0,1080,1350);
+ g.strokeStyle="rgba(255,215,94,.35)";g.lineWidth=3;
+ for(var i=0;i<9;i++){g.beginPath();g.moveTo(0,180+i*130);g.lineTo(300+(i%3)*180,180+i*130);g.lineTo(300+(i%3)*180,240+i*130);g.stroke();}
+ g.fillStyle="#ffd75e";g.font="800 34px sans-serif";g.fillText("造物工坊 · PCB 下单前检查卡",72,110);
+ g.fillStyle="#ffffff";g.font="800 74px sans-serif";
+ g.fillText("DRC 零报错",72,215);g.fillText("≠ 能下单",72,310);
+ g.font="500 37px sans-serif";g.fillStyle="#cfe8de";
+ g.fillText("废板只来自五种物理：",72,385);
+ var y=465;
+ PRIN.forEach(function(p,i){
+  g.beginPath();g.arc(112,y-14,30,0,Math.PI*2);g.fillStyle="#0e9f8f";g.fill();
+  g.fillStyle="#fff";g.font="800 36px sans-serif";g.textAlign="center";g.fillText(String(i+1),112,y-1);g.textAlign="left";
+  g.font="800 47px sans-serif";g.fillText(p.t,172,y);
+  g.font="500 30px sans-serif";g.fillStyle="#a9cec0";g.fillText(p.f,172,y+44);g.fillStyle="#ffffff";
+  y+=128;});
+ g.fillStyle="#ffd75e";g.font="700 36px sans-serif";
+ g.fillText("14 问 · 复制给画板 Agent，只回「没问题」的打回",72,1165);
+ g.fillStyle="#ffffff";g.font="600 33px monospace";
+ g.fillText("tangoai.club/tools/hardware.html#pcb-check",72,1235);
+ g.font="500 28px sans-serif";g.fillStyle="#a9cec0";
+ g.fillText("灵感来自 Michael W. @Michaelskywal 同题材长文 · 本卡自写",72,1295);
+ return cv;}
+function downloadShare(btn){
+ var cv=drawShare(document.createElement("canvas"));
+ function done(){var o=btn.textContent;btn.textContent="✓ 已生成";setTimeout(function(){btn.textContent=o;},1600);}
+ if(cv.toBlob){cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="pcb-check-五原理.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);done();},"image/png");}
+ else{var a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="pcb-check-五原理.png";a.click();done();}}
+window.__pcbchkDrawShare=drawShare;
+function qHtml(i){
+ var m=META[i];
+ return '<div class="pcbchk-q" data-qbox="'+i+'" data-prin="'+m.p+'"><span class="pcbchk-tag">原理'+(m.p+1)+' · '+PRIN[m.p].t+'</span><b>'+(i+1)+'.</b> '+Q[i]
+ +'<br><span class="pcbchk-fail">答错会怎样：'+m.fail+'</span>'
+ +'<div class="pcbchk-ex"><b>示例答案</b>（数值示意，照这个格式答）：'+m.ex+'</div>'
+ +'<div class="pcbchk-vs"><div class="pcbchk-bad"><b>敷衍答案</b><br>'+m.bad+'</div><div class="pcbchk-good"><b>合格答案</b><br>'+m.good+'</div></div></div>';}
+function setPrinFilter(p,scroll){
+ activePrin=(activePrin===p?-1:p);
+ document.querySelectorAll(".pcbchk-prin").forEach(function(b){b.classList.toggle("on",+b.dataset.prin===activePrin);});
+ document.querySelectorAll("[data-qbox]").forEach(function(el){
+  var on=activePrin<0||+el.dataset.prin===activePrin;
+  el.classList.toggle("dim",!on);el.classList.toggle("hl",activePrin>=0&&on);});
+ document.querySelectorAll(".pcbflow-node").forEach(function(b){
+  b.classList.toggle("dim",activePrin>=0&&META[+b.dataset.q].p!==activePrin);});
+ var bar=document.getElementById("pcbchk-filterbar");
+ if(bar){bar.classList.toggle("on",activePrin>=0);
+  var t=document.getElementById("pcbchk-filtertext");
+  if(t&&activePrin>=0)t.textContent="只看原理"+(activePrin+1)+"「"+PRIN[activePrin].t+"」的 "+prinQs(activePrin).length+" 问，其余已变淡。";}
+ if(activePrin>=0){selectQ(prinQs(activePrin)[0]);
+  if(scroll){var f=document.getElementById("pcbchk-flowtitle");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}}}
 function renderPanel(){
  var root=document.getElementById("pcbchk-root");if(!root)return;
  var h='<h2><span class="stage-eyebrow">下单前 · 采购闸门</span>🧾 PCB 下单前检查卡</h2>'
- +'<p class="pcbchk-note" style="font-size:15px">下单花钱、等板一周，错一处整批废板。把整卡或分层卡粘贴给画板 Agent，要求逐条给清单、表格、距离和出处；只回「没问题」的打回。灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。</p>'
- +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制整卡（14 问）</button>'
+ +'<div class="pcbchk-hook"><p class="pcbchk-kicker">先记框架，再答 14 问</p>'
+ +'<h3>DRC 零报错 ≠ 能下单。</h3>'
+ +'<p>废板只来自五种物理：<b>电流没回路、热没出路、机械装不下、制造做不出、故障测不到。</b>14 问只是把这五件事逐条量出来。把整卡粘贴给画板 Agent，要求逐条给清单、表格、距离和出处；只回「没问题」的打回。</p></div>'
+ +'<div class="pcbchk-prins">'+PRIN.map(function(p,i){
+   return '<button type="button" class="pcbchk-prin" data-prin="'+i+'"><span class="pcbchk-pnum">'+(i+1)+'</span>'
+   +'<h4>'+p.t+'</h4><p>'+p.d+'</p><p class="pcbchk-pfail">'+p.f+'</p>'
+   +'<p class="pcbchk-pqs">对应第 '+prinQs(i).map(function(q){return q+1;}).join(" / ")+' 问 · 点我只看这几问</p></button>';}).join("")+'</div>'
+ +'<div class="pcbchk-filterbar" id="pcbchk-filterbar"><span id="pcbchk-filtertext"></span><button type="button" class="pcbchk-btn alt" id="pcbchk-clearfilter">看全部 14 问</button></div>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制整卡（五原理 + 14 问）</button>'
  +'<button type="button" class="pcbchk-btn alt" data-copy="beginner">入门 5 问</button>'
  +'<button type="button" class="pcbchk-btn alt" data-copy="mid">进阶 10 问</button>'
  +'<button type="button" class="pcbchk-btn alt" data-copy="high">高阶 14 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="push">复制打回话术</button></div>';
- h+='<h3>'+CONFIG.flowTitle+'</h3><div class="pcbflow-wrap"><div class="pcbflow-flow">'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="template">复制空白模板（Markdown 表）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="push">复制打回话术</button></div>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" id="pcbchk-shareimg">🖼 生成分享图 PNG（1080×1350）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="promo-zh">复制传播文案（中文）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="promo-en">Copy promo text (EN)</button></div>'
+ +'<p class="pcbchk-note">灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。下面三张是通用典型案例，不是某家公司的实事——但代价是真的：<span class="pcbchk-fail">等板一周，整批重打。</span></p>'
+ +'<div class="pcbchk-cases">'+CASES.map(function(c){
+   return '<div class="pcbchk-case"><h4>'+c.t+'</h4><p><span class="pcbchk-tag">原理'+(c.p+1)+'</span>'+c.b+'</p><p class="pcbchk-cost">代价：等板一周，整批重打。</p></div>';}).join("")+'</div>';
+ h+='<h3 id="pcbchk-flowtitle">'+CONFIG.flowTitle+'</h3><div class="pcbflow-wrap"><div class="pcbflow-flow">'
   +GATES.map(function(g,gi){return '<div class="pcbflow-gate"><h4>'+g[0]+'</h4><p class="pcbflow-meta">'+CONFIG.gateMeta[gi]+'</p><div class="pcbflow-nodes">'
    +g[1].map(function(i){return '<button type="button" class="pcbflow-node" data-q="'+i+'"><i>'+(i+1)+'</i>'+CONFIG.short[i]+'</button>';}).join("")
    +'</div></div>';}).join("")
@@ -91,11 +226,17 @@ function renderPanel(){
   +'<button type="button" class="pcbchk-btn alt" id="pcb3d-next">'+CONFIG.next+'</button></div>'
   +'<div class="pcb3d-detail" id="pcb3d-detail"></div>'
   +'<p class="pcbchk-note">'+CONFIG.boardNote+'</p></div></div>';
- GATES.forEach(function(g){h+='<h3>'+g[0]+'</h3>'+g[1].map(function(i){return '<div class="pcbchk-q"><b>'+(i+1)+'.</b> '+Q[i]+'</div>';}).join("");});
+ GATES.forEach(function(g){h+='<h3>'+g[0]+'</h3>'+g[1].map(qHtml).join("");});
  h+='<p class="pcbchk-note">分层：入门（第一块板）问 2/3/6/7/10；进阶加 1/4/5/9/11；高阶（USB 高速/射频/大电流/量产前）全 14 问，含规则 diff 审计与第二个 Agent 盲审。板上有什么风险，就答到哪一层。</p>'
  +'<p class="pcbchk-note">动手练手感去 <a href="'+LAB_URL+'">🔬 动手实验室</a>：20 个小实验，改一个变量，看数字和 3D 一起变。</p>';
  root.innerHTML=h;
- root.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.copy;copy(k==="push"?PUSH:cardText(k==="all"?TIERS.high.idx:TIERS[k].idx),b);});});
+ root.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var k=b.dataset.copy;
+  copy(k==="push"?PUSH:k==="template"?templateText():k==="promo-zh"?promoText("zh"):k==="promo-en"?promoText("en"):cardText(k==="all"?TIERS.high.idx:TIERS[k].idx),b);});});
+ root.querySelectorAll(".pcbchk-prin").forEach(function(b){b.addEventListener("click",function(){setPrinFilter(+b.dataset.prin,true);});});
+ var cf=document.getElementById("pcbchk-clearfilter");
+ if(cf)cf.addEventListener("click",function(){if(activePrin>=0)setPrinFilter(activePrin,false);});
+ var si=document.getElementById("pcbchk-shareimg");
+ if(si)si.addEventListener("click",function(){downloadShare(si);});
  root.querySelectorAll(".pcbflow-node").forEach(function(b){b.addEventListener("click",function(){selectQ(+b.dataset.q);});});
  var pv=document.getElementById("pcb3d-prev"),nx=document.getElementById("pcb3d-next"),rg=document.getElementById("pcb3d-range");
  if(pv)pv.addEventListener("click",function(){selectQ((curQ+13)%14);});
@@ -111,10 +252,14 @@ function selectQ(i){
  var rg=document.getElementById("pcb3d-range");if(rg)rg.value=i+1;
  var tag=document.getElementById("pcb3d-tag");
  if(tag)tag.innerHTML=(i+1)+". "+CONFIG.short[i]+"<small>高亮区："+CONFIG.region[i]+"</small>";
- var d=document.getElementById("pcb3d-detail");
- if(d){d.innerHTML="<b>"+(i+1)+".</b> "+Q[i]+'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" id="pcb3d-copyone">'+CONFIG.copyOne+'</button></div>';
+ var d=document.getElementById("pcb3d-detail"),m=META[i];
+ if(d){d.innerHTML='<span class="pcbchk-tag">原理'+(m.p+1)+' · '+PRIN[m.p].t+'</span><b>'+(i+1)+'.</b> '+Q[i]
+  +'<br><span class="pcbchk-fail">答错会怎样：'+m.fail+'</span>'
+  +'<div class="pcbchk-ex"><b>示例答案</b>（数值示意）：'+m.ex+'</div>'
+  +'<div class="pcbchk-vs"><div class="pcbchk-bad"><b>敷衍答案</b><br>'+m.bad+'</div><div class="pcbchk-good"><b>合格答案</b><br>'+m.good+'</div></div>'
+  +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" id="pcb3d-copyone">'+CONFIG.copyOne+'</button></div>';
   var cb=document.getElementById("pcb3d-copyone");
-  if(cb)cb.addEventListener("click",function(){copy(RULES+"\n\n"+(i+1)+". "+Q[i],cb);});}
+  if(cb)cb.addEventListener("click",function(){copy(FRAMEWORK+"\n\n"+RULES+"\n\n"+(i+1)+". 【原理"+(m.p+1)+" "+PRIN[m.p].t+"】"+Q[i],cb);});}
  moveHighlight(i);ensurePcb3d();
 }
 /* 高亮区 [x,z,w,d]，板面坐标 x:-50..50 z:-35..35 */
@@ -135,7 +280,7 @@ function ensurePcb3d(){
   try{
    if(!window.THREE){try{await loadScript3("assets/three.min.js");}catch(e){await loadScript3("https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js");}}
    if(!THREE.OrbitControls){try{await loadScript3("assets/OrbitControls.js");}catch(e){await loadScript3("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");}}
-   buildPcbScene(stage);pcb3d.ready=true;moveHighlight(curQ);
+   buildPcbScene(stage);pcb3d.ready=true;selectQ(curQ);
   }catch(e){
    var t=document.getElementById("pcb3d-tag");
    if(t)t.innerHTML="3D 加载失败，流程图仍可点选<small>"+CONFIG.region[curQ]+"</small>";
