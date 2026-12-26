@@ -63,6 +63,12 @@
 .pcbchk-vs .pcbchk-good{background:#eef8f4;color:#0b4a3e}
 .pcbchk-q.dim,.pcbflow-node.dim{opacity:.32}
 .pcbchk-q.hl{border-color:#0e9f8f;box-shadow:0 0 0 2px #0e9f8f inset}
+.pcbchk-use{border:1.5px dashed #0e9f8f;background:#eef8f4;border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.7}
+.pcbchk-use h3{margin:0 0 6px;font-size:19px}
+.pcbchk-use p{margin:0 0 6px;font-size:14.5px}
+.pcbchk-use ol{margin:6px 0 0;padding-left:22px;font-size:14.5px}
+.pcbchk-use .pcbchk-row{margin:10px 0 2px}
+.pcbchk-flowuse{font-size:14.5px;line-height:1.75;color:var(--muted,#5b6b62);margin:0 0 10px;max-width:760px}
 .pcbchk-filterbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:14px}
 .pcbchk-filterbar.on{display:flex}
 @media(max-width:560px){.pcbchk-vs{grid-template-columns:1fr}.pcbchk-hook h3{font-size:22px}.pcbchk-prins{grid-template-columns:1fr 1fr}}
@@ -120,12 +126,15 @@ var PUSH="这条不接受。「没问题」不是证据。请按表头重答：�
 var SHARE_URL="https://tangoai.club/tools/hardware.html#pcb-check";
 /* 文案配置：改这里（或页面预置 window.PCBCHK_CONFIG）即可换字，不动逻辑 */
 var CONFIG=Object.assign({
- flowTitle:"检查流程示意图 · 点一问，看板上哪一区",
+ flowTitle:"检查流程示意图：这 14 问在哪一关问、板上查哪一区",
+ flowUse:"这部分是给人看的定位地图，不是审板工具本身。左边四关按时间排：画原理图、布局、下单前、首板上电，每关列出当时该问的几问。点任意一问，右边 3D 教学板就高亮这一问要查的区域，下方显示答错的后果、示例答案和敷衍/合格对照。用途是先看懂「问题出在哪一区、该在什么时候问」；真正审你自己的板，把上面复制区的提问卡发给 Agent。",
+ copyTitle:"📋 复制区：复制给 Agent 的提问卡",
+ copyUse:"这一排按钮复制的不是给人看的文章，是给 AI Agent 的提问卡。用法三步：① 点「复制给 Agent · 整卡」；② 粘贴给你的画板 Agent（Claude Code / Cursor / OpenPE 等），同时把原理图、布局或 Gerber 文件给它；③ 它必须逐问回证据（清单/距离/出处），只回「没问题」就用下面的打回话术顶回去。",
  short:["器件合并","测试点","烧录后路","DNP 保险","板厂 DFM","极性丝印","板边 2.5mm","热隔离","去耦回路","螺丝干涉","残铜","EMC","规则 diff","盲审"],
  region:["同值电阻阵列","金色测试点","SWD 烧录口","0Ω / DNP 预留位","细线细距走线区","LED·二极管·电容·1 脚","板边禁布框","大铜皮热隔离焊盘","电源脚去耦电容","四角安装孔","孤岛残铜","地分割与线缆出口","全板规则审计","全板盲审扫描"],
  gateMeta:["画原理图时问 · 过关：清单对得上位号","布局布线时问 · 过关：距离逐项量过","点下单按钮前问 · 过关：证据齐、无静默放宽","板子到手先问 · 过关：实测回填再上电"],
  hint:"拖动旋转 · 滚轮/双指缩放",
- prev:"← 上一问",next:"下一问 →",copyOne:"📋 复制这一问",
+ prev:"← 上一问",next:"下一问 →",copyOne:"📋 复制这一问给 Agent",
  boardNote:"3D 为教学示意板，非真实产品渲染"
 },window.PCBCHK_CONFIG||{});
 var activePrin=-1;
@@ -203,19 +212,22 @@ function renderPanel(){
    +'<h4>'+p.t+'</h4><p>'+p.d+'</p><p class="pcbchk-pfail">'+p.f+'</p>'
    +'<p class="pcbchk-pqs">对应第 '+prinQs(i).map(function(q){return q+1;}).join(" / ")+' 问 · 点我只看这几问</p></button>';}).join("")+'</div>'
  +'<div class="pcbchk-filterbar" id="pcbchk-filterbar"><span id="pcbchk-filtertext"></span><button type="button" class="pcbchk-btn alt" id="pcbchk-clearfilter">看全部 14 问</button></div>'
- +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制整卡（五原理 + 14 问）</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="beginner">入门 5 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="mid">进阶 10 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="high">高阶 14 问</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="template">复制空白模板（Markdown 表）</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="push">复制打回话术</button></div>'
+ +'<div class="pcbchk-use"><h3>'+CONFIG.copyTitle+'</h3><p>'+CONFIG.copyUse+'</p>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn" data-copy="all">📋 复制给 Agent · 整卡（五原理 + 14 问）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="beginner">给 Agent · 入门 5 问</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="mid">给 Agent · 进阶 10 问</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="high">给 Agent · 高阶 14 问</button></div>'
+ +'<p class="pcbchk-note">下面两个不是提问卡：空白模板是给人自己填的检查表；打回话术是 Agent 敷衍（只回「没问题」）时复制回去顶它的。</p>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" data-copy="template">复制空白模板（自己填的表）</button>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="push">Agent 敷衍时 · 复制打回话术</button></div>'
+ +'<p class="pcbchk-note">传播区（发给人看的）：</p>'
  +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" id="pcbchk-shareimg">🖼 生成分享图 PNG（1080×1350）</button>'
  +'<button type="button" class="pcbchk-btn alt" data-copy="promo-zh">复制传播文案（中文）</button>'
- +'<button type="button" class="pcbchk-btn alt" data-copy="promo-en">Copy promo text (EN)</button></div>'
+ +'<button type="button" class="pcbchk-btn alt" data-copy="promo-en">Copy promo text (EN)</button></div></div>'
  +'<p class="pcbchk-note">灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。下面三张是通用典型案例，不是某家公司的实事——但代价是真的：<span class="pcbchk-fail">等板一周，整批重打。</span></p>'
  +'<div class="pcbchk-cases">'+CASES.map(function(c){
    return '<div class="pcbchk-case"><h4>'+c.t+'</h4><p><span class="pcbchk-tag">原理'+(c.p+1)+'</span>'+c.b+'</p><p class="pcbchk-cost">代价：等板一周，整批重打。</p></div>';}).join("")+'</div>';
- h+='<h3 id="pcbchk-flowtitle">'+CONFIG.flowTitle+'</h3><div class="pcbflow-wrap"><div class="pcbflow-flow">'
+ h+='<h3 id="pcbchk-flowtitle">'+CONFIG.flowTitle+'</h3><p class="pcbchk-flowuse">'+CONFIG.flowUse+'</p><div class="pcbflow-wrap"><div class="pcbflow-flow">'
   +GATES.map(function(g,gi){return '<div class="pcbflow-gate"><h4>'+g[0]+'</h4><p class="pcbflow-meta">'+CONFIG.gateMeta[gi]+'</p><div class="pcbflow-nodes">'
    +g[1].map(function(i){return '<button type="button" class="pcbflow-node" data-q="'+i+'"><i>'+(i+1)+'</i>'+CONFIG.short[i]+'</button>';}).join("")
    +'</div></div>';}).join("")
