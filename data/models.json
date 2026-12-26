@@ -10280,94 +10280,180 @@
   },
   "rain-sensor-module": {
    "file": "assets/models/rain-sensor-module.glb",
-   "bytes": 53800,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 113512,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：雨滴模块典型版：控制板32×14mm+独立叉指感应板（LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    48,
+    40
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "head",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "MH-RD/YL-83 LM393 AO+DO",
+     "name": "雨滴板接线端子",
+     "desc": "接独立雨滴感应板两线；感应板走线遇水导通改变分压，AO 随湿润面积变化。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12,
+      -11
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度/阈值电位器",
+     "desc": "调比较器阈值；调到指示灯临界翻转附近再回退。",
      "posMm": [
-      12.0,
-      5,
+      1.2,
+      8,
+      1.8
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "模拟量与阈值比较输出 DO；AO 为原始模拟量（若引出）。",
+     "posMm": [
+      -3.4,
+      4.5,
+      -6.0
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "先看 DO 灯确认触发方向，再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 AO / DO / GND / VCC",
+     "desc": "针序批次间可能不同，以板上丝印为准；供电电压以规格为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
       0
+     ]
+    },
+    {
+     "id": "plate",
+     "no": 7,
+     "side": "front",
+     "name": "雨滴感应板（叉指走线）",
+     "desc": "裸露叉指铜箔遇水导通；长期通电易电解腐蚀，宜间歇供电并定期擦净。",
+     "posMm": [
+      24,
+      6,
+      -2
      ]
     }
    ]
   },
   "flame-sensor-module": {
    "file": "assets/models/flame-sensor-module.glb",
-   "bytes": 61256,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 88532,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：火焰传感器模块典型版 32×14mm（红外探头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    14.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "head",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "红外760–1100nm模拟/数字输出",
+     "name": "红外火焰探头（黑色圆头）",
+     "desc": "感应 760–1100nm 红外，圆头朝向火源；对阳光/白炽灯也会响应，不能当烟雾报警器。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12,
+      -11
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度/阈值电位器",
+     "desc": "调比较器阈值；调到指示灯临界翻转附近再回退。",
      "posMm": [
-      12.0,
-      5,
+      1.2,
+      8,
+      1.8
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "模拟量与阈值比较输出 DO；AO 为原始模拟量（若引出）。",
+     "posMm": [
+      -3.4,
+      4.5,
+      -6.0
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "先看 DO 灯确认触发方向，再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 AO / DO / GND / VCC",
+     "desc": "针序批次间可能不同，以板上丝印为准；供电电压以规格为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
@@ -10378,45 +10464,82 @@
   },
   "sound-sensor-module": {
    "file": "assets/models/sound-sensor-module.glb",
-   "bytes": 61752,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 90180,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：声音传感器模块典型版 32×14mm（驻极体咪头+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    14.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "head",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "LM393电容咪头AO+DO灵敏度可调",
+     "name": "驻极体咪头（银色圆柱）",
+     "desc": "拾音孔朝外；AO 是声压包络/波形模拟量，不是分贝计，DO 为阈值触发。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12,
+      -11
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度/阈值电位器",
+     "desc": "调比较器阈值；调到指示灯临界翻转附近再回退。",
      "posMm": [
-      12.0,
-      5,
+      1.2,
+      8,
+      1.8
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "模拟量与阈值比较输出 DO；AO 为原始模拟量（若引出）。",
+     "posMm": [
+      -3.4,
+      4.5,
+      -6.0
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "先看 DO 灯确认触发方向，再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 AO / GND / VCC / DO",
+     "desc": "针序批次间可能不同，以板上丝印为准；供电电压以规格为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
@@ -10427,45 +10550,58 @@
   },
   "hall-sensor-module": {
    "file": "assets/models/hall-sensor-module.glb",
-   "bytes": 71116,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 47872,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：霍尔模块典型版 26×15mm（TO-92霍尔元件+指示灯，S/+/-）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    15.0,
+    26.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "hall",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "A3144开关型/49E线性KY-003",
+     "name": "霍尔元件（TO-92 黑色半圆）",
+     "desc": "平面朝向磁铁；A3144 为开关型（磁场够强翻转），49E 为线性型（输出随磁场变），下单分清。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12.5,
+      -9.5
      ]
     },
     {
-     "id": "iface",
+     "id": "led",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "指示灯与限流电阻",
+     "desc": "开关型触发时指示灯变化；线性型以 S 脚模拟电压为准。",
      "posMm": [
-      12.0,
-      5,
-      10.5
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "id": "pins",
+     "no": 3,
+     "side": "front",
+     "name": "3 针接口 S / + / -",
+     "desc": "S 为信号输出，+ 接 3.3–5V（以规格为准），- 接地；针序以板上丝印为准。",
+     "posMm": [
+      0,
+      9,
+      10.8
      ]
     },
     {
      "id": "back",
-     "no": 3,
+     "no": 4,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
@@ -10623,45 +10759,82 @@
   },
   "ldr-sensor-module": {
    "file": "assets/models/ldr-sensor-module.glb",
-   "bytes": 61148,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 92460,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：LM393 光敏模块典型版 32×14mm（GL5528+电位器+LM393+AO/DO/GND/VCC；与3针KY-018区分）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    14.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "ldr",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "LM393 AO+DO阈值可调",
+     "name": "光敏电阻 GL5528（蛇形面）",
+     "desc": "光越强阻值越小；蛇形面朝向光源。无极性。AO 是分压模拟量，不是 lux，须自己标定。",
      "posMm": [
       0,
-      7,
-      -3.4
+      13,
+      -11.5
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "阈值电位器",
+     "desc": "只调 DO 数字输出的翻转光照阈值，不改变 AO 分压曲线。",
      "posMm": [
-      12.0,
-      5,
+      1.2,
+      8,
+      1.8
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "比较分压电压与电位器阈值，输出 DO；AO 直接引出分压点。",
+     "posMm": [
+      -3.4,
+      4.5,
+      -6.0
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "遮光/照光时看 DO 灯翻转，确认阈值方向（多数板光强 DO 为低，以实测为准）。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 AO / DO / GND / VCC",
+     "desc": "AO 接 ADC 读相对光强，DO 接数字口做光控开关；针序批次间可能不同，以板上丝印为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线；注意与无比较器的 3 针 KY-018 光敏板区分，本模型为 LM393 4 针版。",
      "posMm": [
       0,
       -4,
@@ -14155,45 +14328,82 @@
   },
   "mq2-gas-sensor": {
    "file": "assets/models/mq2-gas-sensor.glb",
-   "bytes": 98420,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 112092,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：MQ-2 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    22.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "head",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "模拟+数字5V需预热标定",
+     "name": "MQ-2 气敏元件（金属网罩圆柱）",
+     "desc": "5V 加热型气敏传感器，须预热数分钟再读数；AO 只作趋势/阈值指示，未标定不能报 ppm。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12,
+      -11
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度/阈值电位器",
+     "desc": "调比较器阈值；调到指示灯临界翻转附近再回退。",
      "posMm": [
-      12.0,
-      5,
+      4.5,
+      8,
+      -0.5
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "模拟量与阈值比较输出 DO；AO 为原始模拟量（若引出）。",
+     "posMm": [
+      -5.5,
+      4.5,
+      -3.5
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "先看 DO 灯确认触发方向，再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 VCC / GND / DO / AO",
+     "desc": "针序批次间可能不同，以板上丝印为准；供电电压以规格为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
@@ -14204,45 +14414,82 @@
   },
   "mq135-air-sensor": {
    "file": "assets/models/mq135-air-sensor.glb",
-   "bytes": 85004,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 113052,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：MQ-135 模块典型版 32×22mm（金属网罩气敏元件+电位器+LM393）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    22.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "head",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "模拟+数字5V趋势指示",
+     "name": "MQ-135 气敏元件（金属网罩圆柱）",
+     "desc": "5V 加热型气敏传感器，须预热数分钟再读数；AO 只作趋势/阈值指示，未标定不能报 ppm。",
      "posMm": [
       0,
-      7,
-      -3.4
+      12,
+      -11
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度/阈值电位器",
+     "desc": "调比较器阈值；调到指示灯临界翻转附近再回退。",
      "posMm": [
-      12.0,
-      5,
+      4.5,
+      8,
+      -0.5
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "模拟量与阈值比较输出 DO；AO 为原始模拟量（若引出）。",
+     "posMm": [
+      -5.5,
+      4.5,
+      -3.5
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "先看 DO 灯确认触发方向，再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "4 针接口 VCC / GND / DO / AO",
+     "desc": "针序批次间可能不同，以板上丝印为准；供电电压以规格为准。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面焊点与走线示意。",
      "posMm": [
       0,
       -4,
@@ -14351,45 +14598,82 @@
   },
   "sw420-vibration-sensor": {
    "file": "assets/models/sw420-vibration-sensor.glb",
-   "bytes": 71368,
-   "route": "photo",
-   "source": "照片贴图+形状模板重建：产品图见 CREDITS.md，尺寸为典型值估算",
+   "bytes": 93984,
+   "route": "ref",
+   "grade": "parametric-rebuild",
+   "source": "参数化重建（造物工坊自写，非官方渲染）：SW-420 模块典型版 32×14mm（卡片实拍核对：蓝色震动圆柱/103电位器/LM393/DO-GND-VCC）；尺寸为典型版估算，针序以实物丝印为准",
    "dimsMm": [
-    28,
-    42
+    14.0,
+    32.0
    ],
    "form": "module",
    "hotspots": [
     {
-     "id": "main",
+     "id": "sw420",
      "no": 1,
      "side": "front",
-     "name": "主器件 / 模块本体",
-     "desc": "常闭震动开关比较器模块",
+     "name": "SW-420 震动开关（蓝色圆柱）",
+     "desc": "常闭型：静止导通，震动时内部滚珠/弹簧瞬时断开。须竖直或按厂商方向安装，灵敏度与方向有关。",
      "posMm": [
       0,
-      7,
-      -3.4
+      10,
+      -11.5
      ]
     },
     {
-     "id": "iface",
+     "id": "pot",
      "no": 2,
      "side": "front",
-     "name": "接口 / 排针",
-     "desc": "接口与针脚定义以官方文档/接线图为准。",
+     "name": "灵敏度电位器（103 / 10kΩ）",
+     "desc": "蓝色 3362 型可调电阻，顺/逆时针调比较器阈值；调到 DO-LED 临界闪烁附近再回退一点。",
      "posMm": [
-      12.0,
-      5,
+      1.2,
+      8,
+      1.8
+     ]
+    },
+    {
+     "id": "lm393",
+     "no": 3,
+     "side": "front",
+     "name": "LM393 比较器",
+     "desc": "把震动开关状态与电位器阈值比较，输出数字 DO；不是模拟量，没有 AO。",
+     "posMm": [
+      -3.4,
+      4.5,
+      -6.0
+     ]
+    },
+    {
+     "id": "leds",
+     "no": 4,
+     "side": "front",
+     "name": "PWR / DO 指示灯",
+     "desc": "电源灯常亮；DO 灯随震动触发变化，调试时先看它再接 MCU。",
+     "posMm": [
+      0,
+      4,
       10.5
      ]
     },
     {
+     "id": "pins",
+     "no": 5,
+     "side": "front",
+     "name": "3 针接口 DO / GND / VCC",
+     "desc": "3.3–5V 供电（以板上丝印为准）；DO 接 MCU 数字输入/外部中断，震动是瞬时脉冲，建议中断+消抖。",
+     "posMm": [
+      0,
+      9,
+      13.8
+     ]
+    },
+    {
      "id": "back",
-     "no": 3,
+     "no": 6,
      "side": "back",
      "name": "背面",
-     "desc": "背面焊点与丝印示意。",
+     "desc": "背面为焊点与走线；安装孔 Ø3.2mm 左右，固定时勿让板面受力弯曲误触发。",
      "posMm": [
       0,
       -4,
