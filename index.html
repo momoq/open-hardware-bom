@@ -4529,7 +4529,7 @@ document.addEventListener("keydown",function(e){
 });
 })();
 </script>
-<!-- PCBCHK:START PCB 下单前检查卡 v2 第一性原理版（五原理框架+示例答案+空白模板+分享图，2026-12-26 重构） -->
+<!-- PCBCHK:START PCB 下单前检查卡 v3 第一性原理版（五原理+14问+复制给Agent，2026-12-26 去掉流程示意图/3D联动） -->
 <style>
 .pcbchk-card{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .pcbchk-btn{border:1px solid #0e9f8f;background:#0e9f8f;color:#fff;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font-size:14px;font-weight:700}
@@ -4539,30 +4539,6 @@ document.addEventListener("keydown",function(e){
 .pcbchk-q{background:var(--surface,#fff);border:1px solid var(--line,#dce8e0);border-radius:14px;padding:12px 14px;margin:8px 0;line-height:1.7;font-size:15px}
 .pcbchk-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .pcbchk-note{color:var(--muted,#5b6b62);font-size:13px;line-height:1.7}
-.pcbflow-wrap{display:grid;grid-template-columns:minmax(260px,5fr) minmax(300px,7fr);gap:14px;margin:14px 0;align-items:start}
-.pcbflow-flow{position:relative;padding-left:22px}
-.pcbflow-flow:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:2px;background:linear-gradient(#0e9f8f,#f2a93b)}
-.pcbflow-gate{position:relative;margin:0 0 14px}
-.pcbflow-gate:before{content:"";position:absolute;left:-20px;top:4px;width:13px;height:13px;border-radius:50%;background:#0e9f8f;border:3px solid var(--surface,#fff);box-shadow:0 0 0 2px #0e9f8f}
-.pcbflow-gate h4{margin:0 0 2px;font-size:16px}
-.pcbflow-gate .pcbflow-meta{color:var(--muted,#5b6b62);font-size:12.5px;margin:0 0 8px;line-height:1.5}
-.pcbflow-nodes{display:flex;flex-wrap:wrap;gap:7px}
-.pcbflow-node{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line,#cfe0d6);background:var(--surface,#fff);color:inherit;border-radius:999px;padding:6px 12px 6px 7px;min-height:38px;cursor:pointer;font-size:13.5px;font-weight:600}
-.pcbflow-node i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#e6f4ef;color:#0b7a6d;font-size:12.5px;font-weight:800}
-.pcbflow-node:hover{border-color:#0e9f8f}
-.pcbflow-node.on{background:#0e9f8f;border-color:#0e9f8f;color:#fff}
-.pcbflow-node.on i{background:#fff;color:#0b7a6d}
-.pcb3d-box{position:sticky;top:10px}
-.pcb3d-stage{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#f4efe4,#e9e2d2);border:1px solid var(--line,#dce8e0);aspect-ratio:4/3;touch-action:none}
-.pcb3d-stage canvas{display:block;width:100%;height:100%}
-.pcb3d-tag{position:absolute;left:10px;top:10px;background:rgba(10,40,34,.82);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:700;pointer-events:none;max-width:86%}
-.pcb3d-tag small{display:block;font-weight:500;opacity:.85;font-size:12px;margin-top:1px}
-.pcb3d-hint{position:absolute;right:10px;bottom:8px;color:#5b6b62;font-size:12px;background:rgba(255,255,255,.75);border-radius:8px;padding:3px 8px;pointer-events:none}
-.pcb3d-ctl{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
-.pcb3d-ctl input[type=range]{flex:1 1 120px;accent-color:#0e9f8f;min-height:40px}
-.pcb3d-detail{background:var(--surface,#fff);border:1.5px solid #0e9f8f;border-radius:14px;padding:12px 14px;line-height:1.7;font-size:15px}
-.pcb3d-detail .pcbchk-row{margin:10px 0 0}
-@media(max-width:820px){.pcbflow-wrap{grid-template-columns:1fr}.pcb3d-box{position:static;order:-1}}
 .maintabs button{flex:1 1 0;min-width:0}
 @media(max-width:720px){.maintabs button{font-size:13.5px;padding:8px 2px;line-height:1.35}}
 
@@ -4592,14 +4568,12 @@ document.addEventListener("keydown",function(e){
 .pcbchk-vs div{border-radius:10px;padding:8px 11px}
 .pcbchk-vs .pcbchk-bad{background:#fdf0ec;color:#7c2d12}
 .pcbchk-vs .pcbchk-good{background:#eef8f4;color:#0b4a3e}
-.pcbchk-q.dim,.pcbflow-node.dim{opacity:.32}
 .pcbchk-q.hl{border-color:#0e9f8f;box-shadow:0 0 0 2px #0e9f8f inset}
 .pcbchk-use{border:1.5px dashed #0e9f8f;background:#eef8f4;border-radius:16px;padding:14px 16px;margin:14px 0;line-height:1.7}
 .pcbchk-use h3{margin:0 0 6px;font-size:19px}
 .pcbchk-use p{margin:0 0 6px;font-size:14.5px}
 .pcbchk-use ol{margin:6px 0 0;padding-left:22px;font-size:14.5px}
 .pcbchk-use .pcbchk-row{margin:10px 0 2px}
-.pcbchk-flowuse{font-size:14.5px;line-height:1.75;color:var(--muted,#5b6b62);margin:0 0 10px;max-width:760px}
 .pcbchk-filterbar{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:14px}
 .pcbchk-filterbar.on{display:flex}
 @media(max-width:560px){.pcbchk-vs{grid-template-columns:1fr}.pcbchk-hook h3{font-size:22px}.pcbchk-prins{grid-template-columns:1fr 1fr}}
@@ -4657,16 +4631,9 @@ var PUSH="这条不接受。「没问题」不是证据。请按表头重答：�
 var SHARE_URL="https://tangoai.club/tools/hardware.html#pcb-check";
 /* 文案配置：改这里（或页面预置 window.PCBCHK_CONFIG）即可换字，不动逻辑 */
 var CONFIG=Object.assign({
- flowTitle:"检查流程示意图：这 14 问在哪一关问、板上查哪一区",
- flowUse:"这部分是给人看的定位地图，不是审板工具本身。左边四关按时间排：画原理图、布局、下单前、首板上电，每关列出当时该问的几问。点任意一问，右边 3D 教学板就高亮这一问要查的区域，下方显示答错的后果、示例答案和敷衍/合格对照。用途是先看懂「问题出在哪一区、该在什么时候问」；真正审你自己的板，把上面复制区的提问卡发给 Agent。",
  copyTitle:"📋 复制区：复制给 Agent 的提问卡",
  copyUse:"这一排按钮复制的不是给人看的文章，是给 AI Agent 的提问卡。用法三步：① 点「复制给 Agent · 整卡」；② 粘贴给你的画板 Agent（Claude Code / Cursor / OpenPE 等），同时把原理图、布局或 Gerber 文件给它；③ 它必须逐问回证据（清单/距离/出处），只回「没问题」就用下面的打回话术顶回去。",
  short:["器件合并","测试点","烧录后路","DNP 保险","板厂 DFM","极性丝印","板边 2.5mm","热隔离","去耦回路","螺丝干涉","残铜","EMC","规则 diff","盲审"],
- region:["同值电阻阵列","金色测试点","SWD 烧录口","0Ω / DNP 预留位","细线细距走线区","LED·二极管·电容·1 脚","板边禁布框","大铜皮热隔离焊盘","电源脚去耦电容","四角安装孔","孤岛残铜","地分割与线缆出口","全板规则审计","全板盲审扫描"],
- gateMeta:["画原理图时问 · 过关：清单对得上位号","布局布线时问 · 过关：距离逐项量过","点下单按钮前问 · 过关：证据齐、无静默放宽","板子到手先问 · 过关：实测回填再上电"],
- hint:"拖动旋转 · 滚轮/双指缩放",
- prev:"← 上一问",next:"下一问 →",copyOne:"📋 复制这一问给 Agent",
- boardNote:"3D 为教学示意板，非真实产品渲染"
 },window.PCBCHK_CONFIG||{});
 var activePrin=-1;
 function prinQs(p){var r=[];META.forEach(function(m,i){if(m.p===p)r.push(i);});return r;}
@@ -4717,21 +4684,19 @@ function qHtml(i){
  return '<div class="pcbchk-q" data-qbox="'+i+'" data-prin="'+m.p+'"><span class="pcbchk-tag">原理'+(m.p+1)+' · '+PRIN[m.p].t+'</span><b>'+(i+1)+'.</b> '+Q[i]
  +'<br><span class="pcbchk-fail">答错会怎样：'+m.fail+'</span>'
  +'<div class="pcbchk-ex"><b>示例答案</b>（数值示意，照这个格式答）：'+m.ex+'</div>'
- +'<div class="pcbchk-vs"><div class="pcbchk-bad"><b>敷衍答案</b><br>'+m.bad+'</div><div class="pcbchk-good"><b>合格答案</b><br>'+m.good+'</div></div></div>';}
+ +'<div class="pcbchk-vs"><div class="pcbchk-bad"><b>敷衍答案</b><br>'+m.bad+'</div><div class="pcbchk-good"><b>合格答案</b><br>'+m.good+'</div></div>'
+ +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" data-copyone="'+i+'">'+CONFIG.copyOne+'</button></div></div>';}
 function setPrinFilter(p,scroll){
  activePrin=(activePrin===p?-1:p);
  document.querySelectorAll(".pcbchk-prin").forEach(function(b){b.classList.toggle("on",+b.dataset.prin===activePrin);});
  document.querySelectorAll("[data-qbox]").forEach(function(el){
   var on=activePrin<0||+el.dataset.prin===activePrin;
   el.classList.toggle("dim",!on);el.classList.toggle("hl",activePrin>=0&&on);});
- document.querySelectorAll(".pcbflow-node").forEach(function(b){
-  b.classList.toggle("dim",activePrin>=0&&META[+b.dataset.q].p!==activePrin);});
  var bar=document.getElementById("pcbchk-filterbar");
  if(bar){bar.classList.toggle("on",activePrin>=0);
   var t=document.getElementById("pcbchk-filtertext");
   if(t&&activePrin>=0)t.textContent="只看原理"+(activePrin+1)+"「"+PRIN[activePrin].t+"」的 "+prinQs(activePrin).length+" 问，其余已变淡。";}
- if(activePrin>=0){selectQ(prinQs(activePrin)[0]);
-  if(scroll){var f=document.getElementById("pcbchk-flowtitle");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}}}
+ if(activePrin>=0&&scroll){var f=document.querySelector('[data-qbox="'+prinQs(activePrin)[0]+'"]');if(f)f.scrollIntoView({behavior:"smooth",block:"start"});}}
 function renderPanel(){
  var root=document.getElementById("pcbchk-root");if(!root)return;
  var h='<h2><span class="stage-eyebrow">下单前 · 采购闸门</span>🧾 PCB 下单前检查卡</h2>'
@@ -4758,17 +4723,7 @@ function renderPanel(){
  +'<p class="pcbchk-note">灵感来自 Michael W.（@Michaelskywal）同题材长文，本卡为造物工坊自写，不搬原文。下面三张是通用典型案例，不是某家公司的实事——但代价是真的：<span class="pcbchk-fail">等板一周，整批重打。</span></p>'
  +'<div class="pcbchk-cases">'+CASES.map(function(c){
    return '<div class="pcbchk-case"><h4>'+c.t+'</h4><p><span class="pcbchk-tag">原理'+(c.p+1)+'</span>'+c.b+'</p><p class="pcbchk-cost">代价：等板一周，整批重打。</p></div>';}).join("")+'</div>';
- h+='<h3 id="pcbchk-flowtitle">'+CONFIG.flowTitle+'</h3><p class="pcbchk-flowuse">'+CONFIG.flowUse+'</p><div class="pcbflow-wrap"><div class="pcbflow-flow">'
-  +GATES.map(function(g,gi){return '<div class="pcbflow-gate"><h4>'+g[0]+'</h4><p class="pcbflow-meta">'+CONFIG.gateMeta[gi]+'</p><div class="pcbflow-nodes">'
-   +g[1].map(function(i){return '<button type="button" class="pcbflow-node" data-q="'+i+'"><i>'+(i+1)+'</i>'+CONFIG.short[i]+'</button>';}).join("")
-   +'</div></div>';}).join("")
-  +'</div><div class="pcb3d-box"><div class="pcb3d-stage" id="pcb3d-stage">'
-  +'<div class="pcb3d-tag" id="pcb3d-tag"></div><div class="pcb3d-hint">'+CONFIG.hint+'</div></div>'
-  +'<div class="pcb3d-ctl"><button type="button" class="pcbchk-btn alt" id="pcb3d-prev">'+CONFIG.prev+'</button>'
-  +'<input type="range" id="pcb3d-range" min="1" max="14" step="1" value="6" aria-label="检查问序号">'
-  +'<button type="button" class="pcbchk-btn alt" id="pcb3d-next">'+CONFIG.next+'</button></div>'
-  +'<div class="pcb3d-detail" id="pcb3d-detail"></div>'
-  +'<p class="pcbchk-note">'+CONFIG.boardNote+'</p></div></div>';
+ h+='<h3>14 问逐条看（按该问的时机分组）</h3><p class="pcbchk-note">每问标了所属原理、答错的后果、示例答案和敷衍/合格对照；单独复制某一问给 Agent，用每问下面的按钮。</p>';
  GATES.forEach(function(g){h+='<h3>'+g[0]+'</h3>'+g[1].map(qHtml).join("");});
  h+='<p class="pcbchk-note">分层：入门（第一块板）问 2/3/6/7/10；进阶加 1/4/5/9/11；高阶（USB 高速/射频/大电流/量产前）全 14 问，含规则 diff 审计与第二个 Agent 盲审。板上有什么风险，就答到哪一层。</p>'
  +'<p class="pcbchk-note">动手练手感去 <a href="'+LAB_URL+'">🔬 动手实验室</a>：20 个小实验，改一个变量，看数字和 3D 一起变。</p>';
@@ -4780,155 +4735,8 @@ function renderPanel(){
  if(cf)cf.addEventListener("click",function(){if(activePrin>=0)setPrinFilter(activePrin,false);});
  var si=document.getElementById("pcbchk-shareimg");
  if(si)si.addEventListener("click",function(){downloadShare(si);});
- root.querySelectorAll(".pcbflow-node").forEach(function(b){b.addEventListener("click",function(){selectQ(+b.dataset.q);});});
- var pv=document.getElementById("pcb3d-prev"),nx=document.getElementById("pcb3d-next"),rg=document.getElementById("pcb3d-range");
- if(pv)pv.addEventListener("click",function(){selectQ((curQ+13)%14);});
- if(nx)nx.addEventListener("click",function(){selectQ((curQ+1)%14);});
- if(rg)rg.addEventListener("input",function(){selectQ(+rg.value-1);});
- selectQ(curQ);
-}
-/* ===== 流程节点 <-> PCB 3D 高亮 ===== */
-var curQ=5,pcb3d={ready:false,loading:false,hl:null,scan:null,hlTarget:null};
-function selectQ(i){
- curQ=i;
- document.querySelectorAll(".pcbflow-node").forEach(function(b){b.classList.toggle("on",+b.dataset.q===i);});
- var rg=document.getElementById("pcb3d-range");if(rg)rg.value=i+1;
- var tag=document.getElementById("pcb3d-tag");
- if(tag)tag.innerHTML=(i+1)+". "+CONFIG.short[i]+"<small>高亮区："+CONFIG.region[i]+"</small>";
- var d=document.getElementById("pcb3d-detail"),m=META[i];
- if(d){d.innerHTML='<span class="pcbchk-tag">原理'+(m.p+1)+' · '+PRIN[m.p].t+'</span><b>'+(i+1)+'.</b> '+Q[i]
-  +'<br><span class="pcbchk-fail">答错会怎样：'+m.fail+'</span>'
-  +'<div class="pcbchk-ex"><b>示例答案</b>（数值示意）：'+m.ex+'</div>'
-  +'<div class="pcbchk-vs"><div class="pcbchk-bad"><b>敷衍答案</b><br>'+m.bad+'</div><div class="pcbchk-good"><b>合格答案</b><br>'+m.good+'</div></div>'
-  +'<div class="pcbchk-row"><button type="button" class="pcbchk-btn alt" id="pcb3d-copyone">'+CONFIG.copyOne+'</button></div>';
-  var cb=document.getElementById("pcb3d-copyone");
-  if(cb)cb.addEventListener("click",function(){copy(FRAMEWORK+"\n\n"+RULES+"\n\n"+(i+1)+". 【原理"+(m.p+1)+" "+PRIN[m.p].t+"】"+Q[i],cb);});}
- moveHighlight(i);ensurePcb3d();
-}
-/* 高亮区 [x,z,w,d]，板面坐标 x:-50..50 z:-35..35 */
-var REGIONS=[[18,-22,30,10],[0,-28,86,8],[34,26,20,10],[2,14,18,12],[6,-23,26,12],[36,-16,24,24],[0,0,99,69],[14,8,22,18],[-18,-10,30,24],[0,0,96,66],[30,-2,22,16],[-22,22,34,20],[0,0,100,70],[0,0,100,70]];
-function moveHighlight(i){
- pcb3d.hlTarget=REGIONS[i];
- if(!pcb3d.ready||!pcb3d.hl)return;
- var r=REGIONS[i];
- pcb3d.hl.position.set(r[0],3.2,r[1]);pcb3d.hl.scale.set(r[2],1,r[3]);
- if(pcb3d.scan)pcb3d.scan.visible=(i===13);
-}
-function loadScript3(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
-function ensurePcb3d(){
- if(pcb3d.ready||pcb3d.loading)return;
- var stage=document.getElementById("pcb3d-stage");if(!stage||!stage.clientWidth)return;
- pcb3d.loading=true;
- (async function(){
-  try{
-   if(!window.THREE){try{await loadScript3("assets/three.min.js");}catch(e){await loadScript3("https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js");}}
-   if(!THREE.OrbitControls){try{await loadScript3("assets/OrbitControls.js");}catch(e){await loadScript3("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js");}}
-   buildPcbScene(stage);pcb3d.ready=true;selectQ(curQ);
-  }catch(e){
-   var t=document.getElementById("pcb3d-tag");
-   if(t)t.innerHTML="3D 加载失败，流程图仍可点选<small>"+CONFIG.region[curQ]+"</small>";
-  }
-  pcb3d.loading=false;
- })();
-}
-function boardTexture(){
- var c=document.createElement("canvas");c.width=1024;c.height=716;var g=c.getContext("2d");
- g.translate(0,716);g.scale(1,-1);/* 与 flipY=false 抵消，丝印正向 */
- g.fillStyle="#0d6b4a";g.fillRect(0,0,1024,716);
- g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=3;
- for(var i=0;i<46;i++){var x=Math.random()*1024,y=Math.random()*716;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()*220-110),y);g.lineTo(x+(Math.random()*220-110),y+(Math.random()*160-80));g.stroke();}
- /* 地分割线（EMC） */
- g.strokeStyle="rgba(0,0,0,.45)";g.lineWidth=7;g.beginPath();g.moveTo(565,0);g.lineTo(565,716);g.stroke();
- /* 板边禁布框 2.5mm */
- g.strokeStyle="#ffd75e";g.lineWidth=4;g.setLineDash([16,10]);g.strokeRect(26,26,972,664);g.setLineDash([]);
- /* 残铜孤岛 */
- g.fillStyle="#a87f2f";g.beginPath();g.moveTo(770,225);g.lineTo(905,200);g.lineTo(935,295);g.lineTo(795,325);g.closePath();g.fill();
- /* 热隔离大铜皮 + 辐条 */
- g.fillStyle="#b98a34";g.fillRect(600,400,190,150);g.fillStyle="#0d6b4a";
- g.fillRect(600,462,60,26);g.fillRect(730,462,60,26);g.fillRect(682,400,26,55);g.fillRect(682,495,26,55);
- /* 丝印（功能性印刷） */
- g.fillStyle="#fff";g.font="bold 30px sans-serif";
- g.fillText("U1",300,300);g.fillText("D1  LED",790,150);g.fillText("SWD",800,610);
- g.fillText("DNP 0Ω",500,500);g.fillText("TP1 TP2 TP3",60,90);g.fillText("USB-C",170,640);
- g.strokeStyle="#fff";g.lineWidth=3;g.strokeRect(255,215,170,170);g.strokeRect(640,105,300,80);
- var t=new THREE.CanvasTexture(c);t.anisotropy=4;t.flipY=false;return t;
-}
-function buildPcbScene(stage){
- var W=stage.clientWidth,H=stage.clientHeight;
- var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(W,H);
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- stage.insertBefore(renderer.domElement,stage.firstChild);
- var scene=new THREE.Scene();
- var camera=new THREE.PerspectiveCamera(38,W/H,1,600);
- camera.position.set(58,92,108);
- var controls=new THREE.OrbitControls(camera,renderer.domElement);
- controls.enableDamping=true;controls.enablePan=false;
- controls.minDistance=70;controls.maxDistance=240;controls.maxPolarAngle=1.35;
- scene.add(new THREE.HemisphereLight(0xfff6e0,0x8a7a5a,.95));
- var sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(60,110,40);
- sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
- var board=new THREE.Group();scene.add(board);
- function box(w,h,d,color,x,z,y,rough){
-  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
-   new THREE.MeshStandardMaterial({color:color,roughness:rough==null?.55:rough,metalness:.15}));
-  m.position.set(x,(y==null?1.6+h/2:y),z);m.castShadow=true;m.receiveShadow=true;board.add(m);return m;
- }
- function cyl(r,h,color,x,z,seg){
-  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||24),
-   new THREE.MeshStandardMaterial({color:color,roughness:.4,metalness:.35}));
-  m.position.set(x,1.6+h/2,z);m.castShadow=true;board.add(m);return m;
- }
- /* 板体 + 顶面纹理 */
- var base=box(100,1.6,70,0x0a5c3e,0,0,.8,.7);
- var top=new THREE.Mesh(new THREE.PlaneGeometry(100,70),
-  new THREE.MeshStandardMaterial({map:boardTexture(),roughness:.65}));
- top.rotation.x=-Math.PI/2;top.position.y=1.65;top.receiveShadow=true;board.add(top);
- /* MCU + 1脚点 + 去耦电容 */
- box(16,2.2,16,0x1a1d20,-18,-8);
- cyl(1.1,.5,0xffffff,-24,-14);
- [[-7,-15],[-29,1],[-7,-1]].forEach(function(p){box(3.2,1.8,1.8,0xc9a86a,p[0],p[1]);});
- /* 同值电阻阵列（器件合并） */
- for(var i=0;i<6;i++)box(3.4,1.4,1.8,0x22262b,6+i*4.8,-22);
- /* LED / 二极管 / 电解电容（极性） */
- var led=box(3.4,2,2,0xd63a2e,38,-24);led.material.emissive=new THREE.Color(0x7a1408);
- box(3.6,1.8,2,0x2b2f36,30,-24);cyl(4.2,9,0x24425e,42,-7);cyl(4.2,.6,0xd8dde2,42,-7).position.y=10.9;
- /* USB-C + EMC 滤波 */
- box(10,3.4,8,0xb9c0c7,-30,31);box(4,2,3,0x3a3f46,-30,23);
- /* SWD 排针（烧录后路） */
- for(var j=0;j<5;j++)cyl(.55,5,0xd9a441,27+j*3.4,26,10);
- /* DNP / 0Ω 预留位：一颗已贴 + 空焊盘 */
- box(3.4,1.2,1.8,0x22262b,-2,14);
- [[6,14],[2,10]].forEach(function(p){box(2.6,.35,1.6,0xd9a441,p[0]-1.8,p[1]);box(2.6,.35,1.6,0xd9a441,p[0]+1.8,p[1]);});
- /* 测试点 */
- [[-38,-26],[0,-28],[44,14],[-2,26],[20,-29]].forEach(function(p){cyl(1.5,.5,0xe8b84b,p[0],p[1]);});
- /* 四角安装孔 + 螺丝头 */
- [[-44,-29],[44,-29],[-44,29],[44,29]].forEach(function(p){
-  cyl(2.6,.5,0x123c2c,p[0],p[1]);cyl(2.1,1.6,0x9aa3ab,p[0],p[1]);});
- /* 高亮框：半透明罩 + 边线，脉冲 */
- var hl=new THREE.Group();
- var fill=new THREE.Mesh(new THREE.BoxGeometry(1,5,1),
-  new THREE.MeshBasicMaterial({color:0xf2a93b,transparent:true,opacity:.18,depthWrite:false}));
- var edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,5.2,1)),
-  new THREE.LineBasicMaterial({color:0xd96a00}));
- hl.add(fill);hl.add(edge);board.add(hl);pcb3d.hl=hl;
- /* 盲审扫描面 */
- var scan=new THREE.Mesh(new THREE.PlaneGeometry(2.2,70),
-  new THREE.MeshBasicMaterial({color:0x35d0ba,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}));
- scan.rotation.x=-Math.PI/2;scan.position.y=4.5;scan.visible=false;board.add(scan);pcb3d.scan=scan;
- var t0=performance.now();
- (function loop(now){
-  requestAnimationFrame(loop);
-  if(!stage.clientWidth)return;
-  var t=((now||t0)-t0)/1000;
-  fill.material.opacity=.17+.1*Math.sin(t*4);
-  if(scan.visible)scan.position.x=-48+((t*26)%96);
-  controls.update();renderer.render(scene,camera);
- })(t0);
- if(window.ResizeObserver)new ResizeObserver(function(){
-  var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
-  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);
- }).observe(stage);
+ root.querySelectorAll("[data-copyone]").forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.copyone,m=META[i];
+  copy(FRAMEWORK+"\n\n"+RULES+"\n\n"+(i+1)+". 【原理"+(m.p+1)+" "+PRIN[m.p].t+"】"+Q[i],b);});});
 }
 function showPcbTab(){
  var b=document.querySelector('[data-main-tab="pcb"]');
@@ -4983,16 +4791,6 @@ function legacyHash(){
 }
 legacyHash();
 window.addEventListener("hashchange",legacyHash);
-/* 检查卡 tab 变可见时懒起 3D（隐藏面板宽度为 0） */
-(function(){
- var panel=document.getElementById("panel-pcb");
- function tryInit(){if(panel&&!panel.hidden)setTimeout(ensurePcb3d,60);}
- if(panel&&window.MutationObserver)new MutationObserver(tryInit).observe(panel,{attributes:true,attributeFilter:["hidden"]});
- document.addEventListener("click",function(e){
-  var b=e.target.closest&&e.target.closest('[data-main-tab="pcb"]');if(b)tryInit();
- });
- tryInit();
-})();
 })();
 </script>
 <!-- PCBCHK:END -->
