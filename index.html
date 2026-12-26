@@ -338,6 +338,34 @@ h2,.anchor-sec{scroll-margin-top:calc(var(--topbar-h) + var(--maintabs-h) + var(
 .btn3d{margin-top:8px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:8px;
   padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px}
 .btn3d:hover{background:var(--accent-soft)}
+/* kaataa式统一3D shell（601项查看器：深青标题栏/药丸按钮/侧边特写/中英切换） */
+.m3d-overlay{background:rgba(4,18,24,.84);backdrop-filter:blur(8px)}
+.m3d-box{width:min(1080px,100%);border-radius:20px;background:#0a1a22;color:#eaf4f2;border:1px solid #1d3d4a;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.m3d-box .m3d-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 22px;background:rgba(10,26,34,.94);color:#eaf4f2;border-bottom:1px solid #1d3d4a}
+.m3d-box .m3d-head b{font-size:clamp(19px,2.6vw,27px);color:#fff;letter-spacing:.01em}
+.m3d-box .m3d-head .bv-tag{display:block;margin-top:4px;color:#9fc4bd;border:0;padding:0;font-size:13px}
+.m3d-title{min-width:min(320px,100%)}
+.m3d-box .m3d-head .bv-tools{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.m3d-box .m3d-head .bv-tools button{background:#123240;color:#dff3ef;border:1px solid #26566a;border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;min-height:40px}
+.m3d-box .m3d-head .bv-tools button:hover{background:#1a4a5e;border-color:#2dd4bf;color:#fff}
+.m3d-box .m3d-head .bv-tools button[aria-pressed="true"]{background:#0e9f8f;border-color:#0e9f8f;color:#fff}
+.m3d-stage{position:relative;background:radial-gradient(760px 420px at 50% 38%,#14384a 0%,#071e27 72%)}
+.m3d-stage .bv-mv{height:min(52dvh,500px);min-height:330px;background:transparent}
+.m3d-stage .drag-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;pointer-events:none;background:rgba(10,26,34,.78);color:#7fe8d8;font-size:12.5px;font-weight:700;padding:7px 15px;border-radius:999px;border:1px solid #26566a;white-space:nowrap}
+.m3d-box .mv-hot{background:#0e9f8f;border:2px solid #eafffb;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.m3d-box .mv-hot:hover,.m3d-box .mv-hot.sel{background:#2dd4bf;color:#04211c}
+.m3d-box .bv-body{grid-template-columns:250px 1fr;background:#0d222d}
+.m3d-box .bv-index{border-right:1px solid #1d3d4a;padding:16px;max-height:300px}
+.m3d-box .bv-index h5{color:#7fe8d8;font-size:12px;letter-spacing:.12em}
+.m3d-box .bv-index button{color:#c6ddd8;border-radius:999px;padding:7px 10px}
+.m3d-box .bv-index button:hover,.m3d-box .bv-index button.sel{background:#123240;color:#fff}
+.m3d-box .bv-detail{padding:18px 20px}
+.m3d-box .bv-detail h4{font-size:20px;color:#fff}
+.m3d-box .bv-detail p{color:#c6ddd8;line-height:1.7}
+.m3d-box .bv-note{background:#0a1a22;color:#8aa8a2;border-top:1px solid #1d3d4a;padding:10px 16px}
+.m3d-box .kaataa3d-link{display:inline-flex;align-items:center;padding:9px 15px;border:1px solid #0e9f8f;border-radius:999px;color:#7fe8d8;font-size:14px;text-decoration:none;background:rgba(14,159,143,.14)}
+@media(max-width:640px){.m3d-box .m3d-head{padding:13px 15px}.m3d-stage .bv-mv{height:320px;min-height:300px}.m3d-box .bv-body{grid-template-columns:1fr}.m3d-box .bv-index{border-right:0;border-bottom:1px solid #1d3d4a;max-height:150px}}
+
 @media (max-width:640px){.bv-mv{height:290px}.bv-loading{height:290px}}
 /* ---------- 五段工作流：流程条 / 段位筛选 / 详情抽屉 ---------- */
 :root{--flowbar-h:47px}
@@ -3652,8 +3680,8 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       return '<button type="button" data-m3d-hot="'+esc(h.id)+'"><span class="no">'+h.no+"</span>"+
         esc(h.name)+(h.side==="back"?"（背面）":"")+"</button>";
     }).join("");
-    modal.innerHTML='<div class="m3d-box"><div class="m3d-head"><b>'+esc(name)+
-      ' · 3D</b><span class="bv-tag">'+(m.board?esc(m.board)+" · ":"")+
+    modal.innerHTML='<div class="m3d-box"><div class="m3d-head"><div class="m3d-title"><b>'+esc(name)+
+      ' · 3D 交互解析</b><span class="bv-tag">'+(m.board?esc(m.board)+" · ":"")+
       (m.grade?"分级 "+esc(({"official-step":"官方/开源 STEP","official-kicad-rebuild":"官方 KiCad 工程重建","official-shell-cad":"官方外壳 CAD","official-cad-rebuild":"官方 CAD 工程重建","parametric-rebuild":"参数化重建","photo-datasheet-rebuild":"照片与公开规格重建"})[m.grade]||m.grade):(m.route==="ref"?"参考设计尺寸":"照片贴图兜底"))+" · "+
       m.dimsMm[1]+"×"+m.dimsMm[0]+"mm · "+Math.round(m.bytes/1024)+' KB</span>'+
       '<span class="bv-tools"><button type="button" data-m3d-act="front">正面</button>'+
@@ -3664,12 +3692,14 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       '<button type="button" data-m3d-act="spin" aria-pressed="false">自动旋转</button>'+
       '<button type="button" data-m3d-act="reset">总览</button>'+
       (m.kaataa?'<a class="kaataa3d-link" href="'+kaataaUrl(m)+'" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #0b7a6e;border-radius:999px;color:#0b7a6e;font-size:12px;text-decoration:none;background:rgba(11,122,110,.08)">"+esc(m.kaataa.label||"kaataa3d 高细节版 ↗")+"</a>':"")+
-      '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
+      '<button type="button" data-m3d-act="lang" aria-label="切换语言 Switch language">EN</button>'+
+      '<button type="button" data-m3d-act="lang" aria-label="切换语言 Switch language">EN</button>'+
+        '<button type="button" data-m3d-act="close" aria-label="关闭">✕</button></span></div>'+
       '<div class="bv-stage m3d-stage"><model-viewer class="bv-mv" data-m3d-mv src="'+esc(modelUrl(m.file))+
       '" alt="'+esc(name)+' 3D 重建模型" camera-controls touch-action="pan-y" camera-orbit="-35deg 62deg auto" '+
       'min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto" shadow-intensity="1" '+
       'shadow-softness="0.85" exposure="1.12" environment-image="neutral" loading="lazy">'+hots+
-      '<div class="bv-loading" slot="poster"><div class="bv-skel" aria-hidden="true"></div><span>正在加载 3D 模型…</span></div></model-viewer><span class="drag-hint">拖动旋转 · 滚轮 / 双指缩放</span></div>'+
+      '<div class="bv-loading" slot="poster"><div class="bv-skel" aria-hidden="true"></div><span>正在加载 3D 模型…</span></div></model-viewer><span class="drag-hint">拖动旋转 · 滚轮 / 双指缩放 · 点编号看特写</span></div>'+
       '<div class="bv-body"><div class="bv-index"><h5>组件索引</h5>'+index+'</div>'+
       '<div class="bv-detail" data-m3d-detail></div></div>'+
       '<div class="bv-note">3D 重建演示，非官方渲染。'+
@@ -3701,6 +3731,8 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       btn.addEventListener("click",function(){
         var a=btn.dataset.m3dAct;
         if(a==="close") close();
+          else if(a==="lang"){m3dLang=m3dLang==="en"?"zh":"en";applyM3dLang();}
+        else if(a==="lang"){m3dLang=m3dLang==="en"?"zh":"en";applyM3dLang();}
         else if(a==="front") setFace(false);
         else if(a==="back") setFace(true);
         else if(a==="prev") step(-1);
@@ -3712,6 +3744,12 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
         else if(a==="spin"&&mv){mv.autoRotate=!mv.autoRotate;
           btn.setAttribute("aria-pressed",String(mv.autoRotate));}
       });});
+    var M3D_I18N={zh:{title:" · 3D 交互解析",front:"正面",back:"背面",prev:"← 组件",next:"组件 →",hots:"热点",spin:"自动旋转",reset:"总览",hint:"拖动旋转 · 滚轮 / 双指缩放 · 点编号看特写",index:"组件索引",lang:"EN"},en:{title:" · 3D Interactive Explorer",front:"Front",back:"Back",prev:"← Part",next:"Part →",hots:"Hotspots",spin:"Auto-rotate",reset:"Overview",hint:"Drag to rotate · Scroll / pinch to zoom · Tap a number for close-up",index:"Components",lang:"中文"}};
+    var m3dLang=(typeof lang!=="undefined"&&lang==="en")?"en":"zh";
+    function applyM3dLang(){var t=M3D_I18N[m3dLang];var b=modal.querySelector(".m3d-title b");if(b)b.textContent=name+t.title;
+      modal.querySelectorAll("[data-m3d-act]").forEach(function(el){var a=el.dataset.m3dAct;if(t[a])el.textContent=t[a];});
+      var hint=modal.querySelector(".drag-hint");if(hint)hint.textContent=t.hint;
+      var h5=modal.querySelector(".bv-index h5");if(h5)h5.textContent=t.index;}
     modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
     document.addEventListener("keydown",function escKey(e){
       if(!modal){document.removeEventListener("keydown",escKey);return;}
@@ -3719,6 +3757,7 @@ if(window.ResizeObserver)new ResizeObserver(sync).observe(bar);})();
       else if(e.key==="f"||e.key==="F") flip();
       else if(e.key==="ArrowRight") step(1);
       else if(e.key==="ArrowLeft") step(-1);});
+    applyM3dLang();
     loadMV(function(ok){
       if(!ok&&mv) mv.outerHTML='<div class="bv-loading">3D 组件加载失败（网络），先看实拍图：'+
         (img?'<br><img src="'+esc(img)+'" alt="'+esc(name)+' 实拍图" style="max-width:100%;max-height:260px">':"")+"</div>";
