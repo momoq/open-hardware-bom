@@ -1728,6 +1728,23 @@
    ],
    "budget": "Pi 5 路线已知件 ¥652–887，NVMe 待核实",
    "note": "GGUF 量化让小参数 LLM/VLM 在 ARM 本地跑，llama-server 提供 OpenAI 兼容接口，家里小主机当离线大脑。Pi 上只适合小模型。（2026-12-27 扩充补录，许可证以仓库 LICENSE 核查）"
+  },
+  {
+   "name": "itwalks 3D 打印四足机器狗（12×MG996R）",
+   "category": "机器人学习",
+   "url": "https://github.com/abdumutalipabay0/itwalks",
+   "license": "MIT（代码与打印文件，2026-12-27 核）",
+   "difficulty": 4,
+   "parts": [
+    "mg996r-servo",
+    "pca9685-servo-driver",
+    "esp32-devkitc-32e",
+    "dcdc-buck-module",
+    "xt30-xt60",
+    "petg-filament-1kg"
+   ],
+   "budget": "已知件约 ¥412–722（含 1 只备用舵机、2 卷 PETG）；3S 2200mAh 电池、2 个 6V/10A UBEC、金属舵盘、轴承和螺丝待核实（作者清单按海外店价合计约 $441）",
+   "note": "免支撑打印件、采购清单、17 步图文组装指南；ESP32 固件在浏览器里烧录，手机点一下动的是哪条腿就完成接线对应，不用改代码。约 120 小时打印。0.17 m/s 的步速来自 MuJoCo 仿真。先做一条腿（2 只舵机）再买其余；MG996R 批次差异大，买 12 只前先测一只。（2026-12-27 补录，许可证以仓库 LICENSE 核查）"
   }
  ]
 }
