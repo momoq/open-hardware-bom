@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ESP 单片机入门 · 小白实验课｜造物工坊 IdeaForge</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f7f5;color:#17251f;line-height:1.75}
+.esp-nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #dce6df;padding:12px 20px;display:flex;gap:18px;flex-wrap:wrap}.esp-nav a{color:#0b7a68;text-decoration:none;font-weight:600}
+.esp-hero{background:linear-gradient(135deg,#07332c,#0e9f8f);color:#fff;padding:56px 20px}.esp-wrap{max-width:860px;margin:auto;padding:0 20px}.esp-hero h1{font-size:clamp(30px,6vw,48px);line-height:1.2;margin:0 0 12px}.esp-hero p{opacity:.92;max-width:680px}
+.esp-map{background:#fff;border:1px solid #dce6df;border-radius:18px;padding:18px 20px;margin:24px auto}.esp-map b{color:#0b7a68}
+article{background:#fff;border:1px solid #dce6df;border-radius:18px;padding:28px;margin:0 auto 40px}article h1{font-size:30px;line-height:1.35}article h2{margin-top:38px;color:#07332c}article h3{margin-top:28px;color:#0b7a68}
+blockquote{background:#eef8f4;border-left:4px solid #0e9f8f;margin:16px 0;padding:12px 16px;border-radius:0 12px 12px 0}
+pre{background:#10201b;color:#d9f5ea;padding:18px;border-radius:14px;overflow:auto;line-height:1.6}code{background:#eef3f0;padding:1px 6px;border-radius:6px}pre code{background:none;padding:0}
+.esp-table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{border:1px solid #dce6df;padding:10px;text-align:left;vertical-align:top}th{background:#eef8f4}
+.esp-foot{text-align:center;color:#5b6b62;padding:24px}@media(max-width:600px){article{padding:20px 16px;border-radius:0;border-left:0;border-right:0}}
+</style></head><body>
+<nav class="esp-nav"><a href="index.html">← 造物工坊 · BOM价格册</a><a href="lab.html">动手实验室</a><a href="#lesson0">第0课</a></nav>
+<header class="esp-hero"><div class="esp-wrap"><h1>ESP 单片机入门<br>小白实验课</h1><p>给普通爱好者：不会编程、没学过电路也能开始。借 51 单片机（Intel 8051 家族）经典教程的顺序，用 ESP32-S3 的板子，一课一个实验，先做出东西再懂道理。</p><p><strong>主线板：ESP32-S3 一块走到底 · 红线：只认 3.3V · 不焊接 · 不碰 220V 市电</strong></p></div></header>
+<div class="esp-wrap"><section class="esp-map"><b>20课地图（不定时更新）</b><p>第0课 单片机是什么 · 第1课 认识板子装软件 · 第2课 点亮一盏灯 · 第3课 流水灯 · 第4课 按键控制灯 · 第5课 蜂鸣器唱歌 · 第6课 数码管 · 第7课 光敏小夜灯 · 第8课 温湿度+OLED · 第9课 人体感应+舵机 · 第10课 定时器与中断 · 第11课 串口 · 第12课 超声波测距 · 第13课 存数据 · 第14课 连Wi-Fi · 第15课 手机遥控灯 · 第16课 数据发手机 · 第17课 蓝牙与OTA · 第18-20课 综合项目</p><p>套件先去 <a href="index.html">BOM价格册</a> 查多家比价再下单；实验先在 <a href="lab.html">动手实验室</a> 里拧一遍、故意弄坏一次，再上真板。</p></section>
+<article id="lesson0"><h1>第 0 课 · 单片机是什么，先认识这 8 个词</h1>
+<blockquote>这门课是给普通爱好者（小白）准备的：<strong>默认你不会编程、没学过电路、没摸过单片机。</strong> 参考 51 单片机经典教程的路子——「51」是 Intel 公司 8051 这款经典单片机芯片的简称，后来大家习惯把这一类芯片都叫「51 单片机」，它是一类芯片的名字，不是网站名，也不是课程名。一课一个实验，先做出东西，再慢慢懂道理。</blockquote>
+<blockquote>这一课不接线、不写代码。先把后面每一课都会碰到的词讲清，免得边做边被生词绊住。每个词都用生活里的话讲，讲完你就知道它在板子上长什么样。</blockquote>
+<h2>先说：单片机离你并不远</h2>
+<p>你家里到处都是单片机，只是它们藏在电器里面：</p>
+<ul>
+<li>洗衣机按一下开始，它自己进水、洗涤、脱水、报警——里面有一块单片机在指挥。</li>
+<li>空调遥控器、微波炉的面板、电饭煲的预约、电动车的仪表——都有单片机。</li>
+<li>它们干的活都一样：<strong>读外面的情况（按键、水位、温度），按写好的规矩判断，再指挥外面的东西动作（电机、加热、显示）。</strong></li>
+</ul>
+<p>我们要学的，就是自己写这个「规矩」，让一块板子按你的想法干活。做出小夜灯、温湿度计、手机遥控的灯，都是这个路子。</p>
+<h2>51 和 ESP32-S3 有什么区别</h2>
+<p>老一辈入门学的是 <strong>51 单片机</strong>，经典教程就是从点亮一盏灯开始，一课一个实验往下走。这个顺序很好，我们照着走。</p>
+<p>但我们用的板子叫 <strong>ESP32-S3</strong>（乐鑫公司 ESP32 系列里的一款）。两者差在哪，一张表看清（51 以最常见的 AT89C51/STC89C52 为例）：</p>
+<div class="esp-table"><table><thead><tr><th>对比</th><th>51 单片机</th><th>ESP32-S3（我们用的）</th></tr></thead><tbody><tr><td>是什么</td><td>Intel 8051 家族的统称，1980 年代的老经典</td><td>乐鑫 ESP32 家族的一员，2020 年代的新芯片</td></tr><tr><td>大脑</td><td>8 位，经典款主频约 12MHz，一个核</td><td>32 位双核，主频最高 240MHz，快得多</td></tr><tr><td>记性</td><td>内存只有几百字节，程序空间几 KB</td><td>内存 512KB，还能外挂大内存和 8/16MB 程序空间</td></tr><tr><td>联网</td><td>没有 Wi-Fi、没有蓝牙，想联网另加模块接一堆线</td><td><strong>自带 Wi-Fi + 蓝牙</strong>，能连家里路由器、能被手机遥控</td></tr><tr><td>电压</td><td>5V</td><td><strong>3.3V</strong></td></tr><tr><td>怎么把程序写进板子</td><td>老款要专门的烧录器</td><td>插 USB 数据线，软件里点上传就行</td></tr><tr><td>拿手活</td><td>点灯、按键、数码管、简单控制</td><td>上面这些全会，还能连手机、带小屏和摄像头、做语音和简单 AI</td></tr></tbody></table></div>
+<p>打个比方：51 像一台只能打电话的老人机，ESP32-S3 像一台智能手机。打电话（点灯、按键控制）两边都行，但联网、屏幕、摄像头这些「智能」活，只有 ESP32-S3 自带，不用另买模块。</p>
+<p>所以这门课的做法是：<strong>借 51 教程的顺序，用 ESP32-S3 的板子。</strong> 前半程点灯、按键、数码管，和 51 课一模一样地学；后半程连 Wi-Fi、手机遥控，是 51 课里没有的快乐。</p>
+<p>还有一个要紧的不同，先记住：51 用 5V 电，<strong>ESP32-S3 用 3.3V 电</strong>。接东西之前要看电压对不对，把 5V 喂给它可能烧板子。这是全课第一条红线，下面还会再说。</p>
+<h2>学完这门课，你能做出什么</h2>
+<p>不画大饼，就这几样，一课一件往上叠：</p>
+<ol>
+<li>一盏会闪的灯、一排流水灯（第 2–3 课）</li>
+<li>按键控制的灯、会唱歌的蜂鸣器（第 4–5 课）</li>
+<li>天黑自动亮的小夜灯（第 7 课）</li>
+<li>显示温湿度的小屏（第 8 课）</li>
+<li>有人靠近就动的小摆件（第 9 课）</li>
+<li>手机浏览器遥控的灯、温湿度发到手机看（第 15–16 课）</li>
+<li>结课做一件完整的、能送人的东西（第 18–20 课）</li>
+</ol>
+<p>需要的东西不多：一块开发板、一块面包板、一包线、几个灯珠和传感器，一共几十到一百多块，清单在大纲里，每样都能在价格册查多家价格。<strong>不用焊接</strong>，线都是插的；<strong>不用先学电路</strong>，用到哪讲哪。</p>
+<hr>
+<h2>8 个词，一次讲清</h2>
+<p>先看一张全景图，后面所有课都是这张图的某个部位：</p>
+<pre><code>传感器（感知） ──→ 引脚 ──→ 单片机按程序判断 ──→ 引脚 ──→ 执行器（动作）
+ 光线/温度/按键              你写的规矩              灯/蜂鸣器/小马达
+                              ↑              ↓
+                       烧录：把程序写进去   串口：板子往电脑说话</code></pre>
+<h3>1. 单片机</h3>
+<p><strong>大白话</strong>：一块指甲盖大小的芯片，里面有「大脑」（处理器）、「记事本」（内存）和一圈接口。通电以后，它只做一件事：按你写好的程序，一遍又一遍地干活，直到断电。</p>
+<p><strong>容易误会</strong>：它不是小电脑。电脑能同时开很多软件，单片机只跑你这一个程序，而且记性小得多。所以程序要写得简单直接——这对小白反而是好事，没有那么多弯弯绕。</p>
+<h3>2. 开发板</h3>
+<p><strong>大白话</strong>：单片机芯片本身光秃秃的，没法直接用。厂家把芯片焊在一块板子上，配好供电、USB 口，把接口引出来排成两排针——这块能直接插线用的板子，就叫开发板。</p>
+<p><strong>在板子上长什么样</strong>：中间黑色方块是芯片；两边一排排金属针是引脚（下一个词）；一头有 USB 口，插电脑既供电又传程序；板上还有两个小按钮，一个叫 BOOT（下载程序时偶尔要按住它），一个叫 RESET 或 EN（重启）。认板子先认这四样，第 1 课带你逐个指认。</p>
+<h3>3. 程序（固件）</h3>
+<p><strong>大白话</strong>：你写的规矩，写成代码的样子。代码在电脑上写好，传进板子里，板子以后就照这个规矩干活。传进板子里的那份程序，有个专门名字叫<strong>固件</strong>——听到这个词，知道它就是「板子里的程序」就行。</p>
+<p><strong>容易误会</strong>：程序没有「退出」按钮。板子一通电就开始跑，跑完一遍立刻从头再跑，永远不停，除非断电。所以写程序时要想清楚：开机先做一次的事，和要一直重复做的事，分别放在哪——第 2 课点灯时就讲。</p>
+<h3>4. 烧录（下载程序）</h3>
+<p><strong>大白话</strong>：把程序从电脑写进板子的过程。51 教程里常叫「下载」，现在也叫烧录、上传，都是一个意思。</p>
+<p><strong>实际操作就三步</strong>：数据线插上 → 软件里点「上传」按钮 → 等进度条走完，板子自动重启开始跑新程序。</p>
+<p><strong>新手最容易卡在这</strong>，先记住三个常见原因：①数据线只能充电、不能传数据（换一根线试试）；②软件里端口选错了；③个别板子要按住 BOOT 键再点上传。第 1–2 课实操时会逐条带你排查，卡住别怀疑自己，九成是这三条。</p>
+<h3>5. 引脚</h3>
+<p><strong>大白话</strong>：开发板两边那一排金属针，就是引脚。它是程序和真实世界之间的门：程序说「让 2 号引脚通电」，2 号针就真的带电，能点亮接在上面的灯；外面按键按下了，程序能从引脚「读」到这个变化。</p>
+<p><strong>在板子上长什么样</strong>：每根针旁边印着小字（叫丝印），比如 <code>GPIO2</code>、<code>3V3</code>、<code>GND</code>。写程序时用的就是这个编号。<strong>编号对不上，灯就不亮</strong>——这是新手第一大坑，接线时对着图一根一根核。</p>
+<p>顺带认识两个特殊引脚：<code>3V3</code> 是板子供的 3.3V 电源口，<code>GND</code> 是地线（下面第 6 个词讲）。传感器和模块的电源线，一般就接这两个口。</p>
+<h3>6. 电平、电压，和地线 GND</h3>
+<p>先用<strong>水管</strong>理解电的三个词：</p>
+<ul>
+<li><strong>电压</strong>像水压：压力越大，水流越猛。ESP 的电压是 3.3V（读作「三点三伏」）。</li>
+<li><strong>电流</strong>像水流量：流过多少。灯珠只需要一点点电流就能亮。</li>
+<li><strong>电阻</strong>像细水管：限制流量。点灯时串一个电阻，就是怕电流太大把灯珠冲坏。</li>
+</ul>
+<p><strong>电平</strong>是程序眼里的说法：一个引脚只有两种状态——<strong>高电平</strong>（有电，3.3V）和<strong>低电平</strong>（没电，0V）。程序控制灯，本质就是让引脚在高、低之间切换：高，灯亮；低，灯灭。就这么简单，后面调亮度、转马达，都是在这个基础上玩花样。</p>
+<p><strong>GND（地线）</strong>是所有电的回程路：电从电源口出发，经过灯，最后必须回到 GND，绕成一个圈，灯才会亮。<strong>不接 GND，什么都不工作。</strong>以后东西不亮，先查 GND 接没接、接对没有。</p>
+<blockquote><strong>红线，背下来</strong>：ESP 的引脚只认 3.3V，<strong>把 5V 接到引脚上可能直接烧芯片</strong>。买传感器和模块时看清它是多少伏的；拿不准就先别接，来课里查。还有一条：我们只玩低压（USB 的 5V、电池），<strong>家里插座的 220V 市电不碰</strong>，那不是入门课该动的东西。</blockquote>
+<h3>7. 串口</h3>
+<p><strong>大白话</strong>：板子通过数据线往电脑「说话」的通道。程序里写一句打印，电脑屏幕上就出现一行字：现在温度多少、程序跑到哪一步、为什么重启。</p>
+<p><strong>为什么重要</strong>：板子没有屏幕，出问题时它不会弹窗告诉你。串口就是它的嘴，排查问题全靠听它说什么。电脑上看这些话的窗口叫<strong>串口监视器</strong>，软件里自带。</p>
+<p><strong>容易误会</strong>：串口有个「波特率」（比如 115200），是双方约好的说话速度。监视器里看到乱码，先查两边速度对不对，别慌。</p>
+<h3>8. 传感器和执行器</h3>
+<p><strong>大白话</strong>：</p>
+<ul>
+<li><strong>传感器是「感知」的</strong>：光敏（测光线）、温湿度传感器、人体感应（有人靠近它知道）、超声波（测距离）。像人的眼睛耳朵。</li>
+<li><strong>执行器是「动作」的</strong>：灯、蜂鸣器、舵机（能转到指定角度的小马达）、继电器（用小电控制大开关）。像人的手脚。</li>
+</ul>
+<p>你后面做的每个成品，都是同一句话：<strong>传感器读到什么 → 程序判断 → 执行器做什么。</strong>「天黑了（光敏）→ 判断够暗 → 灯亮」，「有人靠近（人体感应）→ 判断有人 → 小马达转动」。把这句话记住，整门课就有了骨架。</p>
+<hr>
+<h2>先看一眼真程序（看不懂没关系）</h2>
+<p>这是第 2 课要用的点灯程序，现在只要求你能对上号：哪行在管引脚、哪行在切换电平。</p>
+<pre><code>void setup() {              // 开机只做一次
+  pinMode(2, OUTPUT);       // 把 2 号引脚设成「往外送电」的方向
+}
+
+void loop() {               // 一直重复做
+  digitalWrite(2, HIGH);    // 2 号引脚变高电平（3.3V），灯亮
+  delay(500);               // 等半秒
+  digitalWrite(2, LOW);     // 变回低电平（0V），灯灭
+  delay(500);               // 再等半秒，然后从头重复
+}</code></pre>
+<p>就这几行，灯就一闪一闪了。后面所有课，都是往这个骨架上加传感器和执行器，程序一行一行讲，不用提前学编程语言——用到哪句，讲哪句。</p>
+<h2>自测 5 题（答不上来回看对应小节）</h2>
+<ol>
+<li>洗衣机里有单片机吗？它在指挥什么？</li>
+<li>ESP 和 51 最大的不同是什么？电压各是多少？</li>
+<li>灯不亮，先查哪三件事？（提示：引脚编号、GND、程序下载成功没有）</li>
+<li>为什么 5V 的模块不能直接接到 ESP 的引脚上？</li>
+<li>「天黑自动亮的小夜灯」里，传感器和执行器各是什么？</li>
+</ol>
+<h2>下一课</h2>
+<p>第 1 课：认识你的板子 + 在电脑上装好软件。把板子每个部位指认一遍，软件装好、能认出板子，下一课就点亮第一盏灯。套件还没买的，先去价格册把清单算一遍账再下单。</p></article></div>
+<footer class="esp-foot">造物工坊 · IdeaForge — AI + 软件 + 硬件，实现想法。教程自写，持续更新。</footer></body></html>
