@@ -6,7 +6,7 @@
 [![Parts](https://img.shields.io/badge/parts-1215%2B-blue.svg)](data/parts.json)
 [![Live page](https://img.shields.io/badge/live%20page-GitHub%20Pages-brightgreen.svg)](https://momoq.github.io/open-hardware-bom/)
 
-**中文** · [English](#open-hardware-workshop-english)
+**中文** · [English](#open-hardware-workshop-english) · [日本語](README.ja.md)
 
 > **把想法，做成真的。** 我们相信，做硬件应该像做软件一样简单。今天，AI 能陪一个想法，走完从灵感到成品的路。先算钱，再下单；仿真跑通了，再掏钱买。1215+ 项零件都有图（持续扩充、不定时更新），66 件有文档依据 3D、其余实拍图；1195 项价格我查到了，20 项没查到，标了待核实，没编。点开零件详情有淘宝/京东/Amazon/1688 多家比价。核心 100 项又查了亚马逊美元价，查到 89 项。30 个我攒的点子 + 63 个别人的项目，桌面 AI 助手整机预估 ¥74.38 起。从想法到做完，五段都在这儿，整套开源，MIT。
 
@@ -198,7 +198,7 @@ python3 -m http.server 8000     # 可选：本地预览 http://localhost:8000
 
 1215 parts with photos, 66 with document-based 3D, 1195 priced, 20 marked unverified (no invented prices), 89 of the core 100 checked on Amazon. Describe an idea in one sentence and get a parts list with a BOM estimate; simulate before you buy, and generate a printable enclosure (STL). Idea breakdown supports bring-your-own API key (BYOK). MIT-licensed.
 
-[中文](#造物工坊--ideaforge) · **English**
+[中文](#造物工坊--ideaforge) · **English** · [日本語](README.ja.md)
 
 > **Ideas, made real.** We believe building hardware should be as easy as building software. Today, AI can walk an idea all the way from spark to finished product. Price it before you order; simulate first, spend after it passes. 1215 parts, all with photos, 66 with document-based 3D; 1,195 prices I tracked down, 20 I couldn't find are marked unverified — not invented. Of the core 100 parts, 89 also have Amazon USD prices. 30 of my ideas + 63 other people's projects; the desktop AI assistant build estimates from ¥74.38. From idea to finished, all five stages here, fully open source, MIT.
 
